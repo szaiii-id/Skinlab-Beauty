@@ -1,0 +1,19 @@
+{
+    // Mutation testing scoped to the money-critical domain services.
+    // MSI thresholds are pinned in CI after the baseline measurement
+    // (ratchet, like the coverage floors). See
+    // docs/superpowers/plans/2026-12-16-professional-test-coverage.md (Task 6).
+    source: {
+        directories: ['app/Services/Orders', 'app/Services/Rewards'],
+    },
+    logs: {
+        text: 'build/infection.log',
+        summary: 'build/infection-summary.txt',
+    },
+    timeout: 60,
+    ignoreMsiWithNoMutations: true,
+    // Baseline measured 2026-12-16: 492 mutants, MSI 100% (Orders+Rewards).
+    // Thresholds sit 2pts below baseline as a ratchet, like coverage floors.
+    minMsi: 98,
+    minCoveredMsi: 98,
+}
