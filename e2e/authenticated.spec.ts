@@ -57,12 +57,16 @@ test('customer can log in, add to cart and check out with COD', async ({
 
     // Home → product detail.
     await page.goto('/');
-    await page.locator('a[href*="/products/"]').first().click();
+    await page
+        .locator('a[href*="/products/"]', { hasText: 'E2E Test Product' })
+        .first()
+        .click();
     await expect(page).toHaveURL(/\/products\//);
 
-    // Add to cart (icon button with title tooltip).
+    // Add to cart (icon button with title tooltip); the
+    // confirmation popup is the web-first sync point.
     await page.locator('button[title="Add to Cart"]').first().click();
-    await page.waitForTimeout(800);
+    await expect(page.locator('body')).toContainText('Added to Cart');
 
     // Cart page shows the seeded product, then checkout.
     await page.goto('/cart');
