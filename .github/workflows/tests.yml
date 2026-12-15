@@ -60,6 +60,9 @@ jobs:
           sed -i 's/^REDIS_HOST=.*/REDIS_HOST=127.0.0.1/' .env
           php artisan key:generate
 
+      - name: Static analysis (PHPStan level 5, legacy errors baselined)
+        run: vendor/bin/phpstan analyse --no-progress --memory-limit=1G
+
       - name: Run test suite
         # Tests use the MySQL `testing` schema (see phpunit.xml) because the
         # application relies on MySQL-only SQL (DATE_FORMAT, HOUR, FIELD).
