@@ -36,7 +36,10 @@ class OrderTrackingTest extends TestCase
         $this->actingAs($user)
             ->getJson(route('orders.track-user', $order->id))
             ->assertOk()
-            ->assertJsonPath('success', true);
+            ->assertJsonPath('success', true)
+            ->assertJsonStructure([
+                'data' => ['waybill', 'courier', 'status', 'history'],
+            ]);
     }
 
     public function test_another_customer_cannot_read_tracking_data(): void
