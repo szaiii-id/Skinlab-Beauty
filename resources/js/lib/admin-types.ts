@@ -88,3 +88,107 @@ export interface AdminReviewRow {
         thumbnail?: string | null;
     } | null;
 }
+
+/** Admin staff account row (AdminController@index, plain collection). */
+export interface StaffRow {
+    id: number;
+    name: string;
+    email: string;
+    role: string;
+    is_active: boolean;
+    created_at?: string;
+}
+
+/** Stock opname session + counted items. */
+export interface StockOpnameItemRow {
+    id: number;
+    system_qty: number;
+    physical_qty?: number | null;
+    variant?: {
+        sku?: string;
+        volume?: string;
+        image_url?: string | null;
+        product?: { name?: string } | null;
+    } | null;
+}
+
+export interface StockOpnameRow {
+    id: number;
+    opname_number: string;
+    opname_date?: string | null;
+    status: string;
+    created_by?: string | number | null;
+    created_at?: string;
+    items?: StockOpnameItemRow[];
+}
+
+/** Promo banner campaign (BannerController@index transform). */
+export interface BannerVariantForm {
+    id: number;
+    discount_type: string;
+    discount_value: number;
+}
+
+export interface BannerRow {
+    id: number;
+    title: string;
+    subtitle?: string | null;
+    image?: string | null;
+    start_date?: string | null;
+    end_date?: string | null;
+    is_active?: boolean;
+    status_label?: string;
+    selected_variants?: Record<
+        string,
+        { discount_type: string; discount_value: number }
+    >;
+    variants?: unknown[];
+}
+
+export interface AvailableBannerVariant {
+    id: number;
+    full_name: string;
+    price: number | string;
+    thumbnail?: string | null;
+}
+
+/** Admin dashboard payloads (DashboardController@index). */
+export interface DashboardSummary {
+    revenue_total: number | string;
+    orders_total: number;
+    total_campaigns: number;
+    avg_rating: number | string;
+    total_customers: number;
+    total_reviews: number;
+}
+
+export interface DashboardActions {
+    active_opname: boolean;
+    pending_returns: number;
+    pending_bans: number;
+    low_stock: number;
+}
+
+export interface RevenueChartData {
+    labels: string[];
+    data: (number | string)[];
+    range: string;
+}
+
+export interface SkinStatRow {
+    skin_type: string;
+    total: number;
+}
+
+export interface StockLogRow {
+    item: string;
+    change: number;
+    type: string;
+    time: string;
+}
+
+export interface DashboardOrderStats {
+    processing: number;
+    pickup: number;
+    shipped: number;
+}

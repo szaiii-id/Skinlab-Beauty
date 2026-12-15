@@ -1,15 +1,24 @@
 <script setup lang="ts">
 import AdminLayout from '@/layouts/AdminLayout.vue';
+import type {
+    AvailableBannerVariant,
+    BannerRow,
+    BannerVariantForm,
+} from '@/lib/admin-types';
+import type { Paginator } from '@/lib/catalog-types';
 import { formatIDR } from '@/lib/format';
 import { Head, router, useForm } from '@inertiajs/vue3';
 import Swal from 'sweetalert2';
 import { computed, ref } from 'vue';
 
 // Props
-const props = defineProps({
-    banners: Object,
-    availableVariants: Array, // [{id, full_name, price, thumbnail}]
-});
+const props = withDefaults(
+    defineProps<{
+        banners: Paginator<BannerRow>;
+        availableVariants?: AvailableBannerVariant[];
+    }>(),
+    { availableVariants: () => [] },
+);
 
 // State
 const showModal = ref(false);
@@ -44,14 +53,14 @@ const form = useForm({
     image: null as File | null,
     products: [] as number[],
     // Varian lengkap untuk menyimpan nilai diskon
-    variants: [] as any[],
+    variants: [] as BannerVariantForm[],
     _method: 'post',
 });
 
 // Computed: Filter Varian
 const filteredVariants = computed(() => {
     if (!search.value) return props.availableVariants;
-    return props.availableVariants.filter((v: any) =>
+    return props.availableVariants.filter((v: AvailableBannerVariant) =>
         v.full_name.toLowerCase().includes(search.value.toLowerCase()),
     );
 });
@@ -62,8 +71,9 @@ const isSelected = (id: number) => {
     return form.variants.some((v) => v.id === id);
 };
 
-const getVariantForm = (id: number) => {
-    return form.variants.find((v) => v.id === id);
+const getVariantForm = (id: number): BannerVariantForm => {
+    // Callers guard with isSelected()/v-if; the find result is present there.
+    return form.variants.find((v) => v.id === id) as BannerVariantForm;
 };
 
 const toggleVariant = (id: number) => {
@@ -144,7 +154,7 @@ const validateForm = () => {
 
 // --- CRUD METHODS ---
 
-const openModal = (banner: any = null) => {
+const openModal = (banner: BannerRow | null = null) => {
     form.clearErrors();
     clientErrors.value = {
         title: '',
@@ -164,20 +174,20 @@ const openModal = (banner: any = null) => {
         isEditing.value = true;
         form.id = banner.id;
         form.title = banner.title;
-        form.subtitle = banner.subtitle;
+        form.subtitle = banner.subtitle ?? '';
         form.start_date = banner.start_date
             ? new Date(banner.start_date).toISOString().slice(0, 16)
             : '';
         form.end_date = banner.end_date
             ? new Date(banner.end_date).toISOString().slice(0, 16)
             : '';
-        previewUrl.value = banner.image;
+        previewUrl.value = banner.image ?? null;
 
         form.variants = [];
-        if (banner.selected_variants) {
-            Object.keys(banner.selected_variants).forEach((key) => {
+        const selectedVariants = banner.selected_variants;
+        if (selectedVariants) {
+            Object.entries(selectedVariants).forEach(([key, data]) => {
                 const id = parseInt(key);
-                const data = banner.selected_variants[key];
                 form.variants.push({
                     id: id,
                     discount_type: data.discount_type,
@@ -228,7 +238,7 @@ const submit = () => {
     }
 
     const url = isEditing.value
-        ? route('admin.banners.update', form.id)
+        ? route('admin.banners.update', form.id ?? '')
         : route('admin.banners.store');
     form.post(url, {
         forceFormData: true,
@@ -302,7 +312,7 @@ const toggleActive = (id: number) => {
             >
                 <div class="relative aspect-[21/9] bg-gray-100">
                     <img
-                        :src="banner.image"
+                        :src="banner.image ?? undefined"
                         class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
 
@@ -689,7 +699,7 @@ const toggleActive = (id: number) => {
                                         class="h-8 w-8 shrink-0 overflow-hidden rounded border border-gray-200 bg-gray-100"
                                     >
                                         <img
-                                            :src="v.thumbnail"
+                                            :src="v.thumbnail ?? undefined"
                                             class="h-full w-full object-cover"
                                         />
                                     </div>

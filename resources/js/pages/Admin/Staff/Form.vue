@@ -1,18 +1,24 @@
 <script setup lang="ts">
 import StaffIdCard from '@/components/StaffIdCard.vue'; // <--- Import
 import AdminLayout from '@/layouts/AdminLayout.vue';
+import type { StaffRow } from '@/lib/admin-types';
 import { Link, useForm } from '@inertiajs/vue3';
 import Swal from 'sweetalert2';
 import { ref } from 'vue';
 
-const props = defineProps({
-    staff: Object,
-});
+const props = defineProps<{
+    staff?: StaffRow | null;
+}>();
 
 const isEdit = !!props.staff;
 const showIdCardModal = ref(false); // <--- Modal State
 
-const form = useForm({
+const form = useForm<{
+    name: string;
+    email: string;
+    role: string;
+    password: string;
+}>({
     name: props.staff?.name || '',
     email: props.staff?.email || '',
     role: props.staff?.role || 'warehouse',
@@ -44,7 +50,7 @@ const submit = () => {
     };
 
     if (isEdit) {
-        form.put(route('admin.staff.update', props.staff.id), options);
+        form.put(route('admin.staff.update', props.staff?.id ?? ''), options);
     } else {
         form.post(route('admin.staff.store'), options);
     }

@@ -1,6 +1,14 @@
 <script setup lang="ts">
 import RevenueChart from '@/components/RevenueChart.vue'; // Import Chart Baru
 import AdminLayout from '@/layouts/AdminLayout.vue';
+import type {
+    DashboardActions,
+    DashboardOrderStats,
+    DashboardSummary,
+    RevenueChartData,
+    SkinStatRow,
+    StockLogRow,
+} from '@/lib/admin-types';
 import { formatIDR } from '@/lib/format';
 import { Link } from '@inertiajs/vue3';
 import {
@@ -19,37 +27,36 @@ import {
 } from 'lucide-vue-next';
 
 // Definisikan Props dengan Nilai Default (Anti-Blank)
-defineProps({
-    summary: {
-        type: Object,
-        default: () => ({
+withDefaults(
+    defineProps<{
+        summary?: DashboardSummary;
+        actions?: DashboardActions;
+        revenueChart?: RevenueChartData;
+        skinStats?: SkinStatRow[];
+        stockLog?: StockLogRow[];
+        orderStats?: DashboardOrderStats;
+    }>(),
+    {
+        summary: () => ({
             revenue_total: 0,
             orders_total: 0,
             total_campaigns: 0,
             avg_rating: 0,
             total_customers: 0,
+            total_reviews: 0,
         }),
-    },
-    actions: {
-        type: Object,
-        default: () => ({
+        actions: () => ({
             active_opname: false,
             pending_returns: 0,
             pending_bans: 0,
             low_stock: 0,
         }),
+        revenueChart: () => ({ labels: [], data: [], range: '1w' }),
+        skinStats: () => [],
+        stockLog: () => [],
+        orderStats: () => ({ processing: 0, pickup: 0, shipped: 0 }),
     },
-    revenueChart: {
-        type: Object,
-        default: () => ({ labels: [], data: [], range: '1w' }),
-    },
-    skinStats: { type: Array, default: () => [] },
-    stockLog: { type: Array, default: () => [] },
-    orderStats: {
-        type: Object,
-        default: () => ({ processing: 0, pickup: 0, shipped: 0 }),
-    },
-});
+);
 </script>
 
 <template>
@@ -445,7 +452,10 @@ defineProps({
                                         :key="n"
                                         class="h-4 w-4"
                                         :class="
-                                            n <= Math.round(summary.avg_rating)
+                                            n <=
+                                            Math.round(
+                                                Number(summary.avg_rating),
+                                            )
                                                 ? 'fill-current'
                                                 : 'opacity-30'
                                         "

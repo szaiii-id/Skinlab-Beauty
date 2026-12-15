@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import AdminLayout from '@/layouts/AdminLayout.vue';
+import type { StockOpnameRow } from '@/lib/admin-types';
 import { Link, router } from '@inertiajs/vue3';
 import Swal from 'sweetalert2';
 
-defineProps({
-    opnames: Array,
-});
+defineProps<{
+    opnames: StockOpnameRow[];
+}>();
 
 // --- ACTION: START SESSION ---
 const startNewSession = () => {
@@ -32,7 +33,7 @@ const startNewSession = () => {
 };
 
 // --- ACTION: DELETE SESSION ---
-const deleteOpname = (id) => {
+const deleteOpname = (id: number) => {
     Swal.fire({
         title: 'Delete Session?',
         text: 'Are you sure you want to delete this draft? It cannot be undone.',
@@ -53,7 +54,8 @@ const deleteOpname = (id) => {
     });
 };
 
-const formatDate = (dateString) => {
+const formatDate = (dateString?: string | null) => {
+    if (!dateString) return '-';
     return new Date(dateString).toLocaleDateString('en-US', {
         day: 'numeric',
         month: 'long',
