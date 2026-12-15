@@ -83,6 +83,9 @@ jobs:
           sed -i 's/^DB_HOST=.*/DB_HOST=127.0.0.1/' .env
           sed -i 's/^REDIS_HOST=.*/REDIS_HOST=127.0.0.1/' .env
           sed -i 's|^MAIL_HOST=.*|MAIL_HOST=127.0.0.1|' .env
+          # No queue worker runs in this workflow; verification
+          # mail must be delivered synchronously for the journey.
+          sed -i 's/^QUEUE_CONNECTION=.*/QUEUE_CONNECTION=sync/' .env
           php artisan key:generate
           php artisan migrate --force
           php artisan db:seed --class=E2ETestSeeder --force
