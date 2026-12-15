@@ -6,6 +6,7 @@ import {
     orderStatusClass,
     orderStatusLabel,
 } from '@/lib/order-status';
+import type { AdminOrderTableRow } from '@/lib/order-types';
 import { Link } from '@inertiajs/vue3';
 import {
     ChevronRight,
@@ -19,18 +20,18 @@ import {
 
 defineProps<{
     orders: {
-        data: Array<Record<string, any>>;
+        data: AdminOrderTableRow[];
         links: Array<{ url: string | null; label: string; active: boolean }>;
     };
     selectedOrders: Set<number>;
     isSelectAllPage: boolean;
-    canSelectOrder: (order: Record<string, any>) => boolean;
+    canSelectOrder: (order: AdminOrderTableRow) => boolean;
 }>();
 
 defineEmits<{
     toggle: [id: number];
     toggleAll: [];
-    review: [order: Record<string, any>];
+    review: [order: AdminOrderTableRow];
     resetFilters: [];
 }>();
 </script>

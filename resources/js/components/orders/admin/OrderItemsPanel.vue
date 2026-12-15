@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { formatIDR } from '@/lib/format';
+import type { AdminOrderDetailFull } from '@/lib/order-types';
 import { Package } from 'lucide-vue-next';
 
-defineProps({
-    order: { type: Object, required: true },
-});
+defineProps<{
+    order: AdminOrderDetailFull;
+}>();
 </script>
 
 <template>

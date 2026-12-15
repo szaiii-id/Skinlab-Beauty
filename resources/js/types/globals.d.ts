@@ -22,5 +22,15 @@ declare module 'vue' {
         $inertia: typeof Router;
         $page: Page;
         $headManager: ReturnType<typeof createHeadManager>;
+        route: typeof import('ziggy-js').route;
     }
 }
+
+// Ziggy route helper is injected globally by the @routes directive
+// (resources/views/app.blade.php); declare it so templates and scripts
+// type-check against ziggy-js instead of erroring as an unknown name.
+declare global {
+    const route: typeof import('ziggy-js').route;
+}
+
+export {};

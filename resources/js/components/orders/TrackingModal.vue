@@ -13,16 +13,29 @@ import {
     X,
 } from 'lucide-vue-next';
 
-defineProps({
-    show: Boolean,
-    loading: Boolean,
-    data: Object, // Structure: { waybill, courier, history: [{ date, description, location }] }
-});
+export interface TrackingHistoryItem {
+    date: string;
+    description: string;
+    location: string;
+}
+
+export interface TrackingData {
+    waybill?: string;
+    courier?: string;
+    history?: TrackingHistoryItem[];
+    error?: string;
+}
+
+defineProps<{
+    show?: boolean;
+    loading?: boolean;
+    data?: TrackingData | null;
+}>();
 
 const emit = defineEmits(['close']);
 
 // --- Helper for Status Icons ---
-const getStatusIcon = (description, index) => {
+const getStatusIcon = (description: string, index: number) => {
     const desc = description.toLowerCase();
     if (index === 0 && desc.includes('delivered')) return CheckCircle;
     if (desc.includes('delivered')) return CheckCircle;
@@ -34,7 +47,7 @@ const getStatusIcon = (description, index) => {
 };
 
 // --- Copy to Clipboard ---
-const copyResi = async (text) => {
+const copyResi = async (text: string) => {
     try {
         await navigator.clipboard.writeText(text);
         alert('Waybill copied to clipboard!');
@@ -44,7 +57,7 @@ const copyResi = async (text) => {
 };
 
 // --- Date & Time Parser ---
-const parseDateTime = (dateString) => {
+const parseDateTime = (dateString: string) => {
     const [datePart, timePart] = dateString.split(' ');
     const dateObj = new Date(datePart);
     const formattedDate = dateObj.toLocaleDateString('en-GB', {
@@ -181,7 +194,7 @@ const parseDateTime = (dateString) => {
                                     </p>
                                     <div
                                         class="group/copy flex cursor-pointer items-center gap-2"
-                                        @click="copyResi(data.waybill)"
+                                        @click="copyResi(data.waybill ?? '')"
                                     >
                                         <p
                                             class="font-mono text-lg font-bold tracking-tight text-rose-600"
@@ -398,7 +411,7 @@ const parseDateTime = (dateString) => {
                                 </p>
                                 <div
                                     class="flex items-center justify-end gap-1.5"
-                                    @click="copyResi(data.waybill)"
+                                    @click="copyResi(data.waybill ?? '')"
                                 >
                                     <p
                                         class="font-mono text-sm font-bold text-rose-600"

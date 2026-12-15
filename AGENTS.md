@@ -22,8 +22,10 @@ treat this file as the setup source of truth, and `docs/refactor/` as the refact
 - Backend style: `vendor/bin/pint` (rewrites files); read-only check is `vendor/bin/pint --test`.
 - Frontend: `npm run lint` runs ESLint **with `--fix`**; `npm run format` runs Prettier
   **with `--write`**. Read-only check: `npm run format:check`.
-- `npm run typecheck` exists (`vue-tsc`) but reports ~1200 legacy errors; it is
-  tracked debt (issue #6), not yet a CI gate. Do not lower TS strictness globally
+- `npm run typecheck` exists (`vue-tsc`) but reports ~939 legacy errors; it is
+  tracked debt (issue #6), not yet a CI gate. The Orders area
+  (`pages/Admin/Orders`, `components/orders`, `useAdminOrder*` composables)
+  is at zero — keep it that way. Do not lower TS strictness globally
   just to make it pass.
 - Python syntax check for recovered export scripts is not a project script; use `php -l` for PHP files.
 

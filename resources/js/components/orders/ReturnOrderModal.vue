@@ -18,12 +18,22 @@ const props = defineProps({
 
 const emit = defineEmits(['close', 'success']);
 
-const form = useForm({
+const form = useForm<{
+    reason: string;
+    description: string;
+    solution: string;
+    evidence: File | null;
+}>({
     reason: 'Damaged / Not Working',
     description: '',
     solution: 'refund',
     evidence: null,
 });
+
+const handleFileChange = (event: Event) => {
+    const input = event.target as HTMLInputElement | null;
+    form.evidence = input?.files?.[0] ?? null;
+};
 
 const submitReturn = () => {
     // 1. Validate Evidence
@@ -231,7 +241,7 @@ const submitReturn = () => {
                         <div class="group relative">
                             <input
                                 type="file"
-                                @input="form.evidence = $event.target.files[0]"
+                                @change="handleFileChange"
                                 class="absolute inset-0 z-10 h-full w-full cursor-pointer opacity-0"
                                 accept="image/*,video/*"
                             />
@@ -486,7 +496,7 @@ const submitReturn = () => {
                         <div class="group relative">
                             <input
                                 type="file"
-                                @input="form.evidence = $event.target.files[0]"
+                                @change="handleFileChange"
                                 class="absolute inset-0 z-10 h-full w-full cursor-pointer opacity-0"
                                 accept="image/*,video/*"
                             />

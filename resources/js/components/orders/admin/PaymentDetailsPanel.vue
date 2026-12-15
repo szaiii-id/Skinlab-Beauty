@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { formatIDR } from '@/lib/format';
+import type { AdminOrderDetailFull } from '@/lib/order-types';
 import { CheckCircle, Clock, CreditCard, XCircle } from 'lucide-vue-next';
 
-defineProps({
-    order: { type: Object, required: true },
-});
+defineProps<{
+    order: AdminOrderDetailFull;
+}>();
 </script>
 
 <template>
@@ -33,7 +34,7 @@ defineProps({
                 >
             </div>
             <div
-                v-if="order.discount_amount > 0"
+                v-if="Number(order.discount_amount) > 0"
                 class="flex justify-between font-semibold text-brand-700"
             >
                 <span>Discount ({{ order.voucher_code }})</span>

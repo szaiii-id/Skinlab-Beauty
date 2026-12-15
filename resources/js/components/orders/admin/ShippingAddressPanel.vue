@@ -1,9 +1,10 @@
 <script setup lang="ts">
+import type { AdminOrderDetailFull } from '@/lib/order-types';
 import { MapPin, Phone } from 'lucide-vue-next';
 
-defineProps({
-    order: { type: Object, required: true },
-});
+defineProps<{
+    order: AdminOrderDetailFull;
+}>();
 </script>
 
 <template>
