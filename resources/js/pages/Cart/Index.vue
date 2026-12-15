@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import DashboardLayout from '@/layouts/DashboardLayout.vue';
 import { formatIDR } from '@/lib/format';
+import type { CartItemRow } from '@/lib/order-types';
 import { Head, Link, router, usePage } from '@inertiajs/vue3';
 import {
     AlertCircle,
@@ -22,15 +23,18 @@ import { computed, onMounted, onUnmounted, ref } from 'vue';
 
 defineOptions({ layout: DashboardLayout });
 
-const props = defineProps({
-    cart: { type: Object, default: () => ({}) },
-});
+const props = withDefaults(
+    defineProps<{
+        cart?: Record<string, CartItemRow>;
+    }>(),
+    { cart: () => ({}) },
+);
 
 // --- INFINITE SCROLL ---
 const ITEMS_PER_PAGE = 6;
 const displayLimit = ref(ITEMS_PER_PAGE);
-const observerTarget = ref(null);
-let observer = null;
+const observerTarget = ref<HTMLElement | null>(null);
+let observer: IntersectionObserver | null = null;
 
 const allCartEntries = computed(() => Object.entries(props.cart || {}));
 const visibleCart = computed(() =>
@@ -61,8 +65,10 @@ onUnmounted(() => {
 });
 
 // --- LOGIC ---
-const selectedItems = ref(new Set(Object.keys(props.cart || {})));
-const getImageUrl = (path) =>
+const selectedItems = ref<Set<string | number>>(
+    new Set(Object.keys(props.cart || {})),
+);
+const getImageUrl = (path?: string | null) =>
     path
         ? path.startsWith('http')
             ? path
@@ -74,7 +80,7 @@ const cartTotal = computed(() => {
     Object.entries(props.cart || {}).forEach(([variantId, item]) => {
         if (selectedItems.value.has(variantId)) {
             const price = item.final_price || item.price;
-            total += price * item.quantity;
+            total += Number(price) * item.quantity;
         }
     });
     return total;
@@ -89,7 +95,7 @@ const isAllSelected = computed(
 );
 
 // Helper Stok
-const getStockStatus = (stock) => {
+const getStockStatus = (stock: number) => {
     if (stock <= 0)
         return {
             label: 'Sold Out',
@@ -113,17 +119,20 @@ const getStockStatus = (stock) => {
     };
 };
 
-const getDiscountPercent = (item) => {
+const getDiscountPercent = (item: CartItemRow) => {
     if (
         !item.final_price ||
         item.final_price === 0 ||
         item.final_price >= item.price
     )
         return 0;
-    return Math.round(((item.price - item.final_price) / item.price) * 100);
+    return Math.round(
+        ((Number(item.price) - Number(item.final_price)) / Number(item.price)) *
+            100,
+    );
 };
 
-const getSavedAmount = (item) => {
+const getSavedAmount = (item: CartItemRow) => {
     const price = Number(item.price) || 0;
     const finalPrice = Number(item.final_price) || 0;
     if (finalPrice === 0 || finalPrice >= price) return 0;
@@ -136,21 +145,21 @@ const toggleSelectAll = () => {
         ? new Set()
         : new Set(Object.keys(props.cart || {}));
 };
-const toggleSelectItem = (id) => {
+const toggleSelectItem = (id: string | number) => {
     if (selectedItems.value.has(id)) {
         selectedItems.value.delete(id);
     } else {
         selectedItems.value.add(id);
     }
 };
-const isSelected = (id) => selectedItems.value.has(id);
+const isSelected = (id: string | number) => selectedItems.value.has(String(id));
 
-const updateQuantity = (variantId, quantity) => {
+const updateQuantity = (variantId: string | number, quantity: number) => {
     if (quantity < 1) return;
     router.patch(`/cart/${variantId}`, { quantity }, { preserveScroll: true });
 };
 
-const removeFromCart = (variantId) => {
+const removeFromCart = (variantId: string | number) => {
     Swal.fire({
         title: 'Remove Item?',
         text: 'Remove this item from your cart?',
@@ -188,9 +197,10 @@ const checkout = () => {
             'info',
         );
     const items = Array.from(selectedItems.value);
-    const qtyMap = {};
+    const qtyMap: Record<string, number> = {};
     items.forEach((id) => {
-        if (props.cart[id]) qtyMap[id] = props.cart[id].quantity;
+        if (props.cart[String(id)])
+            qtyMap[String(id)] = props.cart[String(id)].quantity;
     });
     router.get('/checkout', { items, quantity: qtyMap, from_cart: true });
 };
@@ -600,7 +610,7 @@ const checkout = () => {
                                             >
                                                 {{
                                                     formatIDR(
-                                                        item.price *
+                                                        Number(item.price) *
                                                             item.quantity,
                                                     )
                                                 }}
@@ -610,8 +620,9 @@ const checkout = () => {
                                             >
                                                 {{
                                                     formatIDR(
-                                                        item.final_price *
-                                                            item.quantity,
+                                                        Number(
+                                                            item.final_price,
+                                                        ) * item.quantity,
                                                     )
                                                 }}
                                             </span>
@@ -622,7 +633,7 @@ const checkout = () => {
                                             >
                                                 {{
                                                     formatIDR(
-                                                        item.price *
+                                                        Number(item.price) *
                                                             item.quantity,
                                                     )
                                                 }}

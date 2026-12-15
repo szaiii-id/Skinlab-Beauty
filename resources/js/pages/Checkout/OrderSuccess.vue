@@ -9,7 +9,7 @@ defineOptions({
 
 // --- AUTO REDIRECT LOGIC ---
 const countdown = ref(5); // 5 Seconds delay
-let intervalId = null;
+let intervalId: number | undefined;
 
 const redirectToDashboard = () => {
     router.visit('/dashboard');

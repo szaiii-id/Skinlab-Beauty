@@ -12,7 +12,7 @@ import { ref, watch } from 'vue';
 
 const props = defineProps<{
     show?: boolean;
-    order: { id: number; order_number?: string; order_status: string };
+    order: { id: number; order_number?: string; order_status: string } | null;
 }>();
 
 const emit = defineEmits(['close', 'success']);
@@ -45,6 +45,8 @@ watch(
 );
 
 const submitCancel = () => {
+    if (!props.order) return;
+
     // Validate "Other" reason
     if (selectedReason.value === 'Other') {
         if (!customReason.value.trim() || customReason.value.length < 5) {
@@ -123,7 +125,9 @@ const submitCancel = () => {
                 <div class="custom-scrollbar overflow-y-auto bg-white p-8">
                     <div
                         v-if="
-                            ['paid', 'processing'].includes(order?.order_status)
+                            ['paid', 'processing'].includes(
+                                order?.order_status ?? '',
+                            )
                         "
                         class="mb-6 flex gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4"
                     >
@@ -297,7 +301,9 @@ const submitCancel = () => {
                 <div class="flex-1 space-y-5 overflow-y-auto bg-gray-50/30 p-5">
                     <div
                         v-if="
-                            ['paid', 'processing'].includes(order?.order_status)
+                            ['paid', 'processing'].includes(
+                                order?.order_status ?? '',
+                            )
                         "
                         class="flex gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4"
                     >

@@ -1,7 +1,10 @@
 <script setup lang="ts">
+import type { TrackingData } from '@/components/orders/TrackingModal.vue';
 import DashboardLayout from '@/layouts/DashboardLayout.vue';
+import type { Paginator } from '@/lib/catalog-types';
 import { formatDateTime, formatIDR } from '@/lib/format';
 import { orderStatusClass, orderStatusLabel } from '@/lib/order-status';
+import type { CustomerOrderRow, OrderItemRow } from '@/lib/order-types';
 import { Head, Link, router } from '@inertiajs/vue3';
 import axios from 'axios';
 import { CheckCircle, Clock, Package, Star, Truck } from 'lucide-vue-next'; // Saya tambah ChevronRight untuk mobile
@@ -16,18 +19,22 @@ import ReviewModal from '@/components/RiviewModal.vue';
 
 defineOptions({ layout: DashboardLayout });
 
-const props = defineProps({
-    orders: [Array, Object],
-    currentStatus: String,
-    counts: Object,
-});
+type OrdersPaginator = Paginator<CustomerOrderRow> & {
+    links: Paginator<CustomerOrderRow>['links'] & { next?: string | null };
+};
+
+const props = defineProps<{
+    orders: OrdersPaginator;
+    currentStatus: string;
+    counts: Record<string, number>;
+}>();
 
 // --- STATE MANAGEMENT ---
-const allOrders = ref(props.orders.data || props.orders);
-const nextUrl = ref(props.orders.links?.next || null);
+const allOrders = ref<CustomerOrderRow[]>([...props.orders.data]);
+const nextUrl = ref<string | null>(props.orders.links.next ?? null);
 const isLoading = ref(false);
-const observerTarget = ref(null);
-let observer = null;
+const observerTarget = ref<HTMLElement | null>(null);
+let observer: IntersectionObserver | null = null;
 
 // --- MODAL STATE ---
 const showCancelModal = ref(false);
@@ -35,16 +42,19 @@ const showReturnModal = ref(false);
 const showTrackingModal = ref(false);
 const showReviewModal = ref(false);
 
-const selectedOrder = ref(null);
-const trackingData = ref(null);
+const selectedOrder = ref<CustomerOrderRow | null>(null);
+const trackingData = ref<TrackingData | null>(null);
 const isLoadingTrack = ref(false);
-const reviewData = ref({ product: null, orderId: null });
+const reviewData = ref<{
+    product: { id: number; name: string; image?: string | null } | null;
+    orderId: number | null;
+}>({ product: null, orderId: null });
 
 // --- WATCHERS ---
 watch(
     () => props.orders,
     (newVal) => {
-        allOrders.value = newVal.data || newVal;
+        allOrders.value = [...newVal.data];
         nextUrl.value = newVal.links?.next || null;
     },
     { deep: true },
@@ -63,10 +73,10 @@ const loadMoreOrders = () => {
             preserveScroll: true,
             only: ['orders'],
             onSuccess: (page) => {
-                const newOrders = page.props.orders;
+                const newOrders = page.props.orders as OrdersPaginator;
                 if (newOrders.data?.length) {
                     allOrders.value.push(...newOrders.data);
-                    nextUrl.value = newOrders.links?.next;
+                    nextUrl.value = newOrders.links.next ?? null;
                 }
             },
             onFinish: () => {
@@ -103,22 +113,22 @@ const hasMorePages = computed(() => !!nextUrl.value);
 // --- HELPERS ---
 
 // --- ACTIONS ---
-const filterStatus = (status) => {
+const filterStatus = (status: string) => {
     router.get(route('orders.index'), { status }, { preserveState: true });
 };
 
-const openCancel = (order) => {
+const openCancel = (order: CustomerOrderRow) => {
     selectedOrder.value = order;
     showCancelModal.value = true;
 };
 
-const openReturn = (order) => {
+const openReturn = (order: CustomerOrderRow) => {
     selectedOrder.value = order;
     showReturnModal.value = true;
 };
 
 // Track Package Logic (Calls API)
-const openTracking = async (order) => {
+const openTracking = async (order: CustomerOrderRow) => {
     const trackingNo = order.shipping_tracking_number || order.resi_number;
 
     if (!trackingNo) return;
@@ -128,7 +138,9 @@ const openTracking = async (order) => {
     trackingData.value = null;
 
     try {
-        const response = await axios.get(`/api/orders/${order.id}/track`);
+        const response = await axios.get<{ data: TrackingData }>(
+            `/api/orders/${order.id}/track`,
+        );
         trackingData.value = response.data.data;
     } catch (e) {
         console.error(e);
@@ -138,10 +150,10 @@ const openTracking = async (order) => {
     }
 };
 
-const openReview = (item, orderId) => {
+const openReview = (item: OrderItemRow, orderId: number) => {
     reviewData.value = {
         product: {
-            id: item.product_variant?.product_id || item.product_id,
+            id: item.product_variant?.product_id || item.product_id || 0,
             name: item.product_name,
             image: item.product_variant?.product?.image_url,
         },
@@ -150,7 +162,7 @@ const openReview = (item, orderId) => {
     showReviewModal.value = true;
 };
 
-const payNow = (snapToken) => {
+const payNow = (snapToken?: string | null) => {
     if (window.snap && snapToken) {
         window.snap.pay(snapToken, {
             onSuccess: () => router.reload(),
@@ -161,7 +173,7 @@ const payNow = (snapToken) => {
     }
 };
 
-const confirmReceived = (order) => {
+const confirmReceived = (order: CustomerOrderRow) => {
     Swal.fire({
         title: 'Order Received?',
         text: 'Are you sure you have received the order? This will mark the order as Completed.',

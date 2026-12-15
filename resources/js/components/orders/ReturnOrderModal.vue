@@ -11,10 +11,10 @@ import {
 } from 'lucide-vue-next';
 import Swal from 'sweetalert2';
 
-const props = defineProps({
-    show: Boolean,
-    order: Object,
-});
+const props = defineProps<{
+    show?: boolean;
+    order: { id: number; order_number?: string } | null;
+}>();
 
 const emit = defineEmits(['close', 'success']);
 

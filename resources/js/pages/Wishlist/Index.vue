@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import DashboardLayout from '@/layouts/DashboardLayout.vue';
 import { formatIDR } from '@/lib/format';
+import type { CartItemRow } from '@/lib/order-types';
 import { Head, Link, router } from '@inertiajs/vue3';
 import {
     AlertCircle,
@@ -20,15 +21,18 @@ import { computed, onMounted, onUnmounted, ref } from 'vue';
 
 defineOptions({ layout: DashboardLayout });
 
-const props = defineProps({
-    wishlist: [Array, Object],
-});
+const props = withDefaults(
+    defineProps<{
+        wishlist?: Record<string, CartItemRow>;
+    }>(),
+    { wishlist: () => ({}) },
+);
 
 // --- INFINITE SCROLL ---
 const ITEMS_PER_PAGE = 6;
 const displayLimit = ref(ITEMS_PER_PAGE);
-const observerTarget = ref(null);
-let observer = null;
+const observerTarget = ref<HTMLElement | null>(null);
+let observer: IntersectionObserver | null = null;
 
 const allWishlistEntries = computed(() => Object.values(props.wishlist || {}));
 const visibleWishlist = computed(() =>
@@ -62,19 +66,19 @@ const wishlistItemsCount = computed(() => allWishlistEntries.value.length);
 
 // --- HELPERS ---
 
-const getImageUrl = (path) => {
+const getImageUrl = (path?: string | null) => {
     if (!path) return '/images/default-product.png';
     return path.startsWith('http') ? path : `/storage/${path}`;
 };
 
-const getDiscountPercent = (item) => {
+const getDiscountPercent = (item: CartItemRow) => {
     const price = Number(item.price);
     const finalPrice = Number(item.final_price);
     if (!finalPrice || finalPrice === 0 || finalPrice >= price) return 0;
     return Math.round(((price - finalPrice) / price) * 100);
 };
 
-const getSavedAmount = (item) => {
+const getSavedAmount = (item: CartItemRow) => {
     const price = Number(item.price) || 0;
     const finalPrice = Number(item.final_price) || 0;
     if (finalPrice === 0 || finalPrice >= price) return 0;
@@ -82,7 +86,7 @@ const getSavedAmount = (item) => {
 };
 
 // Helper Stok
-const getStockStatus = (stock) => {
+const getStockStatus = (stock: number) => {
     if (stock <= 0)
         return {
             label: 'Sold Out',
@@ -107,7 +111,7 @@ const getStockStatus = (stock) => {
 };
 
 // --- ACTIONS ---
-const removeFromWishlist = (item) => {
+const removeFromWishlist = (item: CartItemRow) => {
     Swal.fire({
         title: 'Remove?',
         text: 'Remove this item from wishlist?',
@@ -125,7 +129,7 @@ const removeFromWishlist = (item) => {
     });
 };
 
-const moveToCart = (item) => {
+const moveToCart = (item: CartItemRow) => {
     if (item.stock <= 0) return;
     router.post(
         `/wishlist/${item.variant_id}/move-to-cart`,

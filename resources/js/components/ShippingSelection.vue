@@ -1,17 +1,29 @@
 <script setup lang="ts">
 import { formatIDR } from '@/lib/format';
+import type { ShippingRate } from '@/lib/shipping-types';
 import { Check, ChevronDown, TriangleAlert, Truck } from 'lucide-vue-next';
 import { computed, ref, watch } from 'vue';
 
-const props = defineProps({
-    rates: { type: Array, default: () => [] },
-    isLoading: { type: Boolean, default: false },
-    error: { type: String, default: '' },
-    selectedService: { type: Object, default: null },
-    hasAddress: { type: Boolean, default: false },
-});
+const props = withDefaults(
+    defineProps<{
+        rates?: ShippingRate[];
+        isLoading?: boolean;
+        error?: string;
+        selectedService?: ShippingRate | null;
+        hasAddress?: boolean;
+    }>(),
+    {
+        rates: () => [],
+        isLoading: false,
+        error: '',
+        selectedService: null,
+        hasAddress: false,
+    },
+);
 
-const emit = defineEmits(['select-service']);
+const emit = defineEmits<{
+    'select-service': [service: ShippingRate];
+}>();
 
 // State
 const isOpen = ref(false);
@@ -35,7 +47,7 @@ const filteredRates = computed(() => {
     }
 
     // Sort by price (Cheapest first)
-    return list.sort((a, b) => a.price - b.price);
+    return [...list].sort((a, b) => Number(a.price) - Number(b.price));
 });
 
 // Watcher: Reset tab when rates change
@@ -52,12 +64,12 @@ const toggleDropdown = () => {
     isOpen.value = !isOpen.value;
 };
 
-const selectOption = (service) => {
+const selectOption = (service: ShippingRate) => {
     emit('select-service', service);
     isOpen.value = false;
 };
 
-const setActiveTab = (courierName) => {
+const setActiveTab = (courierName: string) => {
     activeTab.value = courierName;
 };
 </script>

@@ -31,10 +31,13 @@ export interface OrderItemRow {
     product_name: string;
     variant_name?: string | null;
     quantity: number;
+    product_id?: number;
+    is_reviewed?: boolean;
     price: number | string;
     subtotal: number | string;
     product_variant?: {
         id?: number;
+        product_id?: number;
         name?: string;
         image_url?: string | null;
         product?: {
@@ -55,6 +58,7 @@ export interface AdminOrderTableRow {
     shipping_tracking_number?: string | null;
     shipping_courier?: string | null;
     resi_number?: string | null;
+    notes?: string | null;
     user?: OrderUser | null;
     items?: OrderItemRow[];
 }
@@ -108,7 +112,7 @@ export type AdminOrderDetailFull = {
 
 export interface CheckoutCartItem {
     id?: number;
-    variant_id?: number;
+    variant_id: number;
     name?: string;
     product_name?: string;
     variant_name?: string;
@@ -121,6 +125,7 @@ export interface CheckoutCartItem {
 
     brand?: string;
     has_discount?: boolean;
+    discount_type?: string;
     original_price?: number | string;
 }
 
@@ -133,4 +138,40 @@ export interface CheckoutVoucher {
         value?: number | string;
         min_spend?: number | string;
     };
+}
+
+/** One cart/wishlist row as produced by CartService::getCart / WishlistService. */
+export interface CartItemRow {
+    variant_id: number;
+    product_id?: number;
+    product_slug?: string;
+    name: string;
+    volume?: string | null;
+    price: number | string;
+    final_price?: number | string;
+    discount_info?: { type: string; value: number } | null;
+    image_url?: string | null;
+    stock: number;
+    quantity: number;
+    brand_name?: string;
+    category_name?: string;
+    tags?: string[];
+    has_discount?: boolean;
+    discount_type?: string;
+    original_price?: number | string;
+    brand?: string;
+}
+
+/** Customer order row in the orders list (with its items). */
+export interface CustomerOrderRow extends AdminOrderTableRow {
+    items: OrderItemRow[];
+    snap_token?: string | null;
+    shipping_courier?: string | null;
+    shipping_address_id?: number | null;
+    return_request?: {
+        id?: number;
+        status?: string;
+        admin_note?: string | null;
+        reason?: string;
+    } | null;
 }
