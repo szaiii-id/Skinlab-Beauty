@@ -47,6 +47,7 @@ return [
 
     'komerce' => [
         'webhook_token' => env('KOMERCE_WEBHOOK_TOKEN'),
+        'base_url' => env('KOMERCE_API_BASE_URL', 'https://api-sandbox.collaborator.komerce.id/order/api/v1'),
     ],
 
 ];
