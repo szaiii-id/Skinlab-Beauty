@@ -1,12 +1,10 @@
 <script setup lang="ts">
+import SchedulePickupModal from '@/components/orders/admin/SchedulePickupModal.vue';
+import { useAdminOrderDetailActions } from '@/composables/useAdminOrderDetailActions';
 import AdminLayout from '@/layouts/AdminLayout.vue';
 import { formatDateTime, formatIDR } from '@/lib/format';
-import {
-    normalizeOrderStatus,
-    orderStatusClass,
-    orderStatusLabel,
-} from '@/lib/order-status';
-import { Head, Link, router, useForm } from '@inertiajs/vue3';
+import { orderStatusClass } from '@/lib/order-status';
+import { Head, Link } from '@inertiajs/vue3';
 import {
     AlertTriangle,
     Calendar,
@@ -23,8 +21,6 @@ import {
     User,
     XCircle,
 } from 'lucide-vue-next';
-import Swal from 'sweetalert2';
-import { computed, ref } from 'vue';
 
 defineOptions({ layout: AdminLayout });
 
@@ -32,283 +28,22 @@ const props = defineProps({
     order: Object,
 });
 
-// State Loading
-const isPrinting = ref(false);
-const isBooking = ref(false);
-
-// Form Update Status Manual
-const form = useForm({
-    order_status: props.order.order_status,
-    resi_number: props.order.resi_number || '',
-});
-
-// State Schedule Pickup Modal
-const showScheduleModal = ref(false);
-const scheduleForm = useForm({
-    order_ids: [props.order.id],
-    pickup_date: new Date().toISOString().split('T')[0],
-    pickup_time: '16:00',
-    pickup_vehicle: 'Motor',
-});
-
-// Format helpers
-
-// Computed: Normalize status untuk kondisi
-const normalizedStatus = computed(() =>
-    normalizeOrderStatus(props.order.order_status),
-);
-
-// Computed: Status display text
-const statusDisplay = computed(() =>
-    orderStatusLabel(props.order.order_status),
-);
-
-// Computed: Check permissions
-const canPrintLabel = computed(() => {
-    return (
-        props.order.shipping_tracking_number &&
-        (normalizedStatus.value === 'pickup_scheduled' ||
-            normalizedStatus.value === 'shipped' ||
-            normalizedStatus.value === 'completed')
-    );
-});
-
-const canMarkAsShipped = computed(() => {
-    return normalizedStatus.value === 'pickup_scheduled';
-});
-
-const canMarkAsCompleted = computed(() => {
-    return props.order.order_status === 'shipped';
-});
-
-const isPickupScheduled = computed(() => {
-    return normalizedStatus.value === 'pickup_scheduled';
-});
-
-// --- ACTIONS ---
-
-// 1. Print Label
-const printLabel = () => {
-    if (!canPrintLabel.value) {
-        Swal.fire({
-            icon: 'warning',
-            title: 'Cannot Print Label',
-            html: `Order must be in <strong>"Pickup Scheduled"</strong> status first.<br>
-                  Please schedule pickup before printing label.`,
-            confirmButtonText: 'OK',
-            confirmButtonColor: '#db2777',
-            background: '#fdf2f8',
-            color: '#831843',
-        });
-        return;
-    }
-
-    isPrinting.value = true;
-    const labelUrl = route('admin.orders.label', props.order.id);
-    window.open(labelUrl, '_blank');
-
-    setTimeout(() => {
-        isPrinting.value = false;
-    }, 1000);
-};
-
-// 2. Request Booking (Get Resi)
-const requestBooking = () => {
-    Swal.fire({
-        title: 'Get Resi Number?',
-        text: `Requesting AWB from ${props.order.shipping_courier || 'Courier'}...`,
-        icon: 'question',
-        showCancelButton: true,
-        confirmButtonText: 'Yes, Get Resi',
-        confirmButtonColor: '#db2777',
-        cancelButtonColor: '#6b7280',
-        background: '#fdf2f8',
-        color: '#831843',
-    }).then((result) => {
-        if (result.isConfirmed) {
-            isBooking.value = true;
-            router.post(
-                route('admin.orders.book', props.order.id),
-                {},
-                {
-                    onSuccess: () =>
-                        Swal.fire({
-                            title: 'Success!',
-                            text: 'Resi Generated!',
-                            icon: 'success',
-                            confirmButtonColor: '#db2777',
-                            background: '#fdf2f8',
-                            color: '#831843',
-                        }),
-                    onError: (err) =>
-                        Swal.fire({
-                            title: 'Failed',
-                            text: err.message || 'Booking failed.',
-                            icon: 'error',
-                            confirmButtonColor: '#db2777',
-                            background: '#fdf2f8',
-                            color: '#831843',
-                        }),
-                    onFinish: () => (isBooking.value = false),
-                },
-            );
-        }
-    });
-};
-
-// 3. Submit Schedule Pickup
-const submitSchedule = () => {
-    if (!props.order.shipping_tracking_number) {
-        Swal.fire({
-            icon: 'error',
-            title: 'No Tracking Number',
-            text: 'Please get resi number first before scheduling pickup.',
-            confirmButtonColor: '#db2777',
-            background: '#fdf2f8',
-            color: '#831843',
-        });
-        return;
-    }
-
-    scheduleForm.post(route('admin.orders.schedule-pickup'), {
-        onSuccess: () => {
-            showScheduleModal.value = false;
-            Swal.fire({
-                title: 'Scheduled!',
-                text: 'Courier pickup has been arranged.',
-                icon: 'success',
-                confirmButtonColor: '#db2777',
-                background: '#fdf2f8',
-                color: '#831843',
-            });
-        },
-        onError: (err) =>
-            Swal.fire({
-                title: 'Error',
-                text: err.message || 'Failed to schedule pickup.',
-                icon: 'error',
-                confirmButtonColor: '#db2777',
-                background: '#fdf2f8',
-                color: '#831843',
-            }),
-    });
-};
-
-// 4. Mark as Shipped - HANYA DARI schedule_pickup
-const markAsShipped = () => {
-    if (!canMarkAsShipped.value) {
-        Swal.fire({
-            icon: 'warning',
-            title: 'Cannot Mark as Shipped',
-            html: `Order must be in <strong>"Pickup Scheduled"</strong> status first.`,
-            confirmButtonText: 'OK',
-            confirmButtonColor: '#db2777',
-            background: '#fdf2f8',
-            color: '#831843',
-        });
-        return;
-    }
-
-    Swal.fire({
-        title: 'Mark as Shipped?',
-        text: 'This will confirm the courier has picked up the package.',
-        icon: 'question',
-        showCancelButton: true,
-        confirmButtonText: 'Yes, Mark as Shipped',
-        confirmButtonColor: '#7c3aed',
-        cancelButtonColor: '#6b7280',
-        background: '#fdf2f8',
-        color: '#831843',
-    }).then((result) => {
-        if (result.isConfirmed) {
-            router.put(
-                route('admin.orders.update', props.order.id),
-                {
-                    order_status: 'shipped',
-                    resi_number:
-                        props.order.shipping_tracking_number ||
-                        props.order.resi_number,
-                },
-                {
-                    onSuccess: () => {
-                        Swal.fire({
-                            title: 'Success!',
-                            text: 'Order marked as Shipped!',
-                            icon: 'success',
-                            confirmButtonColor: '#db2777',
-                            background: '#fdf2f8',
-                            color: '#831843',
-                        });
-                        router.reload({ only: ['order'] });
-                    },
-                    onError: (errors) => {
-                        Swal.fire({
-                            title: 'Error',
-                            text: errors.order_status || 'Failed to update.',
-                            icon: 'error',
-                            confirmButtonColor: '#db2777',
-                            background: '#fdf2f8',
-                            color: '#831843',
-                        });
-                    },
-                },
-            );
-        }
-    });
-};
-
-// 5. Complete Order
-const markAsCompleted = () => {
-    if (!canMarkAsCompleted.value) {
-        Swal.fire({
-            icon: 'warning',
-            title: 'Cannot Complete Order',
-            html: `Order must be <strong>"Shipped"</strong> before completing.`,
-            confirmButtonText: 'OK',
-            confirmButtonColor: '#db2777',
-            background: '#fdf2f8',
-            color: '#831843',
-        });
-        return;
-    }
-
-    Swal.fire({
-        title: 'Complete Order?',
-        text: 'This will confirm the customer has received the goods.',
-        icon: 'question',
-        showCancelButton: true,
-        confirmButtonText: 'Yes, Complete',
-        confirmButtonColor: '#059669',
-        cancelButtonColor: '#6b7280',
-        background: '#fdf2f8',
-        color: '#831843',
-    }).then((res) => {
-        if (res.isConfirmed) {
-            form.order_status = 'completed';
-            form.put(route('admin.orders.update', props.order.id), {
-                onSuccess: () =>
-                    Swal.fire({
-                        title: 'Success!',
-                        text: 'Order completed!',
-                        icon: 'success',
-                        confirmButtonColor: '#db2777',
-                        background: '#fdf2f8',
-                        color: '#831843',
-                    }),
-                onError: (errors) => {
-                    Swal.fire({
-                        title: 'Error',
-                        text: errors.order_status || 'Failed to update.',
-                        icon: 'error',
-                        confirmButtonColor: '#db2777',
-                        background: '#fdf2f8',
-                        color: '#831843',
-                    });
-                },
-            });
-        }
-    });
-};
+// State, permissions, and actions live in the composable (unit-tested).
+const {
+    isPrinting,
+    isBooking,
+    showScheduleModal,
+    scheduleForm,
+    normalizedStatus,
+    statusDisplay,
+    canPrintLabel,
+    isPickupScheduled,
+    printLabel,
+    requestBooking,
+    submitSchedule,
+    markAsShipped,
+    markAsCompleted,
+} = useAdminOrderDetailActions(() => props.order);
 </script>
 
 <template>
@@ -917,118 +652,17 @@ const markAsCompleted = () => {
         </div>
     </div>
 
-    <!-- Schedule Pickup Modal -->
-    <div
-        v-if="showScheduleModal"
-        class="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
-    >
-        <div
-            class="w-full max-w-md animate-in rounded-2xl border border-pink-200 bg-white p-6 shadow-2xl zoom-in-95"
-        >
-            <div class="mb-7 flex items-center justify-between">
-                <div class="flex items-center gap-3.5">
-                    <div
-                        class="flex h-12 w-12 items-center justify-center rounded-full border border-pink-200 bg-gradient-to-br from-pink-100 to-rose-100"
-                    >
-                        <CalendarClock class="h-6 w-6 text-pink-600" />
-                    </div>
-                    <div>
-                        <h3 class="text-xl font-bold text-gray-900">
-                            Schedule Pickup
-                        </h3>
-                        <p class="text-sm text-gray-600">
-                            Call courier to pick up package.
-                        </p>
-                    </div>
-                </div>
-                <button
-                    @click="showScheduleModal = false"
-                    class="text-xl text-gray-500 transition-colors hover:text-pink-700"
-                >
-                    ✕
-                </button>
-            </div>
-
-            <div class="space-y-5">
-                <div>
-                    <label
-                        class="mb-2 block text-sm font-semibold text-gray-800"
-                        >Pickup Date</label
-                    >
-                    <input
-                        v-model="scheduleForm.pickup_date"
-                        type="date"
-                        class="w-full rounded-lg border-2 border-gray-300 bg-white px-3 py-2.5 text-base text-gray-900 shadow-sm focus:border-pink-500 focus:ring-2 focus:ring-pink-500"
-                        :min="new Date().toISOString().split('T')[0]"
-                    />
-                </div>
-                <div>
-                    <label
-                        class="mb-2 block text-sm font-semibold text-gray-800"
-                        >Pickup Time</label
-                    >
-                    <input
-                        v-model="scheduleForm.pickup_time"
-                        type="time"
-                        class="w-full rounded-lg border-2 border-gray-300 bg-white px-3 py-2.5 text-base text-gray-900 shadow-sm focus:border-pink-500 focus:ring-2 focus:ring-pink-500"
-                    />
-                    <p class="mt-2 text-xs text-gray-600">
-                        Must be at least 90 mins from now.
-                    </p>
-                </div>
-                <div>
-                    <label
-                        class="mb-2 block text-sm font-semibold text-gray-800"
-                        >Vehicle Type</label
-                    >
-                    <select
-                        v-model="scheduleForm.pickup_vehicle"
-                        class="w-full rounded-lg border-2 border-gray-300 bg-white px-3 py-2.5 text-base text-gray-900 shadow-sm focus:border-pink-500 focus:ring-2 focus:ring-pink-500"
-                    >
-                        <option value="Motor">Motorcycle (&lt; 5kg)</option>
-                        <option value="Mobil">Car (Bulk / Medium)</option>
-                        <option value="Truk">Truck (Large / Heavy)</option>
-                    </select>
-                </div>
-
-                <!-- Order Info -->
-                <div
-                    class="mt-5 rounded-lg border-2 border-pink-200 bg-gradient-to-r from-pink-50 to-rose-50 p-4"
-                >
-                    <p class="text-sm font-semibold text-gray-900">
-                        Order: #{{ order.order_number }}
-                    </p>
-                    <p class="mt-0.5 text-sm font-medium text-pink-700">
-                        AWB: {{ order.shipping_tracking_number }}
-                    </p>
-                </div>
-            </div>
-
-            <div class="mt-8 flex gap-3">
-                <button
-                    @click="showScheduleModal = false"
-                    class="flex-1 rounded-lg border-2 border-gray-300 py-3 text-base font-bold text-gray-800 transition-colors hover:border-pink-400 hover:bg-pink-50"
-                >
-                    Cancel
-                </button>
-                <button
-                    @click="submitSchedule"
-                    :disabled="scheduleForm.processing"
-                    class="flex flex-1 items-center justify-center gap-2.5 rounded-lg bg-gradient-to-r from-pink-600 to-rose-600 py-3 text-base font-bold text-white shadow-md transition-all duration-300 hover:from-pink-700 hover:to-rose-700 hover:shadow-lg"
-                >
-                    <Loader2
-                        v-if="scheduleForm.processing"
-                        class="h-5 w-5 animate-spin"
-                    />
-                    {{
-                        scheduleForm.processing
-                            ? 'Scheduling...'
-                            : 'Confirm Schedule'
-                    }}
-                </button>
-            </div>
-        </div>
-    </div>
+    <SchedulePickupModal
+        v-model:form="scheduleForm"
+        :show="showScheduleModal"
+        :submitting="scheduleForm.processing"
+        heading="Schedule Pickup"
+        submit-label="Confirm Schedule"
+        :order-number="order.order_number"
+        :awb="order.shipping_tracking_number"
+        @close="showScheduleModal = false"
+        @submit="submitSchedule"
+    />
 </template>
 
 <style scoped>

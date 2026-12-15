@@ -8,10 +8,22 @@ export interface SchedulePickupForm {
     pickup_vehicle: string;
 }
 
-defineProps<{
-    show: boolean;
-    submitting: boolean;
-}>();
+withDefaults(
+    defineProps<{
+        show: boolean;
+        submitting: boolean;
+        heading?: string;
+        submitLabel?: string;
+        orderNumber?: string;
+        awb?: string;
+    }>(),
+    {
+        heading: 'Schedule Physical Pickup',
+        submitLabel: 'Schedule Pickup',
+        orderNumber: undefined,
+        awb: undefined,
+    },
+);
 
 const form = defineModel<SchedulePickupForm>('form', { required: true });
 
@@ -38,7 +50,7 @@ defineEmits<{
                     </div>
                     <div>
                         <h3 class="text-xl font-bold text-gray-900">
-                            Schedule Physical Pickup
+                            {{ heading }}
                         </h3>
                         <p class="text-sm text-gray-600">
                             Call courier to pick up packages.
@@ -97,6 +109,18 @@ defineEmits<{
 
                 <!-- Order Info -->
                 <div
+                    v-if="orderNumber"
+                    class="mt-5 rounded-lg border-2 border-emerald-200 bg-gradient-to-r from-emerald-50 to-green-50 p-4"
+                >
+                    <p class="text-sm font-semibold text-gray-900">
+                        Order: #{{ orderNumber }}
+                    </p>
+                    <p class="mt-0.5 text-sm font-medium text-emerald-700">
+                        AWB: {{ awb }}
+                    </p>
+                </div>
+                <div
+                    v-else
                     class="mt-5 rounded-lg border-2 border-emerald-200 bg-gradient-to-r from-emerald-50 to-green-50 p-4"
                 >
                     <p class="mb-2 text-sm font-semibold text-gray-900">
@@ -130,7 +154,7 @@ defineEmits<{
                     class="flex flex-1 items-center justify-center gap-2.5 rounded-lg bg-gradient-to-r from-emerald-600 to-green-600 py-3 text-base font-bold text-white shadow-md transition-all duration-300 hover:from-emerald-700 hover:to-green-700 hover:shadow-lg"
                 >
                     <Loader2 v-if="submitting" class="h-5 w-5 animate-spin" />
-                    {{ submitting ? 'Scheduling...' : 'Schedule Pickup' }}
+                    {{ submitting ? 'Scheduling...' : submitLabel }}
                 </button>
             </div>
         </div>
