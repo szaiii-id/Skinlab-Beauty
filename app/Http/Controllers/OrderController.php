@@ -128,7 +128,11 @@ class OrderController extends Controller
      */
     public function complete(Request $request, $id)
     {
-        $order = Order::where('user_id', Auth::id())->findOrFail($id);
+        $order = Order::findOrFail($id);
+
+        if (! Auth::user()?->can('update', $order)) {
+            abort(404);
+        }
 
         if ($order->order_status !== 'shipped') {
             return back()->with('toast_error', 'Order must be shipped before marking as completed.');
@@ -144,13 +148,17 @@ class OrderController extends Controller
      */
     public function track($id)
     {
-        // Scoped to the authenticated user: tracking data contains the
-        // receiver name and address, so another user must never read it.
         $order = Order::with([
             'shippingAddress.city',
             'shippingAddress.province',
             'shippingAddress.district',
-        ])->where('user_id', Auth::id())->findOrFail($id);
+        ])->findOrFail($id);
+
+        // Tracking data contains the receiver name and address, so only
+        // the owner may read it; denial is a 404 to avoid leaking existence.
+        if (! Auth::user()?->can('view', $order)) {
+            abort(404);
+        }
 
         $tracking = $this->trackingService->timelineFor($order);
 
