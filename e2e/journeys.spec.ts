@@ -85,13 +85,18 @@ test('register → verify email via Mailpit → login → dashboard', async ({
     }
     // The page auto-submits once the sixth digit lands; only
     // click Verify Email if it is still waiting for input.
+    // NOTE: the verify page lives at /email/verify, so wait for
+    // the authenticated landing page specifically, not merely
+    // for leaving a "verify-code" path that never matches.
+    const landed = page.waitForURL(
+        (url) => url.pathname === '/' || url.pathname === '/dashboard',
+        { timeout: 15000 },
+    );
     const verifyButton = page.getByRole('button', { name: /Verify Email/i });
     if (await verifyButton.isVisible().catch(() => false)) {
         await verifyButton.click().catch(() => undefined);
     }
-    await page.waitForURL((url) => !url.pathname.includes('verify-code'), {
-        timeout: 15000,
-    });
+    await landed;
 
     // Successful OTP verification signs the user in directly.
     await page.goto('/dashboard');
