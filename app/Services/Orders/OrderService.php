@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services;
+namespace App\Services\Orders;
 
 use App\Exceptions\DomainException;
 use App\Models\Order;
@@ -9,6 +9,10 @@ use App\Models\OrderItem;
 use App\Models\ProductVariant;
 use App\Models\User;
 use App\Models\UserReward;
+use App\Services\FcmService;
+use App\Services\MembershipService;
+use App\Services\PaymentService;
+use App\Services\PointService;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
