@@ -127,9 +127,10 @@ treat this file as the setup source of truth, and `docs/refactor/` as the refact
   props (`tests/Feature/Errors`, `tests/Feature/Security`).
 - Frontend: Vitest unit tests for `lib/format` & `lib/order-status`, Vue Test
   Utils component test for `ProductCard` (`npm run test:unit`), Playwright
-  guest smoke journeys (`e2e/smoke.spec.ts`, `npm run test:e2e`).
-- Pyramid plan: `docs/refactor/04-testing-piramida.md`. Authenticated E2E
-  journeys still need seeded fixtures.
+  journeys (`e2e/smoke.spec.ts` guest smoke, `e2e/authenticated.spec.ts`
+  login → cart → COD checkout + admin login against `E2ETestSeeder`
+  fixtures, `e2e/accessibility.spec.ts` axe WCAG scans; `npm run test:e2e`).
+- Pyramid plan: `docs/refactor/04-testing-piramida.md`.
 - Factories exist for User, Category, Brand, Product, ProductVariant,
   UserAddress, Order, OrderItem, Reward, UserReward, OrderReturn, Review.
 

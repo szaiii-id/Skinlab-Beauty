@@ -227,6 +227,7 @@ watch(
                     <div class="hidden items-center space-x-2 md:flex">
                         <Link
                             href="/wishlist"
+                            aria-label="Wishlist"
                             class="group relative rounded-full p-2.5 text-gray-500 transition-all hover:bg-brand-50 hover:text-brand-700"
                             :class="
                                 isActive('/wishlist')
@@ -246,6 +247,7 @@ watch(
 
                         <Link
                             href="/cart"
+                            aria-label="Cart"
                             class="group relative rounded-full p-2.5 text-gray-500 transition-all hover:bg-brand-50 hover:text-brand-700"
                             :class="
                                 isActive('/cart')
@@ -265,6 +267,7 @@ watch(
 
                         <Link
                             :href="accountHref"
+                            :aria-label="user ? 'Dashboard' : 'Login'"
                             class="relative ml-2 border-l border-gray-200 pl-2"
                         >
                             <div

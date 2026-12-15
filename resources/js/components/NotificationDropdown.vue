@@ -129,6 +129,7 @@ onMounted(() => {
     <div class="relative">
         <button
             @click="isOpen = !isOpen"
+            aria-label="Notifikasi"
             class="relative rounded-full p-2 text-gray-500 transition-all hover:bg-rose-50 hover:text-rose-600"
         >
             <Bell class="h-6 w-6" />
