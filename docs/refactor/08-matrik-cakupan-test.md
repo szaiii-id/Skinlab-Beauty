@@ -21,47 +21,47 @@ Role: `G` guest, `C` customer, `SA` super_admin, `WH` warehouse, `MK` marketing.
 ## Baseline coverage terukur
 
 Diukur 2026-12-16 dari suite yang sama (PHP: PCOV; frontend: Vitest v8,
-lingkup `lib/` + `composables/`).
+lingkup `lib/` + `composables/`). Angka PHP adalah sesudah Bundel 3.
 
 PHP per direktori `app/` (line coverage):
 
-| Direktori           | %        | Catatan                                                     |
-| ------------------- | -------- | ----------------------------------------------------------- |
-| `app/Services`      | 78.26    | gate floor 77                                               |
-| `app/Repositories`  | 89.92    | report-only                                                 |
-| `app/Observers`     | 100.00   | report-only                                                 |
-| `app/Policies`      | 100.00   | report-only                                                 |
-| `app/Http`          | 30.99    | gate floor 30; controller tipis, logika didorong ke service |
-| `app/Models`        | 38.49    | report-only; accessor sebagian ter-cover                    |
-| `app/Notifications` | 31.20    | report-only; konten notifikasi sebagian                     |
-| `app/Exports`       | **1.50** | **gap nyata, lihat baris Reports**                          |
-| TOTAL               | 50.17    | gate floor 49                                               |
+| Direktori           | %      | Catatan                                                     |
+| ------------------- | ------ | ----------------------------------------------------------- |
+| `app/Services`      | 84.55  | gate floor 83                                               |
+| `app/Repositories`  | 89.92  | report-only                                                 |
+| `app/Observers`     | 100.00 | report-only                                                 |
+| `app/Policies`      | 100.00 | report-only                                                 |
+| `app/Exports`       | 100.00 | report-only; workbook nyata teruji sejak Bundel 3           |
+| `app/Http`          | 30.99  | gate floor 30; controller tipis, logika didorong ke service |
+| `app/Models`        | 39.57  | report-only; accessor sebagian ter-cover                    |
+| `app/Notifications` | 31.20  | report-only; konten notifikasi sebagian                     |
+| TOTAL               | 54.80  | gate floor 53                                               |
 
 Frontend per direktori (line coverage):
 
-| Direktori                  | %     | Catatan                                             |
-| -------------------------- | ----- | --------------------------------------------------- |
-| `resources/js/lib`         | 93.88 | gate per-glob 91                                    |
-| `resources/js/composables` | 14.74 | gate per-glob 13; mayoritas composable belum teruji |
-| Global (lib+composables)   | 16.84 | gate 15                                             |
+| Direktori                  | %     | Catatan                                                                |
+| -------------------------- | ----- | ---------------------------------------------------------------------- |
+| `resources/js/lib`         | 93.88 | gate per-glob 91                                                       |
+| `resources/js/composables` | 25.74 | gate per-glob 23; naik dari 14.74 setelah 4 composable tambahan teruji |
+| Global (lib+composables)   | 27.55 | gate 25                                                                |
 
 PHPStan level 5 berjalan sebagai gate regresi terhadap baseline 186 error legacy
 (`phpstan-baseline.neon`); itu verifikasi statik, bukan pengganti test.
 
 ## 1. Auth & onboarding
 
-| Fitur                                                       | Role  | Jalur                     | Status              | Bukti                                                                                                    |
-| ----------------------------------------------------------- | ----- | ------------------------- | ------------------- | -------------------------------------------------------------------------------------------------------- |
-| Register + verifikasi OTP 6-digit                           | G→C   | happy                     | Ter-cover           | `e2e/journeys.spec.ts` (Mailpit), `tests/Feature/Auth/RegistrationTest.php`, `EmailVerificationTest.php` |
-| Register                                                    | G     | email duplikat / validasi | Ter-cover           | `RegistrationTest.php`                                                                                   |
-| Kode OTP salah ditolak                                      | C     | negatif                   | **Belum**           | tidak ada test yang mengisi kode salah                                                                   |
-| Login sukses/gagal                                          | C, SA | happy + kredensial salah  | Ter-cover           | `AuthenticationTest.php`, E2E smoke + authenticated                                                      |
-| Rate-limit login (429 setelah 5 gagal)                      | G     | negatif                   | Ter-cover           | `tests/Feature/Auth/RateLimitTest.php`                                                                   |
-| Logout, password reset, konfirmasi password, ganti password | C     | happy + validasi          | Ter-cover           | `PasswordResetTest.php`, `PasswordConfirmationTest.php`, `tests/Feature/Settings/*`                      |
-| Profil update                                               | C     | happy + validasi          | Ter-cover           | `ProfileUpdateTest.php`                                                                                  |
-| 2FA setup & challenge                                       | C     | happy + tantangan         | Ter-cover (backend) | `TwoFactorAuthenticationTest.php`, `TwoFactorChallengeTest.php`                                          |
-| 2FA login end-to-end di browser                             | C     | happy                     | **Belum**           | fixture E2E sengaja tanpa 2FA (`E2ETestSeeder`)                                                          |
-| Notifikasi verifikasi terkirim                              | C     | event                     | Ter-cover           | `VerificationNotificationTest.php`                                                                       |
+| Fitur                                                        | Role  | Jalur                     | Status              | Bukti                                                                                                    |
+| ------------------------------------------------------------ | ----- | ------------------------- | ------------------- | -------------------------------------------------------------------------------------------------------- |
+| Register + verifikasi OTP 6-digit                            | G→C   | happy                     | Ter-cover           | `e2e/journeys.spec.ts` (Mailpit), `tests/Feature/Auth/RegistrationTest.php`, `EmailVerificationTest.php` |
+| Register                                                     | G     | email duplikat / validasi | Ter-cover           | `RegistrationTest.php`                                                                                   |
+| Kode OTP salah ditolak, kode benar tetap diterima setelahnya | C     | negatif                   | Ter-cover           | `e2e/journeys.spec.ts` (journey wrong-OTP; pesan "Kode salah", dashboard mental sebelum verifikasi)      |
+| Login sukses/gagal                                           | C, SA | happy + kredensial salah  | Ter-cover           | `AuthenticationTest.php`, E2E smoke + authenticated                                                      |
+| Rate-limit login (429 setelah 5 gagal)                       | G     | negatif                   | Ter-cover           | `tests/Feature/Auth/RateLimitTest.php`                                                                   |
+| Logout, password reset, konfirmasi password, ganti password  | C     | happy + validasi          | Ter-cover           | `PasswordResetTest.php`, `PasswordConfirmationTest.php`, `tests/Feature/Settings/*`                      |
+| Profil update                                                | C     | happy + validasi          | Ter-cover           | `ProfileUpdateTest.php`                                                                                  |
+| 2FA setup & challenge                                        | C     | happy + tantangan         | Ter-cover (backend) | `TwoFactorAuthenticationTest.php`, `TwoFactorChallengeTest.php`                                          |
+| 2FA login end-to-end di browser                              | C     | happy                     | **Belum**           | fixture E2E sengaja tanpa 2FA (`E2ETestSeeder`)                                                          |
+| Notifikasi verifikasi terkirim                               | C     | event                     | Ter-cover           | `VerificationNotificationTest.php`                                                                       |
 
 ## 2. Catalog, harga & promo
 
@@ -76,15 +76,15 @@ PHPStan level 5 berjalan sebagai gate regresi terhadap baseline 186 error legacy
 
 ## 3. Cart & Wishlist (session)
 
-| Fitur                                                                                        | Role | Jalur                 | Status               | Bukti                                                                                        |
-| -------------------------------------------------------------------------------------------- | ---- | --------------------- | -------------------- | -------------------------------------------------------------------------------------------- |
-| Add to cart + validasi stok kumulatif                                                        | C    | happy + melebihi stok | Ter-cover            | `CartServiceTest.php` (4 test jalur add)                                                     |
-| Add varian tidak dikenal                                                                     | C    | negatif               | Ter-cover            | `CartServiceTest.php`                                                                        |
-| `getCart` self-healing (prune varian terhapus, harga/stok segar)                             | C    | tepi                  | **Parsial**          | `getCart()` ada di `CartService` tapi test yang ada hanya jalur add; coverage service 27.94% |
-| Update quantity / remove item (backend)                                                      | C    | happy                 | **Belum** di backend | hanya ter-cover tidak langsung via UI; `updateQuantity`/`removeFromCart` tanpa test domain   |
-| Wishlist add/duplicate/missing, remove & count, refresh membersihkan varian terhapus         | C    | happy + tepi          | Ter-cover            | `RoutineWishlistAddressServicesTest.php`, E2E wishlist→cart                                  |
-| Logika halaman cart (total item terpilih, select-all, guard banned/kosong, payload checkout) | C    | unit                  | Ter-cover            | `useCartPage.test.ts`                                                                        |
-| Helper wishlist (ambang stok, diskon %)                                                      | C    | unit                  | Ter-cover            | `useWishlistAbout.test.ts`, komponen `WishlistItemDesktopCard.test.ts`                       |
+| Fitur                                                                                                                         | Role | Jalur                 | Status    | Bukti                                                                  |
+| ----------------------------------------------------------------------------------------------------------------------------- | ---- | --------------------- | --------- | ---------------------------------------------------------------------- |
+| Add to cart + validasi stok kumulatif                                                                                         | C    | happy + melebihi stok | Ter-cover | `CartServiceTest.php` (16 test)                                        |
+| Add varian tidak dikenal                                                                                                      | C    | negatif               | Ter-cover | `CartServiceTest.php`                                                  |
+| `getCart` self-healing (prune varian terhapus, clamp jumlah ke stok, harga segar, default qty 1, item stok 0 tetap terdaftar) | C    | tepi                  | Ter-cover | `CartServiceTest.php`                                                  |
+| Update quantity (termasuk penolakan di atas stok & no-op) / remove item (termasuk no-op)                                      | C    | happy + negatif       | Ter-cover | `CartServiceTest.php`                                                  |
+| Wishlist add/duplicate/missing, remove & count, refresh membersihkan varian terhapus                                          | C    | happy + tepi          | Ter-cover | `RoutineWishlistAddressServicesTest.php`, E2E wishlist→cart            |
+| Logika halaman cart (total item terpilih, select-all, guard banned/kosong, payload checkout)                                  | C    | unit                  | Ter-cover | `useCartPage.test.ts`                                                  |
+| Helper wishlist (ambang stok, diskon %)                                                                                       | C    | unit                  | Ter-cover | `useWishlistAbout.test.ts`, komponen `WishlistItemDesktopCard.test.ts` |
 
 ## 4. Checkout, payment & stok (modul paling kritis)
 
@@ -105,23 +105,24 @@ PHPStan level 5 berjalan sebagai gate regresi terhadap baseline 186 error legacy
 
 ## 5. Orders customer, review & return
 
-| Fitur                                                                                                       | Role | Jalur           | Status    | Bukti                                                                                    |
-| ----------------------------------------------------------------------------------------------------------- | ---- | --------------- | --------- | ---------------------------------------------------------------------------------------- |
-| Daftar/detail order milik sendiri                                                                           | C    | happy           | Ter-cover | `CustomerDashboardServicesTest.php`, E2E                                                 |
-| Akses order/tracking milik orang lain ditolak                                                               | C    | keamanan        | Ter-cover | `PolicyOwnershipTest.php`, `OrderTrackingTest.php`                                       |
-| Cancel oleh customer (validasi alasan + stok kembali)                                                       | C    | happy + negatif | Ter-cover | `FormRequestEndpointsTest.php` (`test_cancel_order_validates_reason_and_restores_stock`) |
-| Cancel/approval oleh admin (restore stok, catat pembatalan, tidak bisa cancel order selesai, event ke user) | SA   | happy + negatif | Ter-cover | `AdminOrderActionsTest.php`                                                              |
-| Review hanya untuk order selesai, duplikat ditolak, +10 poin                                                | C    | negatif + happy | Ter-cover | `ReviewAndReturnTest.php`                                                                |
-| Return hanya untuk order selesai, duplikat ditolak, milik orang lain tidak ditemukan                        | C    | negatif + happy | Ter-cover | `ReviewAndReturnTest.php`                                                                |
-| Kartu order customer (render + emit review/return/bayar)                                                    | C    | komponen        | Ter-cover | `CustomerOrderCard.test.ts`                                                              |
+| Fitur                                                                                                                    | Role | Jalur           | Status    | Bukti                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------ | ---- | --------------- | --------- | ---------------------------------------------------------------------------------------- |
+| Daftar/detail order milik sendiri                                                                                        | C    | happy           | Ter-cover | `CustomerDashboardServicesTest.php`, E2E                                                 |
+| Akses order/tracking milik orang lain ditolak                                                                            | C    | keamanan        | Ter-cover | `PolicyOwnershipTest.php`, `OrderTrackingTest.php`                                       |
+| Cancel oleh customer (validasi alasan + stok kembali)                                                                    | C    | happy + negatif | Ter-cover | `FormRequestEndpointsTest.php` (`test_cancel_order_validates_reason_and_restores_stock`) |
+| Cancel/approval oleh admin (restore stok, catat pembatalan, tidak bisa cancel order selesai, event ke user)              | SA   | happy + negatif | Ter-cover | `AdminOrderActionsTest.php`                                                              |
+| Review hanya untuk order selesai, duplikat ditolak, +10 poin                                                             | C    | negatif + happy | Ter-cover | `ReviewAndReturnTest.php`                                                                |
+| Return hanya untuk order selesai, duplikat ditolak, milik orang lain tidak ditemukan                                     | C    | negatif + happy | Ter-cover | `ReviewAndReturnTest.php`                                                                |
+| Kartu order customer (render + emit review/return/bayar)                                                                 | C    | komponen        | Ter-cover | `CustomerOrderCard.test.ts`                                                              |
+| Logika halaman orders customer (infinite scroll, filter, modal cancel/return/tracking/review, snap, konfirmasi diterima) | C    | unit            | Ter-cover | `useCustomerOrders.test.ts`                                                              |
 
 ## 6. Rewards & membership
 
-| Fitur                                    | Role | Jalur           | Status      | Bukti                                                               |
-| ---------------------------------------- | ---- | --------------- | ----------- | ------------------------------------------------------------------- |
-| Redeem reward, potong poin & stok reward | C    | happy + negatif | Ter-cover   | `RewardRedemptionTest.php` (6 test)                                 |
-| Membership (`total_spend` naik)          | C    | cabang          | **Parsial** | `MembershipService` 42.31% — cabang di luar jalur utama belum semua |
-| Form reward admin (logika)               | SA   | unit            | **Belum**   | `useRewardForm` tanpa test unit                                     |
+| Fitur                                                                                                                                   | Role | Jalur                   | Status    | Bukti                                                                                                                                           |
+| --------------------------------------------------------------------------------------------------------------------------------------- | ---- | ----------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Redeem reward, potong poin & stok reward                                                                                                | C    | happy + negatif         | Ter-cover | `RewardRedemptionTest.php` (6 test)                                                                                                             |
+| Membership: ambang Silver 1.5jt & Gold 5jt tepat di batas, bonus sekali per naik level, firstOrCreate untuk user tanpa baris membership | C    | happy + batas + regresi | Ter-cover | `MembershipServiceTest.php` (8 test). Menemukan & memperbaiki bug nyata: `withDefault()` membuat `increment()` menyentuh semua baris membership |
+| Form reward admin (logika)                                                                                                              | SA   | unit                    | **Belum** | `useRewardForm` tanpa test unit                                                                                                                 |
 
 ## 7. Skin analysis & routine
 
@@ -133,77 +134,78 @@ PHPStan level 5 berjalan sebagai gate regresi terhadap baseline 186 error legacy
 
 ## 8. Alamat, region, geocoding, shipment
 
-| Fitur                                | Role    | Jalur | Status                        | Bukti                                                                                        |
-| ------------------------------------ | ------- | ----- | ----------------------------- | -------------------------------------------------------------------------------------------- |
-| CRUD alamat + alamat default         | C       | happy | Ter-cover                     | `RoutineWishlistAddressServicesTest.php`                                                     |
-| Region lookup ter-cache              | C       | happy | Ter-cover                     | `RegionGeocodingTrackingServicesTest.php`                                                    |
-| Geocoding & tracking pengiriman      | C/admin | happy | Ter-cover (parsial eksternal) | `RegionGeocodingTrackingServicesTest.php`, `ShipmentServicesTest.php`; HTTP eksternal difake |
-| Form alamat & region picker (logika) | C       | unit  | **Belum**                     | `useAddressForm`, `useRegions`, `useMapPicker` tanpa test unit                               |
+| Fitur                                                                                                             | Role    | Jalur | Status                        | Bukti                                                                                        |
+| ----------------------------------------------------------------------------------------------------------------- | ------- | ----- | ----------------------------- | -------------------------------------------------------------------------------------------- |
+| CRUD alamat + alamat default                                                                                      | C       | happy | Ter-cover                     | `RoutineWishlistAddressServicesTest.php`                                                     |
+| Region lookup ter-cache                                                                                           | C       | happy | Ter-cover                     | `RegionGeocodingTrackingServicesTest.php`                                                    |
+| Geocoding & tracking pengiriman                                                                                   | C/admin | happy | Ter-cover (parsial eksternal) | `RegionGeocodingTrackingServicesTest.php`, `ShipmentServicesTest.php`; HTTP eksternal difake |
+| Cascading provinsi→kota→distrik saat ganti pilihan                                                                | C       | unit  | Ter-cover                     | `useRegions.test.ts`, `useAddressForm.test.ts`                                               |
+| Form alamat: validasi, autofill kode pos dari peta + perlindungan edit manual, submit create/update, error server | C       | unit  | Ter-cover                     | `useAddressForm.test.ts` (12 test)                                                           |
+| Peta lokasi (map picker)                                                                                          | C       | unit  | **Belum**                     | `useMapPicker` tanpa test unit                                                               |
 
 ## 9. Panel admin & matriks role
 
-| Fitur                                                               | Role     | Jalur          | Status              | Bukti                                                                                               |
-| ------------------------------------------------------------------- | -------- | -------------- | ------------------- | --------------------------------------------------------------------------------------------------- |
-| Matriks akses area admin per role                                   | SA/WH/MK | negatif (403)  | Ter-cover           | `AdminRoleMatrixTest.php`; E2E warehouse ditolak dari banners                                       |
-| Login admin & dashboard                                             | SA       | happy          | Ter-cover           | `e2e/authenticated.spec.ts`                                                                         |
-| Edit stok produk terlihat di storefront                             | SA→C     | happy          | Ter-cover           | `e2e/journeys.spec.ts`; `ProductStockCacheInvalidationTest`                                         |
-| Daftar & aksi order admin (proses, kirim, selesai, cancel approval) | SA/WH    | happy + cabang | Ter-cover           | `AdminOrderListingTest.php`, `AdminOrderActionsTest.php` (12), `AdminOrderRemainingActionsTest.php` |
-| Notifikasi admin dari event order                                   | SA       | event          | Ter-cover           | `EventDispatchTest.php`, `AdminNotifyEventsTest.php`                                                |
-| Banner & slider (marketing)                                         | MK/SA    | happy          | Ter-cover (backend) | `PromoBannerServiceTest.php`, `AdminOpsControllersTest.php`                                         |
-| Moderasi review                                                     | SA       | happy          | Parsial             | backend ter-cover sebagian; `useAdminReviews` tanpa test unit                                       |
-| Customers & ban requests                                            | SA       | happy          | Parsial             | `CustomerService` 87.95% baris; `useAdminCustomers`/`useBanRequests` tanpa test unit                |
-| Form produk admin (varian, volume split, submit)                    | SA/WH    | unit           | **Belum**           | `useProductForm` tanpa test unit (0%)                                                               |
-| Sidebar admin (logika aktif/role)                                   | SA       | unit           | **Belum**           | `useAdminSidebar` tanpa test unit                                                                   |
+| Fitur                                                                                                         | Role     | Jalur          | Status              | Bukti                                                                                               |
+| ------------------------------------------------------------------------------------------------------------- | -------- | -------------- | ------------------- | --------------------------------------------------------------------------------------------------- |
+| Matriks akses area admin per role                                                                             | SA/WH/MK | negatif (403)  | Ter-cover           | `AdminRoleMatrixTest.php`; E2E warehouse ditolak dari banners                                       |
+| Login admin & dashboard                                                                                       | SA       | happy          | Ter-cover           | `e2e/authenticated.spec.ts`                                                                         |
+| Edit stok produk terlihat di storefront                                                                       | SA→C     | happy          | Ter-cover           | `e2e/journeys.spec.ts`; `ProductStockCacheInvalidationTest`                                         |
+| Daftar & aksi order admin (proses, kirim, selesai, cancel approval)                                           | SA/WH    | happy + cabang | Ter-cover           | `AdminOrderListingTest.php`, `AdminOrderActionsTest.php` (12), `AdminOrderRemainingActionsTest.php` |
+| Notifikasi admin dari event order                                                                             | SA       | event          | Ter-cover           | `EventDispatchTest.php`, `AdminNotifyEventsTest.php`                                                |
+| Banner & slider (marketing)                                                                                   | MK/SA    | happy          | Ter-cover (backend) | `PromoBannerServiceTest.php`, `AdminOpsControllersTest.php`                                         |
+| Moderasi review                                                                                               | SA       | happy          | Parsial             | backend ter-cover sebagian; `useAdminReviews` tanpa test unit                                       |
+| Customers & ban requests                                                                                      | SA       | happy          | Parsial             | `CustomerService` ter-cover di suite domain; `useAdminCustomers`/`useBanRequests` tanpa test unit   |
+| Form produk admin: split volume, tambah/hapus varian (min. 1), gabung volume saat submit, route create/update | SA/WH    | unit           | Ter-cover           | `useProductForm.test.ts`                                                                            |
+| Sidebar admin (logika aktif/role)                                                                             | SA       | unit           | **Belum**           | `useAdminSidebar` tanpa test unit                                                                   |
 
 ## 10. Reports & exports
 
-| Fitur                                                                                                         | Role | Jalur                  | Status    | Bukti                                                                                   |
-| ------------------------------------------------------------------------------------------------------------- | ---- | ---------------------- | --------- | --------------------------------------------------------------------------------------- |
-| Endpoint export laporan penjualan: nama file & periode default                                                | SA   | happy                  | Parsial   | `ReportExportTest.php` memakai `Excel::fake()` — hanya membuktikan download dipanggil   |
-| Isi workbook nyata (`collection`/`map` pada `SalesReportExport`, `ProductRankSheet`, `DailyTransactionSheet`) | SA   | happy + periode kosong | **Belum** | coverage `app/Exports` 1.50%: method pemetaan tidak pernah tereksekusi di test mana pun |
+| Fitur                                                                                                                                             | Role | Jalur        | Status    | Bukti                                                                             |
+| ------------------------------------------------------------------------------------------------------------------------------------------------- | ---- | ------------ | --------- | --------------------------------------------------------------------------------- |
+| Endpoint export laporan penjualan: nama file & periode default                                                                                    | SA   | happy        | Ter-cover | `ReportExportTest.php` (`Excel::fake`)                                            |
+| Isi workbook nyata: hanya order completed dalam periode, urutan terbaru, kartu ringkasan, agregasi ranking produk, periode kosong, fallback Guest | SA   | happy + tepi | Ter-cover | `ReportExportTest.php` (download nyata dibaca balik); coverage `app/Exports` 100% |
 
 ## 11. Frontend: lib, composable, komponen
 
-| Area                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | Status                     | Bukti / catatan                                                                                                                                        |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `lib/format`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | Ter-cover (100% baris)     | `format.test.ts`                                                                                                                                       |
-| `lib/order-status`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | Ter-cover                  | `order-status.test.ts`                                                                                                                                 |
-| `lib/utils` (`cn`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | **Belum**                  | 0%; trivial, dicatat agar tidak hilang dari radar                                                                                                      |
-| Composable teruji: `useCartPage`, `useTaxonomyCrud`, `useSalesChart`, `useAdminOrderSelection`, `useAdminOrderDetailActions`, helper `useWishlistPage`, `useAboutPage`                                                                                                                                                                                                                                                                                                                                                                       | Ter-cover (sebagian)       | file `*.test.ts` bersebelahan                                                                                                                          |
-| Composable belum teruji (0%): `useProductForm`, `useMapPicker`, `useProductDetail`, `useCustomerOrders`, `useRegions`, `useAddressForm`, `useRoutineForm`, `useRewardForm`, `useReturnOrderForm`, `useReviewForm`, `useRegisterForm`, `useTwoFactorAuth`, `useProfileSettings`, `useBannerCampaigns`, `useBanRequests`, `useAdminCustomers`, `useAdminReviews`, `useAdminSidebar`, `useAdminOrderListActions`, `useAdminSkinAnalysisList`, `useSkinAnalysisShow`, `useRoutine`, `useAddress`, `useAppearance`, `useAppNavbar`, `useInitials` | **Belum**                  | prioritas Bundel 3 pada yang berlogika padat (`useProductForm`, `useAddressForm`, `useRegions`, `useCustomerOrders`); sisanya dinilai per kompleksitas |
-| Komponen teruji: `ProductCard`, `PaginationLinks`, `CustomerOrderCard`, `WishlistItemDesktopCard`                                                                                                                                                                                                                                                                                                                                                                                                                                            | Ter-cover (sebagian)       | component test Vitest                                                                                                                                  |
-| Komponen lain                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | **Belum** (component test) | mayoritas presentasional; journey kritis ditutup E2E                                                                                                   |
+| Area                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Status                     | Bukti / catatan                                                                       |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- | ------------------------------------------------------------------------------------- |
+| `lib/format`                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Ter-cover (100% baris)     | `format.test.ts`                                                                      |
+| `lib/order-status`                                                                                                                                                                                                                                                                                                                                                                                                                                                    | Ter-cover                  | `order-status.test.ts`                                                                |
+| `lib/utils` (`cn`)                                                                                                                                                                                                                                                                                                                                                                                                                                                    | **Belum**                  | 0%; trivial, dicatat agar tidak hilang dari radar                                     |
+| Composable teruji: `useCartPage`, `useTaxonomyCrud`, `useSalesChart`, `useAdminOrderSelection`, `useAdminOrderDetailActions`, helper `useWishlistPage`, `useAboutPage`, `useRegions`, `useProductForm`, `useAddressForm`, `useCustomerOrders`                                                                                                                                                                                                                         | Ter-cover (sebagian)       | file `*.test.ts` bersebelahan                                                         |
+| Composable belum teruji (0%): `useMapPicker`, `useProductDetail`, `useRoutineForm`, `useRewardForm`, `useReturnOrderForm`, `useReviewForm`, `useRegisterForm`, `useTwoFactorAuth`, `useProfileSettings`, `useBannerCampaigns`, `useBanRequests`, `useAdminCustomers`, `useAdminReviews`, `useAdminSidebar`, `useAdminOrderListActions`, `useAdminSkinAnalysisList`, `useSkinAnalysisShow`, `useRoutine`, `useAddress`, `useAppearance`, `useAppNavbar`, `useInitials` | **Belum**                  | dinilai per kompleksitas pada pekerjaan lanjutan; yang berlogika padat diprioritaskan |
+| Komponen teruji: `ProductCard`, `PaginationLinks`, `CustomerOrderCard`, `WishlistItemDesktopCard`                                                                                                                                                                                                                                                                                                                                                                     | Ter-cover (sebagian)       | component test Vitest                                                                 |
+| Komponen lain                                                                                                                                                                                                                                                                                                                                                                                                                                                         | **Belum** (component test) | mayoritas presentasional; journey kritis ditutup E2E                                  |
 
-## 12. E2E & aksesibilitas (13 journey)
+## 12. E2E & aksesibilitas (14 journey)
 
 | Journey                                                                       | Status                              |
 | ----------------------------------------------------------------------------- | ----------------------------------- |
 | Guest smoke: beranda, redirect login, kredensial salah, halaman 404 manusiawi | Ter-cover (`smoke.spec.ts`)         |
 | Customer login → cart → checkout COD → orders; admin login → dashboard        | Ter-cover (`authenticated.spec.ts`) |
 | Register → OTP via Mailpit → dashboard                                        | Ter-cover (`journeys.spec.ts`)      |
+| OTP salah ditolak, kode benar tetap diterima                                  | Ter-cover (`journeys.spec.ts`)      |
 | Catalog search → wishlist → move to cart                                      | Ter-cover                           |
 | Sold-out negative path                                                        | Ter-cover                           |
 | Admin edit stok → storefront; warehouse 403 marketing                         | Ter-cover                           |
 | Axe WCAG beranda & login (critical/serious = 0)                               | Ter-cover (`accessibility.spec.ts`) |
-| OTP salah, login 2FA, reset password, checkout Midtrans popup                 | **Belum**                           |
+| Login 2FA, reset password, checkout Midtrans popup                            | **Belum**                           |
 
 ## 13. Lintas-cutting
 
-| Area                                                                                           | Status                   | Bukti                                                                                                |
-| ---------------------------------------------------------------------------------------------- | ------------------------ | ---------------------------------------------------------------------------------------------------- |
-| Error handling tanpa kebocoran (SQLSTATE/path/payload tidak ke respons; `X-Request-Id` tampil) | Ter-cover                | `tests/Feature/Errors/ErrorHandlingTest.php`, E2E 404                                                |
-| Shared Inertia props tidak regresi                                                             | Ter-cover                | `tests/Feature/SharedPropsTest.php`                                                                  |
-| Validasi FormRequest di endpoint                                                               | Ter-cover                | `FormRequestEndpointsTest.php`                                                                       |
-| Enum status order & migrasi normalisasi                                                        | Ter-cover                | `tests/Unit/OrderStatusTest.php`, `OrderStatusMigrationTest.php`                                     |
-| Branch coverage (cabang if/else)                                                               | **Tidak terukur di CI**  | PCOV hanya line coverage; sensitivitas cabang modul kritis menjadi tugas mutation testing (Bundel 4) |
-| Push notification (FCM)                                                                        | **Parsial menuju Belum** | `FcmService` 6.12% tanpa `Http::fake` test                                                           |
-| Coverage % sebagai gate                                                                        | Ter-cover                | floor ratchet PHP (`scripts/coverage_gate.py`) + Vitest thresholds                                   |
+| Area                                                                                                                                                         | Status                  | Bukti                                                                                                |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------- | ---------------------------------------------------------------------------------------------------- |
+| Error handling tanpa kebocoran (SQLSTATE/path/payload tidak ke respons; `X-Request-Id` tampil)                                                               | Ter-cover               | `tests/Feature/Errors/ErrorHandlingTest.php`, E2E 404                                                |
+| Shared Inertia props tidak regresi                                                                                                                           | Ter-cover               | `tests/Feature/SharedPropsTest.php`                                                                  |
+| Validasi FormRequest di endpoint                                                                                                                             | Ter-cover               | `FormRequestEndpointsTest.php`                                                                       |
+| Enum status order & migrasi normalisasi                                                                                                                      | Ter-cover               | `tests/Unit/OrderStatusTest.php`, `OrderStatusMigrationTest.php`                                     |
+| Branch coverage (cabang if/else)                                                                                                                             | **Tidak terukur di CI** | PCOV hanya line coverage; sensitivitas cabang modul kritis menjadi tugas mutation testing (Bundel 4) |
+| Push notification (FCM): tanpa token, tanpa kredensial, tanpa project, kirim per device, token UNREGISTERED dihapus, error lain & koneksi putus ditelan aman | Ter-cover               | `FcmServiceTest.php` (`Http::fake`; seam `protected` untuk getAccessToken/getProjectId)              |
+| Coverage % sebagai gate                                                                                                                                      | Ter-cover               | floor ratchet PHP (`scripts/coverage_gate.py`) + Vitest thresholds                                   |
 
-## Antrean penutupan (Bundel 3–4, dari sel "Belum/Parsial" di atas)
+## Antrean penutupan tersisa (setelah Bundel 3)
 
-1. Exports: test yang mengeksekusi isi workbook nyata termasuk periode kosong.
-2. CartService: `getCart` refresh/prune, `updateQuantity`, `removeFromCart`.
-3. MembershipService cabang sisanya; FcmService dengan `Http::fake`.
-4. Journey negatif OTP salah; journey 2FA bila realistis (selain itu tetap tercatat belum).
-5. Unit composable berlogika padat: `useProductForm`, `useAddressForm`, `useRegions`, `useCustomerOrders`, lalu yang terbukti perlu.
-6. Mutation testing (Infection) pada `app/Services/Orders` + `app/Services/Rewards` dengan MSI baseline terukur; mutant selamat diperbaiki dengan assertion yang lebih kuat.
+1. Journey E2E login 2FA (backend-nya sudah ter-cover) dan reset password.
+2. Unit composable tersisa yang berlogika padat (`useMapPicker`, `useProductDetail`, `useRoutineForm`, `useRewardForm`, `useReturnOrderForm`, `useReviewForm`, `useTwoFactorAuth`), lalu sisanya per kompleksitas; naikkan floor composables setiap kali bertambah.
+3. `app/Http` (30.99%), `app/Models` (39.57%), `app/Notifications` (31.20%) tetap report-only sampai feature test endpoint/accessor/notification-content ditambah atas dasar risiko.
+4. Mutation testing (Infection) pada `app/Services/Orders` + `app/Services/Rewards` dengan MSI baseline terukur; mutant selamat diperbaiki dengan assertion yang lebih kuat.

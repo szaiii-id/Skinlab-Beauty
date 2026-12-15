@@ -32,25 +32,30 @@ async function login(
     });
 }
 
-test('register → verify email via Mailpit → login → dashboard', async ({
-    page,
-    request,
-}) => {
-    test.setTimeout(120_000);
-    const email = `e2e-journey-${Date.now()}@example.test`;
-
+async function registerAndReachVerify(
+    page: import('@playwright/test').Page,
+    email: string,
+    name: string,
+) {
     await page.goto('/register');
-    await page.locator('#name').fill('Journey User');
+    await page.locator('#name').fill(name);
     await page.locator('#email').fill(email);
     await page.locator('#password').fill('password123');
     await page.locator('#password_confirmation').fill('password123');
     await page.locator('label[for="terms"]').click();
     await page.getByRole('button', { name: /Create Account/ }).click();
-
     await page.waitForURL(/\/email\/verify/, { timeout: 15000 });
+}
 
-    // Poll Mailpit for the verification email to the new address
-    // and extract its 6-digit OTP code.
+/**
+ * Poll Mailpit for the OTP mail sent to a freshly registered address
+ * and extract its 6-digit code. Registration sends both the default
+ * verify-link mail and the OTP mail; the OTP subject identifies ours.
+ */
+async function fetchOtpCode(
+    request: import('@playwright/test').APIRequestContext,
+    email: string,
+): Promise<string> {
     const base = mailpitBase();
     let otpCode: string | null = null;
     await expect
@@ -58,8 +63,6 @@ test('register → verify email via Mailpit → login → dashboard', async ({
             async () => {
                 const list = await request.get(`${base}/api/v1/messages`);
                 const messages = (await list.json()).messages ?? [];
-                // Registration sends both the default verify-link mail and
-                // the 6-digit OTP mail; the OTP subject identifies ours.
                 const mine = messages.find(
                     (m: { To?: { Address: string }[]; Subject?: string }) =>
                         m.Subject?.includes('Kode verifikasi') &&
@@ -78,16 +81,25 @@ test('register → verify email via Mailpit → login → dashboard', async ({
             { timeout: 30000, intervals: [500, 1000, 2000] },
         )
         .toBeTruthy();
+    return otpCode as unknown as string;
+}
 
-    const code = otpCode as unknown as string;
+async function fillOtpCode(
+    page: import('@playwright/test').Page,
+    code: string,
+) {
     for (let i = 0; i < 6; i++) {
         await page.locator(`#code-${i}`).fill(code[i]);
     }
-    // The page auto-submits once the sixth digit lands; only
-    // click Verify Email if it is still waiting for input.
-    // NOTE: the verify page lives at /email/verify, so wait for
-    // the authenticated landing page specifically, not merely
-    // for leaving a "verify-code" path that never matches.
+}
+
+/**
+ * The page auto-submits once the sixth digit lands; only click
+ * Verify Email if it is still waiting for input. NOTE: the verify
+ * page lives at /email/verify, so wait for the authenticated
+ * landing page specifically.
+ */
+async function expectOtpLanded(page: import('@playwright/test').Page) {
     const landed = page.waitForURL(
         (url) => url.pathname === '/' || url.pathname === '/dashboard',
         { timeout: 15000 },
@@ -97,10 +109,56 @@ test('register → verify email via Mailpit → login → dashboard', async ({
         await verifyButton.click().catch(() => undefined);
     }
     await landed;
+}
+
+test('register → verify email via Mailpit → login → dashboard', async ({
+    page,
+    request,
+}) => {
+    test.setTimeout(120_000);
+    const email = `e2e-journey-${Date.now()}@example.test`;
+
+    await registerAndReachVerify(page, email, 'Journey User');
+    const code = await fetchOtpCode(request, email);
+    await fillOtpCode(page, code);
+    await expectOtpLanded(page);
 
     // Successful OTP verification signs the user in directly.
     await page.goto('/dashboard');
     await expect(page.locator('body')).toContainText('Journey User', {
+        timeout: 15000,
+    });
+});
+
+test('wrong OTP code is rejected and the correct code still works afterwards', async ({
+    page,
+    request,
+}) => {
+    test.setTimeout(120_000);
+    const email = `e2e-wrong-otp-${Date.now()}@example.test`;
+
+    await registerAndReachVerify(page, email, 'Wrong Code User');
+    const code = await fetchOtpCode(request, email);
+    const wrongCode = `${(Number(code[0]) + 1) % 10}${code.slice(1)}`;
+
+    await fillOtpCode(page, wrongCode);
+
+    // Human error shown, still on the verify page, still unverified:
+    // the dashboard must bounce away instead of rendering.
+    await expect(page.locator('body')).toContainText(/Kode salah/i);
+    await expect(page).toHaveURL(/\/email\/verify/);
+    await page.goto('/dashboard');
+    await page.waitForURL((url) => url.pathname !== '/dashboard', {
+        timeout: 15000,
+    });
+
+    // A single failed attempt must not lock the user out: the correct
+    // code is still accepted and signs them in.
+    await page.goto('/email/verify');
+    await fillOtpCode(page, code);
+    await expectOtpLanded(page);
+    await page.goto('/dashboard');
+    await expect(page.locator('body')).toContainText('Wrong Code User', {
         timeout: 15000,
     });
 });

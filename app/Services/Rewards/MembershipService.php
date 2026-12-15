@@ -20,8 +20,11 @@ class MembershipService
      */
     public function checkAndUpgradeLevel(User $user, float $newTransactionAmount)
     {
-        // 1. Ambil atau Buat Data Membership jika belum ada
-        $membership = $user->membership ?: UserMembership::create(['user_id' => $user->id]);
+        // 1. Ambil atau Buat Data Membership jika belum ada.
+        // NOTE: $user->membership uses withDefault(), so it is never null
+        // for users without a row — incrementing that unsaved default
+        // model would update every membership row in the table.
+        $membership = UserMembership::firstOrCreate(['user_id' => $user->id]);
 
         // 2. Tambahkan nominal transaksi baru ke total belanja seumur hidup
         $membership->increment('total_spend', $newTransactionAmount);
