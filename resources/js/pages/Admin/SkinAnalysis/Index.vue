@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import PaginationLinks from '@/components/Admin/PaginationLinks.vue';
 import AdminLayout from '@/layouts/AdminLayout.vue';
 import { Head, Link, router } from '@inertiajs/vue3';
 import {
@@ -497,19 +498,12 @@ const formatDate = (date) =>
                 class="flex justify-center border-t border-slate-100 bg-slate-50/30 px-6 py-4"
             >
                 <div class="flex gap-1">
-                    <Link
-                        v-for="(link, i) in profiles.links"
-                        :key="i"
-                        :href="link.url || '#'"
-                        class="rounded-lg px-3 py-1.5 text-xs font-bold transition-all"
-                        :class="
-                            link.active
-                                ? 'bg-rose-500 text-white shadow-md shadow-rose-200'
-                                : 'text-slate-500 hover:bg-white hover:text-slate-700'
-                        "
-                    >
-                        <span v-html="link.label" />
-                    </Link>
+                    <PaginationLinks
+                        :links="profiles.links"
+                        item-class="inline-flex min-h-11 items-center rounded-lg px-3 py-1.5 text-xs font-bold transition-all"
+                        active-class="bg-rose-500 text-white shadow-md shadow-rose-200"
+                        inactive-class="text-slate-500 hover:bg-white hover:text-slate-700"
+                    />
                 </div>
             </div>
         </div>

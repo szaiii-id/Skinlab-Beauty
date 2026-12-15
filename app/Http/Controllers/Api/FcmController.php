@@ -3,19 +3,15 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\StoreFcmTokenRequest;
 use App\Models\FcmToken;
-use Illuminate\Http\Request; // <--- WAJIB ADA
 
 class FcmController extends Controller
 {
-    public function store(Request $request)
+    public function store(StoreFcmTokenRequest $request)
     {
-        // Validasi input
-        $request->validate(['token' => 'required|string']);
-
-        // Simpan ke DB
         FcmToken::updateOrCreate(
-            ['user_id' => $request->user()->id, 'token' => $request->token],
+            ['user_id' => $request->user()->id, 'token' => $request->validated()['token']],
             ['device_type' => 'web']
         );
 

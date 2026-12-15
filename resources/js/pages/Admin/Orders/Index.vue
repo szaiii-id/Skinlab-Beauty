@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import PaginationLinks from '@/components/Admin/PaginationLinks.vue';
 import CancellationReviewModal from '@/components/CancellationReviewModal.vue';
 import AdminLayout from '@/layouts/AdminLayout.vue';
 import { formatIDR } from '@/lib/format';
@@ -1121,19 +1122,12 @@ const submitCancel = () => {
                 class="border-t border-gray-100 bg-gray-50/50 px-6 py-4"
             >
                 <div class="flex justify-end gap-1">
-                    <Link
-                        v-for="(link, k) in orders.links"
-                        :key="k"
-                        :href="link.url || '#'"
-                        class="rounded-lg border-2 px-3 py-1.5 text-xs font-medium transition-all"
-                        :class="
-                            link.active
-                                ? 'border-pink-600 bg-gradient-to-r from-pink-600 to-rose-600 text-white shadow-sm'
-                                : 'border-transparent text-gray-600 hover:border-pink-200 hover:bg-white'
-                        "
-                    >
-                        <span v-html="link.label" />
-                    </Link>
+                    <PaginationLinks
+                        :links="orders.links"
+                        item-class="inline-flex min-h-11 items-center rounded-lg border-2 px-3 py-1.5 text-xs font-medium transition-all"
+                        active-class="border-pink-600 bg-pink-600 text-white shadow-sm"
+                        inactive-class="border-transparent text-gray-600 hover:border-pink-200 hover:bg-white"
+                    />
                 </div>
             </div>
         </div>

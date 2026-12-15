@@ -104,7 +104,7 @@ treat this file as the setup source of truth, and `docs/refactor/` as the refact
 
 ## Testing state
 
-- PHP: 85 tests passing (`php artisan test` via Sail), including domain suites
+- PHP: 94 tests passing (`php artisan test` via Sail), including domain suites
   for checkout/payment/stock, reward redemption, cart, review/return, admin
   role matrix, and product contract (`tests/Feature/Domain`), plus regression
   suites for error handling, order-tracking ownership, and shared Inertia

@@ -1,6 +1,7 @@
 <script setup lang="ts">
+import PaginationLinks from '@/components/Admin/PaginationLinks.vue';
 import AdminLayout from '@/layouts/AdminLayout.vue'; // Sesuaikan path layout Anda
-import { Head, Link, router, useForm } from '@inertiajs/vue3';
+import { Head, router, useForm } from '@inertiajs/vue3';
 import debounce from 'lodash/debounce';
 import Swal from 'sweetalert2';
 import { ref, watch } from 'vue';
@@ -345,20 +346,13 @@ const deleteCategory = (id: number) => {
                     Showing data {{ categories.from }} to {{ categories.to }}
                 </span>
                 <div class="flex gap-1">
-                    <Link
-                        v-for="(link, k) in categories.links"
-                        :key="k"
-                        :href="link.url || '#'"
-                        class="rounded-lg px-3 py-1.5 text-xs font-medium transition-all"
-                        :class="[
-                            link.active
-                                ? 'bg-pink-600 text-white shadow-md shadow-pink-200'
-                                : 'text-gray-500 hover:bg-white hover:text-pink-600 hover:shadow-sm',
-                            !link.url ? 'cursor-not-allowed opacity-50' : '',
-                        ]"
-                    >
-                        <span v-html="link.label" />
-                    </Link>
+                    <PaginationLinks
+                        :links="categories.links"
+                        item-class="inline-flex min-h-11 items-center rounded-lg px-3 py-1.5 text-xs font-medium transition-all"
+                        active-class="bg-pink-600 text-white shadow-md shadow-pink-200"
+                        inactive-class="text-gray-500 hover:bg-white hover:text-pink-600 hover:shadow-sm"
+                        disabled-class="cursor-not-allowed opacity-50"
+                    />
                 </div>
             </div>
         </div>
