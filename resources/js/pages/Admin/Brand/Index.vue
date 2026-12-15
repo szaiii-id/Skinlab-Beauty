@@ -1,120 +1,42 @@
 <script setup lang="ts">
 import PaginationLinks from '@/components/Admin/PaginationLinks.vue';
+import { useTaxonomyCrud } from '@/composables/useTaxonomyCrud';
 import AdminLayout from '@/layouts/AdminLayout.vue';
 import type { AdminBrandRow } from '@/lib/admin-types';
 import type { Paginator } from '@/lib/catalog-types';
-import { Head, router, useForm } from '@inertiajs/vue3';
-import debounce from 'lodash/debounce';
-import Swal from 'sweetalert2';
-import { ref, watch } from 'vue';
+import { Head } from '@inertiajs/vue3';
 
-// --- PROPS ---
 const props = defineProps<{
     brands: Paginator<AdminBrandRow>;
     filters: { search?: string | null };
 }>();
 
-const search = ref(props.filters.search || '');
-const showModal = ref(false);
-const isEditing = ref(false);
-
-const form = useForm<{
-    id: number | null;
-    name: string;
-}>({
-    id: null,
-    name: '',
-});
-
-// --- SEARCH LOGIC ---
-watch(
+const {
     search,
-    debounce((value) => {
-        router.get(
-            route('admin.brands.index'),
-            { search: value },
-            {
-                // Route changed
-                preserveState: true,
-                replace: true,
-            },
-        );
-    }, 300),
+    showModal,
+    isEditing,
+    form,
+    openCreateModal,
+    openEditModal,
+    closeModal,
+    submit,
+    deleteItem: deleteBrand,
+} = useTaxonomyCrud(
+    {
+        index: 'admin.brands.index',
+        store: 'admin.brands.store',
+        update: 'admin.brands.update',
+        destroy: 'admin.brands.destroy',
+    },
+    {
+        updated: 'Brand has been updated.',
+        created: 'New brand added.',
+        deleteTitle: 'Delete Brand?',
+        deleteText: 'This might affect products linked to this brand!',
+        deleted: 'Brand removed.',
+    },
+    props.filters.search,
 );
-
-// --- MODAL LOGIC ---
-const openCreateModal = () => {
-    isEditing.value = false;
-    form.reset();
-    form.clearErrors();
-    showModal.value = true;
-};
-
-const openEditModal = (brand: AdminBrandRow) => {
-    isEditing.value = true;
-    form.reset();
-    form.clearErrors();
-    form.id = brand.id;
-    form.name = brand.name;
-    showModal.value = true;
-};
-
-const closeModal = () => {
-    showModal.value = false;
-    form.reset();
-};
-
-const submit = () => {
-    if (isEditing.value) {
-        form.put(route('admin.brands.update', form.id ?? ''), {
-            onSuccess: () => {
-                closeModal();
-                Swal.fire({
-                    icon: 'success',
-                    title: 'Updated!',
-                    text: 'Brand has been updated.',
-                    timer: 1500,
-                    showConfirmButton: false,
-                    confirmButtonColor: '#4c7a5b',
-                });
-            },
-        });
-    } else {
-        form.post(route('admin.brands.store'), {
-            onSuccess: () => {
-                closeModal();
-                Swal.fire({
-                    icon: 'success',
-                    title: 'Created!',
-                    text: 'New brand added.',
-                    timer: 1500,
-                    showConfirmButton: false,
-                    confirmButtonColor: '#4c7a5b',
-                });
-            },
-        });
-    }
-};
-
-const deleteBrand = (id: number) => {
-    Swal.fire({
-        title: 'Delete Brand?',
-        text: 'This might affect products linked to this brand!',
-        icon: 'warning',
-        showCancelButton: true,
-        confirmButtonColor: '#4c7a5b',
-        cancelButtonColor: '#9ca3af',
-        confirmButtonText: 'Yes, delete it!',
-    }).then((result) => {
-        if (result.isConfirmed) {
-            router.delete(route('admin.brands.destroy', id), {
-                onSuccess: () => {
-                    Swal.fire('Deleted!', 'Brand removed.', 'success');
-                },
-            });
-        }
-    });
-};
 </script>
 
 <template>

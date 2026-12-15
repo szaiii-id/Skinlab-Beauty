@@ -1,135 +1,42 @@
 <script setup lang="ts">
 import PaginationLinks from '@/components/Admin/PaginationLinks.vue';
-import AdminLayout from '@/layouts/AdminLayout.vue'; // Sesuaikan path layout Anda
+import { useTaxonomyCrud } from '@/composables/useTaxonomyCrud';
+import AdminLayout from '@/layouts/AdminLayout.vue';
 import type { AdminCategoryRow } from '@/lib/admin-types';
 import type { Paginator } from '@/lib/catalog-types';
-import { Head, router, useForm } from '@inertiajs/vue3';
-import debounce from 'lodash/debounce';
-import Swal from 'sweetalert2';
-import { ref, watch } from 'vue';
+import { Head } from '@inertiajs/vue3';
 
-// --- PROPS & STATE ---
 const props = defineProps<{
     categories: Paginator<AdminCategoryRow>;
     filters: { search?: string | null };
 }>();
 
-const search = ref(props.filters.search || '');
-const showModal = ref(false);
-const isEditing = ref(false);
-
-const form = useForm<{
-    id: number | null;
-    name: string;
-}>({
-    id: null,
-    name: '',
-});
-
-// --- SEARCH LOGIC ---
-watch(
+const {
     search,
-    debounce((value) => {
-        router.get(
-            route('admin.categories.index'),
-            { search: value },
-            {
-                preserveState: true,
-                replace: true,
-            },
-        );
-    }, 300),
+    showModal,
+    isEditing,
+    form,
+    openCreateModal,
+    openEditModal,
+    closeModal,
+    submit,
+    deleteItem: deleteCategory,
+} = useTaxonomyCrud(
+    {
+        index: 'admin.categories.index',
+        store: 'admin.categories.store',
+        update: 'admin.categories.update',
+        destroy: 'admin.categories.destroy',
+    },
+    {
+        updated: 'Category has been updated successfully.',
+        created: 'New category added successfully.',
+        deleteTitle: 'Delete Category?',
+        deleteText: "You won't be able to revert this!",
+        deleted: 'Category has been removed.',
+    },
+    props.filters.search,
 );
-
-// --- MODAL LOGIC ---
-const openCreateModal = () => {
-    isEditing.value = false;
-    form.reset();
-    form.clearErrors();
-    showModal.value = true;
-};
-
-const openEditModal = (category: AdminCategoryRow) => {
-    isEditing.value = true;
-    form.reset();
-    form.clearErrors();
-    form.id = category.id;
-    form.name = category.name;
-    showModal.value = true;
-};
-
-const closeModal = () => {
-    showModal.value = false;
-    form.reset();
-};
-
-const submit = () => {
-    if (isEditing.value) {
-        form.put(route('admin.categories.update', form.id ?? ''), {
-            onSuccess: () => {
-                closeModal();
-                Swal.fire({
-                    icon: 'success',
-                    title: 'Updated!',
-                    text: 'Category has been updated successfully.',
-                    timer: 1500,
-                    showConfirmButton: false,
-                    confirmButtonColor: '#4c7a5b', // Pink-600
-                });
-            },
-        });
-    } else {
-        form.post(route('admin.categories.store'), {
-            onSuccess: () => {
-                closeModal();
-                Swal.fire({
-                    icon: 'success',
-                    title: 'Created!',
-                    text: 'New category added successfully.',
-                    timer: 1500,
-                    showConfirmButton: false,
-                    confirmButtonColor: '#4c7a5b',
-                });
-            },
-        });
-    }
-};
-
-// --- DELETE LOGIC (SWEETALERT2) ---
-const deleteCategory = (id: number) => {
-    Swal.fire({
-        title: 'Delete Category?',
-        text: "You won't be able to revert this!",
-        icon: 'warning',
-        showCancelButton: true,
-        confirmButtonColor: '#4c7a5b', // Pink-600
-        cancelButtonColor: '#9ca3af', // Gray-400
-        confirmButtonText: 'Yes, delete it!',
-        cancelButtonText: 'Cancel',
-        reverseButtons: true, // Tombol cancel di kiri
-        background: '#ffffff',
-        customClass: {
-            popup: 'rounded-2xl font-sans', // Style rounded modern
-            confirmButton:
-                'px-5 py-2.5 rounded-xl font-bold shadow-lg shadow-brand-100',
-            cancelButton: 'px-5 py-2.5 rounded-xl font-bold hover:bg-gray-100',
-        },
-    }).then((result) => {
-        if (result.isConfirmed) {
-            router.delete(route('admin.categories.destroy', id), {
-                onSuccess: () => {
-                    Swal.fire({
-                        title: 'Deleted!',
-                        text: 'Category has been removed.',
-                        icon: 'success',
-                        confirmButtonColor: '#4c7a5b',
-                        customClass: { popup: 'rounded-2xl font-sans' },
-                    });
-                },
-            });
-        }
-    });
-};
 </script>
 
 <template>
