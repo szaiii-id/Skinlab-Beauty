@@ -1,25 +1,8 @@
 <script setup lang="ts">
+import AppMobileMenu from '@/components/AppMobileMenu.vue';
+import AppNavbarMobileNav from '@/components/AppNavbarMobileNav.vue';
 import NotificationDropdown from '@/components/NotificationDropdown.vue';
 import Searchbar from '@/components/catalog/Searchbar.vue';
-import { requestPermission } from '@/firebase';
-import type { CatalogBrandRef, CatalogCategoryRef } from '@/lib/catalog-types';
-import type { OrderUser } from '@/lib/order-types';
-import { Link, usePage } from '@inertiajs/vue3';
-import { computed, onMounted, ref, watch } from 'vue';
-
-import {
-    ChevronDown,
-    Heart,
-    Home,
-    Info,
-    LayoutGrid, // Icon untuk Catalog Mobile
-    Menu,
-    ShoppingBag,
-    ShoppingCart,
-    User,
-    X,
-} from 'lucide-vue-next';
-
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -27,61 +10,31 @@ import {
     DropdownMenuItem,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { useAppNavbar } from '@/composables/useAppNavbar';
+import {
+    ChevronDown,
+    Heart,
+    Home,
+    Info,
+    Menu,
+    ShoppingBag,
+    ShoppingCart,
+    User,
+} from 'lucide-vue-next';
 
-const page = usePage();
-const categories = computed<CatalogCategoryRef[]>(
-    () => (page.props.categories as CatalogCategoryRef[] | undefined) || [],
-);
-const brands = computed<CatalogBrandRef[]>(
-    () => (page.props.brands as CatalogBrandRef[] | undefined) || [],
-);
-const cartCount = computed(
-    () => (page.props.cartCount as number | undefined) || 0,
-);
-const user = computed(
-    () =>
-        (page.props.auth as { user?: OrderUser | null } | undefined)?.user ??
-        null,
-);
-const pendingOrdersCount = computed(
-    () => (page.props.pendingOrdersCount as number | undefined) || 0,
-);
-
-const wishlistCount = ref(
-    (page.props.wishlistCount as number | undefined) || 0,
-);
-watch(
-    () => page.props.wishlistCount,
-    (newCount) => {
-        wishlistCount.value = (newCount as number | undefined) || 0;
-    },
-);
-
-onMounted(() => {
-    requestPermission();
-});
-
-// Helper Active State
-const isActive = (url: string) => page.url === url || page.url.startsWith(url);
-
-const accountHref = computed(() => (user.value ? '/dashboard' : '/login'));
-
-// State Mobile Menu (Drawer Kiri)
-const isMobileMenuOpen = ref(false);
-const isMobileCategoryOpen = ref(false);
-const isMobileBrandOpen = ref(false);
-
-// --- [LOGIC AUTO-CLOSE] ---
-// Memantau perubahan URL. Jika user pindah halaman (klik link apapun), menu akan tertutup.
-watch(
-    () => page.url,
-    () => {
-        isMobileMenuOpen.value = false;
-        // Reset accordion juga agar rapi saat dibuka kembali
-        isMobileCategoryOpen.value = false;
-        isMobileBrandOpen.value = false;
-    },
-);
+const {
+    categories,
+    brands,
+    cartCount,
+    user,
+    pendingOrdersCount,
+    wishlistCount,
+    isActive,
+    accountHref,
+    isMobileMenuOpen,
+    isMobileCategoryOpen,
+    isMobileBrandOpen,
+} = useAppNavbar();
 </script>
 
 <template>
@@ -299,211 +252,23 @@ watch(
         </div>
     </header>
 
-    <nav
-        class="pb-safe fixed right-0 bottom-0 left-0 z-50 border-t border-gray-200 bg-white shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)] md:hidden"
-    >
-        <div class="flex h-16 items-center justify-around">
-            <Link
-                href="/"
-                class="flex h-full w-full flex-col items-center justify-center space-y-1"
-                :class="
-                    isActive('/')
-                        ? 'text-brand-700'
-                        : 'text-gray-400 hover:text-gray-600'
-                "
-            >
-                <Home
-                    class="h-6 w-6"
-                    :class="isActive('/') ? 'fill-brand-100' : ''"
-                />
-                <span class="text-[10px] font-medium">Home</span>
-            </Link>
+    <AppNavbarMobileNav
+        :cart-count="cartCount"
+        :wishlist-count="wishlistCount"
+        :pending-orders-count="pendingOrdersCount"
+        :user="user"
+        :account-href="accountHref"
+        :is-active="isActive"
+    />
 
-            <Link
-                href="/catalog"
-                class="flex h-full w-full flex-col items-center justify-center space-y-1"
-                :class="
-                    isActive('/catalog')
-                        ? 'text-brand-700'
-                        : 'text-gray-400 hover:text-gray-600'
-                "
-            >
-                <LayoutGrid
-                    class="h-6 w-6"
-                    :class="isActive('/catalog') ? 'fill-brand-100' : ''"
-                />
-                <span class="text-[10px] font-medium">Shop</span>
-            </Link>
-
-            <Link
-                href="/cart"
-                class="group relative flex h-full w-full flex-col items-center justify-center space-y-1"
-                :class="
-                    isActive('/cart')
-                        ? 'text-brand-700'
-                        : 'text-gray-400 hover:text-gray-600'
-                "
-            >
-                <div class="relative">
-                    <ShoppingCart
-                        class="h-6 w-6 transition-transform group-active:scale-90"
-                        :class="isActive('/cart') ? 'fill-brand-100' : ''"
-                    />
-                    <span
-                        v-if="cartCount > 0"
-                        class="absolute -top-2 -right-2 flex h-4 w-4 animate-in items-center justify-center rounded-full bg-brand-600 text-[9px] font-bold text-white ring-2 ring-white zoom-in"
-                    >
-                        {{ cartCount }}
-                    </span>
-                </div>
-                <span class="text-[10px] font-medium">Cart</span>
-            </Link>
-
-            <Link
-                href="/wishlist"
-                class="group relative flex h-full w-full flex-col items-center justify-center space-y-1"
-                :class="
-                    isActive('/wishlist')
-                        ? 'text-brand-700'
-                        : 'text-gray-400 hover:text-gray-600'
-                "
-            >
-                <div class="relative">
-                    <Heart
-                        class="h-6 w-6 transition-transform group-active:scale-90"
-                        :class="
-                            isActive('/wishlist')
-                                ? 'fill-brand-600 text-brand-700'
-                                : ''
-                        "
-                    />
-                    <span
-                        v-if="wishlistCount > 0"
-                        class="absolute -top-2 -right-2 flex h-4 w-4 items-center justify-center rounded-full bg-brand-600 text-[9px] font-bold text-white ring-2 ring-white"
-                    >
-                        {{ wishlistCount }}
-                    </span>
-                </div>
-                <span class="text-[10px] font-medium">Saved</span>
-            </Link>
-
-            <Link
-                :href="accountHref"
-                class="flex h-full w-full flex-col items-center justify-center space-y-1"
-                :class="
-                    isActive('/dashboard') || isActive('/login')
-                        ? 'text-brand-700'
-                        : 'text-gray-400 hover:text-gray-600'
-                "
-            >
-                <div
-                    v-if="user"
-                    class="flex h-6 w-6 items-center justify-center rounded-full bg-brand-600 text-xs font-bold text-white ring-2 ring-transparent"
-                    :class="isActive('/dashboard') ? 'ring-brand-100' : ''"
-                >
-                    {{ user.name.charAt(0).toUpperCase() }}
-                </div>
-                <User v-else class="h-6 w-6" />
-                <span class="text-[10px] font-medium">{{
-                    user ? 'Account' : 'Login'
-                }}</span>
-            </Link>
-        </div>
-    </nav>
-
-    <div
-        v-if="isMobileMenuOpen"
-        class="fixed inset-0 z-[60] font-sans md:hidden"
-    >
-        <div
-            class="absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity"
-            @click="isMobileMenuOpen = false"
-        ></div>
-        <div
-            class="absolute inset-y-0 left-0 flex w-3/4 max-w-xs transform animate-in flex-col bg-white shadow-2xl transition-transform duration-300 slide-in-from-left"
-        >
-            <div
-                class="flex items-center justify-between border-b border-gray-100 bg-brand-50 p-5"
-            >
-                <span class="text-lg font-bold tracking-tight text-gray-800"
-                    >Categories & Menu</span
-                >
-                <button
-                    @click="isMobileMenuOpen = false"
-                    class="p-1 text-gray-400 transition-colors hover:text-red-500"
-                >
-                    <X class="h-6 w-6" />
-                </button>
-            </div>
-
-            <div class="flex-1 space-y-4 overflow-y-auto p-4">
-                <div>
-                    <button
-                        @click="isMobileCategoryOpen = !isMobileCategoryOpen"
-                        class="flex w-full items-center justify-between rounded-lg px-3 py-2 text-sm font-bold text-gray-800 hover:bg-gray-50"
-                    >
-                        <span>Shop by Category</span>
-                        <ChevronDown
-                            class="h-4 w-4 text-gray-400 transition-transform duration-300"
-                            :class="{ 'rotate-180': isMobileCategoryOpen }"
-                        />
-                    </button>
-                    <div
-                        v-show="isMobileCategoryOpen"
-                        class="mt-2 ml-3 space-y-2 border-l-2 border-brand-100 pl-4"
-                    >
-                        <Link
-                            v-for="cat in categories"
-                            :key="cat.id"
-                            :href="`/categories/${cat.slug}`"
-                            class="block py-1 text-sm text-gray-600 hover:text-brand-700"
-                        >
-                            {{ cat.name }}
-                        </Link>
-                    </div>
-                </div>
-
-                <div>
-                    <button
-                        @click="isMobileBrandOpen = !isMobileBrandOpen"
-                        class="flex w-full items-center justify-between rounded-lg px-3 py-2 text-sm font-bold text-gray-800 hover:bg-gray-50"
-                    >
-                        <span>Shop by Brand</span>
-                        <ChevronDown
-                            class="h-4 w-4 text-gray-400 transition-transform duration-300"
-                            :class="{ 'rotate-180': isMobileBrandOpen }"
-                        />
-                    </button>
-                    <div
-                        v-show="isMobileBrandOpen"
-                        class="mt-2 ml-3 space-y-2 border-l-2 border-brand-100 pl-4"
-                    >
-                        <Link
-                            v-for="brand in brands"
-                            :key="brand.id"
-                            :href="`/brands/${brand.slug}`"
-                            class="block py-1 text-sm text-gray-600 hover:text-brand-700"
-                        >
-                            {{ brand.name }}
-                        </Link>
-                    </div>
-                </div>
-
-                <div class="border-t border-gray-100 pt-4">
-                    <Link
-                        href="/about"
-                        class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
-                    >
-                        <Info class="h-5 w-5 text-gray-400" /> About SkinLab
-                    </Link>
-                </div>
-            </div>
-        </div>
-    </div>
+    <AppMobileMenu
+        :show="isMobileMenuOpen"
+        :categories="categories"
+        :brands="brands"
+        :category-open="isMobileCategoryOpen"
+        :brand-open="isMobileBrandOpen"
+        @close="isMobileMenuOpen = false"
+        @update:category-open="(v) => (isMobileCategoryOpen = v)"
+        @update:brand-open="(v) => (isMobileBrandOpen = v)"
+    />
 </template>
-
-<style scoped>
-.pb-safe {
-    padding-bottom: env(safe-area-inset-bottom);
-}
-</style>
