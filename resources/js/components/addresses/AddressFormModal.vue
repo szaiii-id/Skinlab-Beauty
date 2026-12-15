@@ -1,14 +1,19 @@
 <script setup lang="ts">
 import { useAddress } from '@/composables/useAddress';
 import { useRegions } from '@/composables/useRegions';
+import type {
+    AddressPayload,
+    SelectedLocation,
+    UserAddressRow,
+} from '@/lib/address-types';
 import { computed, reactive, watch } from 'vue';
 import MapPicker from './MapPicker.vue';
 
 // Props & Emits
-const props = defineProps({
-    show: Boolean,
-    address: Object,
-});
+const props = defineProps<{
+    show?: boolean;
+    address?: UserAddressRow | null;
+}>();
 
 const emit = defineEmits(['close', 'saved']);
 
@@ -29,7 +34,7 @@ const postalCodeEdited = reactive({ value: false });
 const errorMessage = reactive({ value: '' });
 
 // Form Data
-const form = reactive({
+const form = reactive<AddressPayload>({
     receiver_name: '',
     phone_number: '',
     province_code: '',
@@ -63,7 +68,7 @@ const close = () => {
     emit('close');
 };
 
-const handleMapLocation = (location) => {
+const handleMapLocation = (location: SelectedLocation) => {
     form.latitude = location.lat;
     form.longitude = location.lng;
 
@@ -104,9 +109,9 @@ watch(
                 if (form.city_code) await loadDistricts(form.city_code);
             } else {
                 // Create Mode (Reset)
-                Object.keys(form).forEach(
-                    (key) => (form[key] = key === 'is_default' ? false : ''),
-                );
+                (Object.keys(form) as (keyof typeof form)[]).forEach((key) => {
+                    form[key] = (key === 'is_default' ? false : '') as never;
+                });
                 form.type = 'home';
                 postalCodeEdited.value = false;
             }
@@ -137,7 +142,7 @@ const handleSubmit = async () => {
             emit('saved');
             close();
         } else {
-            errorMessage.value = result.message || 'Failed to save address.';
+            errorMessage.value = result.error || 'Failed to save address.';
         }
     } catch {
         errorMessage.value = 'An unexpected error occurred.';
