@@ -33,7 +33,7 @@ defineEmits<{
             | 'password'
             | 'password_confirmation'
             | 'terms',
-        value: string | boolean,
+        value: string | number | boolean,
     ];
 }>();
 </script>
@@ -49,14 +49,8 @@ defineEmits<{
                 type="text"
                 autofocus
                 autocomplete="name"
-                :value="form.name"
-                @input="
-                    $emit(
-                        'update-field',
-                        'name',
-                        ($event.target as HTMLInputElement).value,
-                    )
-                "
+                :model-value="form.name"
+                @update:model-value="$emit('update-field', 'name', $event)"
                 placeholder="Enter your full name"
                 class="transition-all duration-200"
                 :class="{
@@ -77,14 +71,8 @@ defineEmits<{
                 id="email"
                 type="email"
                 autocomplete="email"
-                :value="form.email"
-                @input="
-                    $emit(
-                        'update-field',
-                        'email',
-                        ($event.target as HTMLInputElement).value,
-                    )
-                "
+                :model-value="form.email"
+                @update:model-value="$emit('update-field', 'email', $event)"
                 placeholder="your.email@example.com"
                 class="transition-all duration-200"
                 :class="{
@@ -106,13 +94,9 @@ defineEmits<{
                     id="password"
                     :type="showPassword ? 'text' : 'password'"
                     autocomplete="new-password"
-                    :value="form.password"
-                    @input="
-                        $emit(
-                            'update-field',
-                            'password',
-                            ($event.target as HTMLInputElement).value,
-                        )
+                    :model-value="form.password"
+                    @update:model-value="
+                        $emit('update-field', 'password', $event)
                     "
                     placeholder="Create a strong password"
                     class="pr-10 transition-all duration-200"
@@ -195,13 +179,9 @@ defineEmits<{
                     id="password_confirmation"
                     :type="showConfirmPassword ? 'text' : 'password'"
                     autocomplete="new-password"
-                    :value="form.password_confirmation"
-                    @input="
-                        $emit(
-                            'update-field',
-                            'password_confirmation',
-                            ($event.target as HTMLInputElement).value,
-                        )
+                    :model-value="form.password_confirmation"
+                    @update:model-value="
+                        $emit('update-field', 'password_confirmation', $event)
                     "
                     placeholder="Confirm your password"
                     class="pr-10 transition-all duration-200"

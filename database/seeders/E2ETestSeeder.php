@@ -87,6 +87,41 @@ class E2ETestSeeder extends Seeder
             ],
         );
 
+        // Sold-out product for the negative-path journey (stock 0).
+        $soldOutProduct = Product::firstOrCreate(
+            ['slug' => 'e2e-soldout-product'],
+            [
+                'category_id' => $category->id,
+                'brand_id' => $brand->id,
+                'name' => 'E2E Soldout Product',
+                'description' => 'Deterministic out-of-stock product for Playwright tests.',
+                'thumbnail' => null,
+                'suitability_tags' => [],
+            ],
+        );
+
+        ProductVariant::firstOrCreate(
+            ['sku' => 'E2E-000'],
+            [
+                'product_id' => $soldOutProduct->id,
+                'volume' => '30ml',
+                'color_shade' => null,
+                'price' => 99000,
+                'stock' => 0,
+                'image_url' => null,
+            ],
+        );
+
+        Admin::firstOrCreate(
+            ['email' => 'e2e-warehouse@example.test'],
+            [
+                'name' => 'E2E Warehouse',
+                'password' => Hash::make('password'),
+                'role' => 'warehouse',
+                'is_active' => true,
+            ],
+        );
+
         Admin::firstOrCreate(
             ['email' => 'e2e-admin@example.test'],
             [
