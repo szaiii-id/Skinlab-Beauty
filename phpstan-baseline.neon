@@ -751,18 +751,6 @@ parameters:
 			path: app/Services/PaymentService.php
 
 		-
-			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$tier\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Services/Rewards/MembershipService.php
-
-		-
-			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$total_spend\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Services/Rewards/MembershipService.php
-
-		-
 			message: '#^Relation ''reward'' is not found in App\\Models\\UserReward model\.$#'
 			identifier: larastan.relationExistence
 			count: 1
