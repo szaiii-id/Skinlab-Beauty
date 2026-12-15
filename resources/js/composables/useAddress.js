@@ -20,7 +20,6 @@ export const useAddress = () => {
             addresses.value = response.data.data;
         } catch (err) {
             error.value = err.response?.data?.message || 'Gagal memuat alamat';
-            console.error('Error loading addresses:', err);
         } finally {
             loading.value = false;
         }
@@ -30,17 +29,11 @@ export const useAddress = () => {
         loading.value = true;
         error.value = null;
         try {
-            console.log('🟡 Sending address data to API:', addressData);
-
             const response = await api.post('/addresses', addressData);
-            console.log('🟢 Create address success:', response.data);
 
             await loadAddresses();
             return { success: true, data: response.data };
         } catch (err) {
-            console.error('🔴 Create address error:', err);
-            console.error('🔴 Error response:', err.response);
-
             const errorMessage =
                 err.response?.data?.message ||
                 err.response?.data?.error ||
@@ -62,17 +55,11 @@ export const useAddress = () => {
         loading.value = true;
         error.value = null;
         try {
-            console.log('🟡 Updating address:', id, addressData);
-
             const response = await api.put(`/addresses/${id}`, addressData);
-            console.log('🟢 Update address success:', response.data);
 
             await loadAddresses();
             return { success: true, data: response.data };
         } catch (err) {
-            console.error('🔴 Update address error:', err);
-            console.error('🔴 Error response:', err.response);
-
             const errorMessage =
                 err.response?.data?.message ||
                 err.response?.data?.error ||

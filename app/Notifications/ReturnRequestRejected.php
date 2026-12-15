@@ -32,7 +32,7 @@ class ReturnRequestRejected extends Notification implements ShouldQueue
     public function toFcm($notifiable)
     {
         return [
-            'title' => 'Return Rejected ❌',
+            'title' => 'Return Rejected',
             'body' => 'Your return request for Order #'.$this->returnRequest->order->order_number.' has been rejected.',
             'link' => url('/user/orders/'.$this->returnRequest->order_id),
         ];

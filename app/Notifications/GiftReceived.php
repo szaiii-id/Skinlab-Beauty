@@ -30,7 +30,7 @@ class GiftReceived extends Notification implements ShouldQueue
     public function toFcm($notifiable)
     {
         return [
-            'title' => 'HOORAY! You Received a Gift 🎁',
+            'title' => 'HOORAY! You Received a Gift',
             'body' => 'Congratulations! You got: '.$this->reward->name,
             'link' => url('/user/rewards'),
         ];

@@ -1,6 +1,8 @@
-# DESIGN.md — Brief Visual Clinical Clean (Target PR 4)
+# DESIGN.md — Visual Clinical Clean
 
-Status: **brief target**, belum diterapkan. Kondisi kode sekarang masih tema grayscale default shadcn (`resources/css/app.css`: `--primary: hsl(0 0% 9%)`) dengan 47 file berisi hex hardcoded. Dokumen ini adalah kontrak untuk PR 4 agar redesign tidak mulai dari selera bebas.
+Status: **diterapkan bertahap mulai PR 4** (`refactor/design-clinical-clean`). Token brand/surface/ink/line, radius kartu, dan shadow token sudah aktif di `resources/css/app.css` dan dipakai permukaan toko (layout, navbar, bottom nav, Home, kartu produk, pemilihan pembayaran/pengiriman). Migrasi hex hardcoded di halaman admin adalah pekerjaan lanjutan — komponen baru dan yang disentuh wajib memakai token, jangan menambah hex baru.
+
+Dokumen ini adalah kontrak desain agar redesign tidak mulai dari selera bebas.
 
 ## Arah
 

@@ -32,7 +32,7 @@ class ReviewReplied extends Notification implements ShouldQueue
     public function toFcm($notifiable)
     {
         return [
-            'title' => 'Admin Replied to You 💬',
+            'title' => 'Admin Replied to You',
             'body' => 'Admin: "'.Str::limit($this->review->admin_reply, 50).'"',
             'link' => url('/product/'.$this->review->product->slug), // Link ke produk
         ];

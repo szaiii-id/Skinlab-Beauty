@@ -3,7 +3,7 @@ import ProductCard from '@/components/ProductCard.vue';
 import PromoCarousel from '@/components/PromoCarousel.vue';
 import AppNavbarLayout from '@/layouts/app/AppNavbarLayout.vue';
 import { Head, Link } from '@inertiajs/vue3'; // Head & Link digabung importnya
-import { ScanFace, Sparkles } from 'lucide-vue-next';
+import { Flame, ScanFace, Sparkles } from 'lucide-vue-next';
 
 defineOptions({ layout: AppNavbarLayout });
 
@@ -28,18 +28,14 @@ defineProps({
 
         <div
             v-if="recommendedProducts && recommendedProducts.length > 0"
-            class="relative mb-12 overflow-hidden rounded-2xl border border-rose-100 bg-gradient-to-br from-rose-50 via-white to-rose-50/30 p-5 shadow-sm md:mb-16 md:rounded-3xl md:p-8"
+            class="relative mb-12 rounded-card border border-line bg-brand-50 p-5 md:mb-16 md:p-8"
         >
-            <div
-                class="absolute top-0 right-0 -mt-10 -mr-10 h-32 w-32 rounded-full bg-rose-200 opacity-30 blur-3xl md:h-40 md:w-40"
-            ></div>
-
             <div class="relative z-10">
                 <div
                     class="mb-6 flex flex-col items-start gap-3 sm:flex-row sm:items-center"
                 >
                     <div
-                        class="rounded-full bg-rose-100 p-2 text-rose-600 shadow-sm"
+                        class="rounded-full border border-brand-100 bg-surface p-2 text-brand-700"
                     >
                         <Sparkles class="h-5 w-5 md:h-6 md:w-6" />
                     </div>
@@ -53,7 +49,7 @@ defineProps({
                             Curated based on your
                             <Link
                                 href="/skin-analysis"
-                                class="font-medium text-rose-600 decoration-rose-300 decoration-2 underline-offset-2 hover:underline"
+                                class="font-medium text-brand-700 decoration-brand-600/40 decoration-2 underline-offset-2 hover:underline"
                                 >skin analysis</Link
                             >.
                         </p>
@@ -89,7 +85,7 @@ defineProps({
             </p>
             <Link
                 href="/skin-analysis"
-                class="inline-flex items-center rounded-full bg-gray-900 px-6 py-2.5 text-sm font-semibold text-white shadow-lg shadow-gray-200 transition-colors hover:bg-rose-600"
+                class="inline-flex min-h-11 items-center rounded-full bg-brand-600 px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
             >
                 Start Skin Analysis
             </Link>
@@ -97,10 +93,10 @@ defineProps({
 
         <div class="mt-4 mb-10 px-4 text-center md:mt-8 md:mb-16">
             <h1
-                class="text-3xl leading-tight font-light tracking-tight text-gray-900 md:text-5xl"
+                class="font-display text-3xl leading-tight font-semibold tracking-tight text-ink md:text-4xl"
             >
                 Curated for Your
-                <span class="font-normal text-rose-600">Glow</span>
+                <span class="text-brand-600">Glow</span>
             </h1>
             <p
                 class="mx-auto mt-2 max-w-2xl text-sm text-gray-500 md:mt-4 md:text-lg"
@@ -117,11 +113,15 @@ defineProps({
                 <h2
                     class="flex items-center gap-2 text-xl font-bold text-gray-800 md:text-3xl"
                 >
-                    <span class="text-xl">✨</span> New Releases
+                    <Sparkles
+                        class="size-5 text-brand-600"
+                        aria-hidden="true"
+                    />
+                    New Releases
                 </h2>
                 <Link
                     href="/search?q=new"
-                    class="text-xs font-semibold text-rose-600 hover:text-rose-700 md:text-sm"
+                    class="inline-flex min-h-11 items-center text-xs font-semibold text-brand-700 hover:text-brand-600 md:text-sm"
                     >View All</Link
                 >
             </div>
@@ -153,11 +153,12 @@ defineProps({
                 <h2
                     class="flex items-center gap-2 text-xl font-bold text-gray-800 md:text-3xl"
                 >
-                    <span class="text-xl">🔥</span> Best Sellers
+                    <Flame class="size-5 text-brand-600" aria-hidden="true" />
+                    Best Sellers
                 </h2>
                 <Link
                     href="/search?q=best"
-                    class="text-xs font-semibold text-rose-600 hover:text-rose-700 md:text-sm"
+                    class="inline-flex min-h-11 items-center text-xs font-semibold text-brand-700 hover:text-brand-600 md:text-sm"
                     >View All</Link
                 >
             </div>
@@ -185,7 +186,7 @@ defineProps({
         <div class="mt-8 pb-8 text-center md:mt-12">
             <Link
                 href="/catalog"
-                class="inline-block rounded-full border border-gray-200 bg-white px-8 py-3.5 text-sm font-bold text-gray-900 shadow-sm transition-all duration-300 hover:border-rose-200 hover:text-rose-600 hover:shadow-md md:text-base"
+                class="inline-flex min-h-11 items-center rounded-full border border-line bg-surface px-8 text-sm font-semibold text-ink shadow-card transition-colors hover:border-brand-600 hover:text-brand-700 md:text-base"
             >
                 View Full Catalog
             </Link>

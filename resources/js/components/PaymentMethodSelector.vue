@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { defineEmits, defineProps } from 'vue';
+import { Banknote, ShieldCheck } from 'lucide-vue-next';
 
 defineProps({ modelValue: { type: String, required: true } });
 const emit = defineEmits(['update:modelValue']);
@@ -10,27 +10,28 @@ const paymentMethods = [
         id: 'online_payment',
         name: 'Online Payment',
         description: 'QRIS, Transfer Bank (BCA, Mandiri, BNI)',
-        icon: '🛡️',
+        icon: ShieldCheck,
     },
     {
         id: 'cod',
         name: 'Cash on Delivery',
         description: 'Bayar Tunai saat Sampai',
-        icon: '💰',
+        icon: Banknote,
     },
 ];
 </script>
 
 <template>
     <div class="space-y-3">
-        <div
+        <button
             v-for="method in paymentMethods"
             :key="method.id"
-            class="flex cursor-pointer items-start space-x-4 rounded-lg border p-4"
+            type="button"
+            class="flex min-h-11 w-full cursor-pointer items-start space-x-4 rounded-lg border p-4 text-left"
             :class="
                 modelValue === method.id
-                    ? 'border-rose-500 bg-rose-50 ring-1 ring-rose-500'
-                    : 'border-gray-200'
+                    ? 'border-brand-600 bg-brand-50 ring-1 ring-brand-600'
+                    : 'border-line'
             "
             @click="selectMethod(method.id)"
         >
@@ -38,7 +39,7 @@ const paymentMethods = [
                 class="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2"
                 :class="
                     modelValue === method.id
-                        ? 'border-rose-500 bg-rose-500'
+                        ? 'border-brand-600 bg-brand-600'
                         : 'border-gray-300'
                 "
             >
@@ -49,13 +50,24 @@ const paymentMethods = [
             </div>
             <div>
                 <div class="flex items-center gap-2">
-                    <span class="text-xl">{{ method.icon }}</span>
-                    <span class="font-bold text-black">{{ method.name }}</span>
+                    <component
+                        :is="method.icon"
+                        class="size-5 shrink-0"
+                        :class="
+                            modelValue === method.id
+                                ? 'text-brand-700'
+                                : 'text-ink-soft'
+                        "
+                        aria-hidden="true"
+                    />
+                    <span class="font-semibold text-ink">{{
+                        method.name
+                    }}</span>
                 </div>
-                <p class="mt-1 text-sm text-gray-800">
+                <p class="mt-1 text-sm text-ink-soft">
                     {{ method.description }}
                 </p>
             </div>
-        </div>
+        </button>
     </div>
 </template>

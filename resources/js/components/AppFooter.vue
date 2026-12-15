@@ -27,28 +27,28 @@ const handleNewsletterSubmit = () => {
                         <li>
                             <Link
                                 href="/catalog"
-                                class="text-sm text-gray-500 transition-colors hover:text-rose-600"
+                                class="text-sm text-gray-500 transition-colors hover:text-brand-700"
                                 >Catalog</Link
                             >
                         </li>
                         <li>
                             <Link
                                 href="/catalog"
-                                class="text-sm text-gray-500 transition-colors hover:text-rose-600"
+                                class="text-sm text-gray-500 transition-colors hover:text-brand-700"
                                 >All Products</Link
                             >
                         </li>
                         <li>
                             <Link
                                 href="/search?q=new"
-                                class="text-sm text-gray-500 transition-colors hover:text-rose-600"
+                                class="text-sm text-gray-500 transition-colors hover:text-brand-700"
                                 >New Arrivals</Link
                             >
                         </li>
                         <li>
                             <Link
                                 href="/search?q=best"
-                                class="text-sm text-gray-500 transition-colors hover:text-rose-600"
+                                class="text-sm text-gray-500 transition-colors hover:text-brand-700"
                                 >Best Sellers</Link
                             >
                         </li>
@@ -65,28 +65,28 @@ const handleNewsletterSubmit = () => {
                         <li>
                             <Link
                                 href="/faq"
-                                class="text-sm text-gray-500 transition-colors hover:text-rose-600"
+                                class="text-sm text-gray-500 transition-colors hover:text-brand-700"
                                 >FAQ</Link
                             >
                         </li>
                         <li>
                             <Link
                                 href="/contact"
-                                class="text-sm text-gray-500 transition-colors hover:text-rose-600"
+                                class="text-sm text-gray-500 transition-colors hover:text-brand-700"
                                 >Contact Us</Link
                             >
                         </li>
                         <li>
                             <Link
                                 href="/orders"
-                                class="text-sm text-gray-500 transition-colors hover:text-rose-600"
+                                class="text-sm text-gray-500 transition-colors hover:text-brand-700"
                                 >Shipping & Returns</Link
                             >
                         </li>
                         <li>
                             <Link
                                 href="/orders"
-                                class="text-sm text-gray-500 transition-colors hover:text-rose-600"
+                                class="text-sm text-gray-500 transition-colors hover:text-brand-700"
                                 >Track Order</Link
                             >
                         </li>
@@ -103,28 +103,28 @@ const handleNewsletterSubmit = () => {
                         <li>
                             <Link
                                 href="/about"
-                                class="text-sm text-gray-500 transition-colors hover:text-rose-600"
+                                class="text-sm text-gray-500 transition-colors hover:text-brand-700"
                                 >About</Link
                             >
                         </li>
                         <li>
                             <Link
                                 href="/privacy-policy"
-                                class="text-sm text-gray-500 transition-colors hover:text-rose-600"
+                                class="text-sm text-gray-500 transition-colors hover:text-brand-700"
                                 >Privacy Policy</Link
                             >
                         </li>
                         <li>
                             <Link
                                 href="/terms-of-service"
-                                class="text-sm text-gray-500 transition-colors hover:text-rose-600"
+                                class="text-sm text-gray-500 transition-colors hover:text-brand-700"
                                 >Terms of Service</Link
                             >
                         </li>
                         <li>
                             <Link
                                 href="/careers"
-                                class="text-sm text-gray-500 transition-colors hover:text-rose-600"
+                                class="text-sm text-gray-500 transition-colors hover:text-brand-700"
                                 >Careers</Link
                             >
                         </li>
@@ -150,11 +150,11 @@ const handleNewsletterSubmit = () => {
                             type="email"
                             placeholder="Your email"
                             required
-                            class="w-full rounded-l-lg border border-gray-300 px-4 py-2 text-sm focus:border-transparent focus:ring-2 focus:ring-rose-400 focus:outline-none"
+                            class="w-full rounded-l-lg border border-gray-300 px-4 py-2 text-sm focus:border-transparent focus:ring-2 focus:ring-brand-600 focus:outline-none"
                         />
                         <button
                             type="submit"
-                            class="rounded-r-lg bg-rose-600 px-4 py-2 text-sm font-semibold whitespace-nowrap text-white transition-colors hover:bg-rose-700"
+                            class="rounded-r-lg bg-brand-600 px-4 py-2 text-sm font-semibold whitespace-nowrap text-white transition-colors hover:bg-brand-700"
                         >
                             Join
                         </button>
@@ -175,7 +175,7 @@ const handleNewsletterSubmit = () => {
                     <a
                         href="https://instagram.com/skinlabbeauty"
                         target="_blank"
-                        class="p-1 text-gray-400 transition-all hover:scale-110 hover:text-rose-600"
+                        class="p-1 text-gray-400 transition-all hover:scale-110 hover:text-brand-700"
                     >
                         <span class="sr-only">Instagram</span>
                         <Instagram class="h-5 w-5" />
@@ -183,7 +183,7 @@ const handleNewsletterSubmit = () => {
                     <a
                         href="https://facebook.com/skinlabbeauty"
                         target="_blank"
-                        class="p-1 text-gray-400 transition-all hover:scale-110 hover:text-rose-600"
+                        class="p-1 text-gray-400 transition-all hover:scale-110 hover:text-brand-700"
                     >
                         <span class="sr-only">Facebook</span>
                         <Facebook class="h-5 w-5" />
@@ -191,7 +191,7 @@ const handleNewsletterSubmit = () => {
                     <a
                         href="https://twitter.com/skinlabbeauty"
                         target="_blank"
-                        class="p-1 text-gray-400 transition-all hover:scale-110 hover:text-rose-600"
+                        class="p-1 text-gray-400 transition-all hover:scale-110 hover:text-brand-700"
                     >
                         <span class="sr-only">Twitter</span>
                         <Twitter class="h-5 w-5" />
@@ -199,7 +199,7 @@ const handleNewsletterSubmit = () => {
                     <a
                         href="https://youtube.com/skinlabbeauty"
                         target="_blank"
-                        class="p-1 text-gray-400 transition-all hover:scale-110 hover:text-rose-600"
+                        class="p-1 text-gray-400 transition-all hover:scale-110 hover:text-brand-700"
                     >
                         <span class="sr-only">YouTube</span>
                         <Youtube class="h-5 w-5" />

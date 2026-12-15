@@ -85,17 +85,17 @@ const displayTags = computed(() =>
 
 <template>
     <div
-        class="group relative flex h-full flex-col overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl md:rounded-2xl"
+        class="group relative flex h-full flex-col overflow-hidden rounded-card border border-line bg-surface shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-raised"
     >
         <Link
             :href="`/products/${product.slug}/${product.id}`"
-            class="relative block aspect-square w-full overflow-hidden bg-[#F5F5F7] p-3"
+            class="relative block aspect-[4/5] w-full overflow-hidden bg-surface-warm p-3"
         >
             <img
                 v-if="displayImage"
                 :src="displayImage"
                 :alt="product.name"
-                class="h-full w-full rounded-lg object-cover object-center mix-blend-multiply transition-transform duration-700 ease-in-out group-hover:scale-105 md:rounded-xl"
+                class="h-full w-full rounded-lg object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
                 :class="{ 'opacity-70 grayscale': totalStock === 0 }"
             />
             <div
@@ -110,7 +110,7 @@ const displayTags = computed(() =>
             >
                 <div
                     v-if="isPerfectMatch"
-                    class="bg-opacity-95 flex animate-in items-center gap-1 rounded-full border border-emerald-400/50 bg-emerald-500 px-2 py-0.5 text-[9px] font-bold tracking-wide text-white uppercase shadow-md backdrop-blur-sm duration-300 fade-in zoom-in md:px-3 md:py-1 md:text-[10px]"
+                    class="bg-opacity-95 flex animate-in items-center gap-1 rounded-full border border-emerald-400/50 bg-emerald-500 px-2 py-0.5 text-[11px] font-bold tracking-wide text-white uppercase shadow-md backdrop-blur-sm duration-300 fade-in zoom-in md:px-3 md:py-1 md:text-xs"
                 >
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -129,7 +129,7 @@ const displayTags = computed(() =>
 
             <div
                 v-if="discountBadge && hasDiscount"
-                class="bg-opacity-95 absolute top-2 right-2 z-10 rounded-full border border-rose-400/50 bg-rose-600 px-2 py-0.5 text-[9px] font-bold tracking-wide text-white uppercase shadow-sm backdrop-blur-sm md:top-3 md:right-3 md:px-3 md:py-1 md:text-[10px]"
+                class="absolute top-2 right-2 z-10 rounded-full bg-ink px-2 py-0.5 text-[11px] font-bold tracking-wide text-white uppercase shadow-sm md:top-3 md:right-3 md:px-3 md:py-1"
             >
                 {{
                     discountBadge.type === 'percent'
@@ -143,22 +143,22 @@ const displayTags = computed(() =>
                 class="absolute inset-0 z-20 flex items-center justify-center bg-white/50 backdrop-blur-[1px]"
             >
                 <span
-                    class="rounded-full border border-white/20 bg-black px-2 py-1 text-[9px] font-bold tracking-widest text-white uppercase md:px-3 md:py-1 md:text-[10px]"
+                    class="rounded-full border border-white/20 bg-black px-2 py-1 text-[11px] font-bold tracking-widest text-white uppercase md:px-3 md:py-1 md:text-xs"
                 >
                     Sold Out
                 </span>
             </div>
         </Link>
 
-        <div class="relative flex flex-1 flex-col p-2.5 md:p-4">
+        <div class="relative flex flex-1 flex-col p-3 md:p-4">
             <div class="mb-1 flex items-center justify-between gap-1">
                 <span
-                    class="max-w-[60%] truncate text-[9px] font-extrabold tracking-widest text-gray-400 uppercase transition-colors hover:text-rose-500 md:text-[10px]"
+                    class="max-w-[60%] truncate text-[11px] font-extrabold tracking-widest text-gray-400 uppercase transition-colors hover:text-brand-700 md:text-xs"
                 >
                     {{ displayBrand }}
                 </span>
                 <span
-                    class="flex items-center gap-1 text-[9px] font-semibold md:text-[10px]"
+                    class="flex items-center gap-1 text-[11px] font-semibold md:text-xs"
                     :class="
                         totalStock > 0 ? 'text-emerald-600' : 'text-gray-300'
                     "
@@ -177,7 +177,7 @@ const displayTags = computed(() =>
 
             <Link :href="`/products/${product.slug}/${product.id}`">
                 <h2
-                    class="mb-1 line-clamp-2 min-h-[2.5em] text-xs leading-snug font-bold text-gray-900 transition-colors group-hover:text-rose-600 md:text-sm"
+                    class="mb-1 line-clamp-2 min-h-[2.5em] text-xs leading-snug font-bold text-ink transition-colors group-hover:text-brand-700 md:text-sm"
                 >
                     {{ product.name }}
                 </h2>
@@ -200,12 +200,12 @@ const displayTags = computed(() =>
                 </svg>
 
                 <span
-                    class="pt-0.5 text-[10px] font-bold text-gray-800 md:text-[11px]"
+                    class="pt-0.5 text-xs font-bold text-gray-800 md:text-[11px]"
                 >
                     {{ ratingValue > 0 ? ratingValue : 'New' }}
                 </span>
                 <span
-                    class="ml-0.5 pt-0.5 text-[9px] text-gray-400 md:text-[10px]"
+                    class="ml-0.5 pt-0.5 text-[11px] text-gray-400 md:text-xs"
                 >
                     ({{ reviewCount }})
                 </span>
@@ -217,7 +217,7 @@ const displayTags = computed(() =>
                 <span
                     v-for="tag in displayTags"
                     :key="tag"
-                    class="rounded border border-gray-100 bg-gray-50 px-1.5 py-0.5 text-[8px] font-bold tracking-wider text-gray-500 uppercase md:text-[9px]"
+                    class="rounded border border-gray-100 bg-gray-50 px-1.5 py-0.5 text-[11px] font-bold tracking-wider text-gray-500 uppercase md:text-[11px]"
                 >
                     {{ tag }}
                 </span>
@@ -229,12 +229,12 @@ const displayTags = computed(() =>
                 <div class="flex flex-col">
                     <div v-if="hasDiscount" class="flex flex-col leading-none">
                         <span
-                            class="mb-0.5 text-[9px] text-gray-400 line-through decoration-rose-300 md:text-[10px]"
+                            class="mb-0.5 text-xs text-gray-400 line-through decoration-brand-600/40"
                         >
                             {{ formatIDR(displayPrice) }}
                         </span>
                         <span
-                            class="text-sm font-extrabold text-rose-600 md:text-base"
+                            class="text-sm font-extrabold text-brand-700 md:text-base"
                         >
                             {{ formatIDR(displayFinalPrice) }}
                         </span>
@@ -250,7 +250,7 @@ const displayTags = computed(() =>
 
                 <Link
                     :href="`/products/${product.slug}/${product.id}`"
-                    class="group/btn hidden items-center gap-1 rounded-full border border-rose-100 bg-rose-50 px-4 py-1.5 text-[11px] font-bold tracking-wide text-rose-600 shadow-sm transition-all hover:border-rose-600 hover:bg-rose-600 hover:text-white hover:shadow-md md:flex"
+                    class="group/btn hidden min-h-11 items-center gap-1 rounded-full border border-brand-100 bg-brand-50 px-4 text-xs font-semibold text-brand-700 transition-colors hover:border-brand-600 hover:bg-brand-600 hover:text-white md:flex"
                 >
                     <span>View</span>
                     <ArrowRight

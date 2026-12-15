@@ -63,7 +63,7 @@ class ReviewService
             try {
                 $this->fcmService->sendToUser(
                     $user->id,
-                    'Points Received! 🌟',
+                    'Points Received!',
                     'Thanks for your review! You earned +10 Points.',
                     '/products/'.($review->product->slug ?? '')
                 );

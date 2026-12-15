@@ -30,7 +30,7 @@ class GiftReceivedNotification extends Notification implements ShouldQueue
     public function toArray($notifiable)
     {
         return [
-            'title' => '🎁 You got a Gift!',
+            'title' => 'You got a Gift!',
             'message' => "Admin sent you a special voucher: {$this->rewardName}.",
             'code' => $this->code,
             'action_url' => '/rewards', // Link saat diklik

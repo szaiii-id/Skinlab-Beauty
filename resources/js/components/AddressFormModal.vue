@@ -432,9 +432,9 @@ const handleSubmit = async () => {
                                     v-model="form.type"
                                     class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 focus:ring-rose-500"
                                 >
-                                    <option value="home">🏠 Home</option>
-                                    <option value="office">🏢 Office</option>
-                                    <option value="other">📦 Other</option>
+                                    <option value="home">Home</option>
+                                    <option value="office">Office</option>
+                                    <option value="other">Other</option>
                                 </select>
                             </div>
                         </div>

@@ -32,7 +32,7 @@ class ReturnRequestApproved extends Notification implements ShouldQueue
     public function toFcm($notifiable)
     {
         return [
-            'title' => 'Return Approved ✅',
+            'title' => 'Return Approved',
             'body' => 'Your return request for Order #'.$this->returnRequest->order->order_number.' has been approved.',
             'link' => url('/user/returns/'.$this->returnRequest->id),
         ];
