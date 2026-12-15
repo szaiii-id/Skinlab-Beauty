@@ -398,7 +398,7 @@ class AdminOrderController extends Controller
                     </head>
                     <body>
                         <div class='error-box'>
-                            <h2>❌ Cannot Print Label</h2>
+                            <h2>Cannot Print Label</h2>
                             <p>Order #{$order->order_number} has no Komerce order number.</p>
                             <p><strong>Please book shipment first to get order number.</strong></p>
                             <button onclick='window.history.back()' class='btn'>← Back to Order</button>

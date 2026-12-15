@@ -29,7 +29,7 @@ class AccountRestored extends Notification implements ShouldQueue
     public function toFcm($notifiable)
     {
         return [
-            'title' => 'Welcome Back! 👋',
+            'title' => 'Welcome Back!',
             'body' => 'Your account has been restored. Happy shopping!',
             'link' => url('/'),
         ];

@@ -31,7 +31,7 @@ class ReviewHidden extends Notification implements ShouldQueue
     public function toFcm($notifiable)
     {
         return [
-            'title' => 'Review Hidden ⚠️',
+            'title' => 'Review Hidden',
             'body' => 'Your review on "'.$this->review->product->name.'" was hidden due to community guidelines.',
             'link' => url('/product/'.$this->review->product->slug), // Arahkan ke produk terkait
         ];

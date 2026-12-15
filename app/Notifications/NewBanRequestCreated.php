@@ -35,7 +35,7 @@ class NewBanRequestCreated extends Notification implements ShouldQueue
     public function toFcm($notifiable)
     {
         return [
-            'title' => 'New Ban Request 🛡️',
+            'title' => 'New Ban Request',
             'body' => "Admin {$this->requestingAdmin->name} requested to ban {$this->count} users.",
             'link' => url('/admin/ban-requests'),
         ];

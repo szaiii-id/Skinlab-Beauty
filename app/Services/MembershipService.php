@@ -77,7 +77,7 @@ class MembershipService
             // C. Kirim Notifikasi ke User via Firebase
             $this->fcmService->sendToUser(
                 $user->id,
-                "Level Up! Kamu sekarang {$newTier} Member 👑",
+                "Level Up! Kamu sekarang {$newTier} Member",
                 "Selamat! Nikmati keuntungan eksklusif dan bonus poin sebagai member {$newTier}.",
                 '/rewards' // Link ke halaman rewards
             );

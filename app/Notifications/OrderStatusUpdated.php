@@ -32,7 +32,7 @@ class OrderStatusUpdated extends Notification implements ShouldQueue
     public function toFcm($notifiable)
     {
         return [
-            'title' => 'Order Update 📦',
+            'title' => 'Order Update',
             'body' => 'Order #'.$this->order->order_number.' is now: '.ucfirst($this->order->order_status),
             'link' => url('/user/orders/'.$this->order->id),
         ];

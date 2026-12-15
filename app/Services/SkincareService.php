@@ -225,7 +225,7 @@ class SkincareService
             try {
                 $this->fcmService->sendToUser(
                     $user->id,
-                    'Routine Complete! 🎉',
+                    'Routine Complete!',
                     'Great job! You earned +5 Points today.',
                     '/rewards'
                 );

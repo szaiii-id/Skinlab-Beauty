@@ -34,7 +34,7 @@ class SkinCareRecommendation extends Notification implements ShouldQueue
     public function toFcm($notifiable)
     {
         return [
-            'title' => 'Skin Recommendation 💖',
+            'title' => 'Skin Recommendation',
             'body' => 'Based on your skin profile, we recommend: '.$this->product->name,
             'link' => url('/product/'.$this->product->slug), // Link langsung ke produk
         ];

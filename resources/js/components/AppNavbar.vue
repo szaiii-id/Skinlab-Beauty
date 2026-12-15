@@ -77,7 +77,7 @@ watch(
                 <div class="flex items-center gap-3">
                     <button
                         @click="isMobileMenuOpen = true"
-                        class="-ml-2 rounded-full p-2 text-gray-600 hover:text-rose-600 active:bg-rose-50 md:hidden"
+                        class="-ml-2 rounded-full p-2 text-gray-600 hover:text-brand-700 active:bg-brand-50 md:hidden"
                     >
                         <Menu class="h-6 w-6" />
                     </button>
@@ -87,12 +87,12 @@ watch(
                         class="group flex flex-col items-start justify-center"
                     >
                         <div
-                            class="bg-gradient-to-r from-rose-600 to-pink-600 bg-clip-text text-xl leading-none font-bold tracking-tight text-transparent transition-transform group-hover:scale-105 md:text-2xl"
+                            class="text-xl leading-none font-bold tracking-tight text-brand-700 transition-transform group-hover:scale-105 md:text-2xl"
                         >
                             SkinLab
                         </div>
                         <div
-                            class="mt-0.5 ml-0.5 text-[8px] font-bold tracking-[0.3em] text-rose-500 uppercase md:text-[9px]"
+                            class="mt-0.5 ml-0.5 text-[8px] font-bold tracking-[0.3em] text-brand-600 uppercase md:text-[9px]"
                         >
                             BEAUTY
                         </div>
@@ -104,33 +104,33 @@ watch(
                             class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-all"
                             :class="
                                 isActive('/')
-                                    ? 'bg-rose-50 text-gray-900'
+                                    ? 'bg-brand-50 text-gray-900'
                                     : 'text-gray-700 hover:bg-gray-50'
                             "
                         >
-                            <Home class="h-4 w-4 text-rose-500" /> Home
+                            <Home class="h-4 w-4 text-brand-600" /> Home
                         </Link>
                         <Link
                             href="/catalog"
                             class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-all"
                             :class="
                                 isActive('/catalog')
-                                    ? 'bg-rose-50 text-gray-900'
+                                    ? 'bg-brand-50 text-gray-900'
                                     : 'text-gray-700 hover:bg-gray-50'
                             "
                         >
-                            <ShoppingBag class="h-4 w-4 text-rose-500" />
+                            <ShoppingBag class="h-4 w-4 text-brand-600" />
                             Catalog
                         </Link>
 
                         <DropdownMenu>
                             <DropdownMenuTrigger as-child>
                                 <button
-                                    class="group flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-gray-700 transition-all outline-none hover:bg-gray-50 data-[state=open]:bg-rose-50"
+                                    class="group flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-gray-700 transition-all outline-none hover:bg-gray-50 data-[state=open]:bg-brand-50"
                                 >
                                     Category
                                     <ChevronDown
-                                        class="h-3 w-3 text-rose-400 group-data-[state=open]:rotate-180"
+                                        class="h-3 w-3 text-brand-600 group-data-[state=open]:rotate-180"
                                     />
                                 </button>
                             </DropdownMenuTrigger>
@@ -146,7 +146,7 @@ watch(
                                     >
                                         <Link
                                             :href="`/categories/${category.slug}`"
-                                            class="block w-full rounded-lg px-3 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-rose-50 hover:text-rose-600"
+                                            class="block w-full rounded-lg px-3 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-brand-50 hover:text-brand-700"
                                         >
                                             {{ category.name }}
                                         </Link>
@@ -158,11 +158,11 @@ watch(
                         <DropdownMenu>
                             <DropdownMenuTrigger as-child>
                                 <button
-                                    class="group flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-gray-700 transition-all outline-none hover:bg-gray-50 data-[state=open]:bg-rose-50"
+                                    class="group flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-gray-700 transition-all outline-none hover:bg-gray-50 data-[state=open]:bg-brand-50"
                                 >
                                     Brand
                                     <ChevronDown
-                                        class="h-3 w-3 text-rose-400 group-data-[state=open]:rotate-180"
+                                        class="h-3 w-3 text-brand-600 group-data-[state=open]:rotate-180"
                                     />
                                 </button>
                             </DropdownMenuTrigger>
@@ -178,7 +178,7 @@ watch(
                                     >
                                         <Link
                                             :href="`/brands/${brand.slug}`"
-                                            class="block w-full rounded-lg px-3 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-rose-50 hover:text-rose-600"
+                                            class="block w-full rounded-lg px-3 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-brand-50 hover:text-brand-700"
                                         >
                                             {{ brand.name }}
                                         </Link>
@@ -192,11 +192,11 @@ watch(
                             class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-all"
                             :class="
                                 isActive('/about')
-                                    ? 'bg-rose-50 text-gray-900'
+                                    ? 'bg-brand-50 text-gray-900'
                                     : 'text-gray-700 hover:bg-gray-50'
                             "
                         >
-                            <Info class="h-4 w-4 text-rose-500" /> About
+                            <Info class="h-4 w-4 text-brand-600" /> About
                         </Link>
                     </nav>
                 </div>
@@ -211,10 +211,10 @@ watch(
                     <div class="hidden items-center space-x-2 md:flex">
                         <Link
                             href="/wishlist"
-                            class="group relative rounded-full p-2.5 text-gray-500 transition-all hover:bg-rose-50 hover:text-rose-600"
+                            class="group relative rounded-full p-2.5 text-gray-500 transition-all hover:bg-brand-50 hover:text-brand-700"
                             :class="
                                 isActive('/wishlist')
-                                    ? 'bg-rose-50 text-rose-600'
+                                    ? 'bg-brand-50 text-brand-700'
                                     : ''
                             "
                         >
@@ -223,17 +223,17 @@ watch(
                             />
                             <span
                                 v-if="wishlistCount > 0"
-                                class="absolute top-0.5 right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-rose-600 text-[9px] font-bold text-white ring-2 ring-white"
+                                class="absolute top-0.5 right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-brand-600 text-[9px] font-bold text-white ring-2 ring-white"
                                 >{{ wishlistCount }}</span
                             >
                         </Link>
 
                         <Link
                             href="/cart"
-                            class="group relative rounded-full p-2.5 text-gray-500 transition-all hover:bg-rose-50 hover:text-rose-600"
+                            class="group relative rounded-full p-2.5 text-gray-500 transition-all hover:bg-brand-50 hover:text-brand-700"
                             :class="
                                 isActive('/cart')
-                                    ? 'bg-rose-50 text-rose-600'
+                                    ? 'bg-brand-50 text-brand-700'
                                     : ''
                             "
                         >
@@ -242,7 +242,7 @@ watch(
                             />
                             <span
                                 v-if="cartCount > 0"
-                                class="absolute top-0.5 right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-rose-600 text-[9px] font-bold text-white ring-2 ring-white"
+                                class="absolute top-0.5 right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-brand-600 text-[9px] font-bold text-white ring-2 ring-white"
                                 >{{ cartCount }}</span
                             >
                         </Link>
@@ -256,7 +256,7 @@ watch(
                                 class="flex items-center gap-2 transition-opacity hover:opacity-80"
                             >
                                 <span
-                                    class="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-rose-500 to-pink-600 text-sm font-bold text-white shadow-md ring-2 ring-white"
+                                    class="flex h-9 w-9 items-center justify-center rounded-full bg-brand-600 text-sm font-bold text-white shadow-md ring-2 ring-white"
                                     >{{
                                         user.name.charAt(0).toUpperCase()
                                     }}</span
@@ -264,7 +264,7 @@ watch(
                             </div>
                             <div
                                 v-else
-                                class="rounded-full p-2 text-gray-500 transition-colors hover:bg-gray-100 hover:text-rose-600"
+                                class="rounded-full p-2 text-gray-500 transition-colors hover:bg-gray-100 hover:text-brand-700"
                             >
                                 <User class="h-5 w-5" />
                             </div>
@@ -289,13 +289,13 @@ watch(
                 class="flex h-full w-full flex-col items-center justify-center space-y-1"
                 :class="
                     isActive('/')
-                        ? 'text-rose-600'
+                        ? 'text-brand-700'
                         : 'text-gray-400 hover:text-gray-600'
                 "
             >
                 <Home
                     class="h-6 w-6"
-                    :class="isActive('/') ? 'fill-rose-100' : ''"
+                    :class="isActive('/') ? 'fill-brand-100' : ''"
                 />
                 <span class="text-[10px] font-medium">Home</span>
             </Link>
@@ -305,13 +305,13 @@ watch(
                 class="flex h-full w-full flex-col items-center justify-center space-y-1"
                 :class="
                     isActive('/catalog')
-                        ? 'text-rose-600'
+                        ? 'text-brand-700'
                         : 'text-gray-400 hover:text-gray-600'
                 "
             >
                 <LayoutGrid
                     class="h-6 w-6"
-                    :class="isActive('/catalog') ? 'fill-rose-100' : ''"
+                    :class="isActive('/catalog') ? 'fill-brand-100' : ''"
                 />
                 <span class="text-[10px] font-medium">Shop</span>
             </Link>
@@ -321,18 +321,18 @@ watch(
                 class="group relative flex h-full w-full flex-col items-center justify-center space-y-1"
                 :class="
                     isActive('/cart')
-                        ? 'text-rose-600'
+                        ? 'text-brand-700'
                         : 'text-gray-400 hover:text-gray-600'
                 "
             >
                 <div class="relative">
                     <ShoppingCart
                         class="h-6 w-6 transition-transform group-active:scale-90"
-                        :class="isActive('/cart') ? 'fill-rose-100' : ''"
+                        :class="isActive('/cart') ? 'fill-brand-100' : ''"
                     />
                     <span
                         v-if="cartCount > 0"
-                        class="absolute -top-2 -right-2 flex h-4 w-4 animate-in items-center justify-center rounded-full bg-rose-600 text-[9px] font-bold text-white ring-2 ring-white zoom-in"
+                        class="absolute -top-2 -right-2 flex h-4 w-4 animate-in items-center justify-center rounded-full bg-brand-600 text-[9px] font-bold text-white ring-2 ring-white zoom-in"
                     >
                         {{ cartCount }}
                     </span>
@@ -345,7 +345,7 @@ watch(
                 class="group relative flex h-full w-full flex-col items-center justify-center space-y-1"
                 :class="
                     isActive('/wishlist')
-                        ? 'text-rose-600'
+                        ? 'text-brand-700'
                         : 'text-gray-400 hover:text-gray-600'
                 "
             >
@@ -354,13 +354,13 @@ watch(
                         class="h-6 w-6 transition-transform group-active:scale-90"
                         :class="
                             isActive('/wishlist')
-                                ? 'fill-rose-600 text-rose-600'
+                                ? 'fill-brand-600 text-brand-700'
                                 : ''
                         "
                     />
                     <span
                         v-if="wishlistCount > 0"
-                        class="absolute -top-2 -right-2 flex h-4 w-4 items-center justify-center rounded-full bg-rose-600 text-[9px] font-bold text-white ring-2 ring-white"
+                        class="absolute -top-2 -right-2 flex h-4 w-4 items-center justify-center rounded-full bg-brand-600 text-[9px] font-bold text-white ring-2 ring-white"
                     >
                         {{ wishlistCount }}
                     </span>
@@ -373,14 +373,14 @@ watch(
                 class="flex h-full w-full flex-col items-center justify-center space-y-1"
                 :class="
                     isActive('/dashboard') || isActive('/login')
-                        ? 'text-rose-600'
+                        ? 'text-brand-700'
                         : 'text-gray-400 hover:text-gray-600'
                 "
             >
                 <div
                     v-if="user"
-                    class="flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-rose-500 to-pink-600 text-xs font-bold text-white ring-2 ring-transparent"
-                    :class="isActive('/dashboard') ? 'ring-rose-200' : ''"
+                    class="flex h-6 w-6 items-center justify-center rounded-full bg-brand-600 text-xs font-bold text-white ring-2 ring-transparent"
+                    :class="isActive('/dashboard') ? 'ring-brand-100' : ''"
                 >
                     {{ user.name.charAt(0).toUpperCase() }}
                 </div>
@@ -404,7 +404,7 @@ watch(
             class="absolute inset-y-0 left-0 flex w-3/4 max-w-xs transform animate-in flex-col bg-white shadow-2xl transition-transform duration-300 slide-in-from-left"
         >
             <div
-                class="flex items-center justify-between border-b border-gray-100 bg-gradient-to-r from-rose-50 to-white p-5"
+                class="flex items-center justify-between border-b border-gray-100 bg-brand-50 p-5"
             >
                 <span class="text-lg font-bold tracking-tight text-gray-800"
                     >Categories & Menu</span
@@ -431,13 +431,13 @@ watch(
                     </button>
                     <div
                         v-show="isMobileCategoryOpen"
-                        class="mt-2 ml-3 space-y-2 border-l-2 border-rose-100 pl-4"
+                        class="mt-2 ml-3 space-y-2 border-l-2 border-brand-100 pl-4"
                     >
                         <Link
                             v-for="cat in categories"
                             :key="cat.id"
                             :href="`/categories/${cat.slug}`"
-                            class="block py-1 text-sm text-gray-600 hover:text-rose-600"
+                            class="block py-1 text-sm text-gray-600 hover:text-brand-700"
                         >
                             {{ cat.name }}
                         </Link>
@@ -457,13 +457,13 @@ watch(
                     </button>
                     <div
                         v-show="isMobileBrandOpen"
-                        class="mt-2 ml-3 space-y-2 border-l-2 border-rose-100 pl-4"
+                        class="mt-2 ml-3 space-y-2 border-l-2 border-brand-100 pl-4"
                     >
                         <Link
                             v-for="brand in brands"
                             :key="brand.id"
                             :href="`/brands/${brand.slug}`"
-                            class="block py-1 text-sm text-gray-600 hover:text-rose-600"
+                            class="block py-1 text-sm text-gray-600 hover:text-brand-700"
                         >
                             {{ brand.name }}
                         </Link>

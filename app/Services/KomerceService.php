@@ -31,7 +31,7 @@ class KomerceService
             $apiKey = config('rajaongkir.api_key');
             $query = "$district $city";
 
-            Log::info('🔍 Komerce API Hit: '.$query);
+            Log::info('Komerce API Hit: '.$query);
 
             $response = Http::withHeaders(['key' => $apiKey])
                 ->timeout(5)

@@ -93,7 +93,7 @@ class CustomerController extends Controller
 
             // KASUS 2: Gagal Semua (Mungkin karena semua user sudah punya)
             elseif ($result['skipped'] > 0) {
-                return back()->with('warning', '⚠️ No gifts sent. All selected users already have this reward.');
+                return back()->with('warning', 'No gifts sent. All selected users already have this reward.');
             }
 
             // KASUS 3: Error Sistem Lainnya

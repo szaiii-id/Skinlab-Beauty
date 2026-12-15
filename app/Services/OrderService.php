@@ -217,7 +217,7 @@ class OrderService
 
                 $this->fcmService->sendToUser(
                     $user->id,
-                    'Order Canceled ✅',
+                    'Order Canceled',
                     "Order #{$order->order_number} has been successfully canceled.",
                     '/orders'
                 );
@@ -266,7 +266,7 @@ class OrderService
             // 3. Send Success Notification
             $this->fcmService->sendToUser(
                 $order->user_id,
-                'Payment Confirmed! 🎉',
+                'Payment Confirmed!',
                 "Order #{$order->order_number} is now being processed.",
                 '/orders'
             );
@@ -302,7 +302,7 @@ class OrderService
             // 3. Send Failed Notification
             $this->fcmService->sendToUser(
                 $order->user_id,
-                'Payment Failed ❌',
+                'Payment Failed',
                 "Order #{$order->order_number} was canceled due to payment failure.",
                 '/orders'
             );

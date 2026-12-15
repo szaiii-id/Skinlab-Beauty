@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { formatIDR } from '@/lib/format';
-import { Check, ChevronDown, Truck } from 'lucide-vue-next';
+import { Check, ChevronDown, TriangleAlert, Truck } from 'lucide-vue-next';
 import { computed, ref, watch } from 'vue';
 
 const props = defineProps({
@@ -75,7 +75,7 @@ const setActiveTab = (courierName) => {
             class="rounded-lg border border-dashed border-gray-200 bg-gray-50 py-6 text-center"
         >
             <div
-                class="mx-auto mb-2 h-6 w-6 animate-spin rounded-full border-b-2 border-rose-600"
+                class="mx-auto mb-2 h-6 w-6 animate-spin rounded-full border-b-2 border-brand-600"
             ></div>
             <p class="text-xs font-medium text-gray-500">
                 Checking courier availability...
@@ -86,7 +86,8 @@ const setActiveTab = (courierName) => {
             v-else-if="error"
             class="flex items-center gap-2 rounded-lg border border-red-100 bg-red-50 p-3 text-sm text-red-700"
         >
-            ⚠️ {{ error }}
+            <TriangleAlert class="size-5 shrink-0" aria-hidden="true" />
+            <span>{{ error }}</span>
         </div>
 
         <div
@@ -102,8 +103,8 @@ const setActiveTab = (courierName) => {
                 class="group flex w-full items-center justify-between rounded-xl border bg-white p-4 transition-all duration-200 focus:outline-none"
                 :class="
                     isOpen
-                        ? 'border-rose-500 ring-2 ring-rose-100'
-                        : 'border-gray-300 hover:border-rose-400 hover:shadow-sm'
+                        ? 'border-brand-600 ring-2 ring-brand-100'
+                        : 'border-gray-300 hover:border-brand-600/60 hover:shadow-sm'
                 "
             >
                 <div class="flex items-center gap-3">

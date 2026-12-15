@@ -32,7 +32,7 @@ class OrderCancelled extends Notification implements ShouldQueue
     public function toFcm($notifiable)
     {
         return [
-            'title' => 'Order Cancelled 🛑',
+            'title' => 'Order Cancelled',
             'body' => 'Order #'.$this->order->order_number.' has been cancelled by Admin.',
             'link' => url('/user/orders/'.$this->order->id),
         ];

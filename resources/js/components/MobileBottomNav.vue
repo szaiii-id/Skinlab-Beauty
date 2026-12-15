@@ -61,7 +61,7 @@ const secondaryMenus = [
         label: 'Wishlist',
         icon: Heart,
         route: '/wishlist',
-        color: 'text-pink-600 bg-pink-50 border-pink-100',
+        color: 'text-brand-700 bg-brand-50 border-brand-100',
         badge: badges.value.wishlist_count,
     },
     {
@@ -101,7 +101,7 @@ const secondaryMenus = [
                 ></div>
 
                 <div
-                    class="relative z-50 rounded-t-[2.5rem] border-t border-rose-50 bg-white p-8 pb-32 shadow-2xl"
+                    class="relative z-50 rounded-t-[2.5rem] border-t border-brand-50 bg-white p-8 pb-32 shadow-2xl"
                 >
                     <div class="mb-6 flex justify-center">
                         <div class="h-1.5 w-12 rounded-full bg-gray-200"></div>
@@ -133,7 +133,7 @@ const secondaryMenus = [
                                 <component :is="item.icon" class="h-7 w-7" />
                                 <div
                                     v-if="item.badge"
-                                    class="absolute -top-1 -right-1 flex h-[20px] min-w-[20px] items-center justify-center rounded-full border-2 border-white bg-rose-600 text-[10px] font-black text-white shadow-sm"
+                                    class="absolute -top-1 -right-1 flex h-[20px] min-w-[20px] items-center justify-center rounded-full border-2 border-white bg-brand-600 text-[10px] font-black text-white shadow-sm"
                                 >
                                     {{ item.badge }}
                                 </div>
@@ -150,7 +150,7 @@ const secondaryMenus = [
                             href="/logout"
                             method="post"
                             as="button"
-                            class="flex w-full items-center justify-center gap-3 rounded-2xl bg-rose-50 py-4 font-black text-rose-600 transition-transform active:scale-[0.98]"
+                            class="flex w-full items-center justify-center gap-3 rounded-2xl bg-brand-50 py-4 font-black text-brand-700 transition-transform active:scale-[0.98]"
                         >
                             <LogOut class="h-5 w-5" /> SIGN OUT
                         </Link>
@@ -176,7 +176,7 @@ const secondaryMenus = [
                         class="relative rounded-2xl p-2 transition-all duration-300"
                         :class="
                             isActive(item.route)
-                                ? '-translate-y-1 bg-rose-600 text-white shadow-lg shadow-rose-200'
+                                ? '-translate-y-1 bg-brand-600 text-white shadow-raised'
                                 : 'text-gray-400'
                         "
                     >
@@ -188,13 +188,13 @@ const secondaryMenus = [
 
                         <div
                             v-if="item.badge && item.badge > 0"
-                            class="absolute -top-1 -right-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full border-2 border-white bg-rose-500 text-[9px] font-black text-white shadow-sm"
+                            class="bg-brand-500 absolute -top-1 -right-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full border-2 border-white text-[9px] font-black text-white shadow-sm"
                         >
                             {{ item.badge }}
                         </div>
                         <div
                             v-else-if="item.badge === '!'"
-                            class="absolute top-0 right-0 h-3 w-3 rounded-full border-2 border-white bg-rose-500"
+                            class="bg-brand-500 absolute top-0 right-0 h-3 w-3 rounded-full border-2 border-white"
                         ></div>
                     </div>
 
@@ -202,7 +202,7 @@ const secondaryMenus = [
                         class="mt-1.5 text-[10px] font-black tracking-tighter uppercase transition-colors"
                         :class="
                             isActive(item.route)
-                                ? 'text-rose-600'
+                                ? 'text-brand-700'
                                 : 'text-gray-400'
                         "
                     >

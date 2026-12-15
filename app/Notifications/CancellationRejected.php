@@ -39,7 +39,7 @@ class CancellationRejected extends Notification implements ShouldQueue
     public function toFcm($notifiable)
     {
         return [
-            'title' => 'Cancellation Rejected ❌',
+            'title' => 'Cancellation Rejected',
             'body' => 'Your request to cancel Order #'.$this->order->order_number.' has been rejected. The order will be processed.',
             'link' => url('/user/orders/'.$this->order->id),
         ];

@@ -37,7 +37,7 @@ class AccountBanned extends Notification implements ShouldQueue
     public function toFcm($notifiable)
     {
         return [
-            'title' => 'Account Restricted ⚠️',
+            'title' => 'Account Restricted',
             'body' => 'Your account has been restricted. You cannot checkout at this time.',
             'link' => url('/'), // Arahkan ke home atau halaman support
         ];
