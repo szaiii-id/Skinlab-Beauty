@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { SearchSuggestion } from '@/lib/catalog-types';
 import { formatIDR } from '@/lib/format';
 import { Link, router } from '@inertiajs/vue3';
 import axios from 'axios';
@@ -7,10 +8,10 @@ import { ArrowRight, Loader2, Search, X } from 'lucide-vue-next';
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 
 const query = ref('');
-const searchResults = ref([]);
+const searchResults = ref<SearchSuggestion[]>([]);
 const isLoading = ref(false);
 const isDropdownOpen = ref(false);
-const searchContainer = ref(null);
+const searchContainer = ref<HTMLElement | null>(null);
 
 const fetchResults = async () => {
     if (!query.value.trim()) {
@@ -65,16 +66,17 @@ const handleViewAllResults = () => {
     }
 };
 
-const handleClickOutside = (event) => {
+const handleClickOutside = (event: MouseEvent) => {
     if (
         searchContainer.value &&
+        event.target instanceof Node &&
         !searchContainer.value.contains(event.target)
     ) {
         isDropdownOpen.value = false;
     }
 };
 
-const handleEscapeKey = (event) => {
+const handleEscapeKey = (event: KeyboardEvent) => {
     if (event.key === 'Escape') isDropdownOpen.value = false;
 };
 

@@ -1,49 +1,72 @@
 <script setup lang="ts">
 import ProductCard from '@/components/catalog/ProductCard.vue';
 import AppNavbarLayout from '@/layouts/app/AppNavbarLayout.vue';
+import type { CatalogProduct } from '@/lib/catalog-types';
 import { Head, Link, router } from '@inertiajs/vue3';
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 
 defineOptions({ layout: AppNavbarLayout });
 
-const props = defineProps({
-    products: [Object, Array],
-    filterTitle: { type: String, default: null },
-    bannerImage: { type: String, default: null },
-});
+type CatalogProductsProp =
+    | CatalogProduct[]
+    | {
+          data?: CatalogProduct[];
+          current_page?: number;
+          meta?: { current_page?: number };
+          links?: { next?: string | null };
+      };
+
+const props = withDefaults(
+    defineProps<{
+        products: CatalogProductsProp;
+        filterTitle?: string | null;
+        bannerImage?: string | null;
+    }>(),
+    { filterTitle: null, bannerImage: null },
+);
 
 // --- HELPER ---
-const extractProducts = (data) => {
+const extractProducts = (
+    data: CatalogProductsProp | undefined,
+): CatalogProduct[] => {
     if (!data) return [];
     if (Array.isArray(data)) return data;
     if (data.data && Array.isArray(data.data)) return data.data;
     return [];
 };
 
+const nextUrlOf = (data: CatalogProductsProp | undefined): string | null =>
+    !data || Array.isArray(data) ? null : (data.links?.next ?? null);
+
+const pageNumberOf = (data: CatalogProductsProp | undefined): number =>
+    !data || Array.isArray(data)
+        ? 1
+        : (data.current_page ?? data.meta?.current_page ?? 1);
+
 // --- STATE ---
-const allProducts = ref(extractProducts(props.products));
-const nextUrl = ref(props.products?.links?.next || null);
+const allProducts = ref<CatalogProduct[]>(extractProducts(props.products));
+const nextUrl = ref<string | null>(nextUrlOf(props.products));
 
 const isLoading = ref(false);
 const autoLoadAttempts = ref(0);
 const maxAutoLoadAttempts = 3;
-const observerTarget = ref(null);
-let observer = null;
+const observerTarget = ref<HTMLElement | null>(null);
+let observer: IntersectionObserver | null = null;
 
 // --- WATCHER ---
 watch(
     () => props.products,
     (newVal) => {
-        const page = newVal?.current_page || newVal?.meta?.current_page || 1;
+        const page = pageNumberOf(newVal);
 
         if (page === 1) {
             allProducts.value = extractProducts(newVal);
-            nextUrl.value = newVal?.links?.next || null;
+            nextUrl.value = nextUrlOf(newVal);
             isLoading.value = false;
             autoLoadAttempts.value = 0;
             if (nextUrl.value) checkIfContentIsShort();
         } else {
-            nextUrl.value = newVal?.links?.next || null;
+            nextUrl.value = nextUrlOf(newVal);
         }
     },
     { deep: true },
@@ -90,7 +113,7 @@ const loadMoreProducts = () => {
             preserveState: true,
             only: ['products'],
             onSuccess: (page) => {
-                const newProducts = page.props.products;
+                const newProducts = page.props.products as CatalogProductsProp;
                 const newItems = extractProducts(newProducts);
 
                 if (newItems.length > 0) {
@@ -102,7 +125,7 @@ const loadMoreProducts = () => {
                     );
                     allProducts.value.push(...uniqueItems);
 
-                    nextUrl.value = newProducts.links?.next || null;
+                    nextUrl.value = nextUrlOf(newProducts);
 
                     cleanUrl();
 
@@ -123,7 +146,10 @@ const loadMoreProducts = () => {
 
 onMounted(() => {
     const url = new URL(window.location.href);
-    if (url.searchParams.has('page') && url.searchParams.get('page') > 1) {
+    if (
+        url.searchParams.has('page') &&
+        Number(url.searchParams.get('page')) > 1
+    ) {
         url.searchParams.delete('page');
         window.location.replace(url.toString());
         return;

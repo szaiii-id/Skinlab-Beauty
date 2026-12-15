@@ -1,15 +1,17 @@
 <script setup lang="ts">
+import type {
+    CatalogProduct,
+    CatalogReview,
+    CatalogVariant,
+} from '@/lib/catalog-types';
 import { formatIDR } from '@/lib/format';
 import { Link, usePage } from '@inertiajs/vue3';
 import { ArrowRight } from 'lucide-vue-next';
 import { computed } from 'vue';
 
-const props = defineProps({
-    product: {
-        type: Object,
-        required: true,
-    },
-});
+const props = defineProps<{
+    product: CatalogProduct;
+}>();
 
 const page = usePage();
 
@@ -34,12 +36,13 @@ const ratingValue = computed(() => {
     if (props.product.rating !== undefined && props.product.rating !== null) {
         return Number(props.product.rating);
     }
-    if (props.product.reviews?.length > 0) {
-        const total = props.product.reviews.reduce(
-            (acc, review) => acc + Number(review.rating),
+    const reviews = props.product.reviews ?? [];
+    if (reviews.length > 0) {
+        const total = reviews.reduce<number>(
+            (acc: number, review: CatalogReview) => acc + Number(review.rating),
             0,
         );
-        return (total / props.product.reviews.length).toFixed(1);
+        return Number((total / reviews.length).toFixed(1));
     }
     return 0;
 });
@@ -75,7 +78,10 @@ const discountBadge = computed(() =>
 );
 const totalStock = computed(() =>
     props.product.variants?.length > 0
-        ? props.product.variants.reduce((sum, v) => sum + v.stock, 0)
+        ? props.product.variants.reduce(
+              (sum: number, v: CatalogVariant) => sum + v.stock,
+              0,
+          )
         : 0,
 );
 const displayTags = computed(() =>
@@ -202,7 +208,7 @@ const displayTags = computed(() =>
                 <span
                     class="pt-0.5 text-xs font-bold text-gray-800 md:text-[11px]"
                 >
-                    {{ ratingValue > 0 ? ratingValue : 'New' }}
+                    {{ ratingValue > 0 ? ratingValue.toFixed(1) : 'New' }}
                 </span>
                 <span
                     class="ml-0.5 pt-0.5 text-[11px] text-gray-400 md:text-xs"

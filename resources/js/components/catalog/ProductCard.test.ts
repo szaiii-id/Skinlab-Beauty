@@ -15,7 +15,7 @@ const baseProduct = {
     id: 1,
     slug: 'serum-contoh',
     name: 'Serum Vitamin C Brightening Wajah 20ml untuk analyzing kulit kusam',
-    brand: { name: 'SkinLab' },
+    brand: { id: 1, name: 'SkinLab' },
     thumbnail: null,
     suitability_tags: [],
     tags: [],
@@ -31,6 +31,7 @@ describe('ProductCard', () => {
                     ...baseProduct,
                     variants: [
                         {
+                            variant_id: 1,
                             price: 200000,
                             final_price: 150000,
                             discount_info: { type: 'percent', value: 25 },
@@ -57,7 +58,14 @@ describe('ProductCard', () => {
             props: {
                 product: {
                     ...baseProduct,
-                    variants: [{ price: 100000, stock: 0, image_url: null }],
+                    variants: [
+                        {
+                            variant_id: 1,
+                            price: 100000,
+                            stock: 0,
+                            image_url: null,
+                        },
+                    ],
                 },
             },
         });
