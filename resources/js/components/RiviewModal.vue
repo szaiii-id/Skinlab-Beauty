@@ -11,15 +11,21 @@ import {
 import Swal from 'sweetalert2';
 import { computed, ref, watch } from 'vue';
 
-const props = defineProps({
-    show: Boolean,
-    product: Object,
-    orderId: Number,
-});
+const props = defineProps<{
+    show?: boolean;
+    product?: { id: number; name: string; image?: string | null } | null;
+    orderId?: number | null;
+}>();
 
 const emit = defineEmits(['close']);
 
-const form = useForm({
+const form = useForm<{
+    product_id: number | string;
+    order_id: number | string;
+    rating: number;
+    comment: string;
+    image: File | null;
+}>({
     product_id: '',
     order_id: '',
     rating: 0,
@@ -27,7 +33,7 @@ const form = useForm({
     image: null,
 });
 
-const imagePreview = ref(null);
+const imagePreview = ref<string | null>(null);
 
 // Dynamic Helper Text
 const ratingText = computed(() => {
@@ -49,17 +55,17 @@ watch(
         if (newVal && props.product) {
             form.reset();
             form.product_id = props.product.id;
-            form.order_id = props.orderId;
+            form.order_id = props.orderId ?? '';
             form.rating = 0;
             imagePreview.value = null;
         }
     },
 );
 
-const setRating = (star) => (form.rating = star);
+const setRating = (star: number) => (form.rating = star);
 
-const handleImageUpload = (event) => {
-    const file = event.target.files[0];
+const handleImageUpload = (event: Event) => {
+    const file = (event.target as HTMLInputElement).files?.[0];
     if (file) {
         form.image = file;
         imagePreview.value = URL.createObjectURL(file);

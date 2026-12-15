@@ -4,6 +4,9 @@ import OrderSummary from '@/components/orders/OrderSummary.vue';
 import PaymentMethodSelector from '@/components/PaymentMethodSelector.vue';
 import ShippingSelection from '@/components/ShippingSelection.vue';
 import AppNavbarLayout from '@/layouts/app/AppNavbarLayout.vue';
+import type { UserAddressRow } from '@/lib/address-types';
+import type { CheckoutCartItem, CheckoutVoucher } from '@/lib/order-types';
+import type { ShippingRate } from '@/lib/shipping-types';
 import { Head, router, useForm, usePage } from '@inertiajs/vue3';
 import axios from 'axios';
 import { ArrowLeft } from 'lucide-vue-next';
@@ -12,26 +15,43 @@ import { onMounted, ref } from 'vue';
 
 defineOptions({ layout: AppNavbarLayout });
 
-const props = defineProps({
-    items: { type: Array, default: () => [] },
-    subtotal: { type: Number, default: 0 },
-    user_address: { type: Object, default: null },
-    midtrans_client_key: { type: String, default: '' },
-    available_vouchers: { type: Array, default: () => [] },
-});
+const props = withDefaults(
+    defineProps<{
+        items?: CheckoutCartItem[];
+        subtotal?: number;
+        user_address?: UserAddressRow | null;
+        midtrans_client_key?: string;
+        available_vouchers?: CheckoutVoucher[];
+    }>(),
+    {
+        items: () => [],
+        subtotal: 0,
+        user_address: null,
+        midtrans_client_key: '',
+        available_vouchers: () => [],
+    },
+);
 
 const page = usePage();
 
 // --- STATE ---
-const selectedAddress = ref(null);
-const rawShippingRates = ref([]);
-const selectedService = ref(null);
+const selectedAddress = ref<UserAddressRow | null>(null);
+const rawShippingRates = ref<ShippingRate[]>([]);
+const selectedService = ref<ShippingRate | null>(null);
 const isLoadingShipping = ref(false);
 const apiError = ref('');
-const selectedVoucher = ref(null);
+const selectedVoucher = ref<CheckoutVoucher | null>(null);
 
 // Form Inertia
-const form = useForm({
+const form = useForm<{
+    items: { variant_id: number; quantity: number }[];
+    shipping_address_id: number | string;
+    shipping_cost: number;
+    shipping_courier: string;
+    payment_method: string;
+    voucher_code: string;
+    notes: string;
+}>({
     items: props.items.map((item) => ({
         variant_id: item.variant_id,
         quantity: item.quantity,
@@ -54,7 +74,7 @@ const goBack = () => {
 };
 
 // 1. Voucher Actions
-const applyVoucher = (voucher) => {
+const applyVoucher = (voucher: CheckoutVoucher) => {
     selectedVoucher.value = voucher;
     form.voucher_code = voucher.code;
 };
@@ -65,7 +85,7 @@ const removeVoucher = () => {
 };
 
 // 2. Shipping Actions
-const fetchShippingRates = async (addressId) => {
+const fetchShippingRates = async (addressId: number) => {
     if (!addressId) return;
 
     isLoadingShipping.value = true;
@@ -82,9 +102,9 @@ const fetchShippingRates = async (addressId) => {
             })),
         });
 
-        const cleanRates = response.data.rates
-            .filter((r) => r.price < 1000000)
-            .sort((a, b) => a.price - b.price);
+        const cleanRates = (response.data.rates as ShippingRate[])
+            .filter((r) => Number(r.price) < 1000000)
+            .sort((a, b) => Number(a.price) - Number(b.price));
 
         rawShippingRates.value = cleanRates;
 
@@ -93,19 +113,20 @@ const fetchShippingRates = async (addressId) => {
         }
     } catch (error) {
         apiError.value =
-            error.response?.data?.message || 'Failed to load shipping rates.';
+            (error as { response?: { data?: { message?: string } } }).response
+                ?.data?.message || 'Failed to load shipping rates.';
     } finally {
         isLoadingShipping.value = false;
     }
 };
 
-const selectService = (service) => {
+const selectService = (service: ShippingRate) => {
     selectedService.value = service;
-    form.shipping_cost = service.price;
+    form.shipping_cost = Number(service.price);
     form.shipping_courier = `${service.courier_name} - ${service.service_type}`;
 };
 
-const handleAddressSelected = (address) => {
+const handleAddressSelected = (address: UserAddressRow) => {
     selectedAddress.value = address;
     form.shipping_address_id = address.id;
     fetchShippingRates(address.id);
@@ -134,8 +155,10 @@ const submitOrder = () => {
         preserveScroll: true,
         onSuccess: () => {
             if (form.payment_method === 'online_payment') {
-                const snapToken = page.props.flash?.snap_token;
-                if (snapToken) {
+                const snapToken = (
+                    page.props.flash as { snap_token?: string } | undefined
+                )?.snap_token;
+                if (snapToken && window.snap) {
                     window.snap.pay(snapToken, {
                         onSuccess: () => router.visit('/checkout/success'),
                         onPending: () => router.visit('/checkout/success'),
