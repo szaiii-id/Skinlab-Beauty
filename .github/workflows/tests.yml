@@ -46,9 +46,9 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: 8.4
-          extensions: mbstring, xml, gd, zip, bcmath, intl, pdo_mysql, pcntl
+          extensions: mbstring, xml, gd, zip, bcmath, intl, pdo_mysql, pcntl, pcov
           tools: composer:v2
-          coverage: none
+          coverage: pcov
 
       - name: Install Composer dependencies
         run: composer install --no-interaction --prefer-dist --optimize-autoloader
@@ -66,4 +66,16 @@ jobs:
       - name: Run test suite
         # Tests use the MySQL `testing` schema (see phpunit.xml) because the
         # application relies on MySQL-only SQL (DATE_FORMAT, HOUR, FIELD).
-        run: php artisan test
+        run: php artisan test --coverage-clover=build/coverage.clover
+
+      - name: Coverage gate (ratchet, floors only rise)
+        run: python3 scripts/coverage_gate.py build/coverage.clover
+
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: php-coverage-clover
+          path: build/coverage.clover
+          retention-days: 14
+          if-no-files-found: warn
