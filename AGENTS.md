@@ -7,15 +7,24 @@ treat this file as the setup source of truth, and `docs/refactor/` as the refact
 
 - First setup: `composer run setup` (deps, `.env`, key, migrate, build).
 - Dev all-in-one: `composer run dev` (artisan serve + queue:listen + pail + vite).
-- Docker: `vendor/bin/sail up -d`, then `vendor/bin/sail artisan ...` / `vendor/bin/sail npm ...`.
-  Sail is installed; there is no `compose.yaml` in the repo yet (see `docs/refactor/01-fondasi-docker.md`).
+- Docker: `compose.yaml` (Sail) is the source of truth — MySQL 8, Redis, Mailpit,
+  plus `queue` and `scheduler` workers. `vendor/bin/sail up -d`, then
+  `vendor/bin/sail artisan ...`. Host DB port is 3307 (`FORWARD_DB_PORT`) to avoid
+  clashes with other local MySQL containers.
 - Build: `npm run build` (Vite + Wayfinder + Tailwind 4).
-- Tests: `composer run test` (= `php artisan test`), or one file:
-  `php artisan test tests/Feature/Auth/AuthenticationTest.php`, or `--filter=AuthenticationTest`.
+- Tests: `composer run test` (= `php artisan test`, MySQL `testing` schema via Sail),
+  or one file: `php artisan test tests/Feature/Auth/AuthenticationTest.php`, or
+  `--filter=AuthenticationTest`.
+- Frontend unit/component: `npm run test:unit` (Vitest; lib tests in
+  `resources/js/lib/*.test.ts`, component tests next to components).
+- E2E smoke: stack up + `npm run build`, then `npm run test:e2e` (Playwright,
+  `e2e/smoke.spec.ts`, guest journeys only).
 - Backend style: `vendor/bin/pint` (rewrites files); read-only check is `vendor/bin/pint --test`.
 - Frontend: `npm run lint` runs ESLint **with `--fix`**; `npm run format` runs Prettier
   **with `--write`**. Read-only check: `npm run format:check`.
-- No typecheck or static-analysis script yet (`vue-tsc`/PHPStan planned, PR 1 fondasi).
+- `npm run typecheck` exists (`vue-tsc`) but reports ~1200 legacy errors; it is
+  tracked debt (issue #6), not yet a CI gate. Do not lower TS strictness globally
+  just to make it pass.
 - Python syntax check for recovered export scripts is not a project script; use `php -l` for PHP files.
 
 ## Architecture
@@ -48,36 +57,38 @@ treat this file as the setup source of truth, and `docs/refactor/` as the refact
 - Midtrans webhook `POST /api/midtrans-callback` is CSRF-exempt and guards against
   double processing via `payment_status === 'paid'`.
 - Komerce shipping uses a **hardcoded sandbox URL** in `app/Services/ShippingService.php`.
-- Order statuses are not enums: `Order` defines 5 constants but code uses ~13 strings
-  (`pickup_scheduled`, `schedule_pickup`, `cancellation_requested`, `return_requested`,
-  `paid`). Reuse existing values when touching old code; the refactor plan replaces
-  them with PHP enums (PR 2).
+- Order statuses are not enums yet: `Order` defines 5 constants but code uses ~13
+  strings (`pickup_scheduled`, `schedule_pickup`, `PICKUP_SCHEDULED`, `canceled` vs
+  `cancelled`, `paid`). Frontend reads go through `resources/js/lib/order-status.ts`
+  (normalizes spellings). Backend enum + data migration is issue #5 — do not add
+  new spellings.
 - Image paths: products `products/<slug>-<random10>.webp`, variants
   `products/variants/<SKU>-<random6>.webp`. DB stores the relative path; accessors
   wrap it with `Storage::url()`.
 
 ## Error handling (non-negotiable)
 
-- Never return `$e->getMessage()` to users. 16 legacy call sites still do
-  (list in `docs/refactor/05-error-handling.md`); fix them when you touch them.
-- Business errors should be `App\Exceptions\DomainException` subclasses whose
-  message is user-safe by contract. Everything else renders via `withExceptions()`.
+- Never return `$e->getMessage()` to users, except from a caught
+  `App\Exceptions\DomainException` (its message is user-safe by contract).
+  Everything else renders via `withExceptions()` + `ErrorResponder`, logs the
+  detail, and shows a generic message with the `X-Request-Id`.
 - User-facing error copy belongs in `lang/id/errors.php`, not in controllers.
 - Logs may contain detail; responses may not. Never expose SQLSTATE, file paths,
-  class names, provider payloads, or stack traces. Include the request id instead.
-- `APP_DEBUG` must be false outside local. `.env.example` currently sets `true`.
+  class names, provider payloads, stack traces, or one-time codes.
+- `APP_DEBUG` must be false outside local; `.env.example` sets `false`.
 
 ## Environment gotchas
 
-- Current `.env` uses MariaDB `skinlab_beauty`, Redis for session/cache/queue, and
-  `SCOUT_DRIVER=elastic`. Without Redis most pages fail (`Cache::tags` in observers);
-  without Elasticsearch admin search throws. Both are scheduled for removal/replacement
-  (Docker PR 1; Elastic removal in the same PR).
-- `.env` sets `FILESYSTEM_DISK=public` while `.env.example` says `local`.
-- `public/storage` currently exists as a real empty directory; delete it before
-  `php artisan storage:link` or the command fails and images 404.
-- `phpunit.xml` uses SQLite `:memory:`, but queries rely on MySQL-only SQL
-  (`DATE_FORMAT`, `HOUR`, `FIELD`, `whereJsonContains`). Prefer MySQL for integration tests.
+- Elasticsearch/Scout was removed entirely; admin search uses Eloquent `LIKE`.
+  Redis (session/cache/queue) is still required — without it most pages fail
+  (`Cache::tags` in observers).
+- `.env.example` matches the Sail stack (MySQL host `mysql`, Redis, Mailpit,
+  `FILESYSTEM_DISK=public`).
+- `public/storage` is the `storage:link` symlink. If it exists as a real
+  directory, delete it before `php artisan storage:link` or images 404.
+- `phpunit.xml` uses MySQL (`testing` schema) because queries rely on MySQL-only
+  SQL (`DATE_FORMAT`, `HOUR`, `FIELD`, `whereJsonContains`). Run tests through Sail
+  or provide equivalent MySQL env; SQLite will fail.
 - `routes/console.php` schedules a routine reminder every minute and daily
   notification pruning; run `php artisan schedule:work` to exercise them.
 - Queue driver is Redis; notifications implement `ShouldQueue`, so a worker is required.
@@ -93,28 +104,34 @@ treat this file as the setup source of truth, and `docs/refactor/` as the refact
 
 ## Testing state
 
-- Only 13 test files, all auth/settings/dashboard. 33 tests currently fail because
-  Elasticsearch is down; that is environmental, not a code regression.
-- No Vitest, Vue Test Utils, or Playwright setup yet. Target pyramid:
-  `docs/refactor/04-testing-piramida.md`.
+- PHP: 55 feature tests passing (`php artisan test` via Sail), including
+  regression suites for error handling, order-tracking ownership, and shared
+  Inertia props (`tests/Feature/Errors`, `tests/Feature/Security`).
+- Frontend: Vitest unit tests for `lib/format` & `lib/order-status`, Vue Test
+  Utils component test for `ProductCard` (`npm run test:unit`), Playwright
+  guest smoke journeys (`e2e/smoke.spec.ts`, `npm run test:e2e`).
+- Pyramid plan: `docs/refactor/04-testing-piramida.md`. Authenticated E2E
+  journeys still need seeded fixtures.
 - Factories exist only for Product, ProductVariant, and User.
 
 ## CI reality
 
-- `.github/workflows/*` trigger only on `develop` and `main`, but HEAD branch is
-  `Szaiii`, so CI does not run on the current default branch. The plan creates
-  `main` + `develop` (see `docs/refactor/07-github-workflow.md`).
-- The lint workflow runs Pint and Prettier in write mode with auto-commit disabled,
-  so it never fails on style drift. Do not assume CI enforces formatting.
+- `main` + `develop` exist on the remote; work lands via stacked PRs into
+  `develop` (see `docs/refactor/07-github-workflow.md`).
+- Workflows trigger on `develop`/`main` only: `tests` (PHP/MySQL), `lint`
+  (Pint `--test`, Prettier check, ESLint check, Vitest, build), `e2e`
+  (Playwright smoke with MySQL+Redis services). Style gates are read-only.
 
 ## Conventions
 
-- 0 of 142 PHP files use `declare(strict_types=1)`; comments and messages mix
-  Indonesian and English.
-- `HandleInertiaRequests` still shares `Inspiring::quotes()` boilerplate.
-- Emojis appear in UI copy and debug logs; prefer `lucide-vue-next` via
-  `resources/js/components/Icon.vue`.
-- Seeded admin accounts use password `password123` (`AdminSeeder`); must be rotated.
+- PHP files do not use `declare(strict_types=1)`; comments/messages mix
+  Indonesian and English. User-facing copy should be Indonesian.
+- Emojis were removed from UI copy, notifications, and logs. Use
+  `lucide-vue-next` icons; never emoji as iconography.
+- Brand palette lives in CSS tokens (`resources/css/app.css`, `DESIGN.md`);
+  do not add raw hex colors in components touched by a PR.
+- Admin seeder password comes from `ADMIN_SEED_PASSWORD` (required in
+  production; the local demo fallback must be rotated before any real deploy).
 - Frontend imports use the `@/` alias (`resources/js/`).
 
 ## Before claiming work is done

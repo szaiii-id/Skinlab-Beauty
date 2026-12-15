@@ -1,5 +1,15 @@
 # Piramida Pengujian (Unit, Component, Integration, E2E)
 
+> **Status implementasi (PR 1–6):** fondasi terpasang — integration test PHP/MySQL
+> (55 test lulus, termasuk regresi error-handling, kepemilikan tracking, shared
+> props), unit test Vitest untuk `lib/format.ts` & `lib/order-status.ts`, component
+> test Vue Test Utils untuk `ProductCard`, dan E2E smoke Playwright untuk alur
+> guest (beranda, gerbang login katalog, login gagal, halaman 404) yang berjalan
+> lokal dan di workflow `e2e`. Yang belum: factory domain selain
+> Product/Variant/User, test domain order/checkout/retur yang dalam, dan E2E
+> terautentikasi (perlu fixture pengguna terverifikasi). Bagian "baseline" di
+> bawah adalah potret awal sebelum refactor, dipertahankan sebagai konteks.
+
 Ketentuan proyek: 4 tingkat piramida, backend (PHP/Laravel) dan frontend (**Vue**, bukan Svelte — padanan `.svelte`→`.vue`, `.svelte.ts`→`composables/*.ts`). Performance/load/stress **di luar piramida**: non-fungsional, dijalankan akhir di staging, bukan pekerjaan harian.
 
 ## Kondisi sekarang (baseline)
