@@ -2,6 +2,7 @@
 import AddressFormModal from '@/components/addresses/AddressFormModal.vue';
 import DeleteConfirmationModal from '@/components/DeleteConfirmationModal.vue';
 import { useAddress } from '@/composables/useAddress';
+import type { UserAddressRow } from '@/lib/address-types';
 import {
     Briefcase,
     ChevronDown,
@@ -21,9 +22,9 @@ const { addresses, loading, loadAddresses, deleteAddress, setDefaultAddress } =
 
 // State
 const showForm = ref(false);
-const editingAddress = ref(null);
+const editingAddress = ref<UserAddressRow | null>(null);
 const showDeleteModal = ref(false);
-const deletingAddress = ref(null);
+const deletingAddress = ref<UserAddressRow | null>(null);
 const showAllAddresses = ref(false);
 
 // --- COMPUTED PROPERTIES ---
@@ -46,7 +47,7 @@ const openCreateForm = () => {
     showForm.value = true;
 };
 
-const openEditForm = (address) => {
+const openEditForm = (address: UserAddressRow) => {
     editingAddress.value = address;
     showForm.value = true;
 };
@@ -62,7 +63,7 @@ const handleSaved = () => {
 };
 
 // --- DELETE HANDLERS ---
-const openDeleteModal = (address) => {
+const openDeleteModal = (address: UserAddressRow) => {
     deletingAddress.value = address;
     showDeleteModal.value = true;
 };
@@ -72,7 +73,7 @@ const closeDeleteModal = () => {
     deletingAddress.value = null;
 };
 
-const handleDeleteConfirmed = async (address) => {
+const handleDeleteConfirmed = async (address: UserAddressRow) => {
     const result = await deleteAddress(address.id);
     if (result.success) {
         closeDeleteModal();
@@ -81,7 +82,7 @@ const handleDeleteConfirmed = async (address) => {
 };
 
 // --- SET DEFAULT HANDLER ---
-const handleSetDefault = async (id) => {
+const handleSetDefault = async (id: number) => {
     await setDefaultAddress(id);
     await loadAddresses();
 };

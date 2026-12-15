@@ -225,41 +225,68 @@
 </template>
 
 <script setup lang="ts">
+import type { SelectedLocation } from '@/lib/address-types';
+import type { Map as LeafletMap, LeafletMouseEvent, Marker } from 'leaflet';
 import { nextTick, onMounted, onUnmounted, ref } from 'vue';
 
-const props = defineProps({
-    // [FIX] Mengizinkan String agar tidak error "Invalid Prop" jika parent mengirim string kosong
-    initialLat: {
-        type: [Number, String],
-        default: -6.2088,
-    },
-    initialLng: {
-        type: [Number, String],
-        default: 106.8456,
-    },
-});
+interface PhotonResult {
+    display_name: string;
+    lat: number;
+    lon: number;
+    postcode?: string;
+}
 
-const emit = defineEmits(['location-selected']);
+interface PhotonFeature {
+    geometry: { coordinates: [number, number] };
+    properties: {
+        name?: string;
+        city?: string;
+        country?: string;
+        postcode?: string;
+    };
+}
+
+interface ReverseGeocodeResult {
+    locality?: string;
+    city?: string;
+    principalSubdivision?: string;
+    countryName?: string;
+    postcode?: string;
+}
+
+const props = withDefaults(
+    defineProps<{
+        initialLat?: number | string;
+        initialLng?: number | string;
+    }>(),
+    { initialLat: -6.2088, initialLng: 106.8456 },
+);
+
+const emit = defineEmits<{
+    'location-selected': [location: SelectedLocation];
+}>();
 
 // Reactive states
-const map = ref(null);
-const mapElement = ref(null);
-const searchInput = ref(null);
-const marker = ref(null);
-const selectedLocation = ref(null);
+const map = ref<LeafletMap | null>(null);
+const mapElement = ref<HTMLElement | null>(null);
+const searchInput = ref<HTMLInputElement | null>(null);
+const marker = ref<Marker<any> | null>(null);
+const selectedLocation = ref<SelectedLocation | null>(null);
 const searchQuery = ref('');
-const searchResults = ref([]);
+const searchResults = ref<PhotonResult[]>([]);
 const searching = ref(false);
 const gettingLocation = ref(false);
 const mapLoading = ref(true);
 const showSearchResults = ref(false);
 
 // Debounce timer
-let searchTimeout = null;
+let searchTimeout: number | undefined;
 
 // Close dropdown when clicking outside
-const handleClickOutside = (event) => {
-    const searchContainer = event.target.closest('.map-picker');
+const handleClickOutside = (event: MouseEvent) => {
+    const searchContainer = (event.target as HTMLElement | null)?.closest(
+        '.map-picker',
+    );
     if (!searchContainer) {
         showSearchResults.value = false;
     }
@@ -271,8 +298,8 @@ onMounted(async () => {
     await initializeMap();
 
     // [FIX] Parse ke float untuk memastikan tipe data benar
-    const initLat = parseFloat(props.initialLat);
-    const initLng = parseFloat(props.initialLng);
+    const initLat = parseFloat(String(props.initialLat));
+    const initLng = parseFloat(String(props.initialLng));
 
     if (!isNaN(initLat) && !isNaN(initLng) && initLat !== 0) {
         setSelectedLocation(initLat, initLng);
@@ -292,8 +319,8 @@ const destroyMap = () => {
     }
 };
 
-const initializeMap = () => {
-    return new Promise((resolve) => {
+const initializeMap = (): Promise<void> => {
+    return new Promise<void>((resolve) => {
         if (!mapElement.value) {
             mapLoading.value = false;
             resolve();
@@ -302,7 +329,7 @@ const initializeMap = () => {
 
         import('leaflet')
             .then((L) => {
-                delete L.Icon.Default.prototype._getIconUrl;
+                Reflect.deleteProperty(L.Icon.Default.prototype, '_getIconUrl');
                 L.Icon.Default.mergeOptions({
                     iconRetinaUrl:
                         'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon-2x.png',
@@ -312,10 +339,18 @@ const initializeMap = () => {
                         'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
                 });
 
-                const lat = parseFloat(props.initialLat) || -6.2088;
-                const lng = parseFloat(props.initialLng) || 106.8456;
+                const lat = parseFloat(String(props.initialLat)) || -6.2088;
+                const lng = parseFloat(String(props.initialLng)) || 106.8456;
 
-                map.value = L.map(mapElement.value).setView([lat, lng], 13);
+                const element = mapElement.value;
+                if (!element) {
+                    mapLoading.value = false;
+                    resolve();
+                    return;
+                }
+
+                const instance = L.map(element).setView([lat, lng], 13);
+                map.value = instance;
 
                 L.tileLayer(
                     'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
@@ -323,13 +358,13 @@ const initializeMap = () => {
                         attribution: '© OpenStreetMap contributors',
                         maxZoom: 19,
                     },
-                ).addTo(map.value);
+                ).addTo(instance);
 
-                map.value.on('click', (e) => {
+                instance.on('click', (e: LeafletMouseEvent) => {
                     setSelectedLocation(e.latlng.lat, e.latlng.lng);
                 });
 
-                map.value.whenReady(() => {
+                instance.whenReady(() => {
                     mapLoading.value = false;
                     resolve();
                 });
@@ -342,15 +377,16 @@ const initializeMap = () => {
     });
 };
 
-const setSelectedLocation = (lat, lng) => {
-    if (!map.value) return;
+const setSelectedLocation = (lat: number, lng: number) => {
+    const mapInstance = map.value;
+    if (!mapInstance) return;
 
     import('leaflet').then((L) => {
         if (marker.value) {
-            map.value.removeLayer(marker.value);
+            mapInstance.removeLayer(marker.value as never);
         }
-        marker.value = L.marker([lat, lng]).addTo(map.value);
-        map.value.setView([lat, lng], 16);
+        marker.value = L.marker([lat, lng]).addTo(mapInstance as never);
+        mapInstance.setView([lat, lng], 16);
         reverseGeocode(lat, lng);
     });
 };
@@ -382,7 +418,7 @@ const searchLocation = async () => {
         if (!response.ok)
             throw new Error(`HTTP error! status: ${response.status}`);
 
-        const data = await response.json();
+        const data = (await response.json()) as { features: PhotonFeature[] };
 
         // Mapping format Photon
         searchResults.value = data.features.map((f) => ({
@@ -407,10 +443,10 @@ const searchLocation = async () => {
 
 // [FIX HELPERS] Disesuaikan untuk data dari Photon
 
-const selectSearchResult = (result) => {
-    const lat = parseFloat(result.lat);
-    const lng = parseFloat(result.lon);
-    const postalCode = result.postcode;
+const selectSearchResult = (result: PhotonResult) => {
+    const lat = Number(result.lat);
+    const lng = Number(result.lon);
+    const postalCode = result.postcode ?? null;
 
     setMarkerAndEmit(lat, lng, result.display_name, postalCode);
 
@@ -419,15 +455,21 @@ const selectSearchResult = (result) => {
     showSearchResults.value = false;
 };
 
-const setMarkerAndEmit = (lat, lng, address, postalCode = null) => {
-    if (!map.value) return;
+const setMarkerAndEmit = (
+    lat: number,
+    lng: number,
+    address: string,
+    postalCode: string | null = null,
+) => {
+    const mapInstance = map.value;
+    if (!mapInstance) return;
 
     import('leaflet').then((L) => {
         if (marker.value) {
-            map.value.removeLayer(marker.value);
+            mapInstance.removeLayer(marker.value as never);
         }
-        marker.value = L.marker([lat, lng]).addTo(map.value);
-        map.value.setView([lat, lng], 16);
+        marker.value = L.marker([lat, lng]).addTo(mapInstance as never);
+        mapInstance.setView([lat, lng], 16);
 
         selectedLocation.value = {
             lat: lat,
@@ -441,13 +483,13 @@ const setMarkerAndEmit = (lat, lng, address, postalCode = null) => {
 };
 
 // [FIX 403 ERROR] GANTI NOMINATIM -> BIGDATACLOUD
-const reverseGeocode = async (lat, lng) => {
+const reverseGeocode = async (lat: number, lng: number) => {
     try {
         // BigDataCloud API: Client-side geocoding gratis yang tidak kena CORS
         const response = await fetch(
             `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}&localityLanguage=id`,
         );
-        const data = await response.json();
+        const data = (await response.json()) as ReverseGeocodeResult;
 
         // Format alamat
         const addressName = [

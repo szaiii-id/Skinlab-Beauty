@@ -156,12 +156,13 @@
 </template>
 
 <script setup lang="ts">
+import type { UserAddressRow } from '@/lib/address-types';
 import { ref } from 'vue';
 
-const props = defineProps({
-    show: Boolean,
-    address: Object,
-});
+const props = defineProps<{
+    show?: boolean;
+    address?: UserAddressRow | null;
+}>();
 
 const emit = defineEmits(['close', 'confirmed']);
 

@@ -28,10 +28,11 @@ treat this file as the setup source of truth, and `docs/refactor/` as the refact
   `components/catalog`, `pages/Admin/Product`, `useAdminOrder*` composables,
   `components/rewards`, `pages/Rewards`, `pages/Admin/Rewards`,
   `components/skin`, `pages/SkincareRoutine`, `pages/Admin/SkinAnalysis`,
-  `pages/Admin/Reports`, `components/admin/reports`)
+  `pages/Admin/Reports`, `components/admin/reports`, `components/addresses`,
+  `pages/Profile`)
   are at zero — keep them that way. Shared payload types live in
   `lib/order-types.ts`, `lib/catalog-types.ts`, `lib/reward-types.ts`, and
-  `lib/skin-types.ts`, and `lib/report-types.ts`. Do not lower TS strictness
+  `lib/skin-types.ts`, `lib/report-types.ts`, and `lib/address-types.ts`. Do not lower TS strictness
   globally just to make it pass.
 - Python syntax check for recovered export scripts is not a project script; use `php -l` for PHP files.
 

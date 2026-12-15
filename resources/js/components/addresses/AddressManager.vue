@@ -1,25 +1,30 @@
 <script setup lang="ts">
+import type { UserAddressRow } from '@/lib/address-types';
 import axios from 'axios';
 import { Check, Edit, MapPin, Plus, Trash2, X } from 'lucide-vue-next';
 import Swal from 'sweetalert2';
 import { computed, onMounted, ref } from 'vue';
 import AddressFormModal from './AddressFormModal.vue';
 
-const emit = defineEmits(['address-selected']);
+const emit = defineEmits<{
+    'address-selected': [address: UserAddressRow];
+}>();
 
 // State
-const addresses = ref([]);
-const selectedId = ref(null);
+const addresses = ref<UserAddressRow[]>([]);
+const selectedId = ref<number | null>(null);
 const isSelectorOpen = ref(false);
 const isFormOpen = ref(false);
-const editingAddress = ref(null);
+const editingAddress = ref<UserAddressRow | null>(null);
 const isLoading = ref(false);
 
 // Load Data
 const loadAddresses = async () => {
     isLoading.value = true;
     try {
-        const response = await axios.get('/api/addresses');
+        const response = await axios.get<{ data: UserAddressRow[] }>(
+            '/api/addresses',
+        );
         addresses.value = response.data.data;
 
         // Auto-select logic
@@ -42,7 +47,7 @@ const emitSelection = () => {
     if (addr) emit('address-selected', addr);
 };
 
-const selectAddress = (id) => {
+const selectAddress = (id: number) => {
     selectedId.value = id;
     emitSelection();
     isSelectorOpen.value = false;
@@ -54,7 +59,7 @@ const openCreateForm = () => {
     isFormOpen.value = true;
 };
 
-const openEditForm = (addr) => {
+const openEditForm = (addr: UserAddressRow) => {
     editingAddress.value = addr;
     isFormOpen.value = true;
 };
@@ -65,7 +70,7 @@ const handleSaved = () => {
 };
 
 // Delete Handler
-const deleteAddress = (id) => {
+const deleteAddress = (id: number) => {
     Swal.fire({
         title: 'Delete Address?',
         text: "You won't be able to revert this!",
