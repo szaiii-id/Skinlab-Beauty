@@ -50,13 +50,17 @@ const concernsList = [
 ];
 
 const currentStep = ref(0);
-const form = useForm({
+const form = useForm<{
+    answers: Record<number, string>;
+    concerns: string[];
+    custom_concern: string;
+}>({
     answers: {},
     concerns: [],
     custom_concern: '',
 });
 
-const selectOption = (qId, val) => {
+const selectOption = (qId: number, val: string) => {
     form.answers[qId] = val;
     if (currentStep.value < questions.length - 1) {
         setTimeout(() => currentStep.value++, 250);

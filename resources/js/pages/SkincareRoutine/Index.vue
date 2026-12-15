@@ -1,6 +1,11 @@
 <script setup lang="ts">
 import { useRoutine } from '@/composables/useRoutine';
 import DashboardLayout from '@/layouts/DashboardLayout.vue';
+import type {
+    RoutineEntry,
+    RoutineSlot,
+    StoreProductOption,
+} from '@/lib/skin-types';
 import { Head } from '@inertiajs/vue3';
 import { Plus, Trash2 } from 'lucide-vue-next';
 import { ref } from 'vue';
@@ -11,10 +16,10 @@ import RoutineFormModal from '@/components/skin/RoutineFormModal.vue';
 
 defineOptions({ layout: DashboardLayout });
 
-const props = defineProps({
-    routines: Array,
-    storeProducts: Array,
-});
+const props = defineProps<{
+    routines: RoutineEntry[];
+    storeProducts: StoreProductOption[];
+}>();
 
 const { groupedRoutines, progress, toggleCheck, deleteSingle, deleteAll } =
     useRoutine(props);
@@ -23,10 +28,14 @@ const { groupedRoutines, progress, toggleCheck, deleteSingle, deleteAll } =
 const showFormModal = ref(false);
 const showDeleteModal = ref(false);
 const isEditMode = ref(false);
-const editingId = ref(null);
-const editingData = ref(null);
+const editingId = ref<number | null>(null);
+const editingData = ref<RoutineEntry | null>(null);
 
-const deleteData = ref({ type: 'single', id: null, name: '' });
+const deleteData = ref<{ type: string; id: number | null; name: string }>({
+    type: 'single',
+    id: null,
+    name: '',
+});
 
 // Actions
 const openAdd = () => {
@@ -36,19 +45,34 @@ const openAdd = () => {
     showFormModal.value = true;
 };
 
-const openEdit = (slot, groupName) => {
+const openEdit = (slot: RoutineSlot, groupName: string) => {
     isEditMode.value = true;
     editingId.value = slot.id;
     editingData.value = { ...slot.original_data, name: groupName };
     showFormModal.value = true;
 };
 
-const confirmDelete = (slot, groupName, type = 'single') => {
+const confirmDelete = (
+    slot: RoutineSlot,
+    groupName: string,
+    type: string = 'single',
+) => {
     deleteData.value = { type, id: slot.id, name: groupName };
     showDeleteModal.value = true;
 };
 
+const handleDeleteFromForm = () => {
+    if (editingId.value == null || !editingData.value) return;
+    confirmDelete(
+        { id: editingId.value } as RoutineSlot,
+        editingData.value.name,
+        'single',
+    );
+};
+
 const handleDelete = () => {
+    if (deleteData.value.id == null) return;
+
     const onSuccess = () => {
         showDeleteModal.value = false;
         showFormModal.value = false;
@@ -143,10 +167,7 @@ const handleDelete = () => {
             :initial-data="editingData"
             :store-products="storeProducts"
             @close="showFormModal = false"
-            @delete="
-                () =>
-                    confirmDelete({ id: editingId }, editingData.name, 'single')
-            "
+            @delete="handleDeleteFromForm"
         />
 
         <div

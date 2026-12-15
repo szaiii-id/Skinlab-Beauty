@@ -1,4 +1,9 @@
 <script setup lang="ts">
+import type {
+    RoutineEntry,
+    SelectedStoreProduct,
+    StoreProductOption,
+} from '@/lib/skin-types';
 import { useForm } from '@inertiajs/vue3';
 import {
     Calendar,
@@ -13,17 +18,26 @@ import {
 } from 'lucide-vue-next';
 import { computed, ref, watch } from 'vue';
 
-const props = defineProps({
-    show: Boolean,
-    isEdit: Boolean,
-    editingId: Number,
-    storeProducts: Array,
-    initialData: Object,
-});
+const props = defineProps<{
+    show?: boolean;
+    isEdit?: boolean;
+    editingId?: number | null;
+    storeProducts: StoreProductOption[];
+    initialData?: RoutineEntry | null;
+}>();
 
 const emit = defineEmits(['close', 'delete']);
 
-const form = useForm({
+const form = useForm<{
+    product_id: number | null;
+    custom_product_name: string | null;
+    step_order: number;
+    note: string;
+    reminder_times: string[];
+    is_reminder_active: boolean;
+    repeat_frequency: number;
+    timezone_input: string;
+}>({
     product_id: null,
     custom_product_name: null,
     step_order: 1,
@@ -37,7 +51,7 @@ const form = useForm({
 // State
 const searchQuery = ref('');
 const isDropdownOpen = ref(false);
-const selectedStoreProduct = ref(null);
+const selectedStoreProduct = ref<SelectedStoreProduct | null>(null);
 const isCustomRepeat = ref(false);
 
 const filteredProducts = computed(() => {
@@ -62,7 +76,7 @@ watch(
                 const item = props.initialData;
 
                 form.clearErrors();
-                form.step_order = item.step_order;
+                form.step_order = item.step_order ?? 1;
                 form.note = item.note || '';
                 form.is_reminder_active = !!item.is_reminder_active;
                 form.repeat_frequency = item.repeat_frequency || 1;
@@ -134,9 +148,9 @@ watch(
 
 // --- METHODS ---
 const addTimeSlot = () => form.reminder_times.push('');
-const removeTimeSlot = (idx) => form.reminder_times.splice(idx, 1);
+const removeTimeSlot = (idx: number) => form.reminder_times.splice(idx, 1);
 
-const selectStoreProduct = (product) => {
+const selectStoreProduct = (product: StoreProductOption) => {
     form.product_id = product.id;
     form.custom_product_name = null;
     selectedStoreProduct.value = product;
@@ -150,7 +164,7 @@ const clearSelectedProduct = () => {
     searchQuery.value = '';
 };
 
-const toggleRepeatMode = (mode) => {
+const toggleRepeatMode = (mode: string) => {
     if (mode === 'daily') {
         form.repeat_frequency = 1;
         isCustomRepeat.value = false;

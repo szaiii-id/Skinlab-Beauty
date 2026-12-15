@@ -45,6 +45,8 @@ export interface CatalogProduct {
     name: string;
     description?: string | null;
     thumbnail?: string | null;
+    image_url?: string | null;
+    stock?: number;
     price?: number | string;
     suitability_tags?: string[];
     tags?: string[];
@@ -101,6 +103,8 @@ export interface AdminProductEdit {
     brand_id?: number | string;
     category_id?: number | string;
     thumbnail?: string | null;
+    image_url?: string | null;
+    stock?: number;
     suitability_tags?: string[];
     variants?: CatalogVariant[];
 }

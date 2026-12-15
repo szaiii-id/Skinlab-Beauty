@@ -22,13 +22,15 @@ treat this file as the setup source of truth, and `docs/refactor/` as the refact
 - Backend style: `vendor/bin/pint` (rewrites files); read-only check is `vendor/bin/pint --test`.
 - Frontend: `npm run lint` runs ESLint **with `--fix`**; `npm run format` runs Prettier
   **with `--write`**. Read-only check: `npm run format:check`.
-- `npm run typecheck` exists (`vue-tsc`) but reports ~741 legacy errors; it is
+- `npm run typecheck` exists (`vue-tsc`) but reports ~612 legacy errors; it is
   tracked debt (issue #6), not yet a CI gate. The Orders and Catalog areas
   (`pages/Admin/Orders`, `pages/Catalog`, `components/orders`,
   `components/catalog`, `pages/Admin/Product`, `useAdminOrder*` composables,
-  `components/rewards`, `pages/Rewards`, `pages/Admin/Rewards`)
+  `components/rewards`, `pages/Rewards`, `pages/Admin/Rewards`,
+  `components/skin`, `pages/SkincareRoutine`, `pages/Admin/SkinAnalysis`)
   are at zero — keep them that way. Shared payload types live in
-  `lib/order-types.ts`, `lib/catalog-types.ts`, and `lib/reward-types.ts`. Do not lower TS strictness
+  `lib/order-types.ts`, `lib/catalog-types.ts`, `lib/reward-types.ts`, and
+  `lib/skin-types.ts`. Do not lower TS strictness
   globally just to make it pass.
 - Python syntax check for recovered export scripts is not a project script; use `php -l` for PHP files.
 

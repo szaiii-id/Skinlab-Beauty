@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import AdminLayout from '@/layouts/AdminLayout.vue';
+import type { CatalogProduct } from '@/lib/catalog-types';
 import { formatIDR } from '@/lib/format';
+import type { RewardRow } from '@/lib/reward-types';
+import type { AdminSkinProfile } from '@/lib/skin-types';
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import {
     Activity,
@@ -24,11 +27,11 @@ import GiftVoucherModal from '@/components/rewards/GiftVoucherModal.vue';
 
 defineOptions({ layout: AdminLayout });
 
-const props = defineProps({
-    profile: Object,
-    products: Array,
-    giftRewards: Array, // Ensure Controller passes this!
-});
+const props = defineProps<{
+    profile: AdminSkinProfile;
+    products: CatalogProduct[];
+    giftRewards: RewardRow[];
+}>();
 
 // --- STATE FOR GIFT MODAL ---
 const showGiftModal = ref(false);
@@ -39,7 +42,7 @@ const targetUserSet = computed(() => new Set([props.profile.user.id]));
 // --- 1. LOGIC PRODUCT SEARCH ---
 const isDropdownOpen = ref(false);
 const productSearch = ref('');
-const selectedProductDisplay = ref(null);
+const selectedProductDisplay = ref<CatalogProduct | null>(null);
 
 const filteredProducts = computed(() => {
     if (!productSearch.value) return props.products;
@@ -48,14 +51,14 @@ const filteredProducts = computed(() => {
     );
 });
 
-const selectProduct = (product) => {
+const selectProduct = (product: CatalogProduct) => {
     form.product_id = product.id;
     selectedProductDisplay.value = product;
     isDropdownOpen.value = false;
 };
 
 // --- 2. FORM SUBMISSION ---
-const form = useForm({
+const form = useForm<{ product_id: number | string; message: string }>({
     product_id: '',
     message: '',
 });
@@ -87,7 +90,7 @@ const submitRecommendation = () => {
     });
 };
 
-const formatDate = (date) =>
+const formatDate = (date: string) =>
     new Date(date).toLocaleDateString('en-GB', {
         day: 'numeric',
         month: 'long',

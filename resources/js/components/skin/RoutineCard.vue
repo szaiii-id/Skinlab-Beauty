@@ -1,13 +1,23 @@
 <script setup lang="ts">
+import type { RoutineGroup, RoutineSlot } from '@/lib/skin-types';
 import { Check, Edit3, Repeat, Trash2, X } from 'lucide-vue-next';
 
-defineProps({
-    group: Object,
-});
+defineProps<{
+    group: RoutineGroup;
+}>();
 
-defineEmits(['toggle', 'edit', 'delete-single', 'delete-all']);
+defineEmits<{
+    toggle: [id: number];
+    edit: [slot: RoutineSlot, groupName: string];
+    'delete-single': [slot: RoutineSlot, groupName: string];
+    'delete-all': [slot: RoutineSlot, groupName: string];
+}>();
 
-const formatTimeDisplay = (utcTime) => {
+const onImageError = (event: Event) => {
+    (event.target as HTMLElement).style.display = 'none';
+};
+
+const formatTimeDisplay = (utcTime?: string | null) => {
     if (!utcTime) return 'Flex';
     const date = new Date();
     const [h, m] = utcTime.split(':');
@@ -20,14 +30,14 @@ const formatTimeDisplay = (utcTime) => {
 };
 
 // Helper: Fix Image URL
-const getImageUrl = (path) => {
-    if (!path) return null;
+const getImageUrl = (path?: string | null) => {
+    if (!path) return undefined;
     if (path.startsWith('http')) return path;
     return `/storage/${path}`;
 };
 
 // --- HELPER BARU: Format Frekuensi ---
-const getFrequencyLabel = (freq) => {
+const getFrequencyLabel = (freq?: number) => {
     if (freq === 1) return 'Daily';
     if (freq === 7) return 'Weekly';
     return `Every ${freq} Days`;
@@ -47,7 +57,7 @@ const getFrequencyLabel = (freq) => {
                         v-if="group.image_url"
                         :src="getImageUrl(group.image_url)"
                         class="h-full w-full object-cover mix-blend-multiply"
-                        @error="$event.target.style.display = 'none'"
+                        @error="onImageError"
                     />
                     <div
                         v-else
