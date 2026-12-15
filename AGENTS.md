@@ -126,8 +126,9 @@ treat this file as the setup source of truth, and `docs/refactor/` as the refact
   suites for error handling, order-tracking ownership, and shared Inertia
   props (`tests/Feature/Errors`, `tests/Feature/Security`). Line coverage
   baseline 54.80% (Services 84.55%) is ratchet-gated in CI by
-  `scripts/coverage_gate.py`; per-feature/role coverage matrix lives in
-  `docs/refactor/08-matrik-cakupan-test.md`.
+  `scripts/coverage_gate.py`; mutation testing (Infection) on Orders+Rewards
+  baselines at MSI 100% gated at 98 (`infection.json5`); per-feature/role
+  coverage matrix lives in `docs/refactor/08-matrik-cakupan-test.md`.
 - Frontend: 109 Vitest tests (`npm run test:unit`; coverage via
   `npm run test:coverage`, ratchet thresholds in `vitest.config.ts`) — unit
   for `lib/format`, `lib/order-status`, and composables (`useSalesChart`,
