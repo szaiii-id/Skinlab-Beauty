@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import AdminLayout from '@/layouts/AdminLayout.vue';
+import type { Paginator } from '@/lib/catalog-types';
 import { formatIDR, formatNumber } from '@/lib/format';
+import type { RewardRow } from '@/lib/reward-types';
 import { Head, router } from '@inertiajs/vue3';
 import { Clock, Edit3, Package, Plus, Ticket, Trash2 } from 'lucide-vue-next';
 import Swal from 'sweetalert2';
@@ -11,19 +13,19 @@ import RewardFormModal from '@/components/rewards/RewardFormModal.vue';
 
 defineOptions({ layout: AdminLayout });
 
-defineProps({
-    rewards: Object, // Paginated data dari Controller Admin
-});
+defineProps<{
+    rewards: Paginator<RewardRow>;
+}>();
 
 // Helper Lokal
 
 // State
 const showModal = ref(false);
 const isEditMode = ref(false);
-const editingReward = ref(null);
+const editingReward = ref<RewardRow | null>(null);
 
 // Actions
-const openForm = (reward = null) => {
+const openForm = (reward: RewardRow | null = null) => {
     if (reward) {
         isEditMode.value = true;
         editingReward.value = reward;
@@ -34,7 +36,7 @@ const openForm = (reward = null) => {
     showModal.value = true;
 };
 
-const deleteReward = (reward) => {
+const deleteReward = (reward: RewardRow) => {
     Swal.fire({
         title: 'Delete Reward?',
         text: `Delete "${reward.name}"? Action cannot be undone.`,
@@ -58,13 +60,13 @@ const deleteReward = (reward) => {
     });
 };
 
-const formatValue = (reward) => {
+const formatValue = (reward: RewardRow) => {
     if (reward.type === 'percent') return `${reward.value}% OFF`;
     if (reward.type === 'fixed') return `IDR ${formatNumber(reward.value)} OFF`;
     return 'Free Shipping';
 };
 
-const getStockStatus = (stock) => {
+const getStockStatus = (stock: number) => {
     if (stock <= 0)
         return { text: 'SOLD OUT', color: 'text-red-500', bg: 'bg-red-50' };
     if (stock < 20)

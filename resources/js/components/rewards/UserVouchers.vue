@@ -1,12 +1,13 @@
 <script setup lang="ts">
+import type { UserVoucherRow } from '@/lib/reward-types';
 import { CheckCircle2, Clock, Copy, Ticket } from 'lucide-vue-next';
 import { ref } from 'vue';
 
-defineProps({ vouchers: Array });
+defineProps<{ vouchers: UserVoucherRow[] }>();
 defineEmits(['switch-tab']);
-const copiedId = ref(null);
+const copiedId = ref<number | null>(null);
 
-const formatDate = (date) => {
+const formatDate = (date?: string | null) => {
     if (!date) return 'Lifetime Validity';
     return new Date(date).toLocaleDateString('en-GB', {
         day: 'numeric',
@@ -15,7 +16,7 @@ const formatDate = (date) => {
     });
 };
 
-const copyCode = (code, id) => {
+const copyCode = (code: string, id: number) => {
     navigator.clipboard.writeText(code);
     copiedId.value = id;
     setTimeout(() => (copiedId.value = null), 2000);

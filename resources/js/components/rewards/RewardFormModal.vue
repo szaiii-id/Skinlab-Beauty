@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { formatIDR } from '@/lib/format';
+import type { RewardRow } from '@/lib/reward-types';
 import { useForm } from '@inertiajs/vue3';
 import {
     Calendar,
@@ -17,16 +18,32 @@ import {
 import Swal from 'sweetalert2';
 import { watch } from 'vue';
 
-const props = defineProps({
-    show: Boolean,
-    isEdit: Boolean,
-    initialData: Object,
-});
+const props = defineProps<{
+    show?: boolean;
+    isEdit?: boolean;
+    initialData?: RewardRow | null;
+}>();
 
-const emit = defineEmits(['close']);
+const emit = defineEmits(['close', 'delete']);
 
 // --- FORM SETUP ---
-const form = useForm({
+const form = useForm<{
+    id: number | null;
+    name: string;
+    description: string;
+    image: File | null;
+    image_preview_url: string | null;
+    points_required: number;
+    type: string;
+    value: number;
+    min_spend: number;
+    stock: number;
+    max_per_user: number;
+    validity_days: number;
+    is_claim_only: boolean;
+    is_active: boolean;
+    _method: string;
+}>({
     id: null,
     name: '',
     description: '',
@@ -53,14 +70,14 @@ watch(
                 const data = props.initialData;
                 form.id = data.id;
                 form.name = data.name;
-                form.description = data.description;
+                form.description = data.description ?? '';
                 form.points_required = data.points_required;
                 form.type = data.type;
-                form.value = data.value;
-                form.min_spend = data.min_spend;
+                form.value = Number(data.value ?? 0);
+                form.min_spend = Number(data.min_spend ?? 0);
                 form.stock = data.stock;
-                form.max_per_user = data.max_per_user;
-                form.validity_days = data.validity_days;
+                form.max_per_user = data.max_per_user ?? 0;
+                form.validity_days = data.validity_days ?? 30;
                 form.is_claim_only = !!data.is_claim_only;
                 form.is_active = !!data.is_active;
                 form.image_preview_url = data.image
@@ -79,8 +96,8 @@ watch(
     },
 );
 
-const handleImageUpload = (e) => {
-    const file = e.target.files[0];
+const handleImageUpload = (e: Event) => {
+    const file = (e.target as HTMLInputElement).files?.[0];
     if (file) {
         form.image = file;
         form.image_preview_url = URL.createObjectURL(file);
@@ -92,7 +109,7 @@ const handleImageUpload = (e) => {
 
 const submit = () => {
     const url = props.isEdit
-        ? route('admin.rewards.update', form.id)
+        ? route('admin.rewards.update', form.id ?? 0)
         : route('admin.rewards.store');
 
     form.post(url, {

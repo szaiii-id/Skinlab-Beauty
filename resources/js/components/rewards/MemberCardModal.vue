@@ -1,12 +1,13 @@
 <script setup lang="ts">
+import type { MemberCardUser } from '@/lib/reward-types';
 import { CheckCircle2, Copy, Crown, Gem, Sparkles, X } from 'lucide-vue-next';
 import { computed, ref } from 'vue';
 
-const props = defineProps({
-    show: Boolean,
-    user: Object,
-    tier: String, // 'Bronze', 'Silver', 'Gold'
-});
+const props = defineProps<{
+    show?: boolean;
+    user: MemberCardUser;
+    tier?: string;
+}>();
 
 defineEmits(['close']);
 
