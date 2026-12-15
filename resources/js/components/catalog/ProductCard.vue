@@ -166,7 +166,7 @@ const displayTags = computed(() =>
                 <span
                     class="flex items-center gap-1 text-[11px] font-semibold md:text-xs"
                     :class="
-                        totalStock > 0 ? 'text-emerald-600' : 'text-gray-300'
+                        totalStock > 0 ? 'text-emerald-700' : 'text-gray-300'
                     "
                 >
                     <span
@@ -175,9 +175,7 @@ const displayTags = computed(() =>
                             totalStock > 0 ? 'bg-emerald-500' : 'bg-gray-300'
                         "
                     ></span>
-                    <span class="opacity-80">{{
-                        totalStock > 0 ? `${totalStock}` : '-'
-                    }}</span>
+                    <span>{{ totalStock > 0 ? `${totalStock}` : '-' }}</span>
                 </span>
             </div>
 

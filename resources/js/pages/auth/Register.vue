@@ -23,7 +23,7 @@ const {
 
 const setFormField = (
     field: keyof RegisterFormData,
-    value: string | boolean,
+    value: string | number | boolean,
 ) => {
     (form as unknown as Record<string, unknown>)[field] = value;
 };
