@@ -90,10 +90,9 @@ class AddressController extends Controller
      */
     public function update(Request $request, $id): JsonResponse
     {
-        $userId = $request->user()->id;
-        $address = UserAddress::where('user_id', $userId)->find($id);
+        $address = UserAddress::find($id);
 
-        if (! $address) {
+        if (! $address || $request->user()->cannot('update', $address)) {
             return response()->json(['success' => false, 'message' => 'Address not found'], 404);
         }
 
@@ -132,6 +131,12 @@ class AddressController extends Controller
     public function destroy(Request $request, $id): JsonResponse
     {
         try {
+            $address = UserAddress::find($id);
+
+            if (! $address || $request->user()->cannot('delete', $address)) {
+                return response()->json(['success' => false, 'message' => 'Address not found'], 404);
+            }
+
             $deleted = $this->addressService->deleteAddress($request->user()->id, $id);
 
             if (! $deleted) {
@@ -152,6 +157,12 @@ class AddressController extends Controller
     public function setDefault(Request $request, $id): JsonResponse
     {
         try {
+            $address = UserAddress::find($id);
+
+            if (! $address || $request->user()->cannot('update', $address)) {
+                return response()->json(['success' => false, 'message' => 'Address not found'], 404);
+            }
+
             $success = $this->addressService->setAsDefault($request->user()->id, $id);
 
             if (! $success) {
