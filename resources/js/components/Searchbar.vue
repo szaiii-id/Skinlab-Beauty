@@ -1,12 +1,10 @@
 <script setup lang="ts">
-import { useFormatting } from '@/composables/useFormatting';
+import { formatIDR } from '@/lib/format';
 import { Link, router } from '@inertiajs/vue3';
 import axios from 'axios';
 import debounce from 'lodash.debounce';
 import { ArrowRight, Loader2, Search, X } from 'lucide-vue-next';
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
-
-const { formatCurrency } = useFormatting();
 
 const query = ref('');
 const searchResults = ref([]);
@@ -205,7 +203,7 @@ const hasResults = computed(() => searchResults.value.length > 0);
                                     class="mt-0.5 text-xs font-bold text-rose-600"
                                 >
                                     {{
-                                        formatCurrency(
+                                        formatIDR(
                                             product.variants?.[0]?.price ||
                                                 product.price ||
                                                 0,

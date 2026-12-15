@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import AdminLayout from '@/layouts/AdminLayout.vue';
+import { formatIDR } from '@/lib/format';
 import { Head, Link, router } from '@inertiajs/vue3';
 import {
     ArrowLeft,
@@ -409,12 +410,9 @@ const handleAction = (action) => {
                         </div>
                         <div class="flex justify-between">
                             <span class="text-gray-500">Total Amount</span>
-                            <span class="font-bold text-gray-900"
-                                >Rp
+                            <span class="font-bold text-gray-900">
                                 {{
-                                    returnRequest.order.total_amount.toLocaleString(
-                                        'id-ID',
-                                    )
+                                    formatIDR(returnRequest.order.total_amount)
                                 }}</span
                             >
                         </div>

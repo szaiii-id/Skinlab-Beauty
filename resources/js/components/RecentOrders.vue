@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { formatDate, formatIDR } from '@/lib/format';
+import { orderStatusClass, orderStatusLabel } from '@/lib/order-status';
 import { Link } from '@inertiajs/vue3';
 import {
     Calendar,
@@ -15,31 +17,6 @@ defineProps({
 defineEmits(['track', 'pay']);
 
 // Helpers
-const formatCurrency = (val) =>
-    new Intl.NumberFormat('id-ID', {
-        style: 'currency',
-        currency: 'IDR',
-        minimumFractionDigits: 0,
-    }).format(val);
-
-const formatDate = (date) =>
-    new Date(date).toLocaleDateString('en-US', {
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric',
-    });
-
-const getStatusColor = (status) => {
-    const colors = {
-        pending: 'bg-amber-100 text-amber-700 border-amber-200',
-        paid: 'bg-blue-100 text-blue-700 border-blue-200',
-        processing: 'bg-indigo-100 text-indigo-700 border-indigo-200',
-        shipped: 'bg-purple-100 text-purple-700 border-purple-200',
-        completed: 'bg-green-100 text-green-700 border-green-200',
-        canceled: 'bg-red-100 text-red-700 border-red-200',
-    };
-    return colors[status] || 'bg-gray-100 text-gray-600 border-gray-200';
-};
 </script>
 
 <template>
@@ -85,10 +62,10 @@ const getStatusColor = (status) => {
                             >
                         </div>
                         <span
-                            :class="getStatusColor(order.order_status)"
+                            :class="orderStatusClass(order.order_status)"
                             class="rounded-lg border px-2.5 py-1 text-[10px] font-bold tracking-wide uppercase"
                         >
-                            {{ order.order_status }}
+                            {{ orderStatusLabel(order.order_status) }}
                         </span>
                     </div>
 
@@ -118,7 +95,7 @@ const getStatusColor = (status) => {
                                 >
                             </div>
                             <p class="text-sm font-bold text-gray-900">
-                                {{ formatCurrency(order.total_amount) }}
+                                {{ formatIDR(order.total_amount) }}
                             </p>
                         </div>
                     </div>
@@ -190,14 +167,16 @@ const getStatusColor = (status) => {
                             <td
                                 class="px-6 py-4 text-sm font-bold text-gray-900"
                             >
-                                {{ formatCurrency(order.total_amount) }}
+                                {{ formatIDR(order.total_amount) }}
                             </td>
                             <td class="px-6 py-4">
                                 <span
-                                    :class="getStatusColor(order.order_status)"
+                                    :class="
+                                        orderStatusClass(order.order_status)
+                                    "
                                     class="rounded-full border px-3 py-1 text-[10px] font-bold tracking-wide uppercase"
                                 >
-                                    {{ order.order_status }}
+                                    {{ orderStatusLabel(order.order_status) }}
                                 </span>
                             </td>
                             <td class="px-6 py-4 text-right">

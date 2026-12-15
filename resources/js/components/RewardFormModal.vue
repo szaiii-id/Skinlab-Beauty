@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { formatIDR } from '@/lib/format';
 import { useForm } from '@inertiajs/vue3';
 import {
     Calendar,
@@ -42,14 +43,6 @@ const form = useForm({
     is_active: true,
     _method: 'post',
 });
-
-const formatCurrency = (amount) =>
-    new Intl.NumberFormat('id-ID', {
-        style: 'currency',
-        currency: 'IDR',
-        minimumFractionDigits: 0,
-        maximumFractionDigits: 0,
-    }).format(amount);
 
 // --- WATCHERS ---
 watch(
@@ -333,7 +326,7 @@ const submit = () => {
                                 />
                             </div>
                             <p class="mt-1 text-xs font-medium text-gray-400">
-                                Preview: {{ formatCurrency(form.min_spend) }}
+                                Preview: {{ formatIDR(form.min_spend) }}
                             </p>
                         </div>
                     </div>

@@ -1,6 +1,13 @@
 <script setup lang="ts">
 import CancellationReviewModal from '@/components/CancellationReviewModal.vue';
 import AdminLayout from '@/layouts/AdminLayout.vue';
+import { formatIDR } from '@/lib/format';
+import {
+    isFinalOrderStatus,
+    normalizeOrderStatus,
+    orderStatusClass,
+    orderStatusLabel,
+} from '@/lib/order-status';
 import { Head, Link, router } from '@inertiajs/vue3';
 import {
     AlertCircle,
@@ -78,12 +85,6 @@ const scheduleForm = ref({
 });
 
 // Formatters
-const formatCurrency = (val) =>
-    new Intl.NumberFormat('id-ID', {
-        style: 'currency',
-        currency: 'IDR',
-        minimumFractionDigits: 0,
-    }).format(val);
 const formatDate = (date) =>
     new Date(date).toLocaleDateString('en-GB', {
         day: 'numeric',
@@ -109,35 +110,6 @@ const tabs = [
     { id: 'cancelled', label: 'Cancelled', icon: XCircle },
 ];
 
-const getStatusClass = (status) => {
-    const normalized = status.toLowerCase().replace(/_/g, ' ');
-
-    if (normalized.includes('pickup') && normalized.includes('scheduled')) {
-        return 'bg-pink-100 text-pink-800 border-pink-200 shadow-sm';
-    }
-
-    switch (status.toLowerCase()) {
-        case 'pending':
-            return 'bg-yellow-100 text-yellow-800 border-yellow-200 shadow-sm';
-        case 'processing':
-            return 'bg-blue-100 text-blue-800 border-blue-200 shadow-sm';
-        case 'shipped':
-            return 'bg-purple-100 text-purple-800 border-purple-200 shadow-sm';
-        case 'completed':
-            return 'bg-emerald-100 text-emerald-800 border-emerald-200 shadow-sm';
-        case 'returned':
-            return 'bg-red-50 text-red-800 border-red-200 shadow-sm';
-        case 'cancellation_requested':
-            return 'bg-orange-100 text-orange-800 border-orange-200 shadow-sm';
-        case 'cancelled':
-            return 'bg-red-100 text-red-800 border-red-200 shadow-sm';
-        case 'canceled':
-            return 'bg-red-100 text-red-800 border-red-200 shadow-sm';
-        default:
-            return 'bg-gray-100 text-gray-800 border-gray-200 shadow-sm';
-    }
-};
-
 // Watchers
 watch([search, statusFilter], () => {
     clearTimeout(searchDebounce.value);
@@ -161,16 +133,9 @@ watch([search, statusFilter], () => {
 });
 
 // Helper Functions
-const normalizeStatus = (status) => {
-    const s = status.toLowerCase();
-    if (s.includes('pickup') && s.includes('scheduled')) {
-        return 'pickup_scheduled';
-    }
-    return s;
-};
 
 const canSelectOrder = (order) => {
-    return !['completed', 'cancelled', 'returned'].includes(order.order_status);
+    return !isFinalOrderStatus(order.order_status);
 };
 
 // Computed: Filter orders untuk berbagai bulk actions
@@ -210,7 +175,7 @@ const canSchedulePickup = computed(() => {
 const ordersForPrintLabels = computed(() => {
     return selectedOrderObjects.value.filter(
         (order) =>
-            normalizeStatus(order.order_status) === 'pickup_scheduled' &&
+            normalizeOrderStatus(order.order_status) === 'pickup_scheduled' &&
             order.shipping_tracking_number,
     );
 });
@@ -222,7 +187,8 @@ const canPrintLabels = computed(() => {
 // 4. Mark as Shipped - untuk orders yang pickup_scheduled
 const ordersForMarkShipped = computed(() => {
     return selectedOrderObjects.value.filter(
-        (order) => normalizeStatus(order.order_status) === 'pickup_scheduled',
+        (order) =>
+            normalizeOrderStatus(order.order_status) === 'pickup_scheduled',
     );
 });
 
@@ -1008,8 +974,9 @@ const submitCancel = () => {
 
                                 <div
                                     v-if="
-                                        normalizeStatus(order.order_status) ===
-                                        'pickup_scheduled'
+                                        normalizeOrderStatus(
+                                            order.order_status,
+                                        ) === 'pickup_scheduled'
                                     "
                                     class="mt-2 rounded border border-pink-200 bg-pink-50 px-2 py-0.5 text-[10px] text-pink-600"
                                 >
@@ -1053,7 +1020,7 @@ const submitCancel = () => {
                         </td>
                         <td class="px-6 py-4">
                             <div class="text-sm font-bold text-gray-900">
-                                {{ formatCurrency(order.total_amount) }}
+                                {{ formatIDR(order.total_amount) }}
                             </div>
                             <div
                                 class="mt-1 w-fit rounded-full border-2 px-2 py-0.5 text-xs font-medium tracking-wide uppercase"
@@ -1069,7 +1036,7 @@ const submitCancel = () => {
                         <td class="px-6 py-4">
                             <span
                                 class="inline-flex w-fit items-center gap-1.5 rounded-full border-2 px-3 py-1 text-[10px] font-bold tracking-wider whitespace-nowrap uppercase sm:text-xs"
-                                :class="getStatusClass(order.order_status)"
+                                :class="orderStatusClass(order.order_status)"
                             >
                                 <span
                                     class="h-1.5 w-1.5 shrink-0 rounded-full"
@@ -1079,7 +1046,7 @@ const submitCancel = () => {
                                         'bg-blue-500':
                                             order.order_status === 'processing',
                                         'bg-pink-500':
-                                            normalizeStatus(
+                                            normalizeOrderStatus(
                                                 order.order_status,
                                             ) === 'pickup_scheduled',
                                         'bg-purple-500':
@@ -1092,7 +1059,7 @@ const submitCancel = () => {
                                         ].includes(order.order_status),
                                     }"
                                 ></span>
-                                {{ order.order_status.replace(/_/g, ' ') }}
+                                {{ orderStatusLabel(order.order_status) }}
                             </span>
                         </td>
                         <td class="px-6 py-4 text-right">

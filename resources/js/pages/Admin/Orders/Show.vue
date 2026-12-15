@@ -1,5 +1,11 @@
 <script setup lang="ts">
 import AdminLayout from '@/layouts/AdminLayout.vue';
+import { formatDateTime, formatIDR } from '@/lib/format';
+import {
+    normalizeOrderStatus,
+    orderStatusClass,
+    orderStatusLabel,
+} from '@/lib/order-status';
 import { Head, Link, router, useForm } from '@inertiajs/vue3';
 import {
     AlertTriangle,
@@ -45,68 +51,17 @@ const scheduleForm = useForm({
     pickup_vehicle: 'Motor',
 });
 
-// Helper Classes - TEMA PINK ROSE IMPROVED CONTRAST
-const getStatusClass = (status) => {
-    const normalized = status.toLowerCase().replace(/_/g, ' ');
-
-    if (normalized.includes('pickup') && normalized.includes('scheduled')) {
-        return 'bg-pink-100 text-pink-800 border-pink-300 shadow-sm';
-    }
-
-    switch (status.toLowerCase()) {
-        case 'pending':
-            return 'bg-amber-100 text-amber-800 border-amber-300 shadow-sm';
-        case 'processing':
-            return 'bg-blue-100 text-blue-800 border-blue-300 shadow-sm';
-        case 'schedule_pickup':
-            return 'bg-pink-100 text-pink-800 border-pink-300 shadow-sm';
-        case 'shipped':
-            return 'bg-violet-100 text-violet-800 border-violet-300 shadow-sm';
-        case 'completed':
-            return 'bg-emerald-100 text-emerald-800 border-emerald-300 shadow-sm';
-        case 'cancelled':
-            return 'bg-rose-100 text-rose-800 border-rose-300 shadow-sm';
-        default:
-            return 'bg-gray-100 text-gray-800 border-gray-300 shadow-sm';
-    }
-};
-
 // Format helpers
-const formatCurrency = (val) =>
-    new Intl.NumberFormat('id-ID', {
-        style: 'currency',
-        currency: 'IDR',
-        minimumFractionDigits: 0,
-    }).format(val);
-const formatDate = (date) =>
-    new Date(date).toLocaleDateString('en-GB', {
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-    });
 
 // Computed: Normalize status untuk kondisi
-const normalizedStatus = computed(() => {
-    const status = props.order.order_status.toLowerCase().replace(/_/g, ' ');
-
-    // Mapping semua variasi pickup scheduled
-    if (status.includes('pickup') && status.includes('scheduled')) {
-        return 'pickup_scheduled';
-    }
-
-    return status;
-});
+const normalizedStatus = computed(() =>
+    normalizeOrderStatus(props.order.order_status),
+);
 
 // Computed: Status display text
-const statusDisplay = computed(() => {
-    const status = props.order.order_status;
-    if (status === 'PICKUP_SCHEDULED') {
-        return 'Pickup Scheduled';
-    }
-    return status.replace(/_/g, ' ');
-});
+const statusDisplay = computed(() =>
+    orderStatusLabel(props.order.order_status),
+);
 
 // Computed: Check permissions
 const canPrintLabel = computed(() => {
@@ -409,7 +364,7 @@ const markAsCompleted = () => {
                                     <span
                                         class="rounded-full border-2 px-4 py-1.5 text-sm font-bold tracking-wide uppercase shadow-sm"
                                         :class="
-                                            getStatusClass(order.order_status)
+                                            orderStatusClass(order.order_status)
                                         "
                                     >
                                         <span
@@ -424,7 +379,9 @@ const markAsCompleted = () => {
                                     <span
                                         class="text-sm font-medium text-gray-600"
                                         >• Placed on
-                                        {{ formatDate(order.created_at) }}</span
+                                        {{
+                                            formatDateTime(order.created_at)
+                                        }}</span
                                     >
                                 </div>
                             </div>
@@ -516,7 +473,7 @@ const markAsCompleted = () => {
                                     class="mt-2 flex items-center gap-2 text-sm"
                                 >
                                     <span class="font-medium text-gray-700">{{
-                                        formatCurrency(item.price)
+                                        formatIDR(item.price)
                                     }}</span>
                                     <span class="text-gray-400">×</span>
                                     <span
@@ -527,7 +484,7 @@ const markAsCompleted = () => {
                             </div>
                             <div class="text-right">
                                 <div class="text-lg font-bold text-gray-900">
-                                    {{ formatCurrency(item.subtotal) }}
+                                    {{ formatIDR(item.subtotal) }}
                                 </div>
                             </div>
                         </div>
@@ -552,14 +509,13 @@ const markAsCompleted = () => {
                         <div class="flex justify-between text-gray-700">
                             <span class="font-medium">Subtotal</span>
                             <span class="font-semibold">{{
-                                formatCurrency(order.subtotal)
+                                formatIDR(order.subtotal)
                             }}</span>
                         </div>
                         <div class="flex justify-between text-gray-700">
                             <span class="font-medium">Shipping Cost</span>
                             <span class="font-semibold text-blue-700"
-                                >+
-                                {{ formatCurrency(order.shipping_cost) }}</span
+                                >+ {{ formatIDR(order.shipping_cost) }}</span
                             >
                         </div>
                         <div
@@ -568,10 +524,7 @@ const markAsCompleted = () => {
                         >
                             <span>Discount ({{ order.voucher_code }})</span>
                             <span
-                                >-
-                                {{
-                                    formatCurrency(order.discount_amount)
-                                }}</span
+                                >- {{ formatIDR(order.discount_amount) }}</span
                             >
                         </div>
                         <div
@@ -582,7 +535,7 @@ const markAsCompleted = () => {
                             >
                             <span
                                 class="text-xl font-extrabold text-pink-700"
-                                >{{ formatCurrency(order.total_amount) }}</span
+                                >{{ formatIDR(order.total_amount) }}</span
                             >
                         </div>
                     </div>

@@ -72,5 +72,8 @@ jobs:
       - name: Lint (no auto-fix)
         run: npm run lint:check
 
+      - name: Unit tests
+        run: npm run test:unit
+
       - name: Build assets
         run: npm run build

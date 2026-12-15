@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { formatNumber } from '@/lib/format';
 import { Crown, Star, Trophy } from 'lucide-vue-next';
 import { computed } from 'vue';
 
@@ -6,8 +7,6 @@ const props = defineProps({
     points: { type: Number, required: true },
     tierName: { type: String, default: 'Bronze' }, // Default ke Bronze
 });
-
-const formatNumber = (num) => new Intl.NumberFormat('en-US').format(num);
 
 // --- LOGIC WARNA DINAMIS ---
 const themeClasses = computed(() => {

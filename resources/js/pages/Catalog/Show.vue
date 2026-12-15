@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import ProductReviews from '@/components/ProductReviews.vue';
 import { useCart } from '@/composables/useCart';
-import { useFormatting } from '@/composables/useFormatting';
 import { useWishlist } from '@/composables/useWishlist';
 import AppNavbarLayout from '@/layouts/app/AppNavbarLayout.vue';
+import { formatIDR } from '@/lib/format';
 import { Head, router, usePage } from '@inertiajs/vue3';
 import { computed, ref, watch } from 'vue';
 // Icons Lengkap
@@ -60,7 +60,6 @@ const swiperInstance = ref(null);
 
 // Composables
 const { addToCart, isAddingToCart } = useCart();
-const { formatCurrency } = useFormatting();
 const { addToWishlist, removeFromWishlist, isAdding, isRemoving } =
     useWishlist();
 
@@ -499,7 +498,7 @@ const handleWishlistClick = () => {
                                 <p
                                     class="text-4xl leading-none font-black tracking-tighter text-gray-900 md:text-5xl"
                                 >
-                                    {{ formatCurrency(displayFinalPrice) }}
+                                    {{ formatIDR(displayFinalPrice) }}
                                 </p>
                                 <div
                                     v-if="hasDiscount"
@@ -511,9 +510,7 @@ const handleWishlistClick = () => {
                                     >
                                     <span
                                         class="text-lg font-medium text-gray-400 line-through decoration-rose-300 decoration-2"
-                                        >{{
-                                            formatCurrency(displayPrice)
-                                        }}</span
+                                        >{{ formatIDR(displayPrice) }}</span
                                     >
                                 </div>
                             </div>

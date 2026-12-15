@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import DashboardLayout from '@/layouts/DashboardLayout.vue';
+import { formatIDR } from '@/lib/format';
 import { Head, Link, router, usePage } from '@inertiajs/vue3';
 import {
     AlertCircle,
@@ -61,12 +62,6 @@ onUnmounted(() => {
 
 // --- LOGIC ---
 const selectedItems = ref(new Set(Object.keys(props.cart || {})));
-const formatCurrency = (amount) =>
-    new Intl.NumberFormat('id-ID', {
-        style: 'currency',
-        currency: 'IDR',
-        minimumFractionDigits: 0,
-    }).format(amount || 0);
 const getImageUrl = (path) =>
     path
         ? path.startsWith('http')
@@ -252,7 +247,7 @@ const checkout = () => {
                     >
                         Total:
                         <span class="ml-1 text-sm sm:text-lg">{{
-                            formatCurrency(cartTotal)
+                            formatIDR(cartTotal)
                         }}</span>
                     </div>
 
@@ -386,9 +381,7 @@ const checkout = () => {
                                                 <span
                                                     class="text-[10px] text-gray-400 line-through"
                                                     >{{
-                                                        formatCurrency(
-                                                            item.price,
-                                                        )
+                                                        formatIDR(item.price)
                                                     }}</span
                                                 >
                                                 <span
@@ -404,9 +397,7 @@ const checkout = () => {
                                                 class="text-sm font-black text-rose-600"
                                             >
                                                 {{
-                                                    formatCurrency(
-                                                        item.final_price,
-                                                    )
+                                                    formatIDR(item.final_price)
                                                 }}
                                             </div>
                                         </div>
@@ -414,7 +405,7 @@ const checkout = () => {
                                             v-else
                                             class="text-sm font-black text-gray-900"
                                         >
-                                            {{ formatCurrency(item.price) }}
+                                            {{ formatIDR(item.price) }}
                                         </div>
                                     </div>
                                 </div>
@@ -589,7 +580,7 @@ const checkout = () => {
                                             >
                                                 SAVE
                                                 {{
-                                                    formatCurrency(
+                                                    formatIDR(
                                                         getSavedAmount(item) *
                                                             item.quantity,
                                                     )
@@ -608,7 +599,7 @@ const checkout = () => {
                                                 class="text-xs text-gray-400 line-through decoration-rose-300"
                                             >
                                                 {{
-                                                    formatCurrency(
+                                                    formatIDR(
                                                         item.price *
                                                             item.quantity,
                                                     )
@@ -618,7 +609,7 @@ const checkout = () => {
                                                 class="text-xl font-black tracking-tight text-rose-600"
                                             >
                                                 {{
-                                                    formatCurrency(
+                                                    formatIDR(
                                                         item.final_price *
                                                             item.quantity,
                                                     )
@@ -630,7 +621,7 @@ const checkout = () => {
                                                 class="text-xl font-black tracking-tight text-gray-900"
                                             >
                                                 {{
-                                                    formatCurrency(
+                                                    formatIDR(
                                                         item.price *
                                                             item.quantity,
                                                     )
@@ -767,7 +758,7 @@ const checkout = () => {
                                 >Total</span
                             >
                             <span class="text-xl font-black text-rose-600">{{
-                                formatCurrency(cartTotal)
+                                formatIDR(cartTotal)
                             }}</span>
                         </div>
                         <button
@@ -792,7 +783,7 @@ const checkout = () => {
                         <p
                             class="bg-gradient-to-r from-rose-600 to-pink-600 bg-clip-text text-3xl leading-none font-black tracking-tighter text-transparent"
                         >
-                            {{ formatCurrency(cartTotal) }}
+                            {{ formatIDR(cartTotal) }}
                         </p>
                     </div>
 

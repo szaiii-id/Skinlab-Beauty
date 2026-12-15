@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useFormatting } from '@/composables/useFormatting';
+import { formatIDR } from '@/lib/format';
 import { Link, usePage } from '@inertiajs/vue3';
 import { ArrowRight } from 'lucide-vue-next';
 import { computed } from 'vue';
@@ -11,7 +11,6 @@ const props = defineProps({
     },
 });
 
-const { formatCurrency } = useFormatting();
 const page = usePage();
 
 // --- LOGIC (TETAP SAMA) ---
@@ -232,19 +231,19 @@ const displayTags = computed(() =>
                         <span
                             class="mb-0.5 text-[9px] text-gray-400 line-through decoration-rose-300 md:text-[10px]"
                         >
-                            {{ formatCurrency(displayPrice) }}
+                            {{ formatIDR(displayPrice) }}
                         </span>
                         <span
                             class="text-sm font-extrabold text-rose-600 md:text-base"
                         >
-                            {{ formatCurrency(displayFinalPrice) }}
+                            {{ formatIDR(displayFinalPrice) }}
                         </span>
                     </div>
                     <div v-else>
                         <span
                             class="text-sm font-bold text-gray-900 md:text-base"
                         >
-                            {{ formatCurrency(displayPrice) }}
+                            {{ formatIDR(displayPrice) }}
                         </span>
                     </div>
                 </div>

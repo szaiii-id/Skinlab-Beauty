@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import AdminLayout from '@/layouts/AdminLayout.vue';
+import { formatDateTime as formatDate, formatIDR } from '@/lib/format';
 import { Link, router } from '@inertiajs/vue3';
 import {
     AlertTriangle,
@@ -73,17 +74,6 @@ const tabs = [
 
 // Letakkan di dalam <script setup lang="ts">, di bawah const formatIDR
 
-const formatDate = (dateString) => {
-    if (!dateString) return '-';
-    return new Date(dateString).toLocaleDateString('id-ID', {
-        day: '2-digit',
-        month: '2-digit',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-    });
-};
-
 // Actions
 const switchTab = (tabId) => {
     router.get(
@@ -95,14 +85,6 @@ const switchTab = (tabId) => {
 
 const applyFilter = () => {
     switchTab(props.tab);
-};
-
-const formatIDR = (value) => {
-    return new Intl.NumberFormat('id-ID', {
-        style: 'currency',
-        currency: 'IDR',
-        minimumFractionDigits: 0,
-    }).format(value);
 };
 
 // ==========================================

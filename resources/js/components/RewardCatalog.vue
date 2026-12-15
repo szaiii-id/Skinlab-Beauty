@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { formatNumber } from '@/lib/format';
 import { ArrowRight, Lock, Ticket } from 'lucide-vue-next';
 
 defineProps({
@@ -7,8 +8,6 @@ defineProps({
 });
 
 defineEmits(['redeem']);
-
-const formatNumber = (num) => new Intl.NumberFormat('en-US').format(num);
 </script>
 
 <template>

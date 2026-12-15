@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import AdminLayout from '@/layouts/AdminLayout.vue';
+import { formatIDR } from '@/lib/format';
 import { Head, router } from '@inertiajs/vue3';
 import axios from 'axios';
 import {
@@ -103,12 +104,6 @@ const canRequestBan = computed(
 );
 
 // Formatter
-const formatCurrency = (val) =>
-    new Intl.NumberFormat('id-ID', {
-        style: 'currency',
-        currency: 'IDR',
-        minimumFractionDigits: 0,
-    }).format(Number(val) || 0);
 
 const formatDate = (dateString) => {
     if (!dateString) return 'Never';
@@ -624,9 +619,7 @@ const openGiftModal = () => {
                                     'opacity-60': user.is_banned,
                                 }"
                             >
-                                {{
-                                    formatCurrency(user.orders_sum_total_amount)
-                                }}
+                                {{ formatIDR(user.orders_sum_total_amount) }}
                                 <span
                                     v-if="
                                         (user.orders_sum_total_amount || 0) >=

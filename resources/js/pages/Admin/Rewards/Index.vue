@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import AdminLayout from '@/layouts/AdminLayout.vue';
+import { formatIDR, formatNumber } from '@/lib/format';
 import { Head, router } from '@inertiajs/vue3';
 import { Clock, Edit3, Package, Plus, Ticket, Trash2 } from 'lucide-vue-next';
 import Swal from 'sweetalert2';
@@ -7,7 +8,6 @@ import { ref } from 'vue';
 
 // Components
 import RewardFormModal from '@/components/RewardFormModal.vue';
-import { useFormatting } from '@/composables/useFormatting';
 
 defineOptions({ layout: AdminLayout });
 
@@ -15,15 +15,7 @@ defineProps({
     rewards: Object, // Paginated data dari Controller Admin
 });
 
-const { formatCurrency } = useFormatting();
-
 // Helper Lokal
-const formatNumber = (num) => {
-    if (typeof num === 'number') {
-        return new Intl.NumberFormat('en-US').format(num);
-    }
-    return num;
-};
 
 // State
 const showModal = ref(false);
@@ -169,7 +161,7 @@ const getStockStatus = (stock) => {
                                         class="mt-0.5 text-xs font-normal text-gray-500"
                                     >
                                         Min Spend:
-                                        {{ formatCurrency(reward.min_spend) }}
+                                        {{ formatIDR(reward.min_spend) }}
                                     </p>
                                 </div>
                             </div>
@@ -314,7 +306,7 @@ const getStockStatus = (stock) => {
                             Min Spend
                         </p>
                         <p class="text-sm font-bold text-gray-900">
-                            {{ formatCurrency(reward.min_spend) }}
+                            {{ formatIDR(reward.min_spend) }}
                         </p>
                     </div>
                     <div class="space-y-1">

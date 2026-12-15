@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import DashboardLayout from '@/layouts/DashboardLayout.vue';
+import { formatDateTime, formatIDR } from '@/lib/format';
+import { orderStatusClass, orderStatusLabel } from '@/lib/order-status';
 import { Head, Link, router } from '@inertiajs/vue3';
 import axios from 'axios';
 import { CheckCircle, Clock, Package, Star, Truck } from 'lucide-vue-next'; // Saya tambah ChevronRight untuk mobile
@@ -99,52 +101,6 @@ onUnmounted(() => {
 const hasMorePages = computed(() => !!nextUrl.value);
 
 // --- HELPERS ---
-const formatCurrency = (val) =>
-    new Intl.NumberFormat('id-ID', {
-        style: 'currency',
-        currency: 'IDR',
-        minimumFractionDigits: 0,
-    }).format(val);
-const formatDate = (date) =>
-    new Date(date).toLocaleDateString('en-GB', {
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-    });
-
-// Status Colors
-const getStatusClass = (status) => {
-    const s = status.toLowerCase();
-
-    if (s.includes('pickup') && s.includes('scheduled')) {
-        return 'bg-pink-100 text-pink-800 border-pink-200';
-    }
-
-    const map = {
-        pending: 'bg-amber-100 text-amber-800 border-amber-200',
-        paid: 'bg-blue-100 text-blue-800 border-blue-200',
-        processing: 'bg-blue-100 text-blue-800 border-blue-200',
-        shipped: 'bg-purple-100 text-purple-800 border-purple-200',
-        completed: 'bg-emerald-100 text-emerald-800 border-emerald-200',
-        cancelled: 'bg-red-100 text-red-800 border-red-200',
-        canceled: 'bg-red-100 text-red-800 border-red-200',
-        cancellation_requested:
-            'bg-orange-100 text-orange-800 border-orange-200',
-        return_requested: 'bg-rose-100 text-rose-800 border-rose-200',
-        returned: 'bg-orange-100 text-orange-800 border-orange-200',
-    };
-    return map[s] || 'bg-gray-100 text-gray-800';
-};
-
-// Status Labels (English)
-const getStatusLabel = (status) => {
-    const s = status.toLowerCase();
-    if (s.includes('pickup') && s.includes('scheduled'))
-        return 'Pickup Scheduled';
-    return s.replace(/_/g, ' ').replace(/\b\w/g, (l) => l.toUpperCase());
-};
 
 // --- ACTIONS ---
 const filterStatus = (status) => {
@@ -342,10 +298,12 @@ const tabs = [
                                     <span
                                         class="rounded-full border px-2.5 py-0.5 text-[10px] font-bold tracking-wide uppercase md:hidden"
                                         :class="
-                                            getStatusClass(order.order_status)
+                                            orderStatusClass(order.order_status)
                                         "
                                     >
-                                        {{ getStatusLabel(order.order_status) }}
+                                        {{
+                                            orderStatusLabel(order.order_status)
+                                        }}
                                     </span>
                                 </div>
                                 <div
@@ -353,7 +311,9 @@ const tabs = [
                                 >
                                     <span class="flex items-center gap-1"
                                         ><Clock class="h-3.5 w-3.5" />
-                                        {{ formatDate(order.created_at) }}</span
+                                        {{
+                                            formatDateTime(order.created_at)
+                                        }}</span
                                     >
                                     <span class="hidden md:inline">•</span>
                                     <span class="hidden md:inline"
@@ -366,9 +326,9 @@ const tabs = [
                         <div class="hidden flex-col items-end gap-2 md:flex">
                             <span
                                 class="rounded-full border px-3 py-1 text-xs font-bold tracking-wide uppercase"
-                                :class="getStatusClass(order.order_status)"
+                                :class="orderStatusClass(order.order_status)"
                             >
-                                {{ getStatusLabel(order.order_status) }}
+                                {{ orderStatusLabel(order.order_status) }}
                             </span>
                             <div
                                 v-if="order.shipping_tracking_number"
@@ -413,7 +373,7 @@ const tabs = [
                                             <span
                                                 class="text-sm font-medium text-gray-900"
                                                 >{{
-                                                    formatCurrency(item.price)
+                                                    formatIDR(item.price)
                                                 }}</span
                                             >
                                             <span class="text-xs text-gray-400"
@@ -430,7 +390,7 @@ const tabs = [
                                         class="flex flex-col items-end justify-between text-right"
                                     >
                                         <p class="font-bold text-gray-900">
-                                            {{ formatCurrency(item.subtotal) }}
+                                            {{ formatIDR(item.subtotal) }}
                                         </p>
 
                                         <button
@@ -500,20 +460,14 @@ const tabs = [
                                                 <span
                                                     class="font-medium text-gray-900"
                                                     >{{
-                                                        formatCurrency(
-                                                            item.price,
-                                                        )
+                                                        formatIDR(item.price)
                                                     }}</span
                                                 >
                                             </div>
                                             <p
                                                 class="text-sm font-bold text-gray-900"
                                             >
-                                                {{
-                                                    formatCurrency(
-                                                        item.subtotal,
-                                                    )
-                                                }}
+                                                {{ formatIDR(item.subtotal) }}
                                             </p>
                                         </div>
 
@@ -554,7 +508,7 @@ const tabs = [
                             <span>Total Order:</span>
                             <span
                                 class="ml-1 text-lg font-bold text-gray-900"
-                                >{{ formatCurrency(order.total_amount) }}</span
+                                >{{ formatIDR(order.total_amount) }}</span
                             >
                         </div>
 
