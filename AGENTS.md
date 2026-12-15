@@ -22,28 +22,15 @@ treat this file as the setup source of truth, and `docs/refactor/` as the refact
 - Backend style: `vendor/bin/pint` (rewrites files); read-only check is `vendor/bin/pint --test`.
 - Frontend: `npm run lint` runs ESLint **with `--fix`**; `npm run format` runs Prettier
   **with `--write`**. Read-only check: `npm run format:check`.
-- `npm run typecheck` exists (`vue-tsc`) but reports ~42 legacy errors; it is
-  tracked debt (issue #6), not yet a CI gate. The Orders and Catalog areas
-  (`pages/Admin/Orders`, `pages/Catalog`, `components/orders`,
-  `components/catalog`, `pages/Admin/Product`, `useAdminOrder*` composables,
-  `components/rewards`, `pages/Rewards`, `pages/Admin/Rewards`,
-  `components/skin`, `pages/SkincareRoutine`, `pages/Admin/SkinAnalysis`,
-  `pages/Admin/Reports`, `components/admin/reports`, `components/addresses`,
-  `pages/Profile`, `pages/Orders`, `pages/Checkout`, `pages/Cart`,
-  `pages/Wishlist`, `components/ShippingSelection`, `pages/Admin/BanRequests`,
-  `pages/Admin/Customers`, `pages/Admin/Returns`, `pages/Admin/Reviews`,
-  `pages/Admin/Staff`, `pages/Admin/StockOpname`, `pages/Admin/Banner`,
-  `pages/Admin/Dashboard`, `components/StaffIdCard`, `components/AppNavbar`,
-  `components/NotificationDropdown`, `components/RevenueChart`, `pages/Home`,
-  `pages/Dashboard`, `components/DashboardStats`, `components/DashboardHero`,
-  `components/PointHistory`, `components/Admin/AdminSidebar`,
-  `components/DashboardSidebar`, `components/MobileBottomNav`,
-  `components/PromoCarousel`)
-  are at zero — keep them that way. Shared payload types live in
-  `lib/order-types.ts`, `lib/catalog-types.ts`, `lib/reward-types.ts`, and
+- `npm run typecheck` (`vue-tsc --noEmit`) is at **zero errors repo-wide**
+  and is a CI gate (`linter` workflow). Keep it that way: type new props,
+  refs, and API responses instead of casting to `any`. Shared payload types
+  live in `lib/order-types.ts`, `lib/catalog-types.ts`, `lib/reward-types.ts`,
   `lib/skin-types.ts`, `lib/report-types.ts`, `lib/address-types.ts`,
-  `lib/shipping-types.ts`, and `lib/admin-types.ts`. Do not lower TS strictness
-  globally just to make it pass.
+  `lib/shipping-types.ts`, and `lib/admin-types.ts`; the global `route`
+  helper and `window.snap` are declared in `resources/js/types/globals.d.ts`.
+  Do not lower TS strictness globally
+  just to make it pass.
 - Python syntax check for recovered export scripts is not a project script; use `php -l` for PHP files.
 
 ## Architecture

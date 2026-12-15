@@ -54,7 +54,7 @@ const updatePassword = () => {
 
 // --- FORM 3: DELETE ACCOUNT ---
 const confirmingUserDeletion = ref(false);
-const passwordInput = ref(null);
+const passwordInput = ref<HTMLInputElement | null>(null);
 const formDelete = useForm({ password: '' });
 
 const confirmUserDeletion = () => {
@@ -68,7 +68,7 @@ const deleteUser = () => {
     formDelete.delete(route('profile.destroy'), {
         preserveScroll: true,
         onSuccess: () => closeModal(),
-        onError: () => passwordInput.value.focus(),
+        onError: () => passwordInput.value?.focus(),
     });
 };
 

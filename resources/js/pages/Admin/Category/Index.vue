@@ -1,22 +1,27 @@
 <script setup lang="ts">
 import PaginationLinks from '@/components/Admin/PaginationLinks.vue';
 import AdminLayout from '@/layouts/AdminLayout.vue'; // Sesuaikan path layout Anda
+import type { AdminCategoryRow } from '@/lib/admin-types';
+import type { Paginator } from '@/lib/catalog-types';
 import { Head, router, useForm } from '@inertiajs/vue3';
 import debounce from 'lodash/debounce';
 import Swal from 'sweetalert2';
 import { ref, watch } from 'vue';
 
 // --- PROPS & STATE ---
-const props = defineProps({
-    categories: Object,
-    filters: Object,
-});
+const props = defineProps<{
+    categories: Paginator<AdminCategoryRow>;
+    filters: { search?: string | null };
+}>();
 
 const search = ref(props.filters.search || '');
 const showModal = ref(false);
 const isEditing = ref(false);
 
-const form = useForm({
+const form = useForm<{
+    id: number | null;
+    name: string;
+}>({
     id: null,
     name: '',
 });
@@ -44,7 +49,7 @@ const openCreateModal = () => {
     showModal.value = true;
 };
 
-const openEditModal = (category: any) => {
+const openEditModal = (category: AdminCategoryRow) => {
     isEditing.value = true;
     form.reset();
     form.clearErrors();
@@ -60,7 +65,7 @@ const closeModal = () => {
 
 const submit = () => {
     if (isEditing.value) {
-        form.put(route('admin.categories.update', form.id), {
+        form.put(route('admin.categories.update', form.id ?? ''), {
             onSuccess: () => {
                 closeModal();
                 Swal.fire({

@@ -72,6 +72,9 @@ jobs:
       - name: Lint (no auto-fix)
         run: npm run lint:check
 
+      - name: Typecheck (vue-tsc)
+        run: npm run typecheck
+
       - name: Unit tests
         run: npm run test:unit
 

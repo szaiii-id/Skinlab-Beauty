@@ -14,7 +14,12 @@ import { watch } from 'vue';
 
 const props = defineProps<{
     show?: boolean;
-    order?: { id: number; [key: string]: unknown } | null;
+    order?: {
+        id: number;
+        order_number?: string;
+        user?: { name?: string } | null;
+        cancellation?: { reason?: string | null } | null;
+    } | null;
 }>();
 
 const emit = defineEmits(['close']);
@@ -35,6 +40,8 @@ watch(
 
 // 1. APPROVE
 const approveCancellation = () => {
+    const order = props.order;
+    if (!order) return;
     Swal.fire({
         title: 'Approve Cancellation?',
         text: 'Order will be cancelled and stock will be restored.',
@@ -50,7 +57,7 @@ const approveCancellation = () => {
             form.reason = 'Approved by Admin (Cancellation Request)';
 
             // 3. KIRIM (Pastikan route pakai 'admin.')
-            form.post(route('admin.orders.cancel', props.order.id), {
+            form.post(route('admin.orders.cancel', order.id), {
                 preserveScroll: true,
                 onSuccess: () => {
                     emit('close');
@@ -76,6 +83,8 @@ const approveCancellation = () => {
 
 // 2. REJECT
 const rejectCancellation = () => {
+    const order = props.order;
+    if (!order) return;
     if (!form.admin_note || form.admin_note.trim().length < 5) {
         Swal.fire(
             'Required',
@@ -96,20 +105,17 @@ const rejectCancellation = () => {
         reverseButtons: true,
     }).then((result) => {
         if (result.isConfirmed) {
-            form.post(
-                route('admin.orders.reject-cancellation', props.order.id),
-                {
-                    preserveScroll: true,
-                    onSuccess: () => {
-                        emit('close');
-                        Swal.fire(
-                            'Rejected',
-                            'Request rejected. Order continued.',
-                            'success',
-                        );
-                    },
+            form.post(route('admin.orders.reject-cancellation', order.id), {
+                preserveScroll: true,
+                onSuccess: () => {
+                    emit('close');
+                    Swal.fire(
+                        'Rejected',
+                        'Request rejected. Order continued.',
+                        'success',
+                    );
                 },
-            );
+            });
         }
     });
 };

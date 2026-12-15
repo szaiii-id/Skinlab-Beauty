@@ -6,8 +6,13 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import AuthLayout from '@/layouts/AuthLayout.vue';
-import { Head, useForm } from '@inertiajs/vue3';
-import { ref } from 'vue';
+import { Head, useForm, usePage } from '@inertiajs/vue3';
+import { computed, ref } from 'vue';
+
+const page = usePage();
+const flashSuccess = computed(
+    () => (page.props.flash as { success?: string } | undefined)?.success,
+);
 
 // 1. Initialize Form
 const form = useForm({
@@ -126,11 +131,11 @@ const toggleConfirmPasswordVisibility = () => {
         <Head title="Register" />
 
         <div
-            v-if="$page.props.flash.success"
+            v-if="flashSuccess"
             class="mb-6 rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-700 shadow-sm"
         >
             <p class="flex items-center gap-2 font-bold">✅ Success</p>
-            {{ $page.props.flash.success }}
+            {{ flashSuccess }}
         </div>
 
         <div
