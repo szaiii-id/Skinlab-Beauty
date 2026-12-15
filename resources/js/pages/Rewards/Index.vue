@@ -7,9 +7,9 @@ import { ref } from 'vue';
 
 // Import Modular Components
 import PointHistory from '@/components/PointHistory.vue';
-import RewardCatalog from '@/components/RewardCatalog.vue';
-import RewardHeader from '@/components/RewardHeader.vue';
-import UserVouchers from '@/components/UserVouchers.vue';
+import RewardCatalog from '@/components/rewards/RewardCatalog.vue';
+import RewardHeader from '@/components/rewards/RewardHeader.vue';
+import UserVouchers from '@/components/rewards/UserVouchers.vue';
 
 defineOptions({ layout: DashboardLayout });
 

@@ -7,7 +7,7 @@ use App\Models\PointTransaction;
 use App\Models\Reward;
 use App\Models\User;
 use App\Models\UserReward;
-use App\Services\RewardService;
+use App\Services\Rewards\RewardService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import ProductCard from '@/components/ProductCard.vue';
+import ProductCard from '@/components/catalog/ProductCard.vue';
 import PromoCarousel from '@/components/PromoCarousel.vue';
 import AppNavbarLayout from '@/layouts/app/AppNavbarLayout.vue';
 import { Head, Link } from '@inertiajs/vue3'; // Head & Link digabung importnya

@@ -10,9 +10,9 @@ use App\Models\ProductVariant;
 use App\Models\User;
 use App\Models\UserReward;
 use App\Services\FcmService;
-use App\Services\MembershipService;
 use App\Services\PaymentService;
-use App\Services\PointService;
+use App\Services\Rewards\MembershipService;
+use App\Services\Rewards\PointService;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 

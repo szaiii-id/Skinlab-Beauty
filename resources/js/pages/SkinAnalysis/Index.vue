@@ -6,8 +6,8 @@ import Swal from 'sweetalert2';
 import { ref } from 'vue';
 
 // Components
-import SkinQuiz from '@/components/SkinQuiz.vue';
-import SkinResult from '@/components/SkinResult.vue';
+import SkinQuiz from '@/components/skin/SkinQuiz.vue';
+import SkinResult from '@/components/skin/SkinResult.vue';
 
 defineOptions({ layout: DashboardLayout });
 

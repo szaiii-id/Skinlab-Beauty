@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\UserAddress;
-use App\Services\AddressService;
-use App\Services\GeocodingService;
+use App\Services\Addresses\AddressService;
+use App\Services\Addresses\GeocodingService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;

@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Exceptions\DomainException;
-use App\Services\RewardService;
+use App\Services\Rewards\RewardService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;

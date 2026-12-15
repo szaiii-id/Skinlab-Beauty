@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import NotificationDropdown from '@/components/NotificationDropdown.vue';
-import Searchbar from '@/components/Searchbar.vue';
+import Searchbar from '@/components/catalog/Searchbar.vue';
 import { requestPermission } from '@/firebase';
 import { Link, usePage } from '@inertiajs/vue3';
 import { computed, onMounted, ref, watch } from 'vue';

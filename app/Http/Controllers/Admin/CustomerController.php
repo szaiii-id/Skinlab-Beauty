@@ -11,7 +11,7 @@ use App\Notifications\AccountBanned;
 use App\Notifications\AccountRestored;
 use App\Notifications\GiftReceived;
 use App\Notifications\NewBanRequestCreated;
-use App\Services\CustomerService; // Pastikan ini ada
+use App\Services\Customers\CustomerService; // Pastikan ini ada
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;

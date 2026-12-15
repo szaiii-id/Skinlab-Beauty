@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import ProductReviews from '@/components/ProductReviews.vue';
+import ProductReviews from '@/components/catalog/ProductReviews.vue';
 import { useCart } from '@/composables/useCart';
 import { useWishlist } from '@/composables/useWishlist';
 import AppNavbarLayout from '@/layouts/app/AppNavbarLayout.vue';

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import MemberCardModal from '@/components/MemberCardModal.vue';
+import MemberCardModal from '@/components/rewards/MemberCardModal.vue';
 import { router, usePage } from '@inertiajs/vue3';
 import {
     Calendar,

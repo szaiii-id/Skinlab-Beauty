@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import AddressFormModal from '@/components/AddressFormModal.vue';
+import AddressFormModal from '@/components/addresses/AddressFormModal.vue';
 import DeleteConfirmationModal from '@/components/DeleteConfirmationModal.vue';
 import { useAddress } from '@/composables/useAddress';
 import {

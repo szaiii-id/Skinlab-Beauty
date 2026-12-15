@@ -4,8 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Http\Resources\ProductResource;
 use App\Http\Resources\PromoBannerResource;
-use App\Services\ProductService;
-use App\Services\PromoBannerService;
+use App\Services\Catalog\ProductService;
+use App\Services\Catalog\PromoBannerService;
 use Illuminate\Support\Facades\Auth;
 use Inertia\Inertia;
 use Inertia\Response;

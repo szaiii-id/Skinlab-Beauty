@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Services;
+namespace App\Services\Catalog;
 
 use App\Models\PromoBanner;
-use App\Repositories\PromoBannerRepository;
+use App\Repositories\Catalog\PromoBannerRepository;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Cache;

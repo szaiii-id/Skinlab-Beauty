@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Reward;
-use App\Services\RewardService; // Inject Service untuk Clear Cache
+use App\Services\Rewards\RewardService; // Inject Service untuk Clear Cache
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;

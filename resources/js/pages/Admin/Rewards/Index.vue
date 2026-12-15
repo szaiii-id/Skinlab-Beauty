@@ -7,7 +7,7 @@ import Swal from 'sweetalert2';
 import { ref } from 'vue';
 
 // Components
-import RewardFormModal from '@/components/RewardFormModal.vue';
+import RewardFormModal from '@/components/rewards/RewardFormModal.vue';
 
 defineOptions({ layout: AdminLayout });
 

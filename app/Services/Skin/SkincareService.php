@@ -1,12 +1,14 @@
 <?php
 
-namespace App\Services;
+namespace App\Services\Skin;
 
 use App\Models\PointTransaction;
 use App\Models\Product;
 use App\Models\RoutineCompletion;
 use App\Models\SkincareRoutine;
 use App\Models\User;
+use App\Services\FcmService;
+use App\Services\Rewards\PointService;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;

@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreSkinAnalysisRequest;
 use App\Http\Resources\ProductResource;
 use App\Models\UserSkinProfile;
-use App\Services\SkinAnalysisService;
+use App\Services\Skin\SkinAnalysisService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Inertia\Inertia;

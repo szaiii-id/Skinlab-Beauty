@@ -25,7 +25,7 @@ import Swal from 'sweetalert2';
 import { computed, ref, watch } from 'vue';
 
 // IMPORT THE SEPARATED COMPONENT
-import GiftVoucherModal from '@/components/GiftVoucherModal.vue';
+import GiftVoucherModal from '@/components/rewards/GiftVoucherModal.vue';
 
 defineOptions({ layout: AdminLayout });
 
