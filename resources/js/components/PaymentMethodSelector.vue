@@ -2,8 +2,8 @@
 import { Banknote, ShieldCheck } from 'lucide-vue-next';
 
 defineProps({ modelValue: { type: String, required: true } });
-const emit = defineEmits(['update:modelValue']);
-const selectMethod = (id) => emit('update:modelValue', id);
+const emit = defineEmits<{ 'update:modelValue': [value: string] }>();
+const selectMethod = (id: string) => emit('update:modelValue', id);
 
 const paymentMethods = [
     {

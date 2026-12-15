@@ -8,7 +8,7 @@ defineOptions({
     layout: AppNavbarLayout,
 });
 
-const openItem = ref('item-1');
+const openItem = ref<string | null>('item-1');
 
 // Data Terms
 const terms = [

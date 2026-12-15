@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import DashboardLayout from '@/layouts/DashboardLayout.vue';
+import type { CatalogProduct } from '@/lib/catalog-types';
+import type { SkinProfileRow } from '@/lib/skin-types';
 import { Head } from '@inertiajs/vue3';
 import { ChevronRight, ScanFace, Sparkles } from 'lucide-vue-next';
 import Swal from 'sweetalert2';
@@ -11,10 +13,13 @@ import SkinResult from '@/components/skin/SkinResult.vue';
 
 defineOptions({ layout: DashboardLayout });
 
-const props = defineProps({
-    existingProfile: Object,
-    recommendedProducts: Array,
-});
+const props = withDefaults(
+    defineProps<{
+        existingProfile?: SkinProfileRow | null;
+        recommendedProducts?: CatalogProduct[];
+    }>(),
+    { existingProfile: null, recommendedProducts: () => [] },
+);
 
 // State
 const mode = ref(props.existingProfile ? 'result' : 'welcome');

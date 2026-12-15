@@ -242,3 +242,17 @@ export interface PromoBannerSlide {
     subtitle?: string | null;
     image?: string | null;
 }
+
+/** Admin category/brand rows (paginated searchForAdmin results). */
+export interface AdminCategoryRow {
+    id: number;
+    name: string;
+    slug?: string;
+}
+
+export interface AdminBrandRow {
+    id: number;
+    name: string;
+    slug?: string;
+    products_count?: number;
+}

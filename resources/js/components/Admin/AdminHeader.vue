@@ -2,7 +2,14 @@
 import { usePage } from '@inertiajs/vue3';
 import { computed } from 'vue';
 
-const user = usePage().props.auth.user;
+const user = computed(
+    () =>
+        (
+            usePage().props.auth as
+                | { user?: { name: string; role?: string } | null }
+                | undefined
+        )?.user ?? { name: '' },
+);
 
 // Logic sapaan berdasarkan waktu
 const greeting = computed(() => {

@@ -12,6 +12,9 @@ interface Props {
 
 const props = defineProps<Props>();
 const page = usePage();
+const flashError = computed(
+    () => (page.props.flash as { error?: string } | undefined)?.error,
+);
 
 // 1. State Management
 const code = ref<string[]>(new Array(6).fill(''));
@@ -38,7 +41,7 @@ watch(
 watch(
     () => page.props.flash,
     (newFlash) => {
-        if (newFlash?.error) {
+        if ((newFlash as { error?: string } | undefined)?.error) {
             triggerShake();
         }
     },
@@ -154,11 +157,11 @@ onMounted(() => {
 
         <!-- General Error (e.g. Expired Token / Flash Error) -->
         <div
-            v-if="$page.props.flash?.error"
+            v-if="flashError"
             class="mb-6 flex animate-in items-center gap-2 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700 shadow-sm fade-in slide-in-from-top-2"
         >
             <span class="text-lg">⚠️</span>
-            <span class="font-medium">{{ $page.props.flash.error }}</span>
+            <span class="font-medium">{{ flashError }}</span>
         </div>
 
         <div class="space-y-8">
@@ -182,7 +185,7 @@ onMounted(() => {
                         :disabled="isSubmitting"
                         class="h-12 w-12 rounded-xl border text-center text-xl font-bold shadow-sm transition-all duration-200 focus:ring-4 focus:ring-rose-100 focus:outline-none sm:h-14 sm:w-14"
                         :class="[
-                            page.props.errors?.code || $page.props.flash?.error
+                            page.props.errors?.code || flashError
                                 ? 'border-red-300 bg-red-50 text-red-600 focus:border-red-500 focus:ring-red-100'
                                 : 'border-gray-300 text-gray-800 focus:border-rose-500',
                         ]"

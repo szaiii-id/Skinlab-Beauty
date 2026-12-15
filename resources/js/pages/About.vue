@@ -8,13 +8,13 @@ defineOptions({
 });
 
 // State untuk animasi counter
-const counters = ref({
+const counters = ref<Record<string, number>>({
     products: 0,
     customers: 0,
     years: 0,
 });
 
-const targetCounters = {
+const targetCounters: Record<string, number> = {
     products: 150,
     customers: 10000,
     years: 2,
