@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import AuthLayout from '@/layouts/AuthLayout.vue';
 import { Head, router, usePage } from '@inertiajs/vue3';
+import { AlertTriangle, CheckCircle2, XCircle } from 'lucide-vue-next';
 import { computed, nextTick, onMounted, ref, watch } from 'vue';
 
 interface Props {
@@ -151,7 +152,7 @@ onMounted(() => {
             v-if="status"
             class="mb-6 flex animate-in items-center gap-2 rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-700 shadow-sm fade-in slide-in-from-top-2"
         >
-            <span class="text-lg">✅</span>
+            <CheckCircle2 class="h-5 w-5 shrink-0" />
             <span class="font-medium">{{ status }}</span>
         </div>
 
@@ -160,7 +161,7 @@ onMounted(() => {
             v-if="flashError"
             class="mb-6 flex animate-in items-center gap-2 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700 shadow-sm fade-in slide-in-from-top-2"
         >
-            <span class="text-lg">⚠️</span>
+            <AlertTriangle class="h-5 w-5 shrink-0" />
             <span class="font-medium">{{ flashError }}</span>
         </div>
 
@@ -202,7 +203,8 @@ onMounted(() => {
                     <p
                         class="inline-flex items-center gap-2 rounded-full border border-red-100 bg-red-50 px-4 py-2 text-sm font-bold text-red-600"
                     >
-                        <span>🚫</span> {{ page.props.errors.code }}
+                        <XCircle class="h-4 w-4 shrink-0" />
+                        {{ page.props.errors.code }}
                     </p>
                 </div>
 
