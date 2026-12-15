@@ -1,32 +1,33 @@
 <script setup lang="ts">
 import AdminLayout from '@/layouts/AdminLayout.vue';
+import type { StockOpnameItemRow, StockOpnameRow } from '@/lib/admin-types';
 import { Link, useForm } from '@inertiajs/vue3';
 import Swal from 'sweetalert2';
 import { computed, ref } from 'vue';
 
-const props = defineProps({
-    opname: Object,
-});
+const props = defineProps<{
+    opname: StockOpnameRow;
+}>();
 
 const searchQuery = ref('');
 
 // --- PERBAIKAN STRUKTUR DATA (OBJECT MAP) ---
 // Kita ubah array menjadi Object: { id_item: qty }
 // Ini mencegah error "find" yang membuat data selain baris pertama gagal tersimpan
-const initialData = {};
-if (props.opname.items) {
-    props.opname.items.forEach((item) => {
-        initialData[item.id] = item.physical_qty;
-    });
-}
+const initialData: Record<number, number | null> = {};
+props.opname?.items?.forEach((item: StockOpnameItemRow) => {
+    initialData[item.id] = item.physical_qty ?? null;
+});
 
-const form = useForm({
+const form = useForm<{
+    items: Record<number, number | string | null>;
+}>({
     items: initialData,
 });
 
 // Logic Pencarian (Hanya untuk filter tampilan)
 const filteredItems = computed(() => {
-    return props.opname.items.filter((item) => {
+    return (props.opname?.items ?? []).filter((item: StockOpnameItemRow) => {
         const text = searchQuery.value.toLowerCase();
         return (
             item.variant?.product?.name?.toLowerCase().includes(text) ||
@@ -36,17 +37,18 @@ const filteredItems = computed(() => {
 });
 
 // Helper: Ambil nilai fisik langsung dari Form Object (Cepat & Akurat)
-const getPhysicalVal = (itemId) => {
+const getPhysicalVal = (itemId: number) => {
     return form.items[itemId];
 };
 
-const getDiff = (system, physical) => {
-    if (physical === null || physical === '') return 0;
-    return physical - system;
+const getDiff = (system: number, physical?: number | string | null) => {
+    if (physical === null || physical === undefined || physical === '')
+        return 0;
+    return Number(physical) - system;
 };
 
 // Helper visual untuk Completed View
-const getFinalPhysical = (item) => {
+const getFinalPhysical = (item: StockOpnameItemRow) => {
     return item.physical_qty ?? item.system_qty;
 };
 
@@ -61,7 +63,7 @@ const Toast = Swal.mixin({
 });
 
 const saveDraft = () => {
-    form.put(route('admin.stock-opname.update', props.opname.id), {
+    form.put(route('admin.stock-opname.update', props.opname?.id ?? 0), {
         preserveScroll: true,
         onSuccess: () =>
             Toast.fire({ icon: 'success', title: 'Progress Saved' }),
@@ -85,7 +87,9 @@ const finishOpname = () => {
         },
     }).then((result) => {
         if (result.isConfirmed) {
-            form.post(route('admin.stock-opname.finish', props.opname.id));
+            form.post(
+                route('admin.stock-opname.finish', props.opname?.id ?? 0),
+            );
         }
     });
 };
@@ -123,10 +127,10 @@ const finishOpname = () => {
                             {{ props.opname.opname_number }}
                         </h1>
                         <p class="text-sm text-slate-500">
-                            {{ props.opname.items.length }} Items &bull;
+                            {{ props.opname.items?.length ?? 0 }} Items &bull;
                             {{
                                 new Date(
-                                    props.opname.opname_date,
+                                    props.opname.opname_date ?? '',
                                 ).toLocaleDateString()
                             }}
                         </p>
@@ -207,8 +211,8 @@ const finishOpname = () => {
                                             class="h-14 w-14 flex-shrink-0 overflow-hidden rounded-xl border border-slate-100 bg-slate-100"
                                         >
                                             <img
-                                                v-if="item.variant.image_url"
-                                                :src="item.variant.image_url"
+                                                v-if="item.variant?.image_url"
+                                                :src="item.variant?.image_url"
                                                 class="h-full w-full object-cover"
                                             />
                                             <div
@@ -222,7 +226,9 @@ const finishOpname = () => {
                                             <div
                                                 class="text-sm font-bold text-slate-800"
                                             >
-                                                {{ item.variant.product.name }}
+                                                {{
+                                                    item.variant?.product?.name
+                                                }}
                                             </div>
                                             <div
                                                 class="mt-1 flex items-center gap-2"
@@ -230,13 +236,13 @@ const finishOpname = () => {
                                                 <span
                                                     class="rounded bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600"
                                                     >{{
-                                                        item.variant.volume
+                                                        item.variant?.volume
                                                     }}</span
                                                 >
                                                 <span
                                                     class="font-mono text-xs text-slate-400 uppercase"
                                                     >{{
-                                                        item.variant.sku
+                                                        item.variant?.sku
                                                     }}</span
                                                 >
                                             </div>

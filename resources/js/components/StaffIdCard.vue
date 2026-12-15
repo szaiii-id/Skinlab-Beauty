@@ -1,13 +1,16 @@
 <script setup lang="ts">
+import type { StaffRow } from '@/lib/admin-types';
 import { Check, Copy, Crown, Flower2, Gem, Sparkles, X } from 'lucide-vue-next';
 import { computed, ref } from 'vue';
 
-const props = defineProps({
-    show: Boolean,
-    staff: Object,
-});
+const props = defineProps<{
+    show?: boolean;
+    staff?: StaffRow | null;
+}>();
 
-defineEmits(['close']);
+defineEmits<{
+    close: [];
+}>();
 const copied = ref(false);
 
 const copyId = () => {

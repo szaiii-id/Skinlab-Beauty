@@ -1,18 +1,19 @@
 <script setup lang="ts">
 import StaffIdCard from '@/components/StaffIdCard.vue'; // <--- Import ini
 import AdminLayout from '@/layouts/AdminLayout.vue';
+import type { StaffRow } from '@/lib/admin-types';
 import { Link, router, usePage } from '@inertiajs/vue3';
 import Swal from 'sweetalert2';
 import { ref } from 'vue';
 
-const props = defineProps({
-    staffs: Array,
-    filters: Object,
-});
+const props = defineProps<{
+    staffs: StaffRow[];
+    filters: { search?: string | null };
+}>();
 
 const search = ref(props.filters.search || '');
 const showIdCardModal = ref(false);
-const selectedStaff = ref(null);
+const selectedStaff = ref<StaffRow | null>(null);
 
 const handleSearch = () => {
     router.get(
@@ -23,12 +24,12 @@ const handleSearch = () => {
 };
 
 // Open ID Card Modal
-const openIdCard = (staff) => {
+const openIdCard = (staff: StaffRow) => {
     selectedStaff.value = staff;
     showIdCardModal.value = true;
 };
 
-const deleteStaff = (id, name) => {
+const deleteStaff = (id: number, name: string) => {
     if (id === usePage().props.auth.user.id) return;
 
     Swal.fire({
@@ -48,7 +49,7 @@ const deleteStaff = (id, name) => {
     });
 };
 
-const toggleStatus = (staff) => {
+const toggleStatus = (staff: StaffRow) => {
     if (staff.id === usePage().props.auth.user.id) return;
 
     router.patch(
