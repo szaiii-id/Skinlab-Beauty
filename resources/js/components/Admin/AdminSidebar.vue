@@ -71,7 +71,7 @@ const isActive = (routeName: string) => {
         <nav
             ref="sidebarNav"
             @scroll="handleScroll"
-            class="scrollbar-thin scrollbar-thumb-pink-100 scrollbar-track-transparent hover:scrollbar-thumb-pink-200 flex-1 space-y-8 overflow-y-auto px-4 py-6"
+            class="flex-1 scrollbar-thin scrollbar-thumb-pink-100 scrollbar-track-transparent space-y-8 overflow-y-auto px-4 py-6 hover:scrollbar-thumb-pink-200"
         >
             <div>
                 <p

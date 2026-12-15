@@ -33,3 +33,5 @@ frankenphp-worker.php
 
 # Local tooling / recovery working files
 /.serena
+/test-results/
+/playwright-report/
