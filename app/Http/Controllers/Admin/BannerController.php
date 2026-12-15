@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\ProductVariant;
 use App\Models\PromoBanner;
-use App\Services\PromoBannerService; // Import Model Varian
+use App\Services\Catalog\PromoBannerService; // Import Model Varian
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 

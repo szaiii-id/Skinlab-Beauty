@@ -4,9 +4,9 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Product;
-use App\Services\BrandService;
-use App\Services\CategoryService;
-use App\Services\ProductService;
+use App\Services\Catalog\BrandService;
+use App\Services\Catalog\CategoryService;
+use App\Services\Catalog\ProductService;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 

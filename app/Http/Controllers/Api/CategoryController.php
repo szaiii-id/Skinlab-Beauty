@@ -4,7 +4,7 @@ namespace App\Http\Controllers\api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Resources\CategoryResource;
-use App\Services\CategoryService;
+use App\Services\Catalog\CategoryService;
 use Illuminate\Http\JsonResponse;
 
 class CategoryController extends Controller

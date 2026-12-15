@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Services;
+namespace App\Services\Catalog;
 
 use App\Models\Product;
 use App\Models\ProductVariant;
 use App\Models\User;
 use App\Models\UserSkinProfile;
-use App\Repositories\ProductRepository;
+use App\Repositories\Catalog\ProductRepository;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\UploadedFile;

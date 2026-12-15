@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Repositories;
+namespace App\Repositories\Catalog;
 
 use App\Models\Brand;
 use Illuminate\Database\Eloquent\Collection; // Saya perjelas tipe Collection-nya

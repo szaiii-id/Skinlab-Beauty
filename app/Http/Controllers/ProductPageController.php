@@ -4,9 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Http\Resources\ProductResource;
 use App\Models\PromoBanner;
-use App\Services\BrandService;
-use App\Services\CategoryService;
-use App\Services\ProductService;
+use App\Services\Catalog\BrandService;
+use App\Services\Catalog\CategoryService;
+use App\Services\Catalog\ProductService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;

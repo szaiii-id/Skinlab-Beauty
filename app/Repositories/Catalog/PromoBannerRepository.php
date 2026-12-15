@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Repositories;
+namespace App\Repositories\Catalog;
 
 use App\Models\PromoBanner;
 use Carbon\Carbon;

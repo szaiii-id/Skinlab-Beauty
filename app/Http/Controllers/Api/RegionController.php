@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Services\RegionService;
+use App\Services\Addresses\RegionService;
 use Illuminate\Http\JsonResponse;
 
 class RegionController extends Controller

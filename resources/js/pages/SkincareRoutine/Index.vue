@@ -6,8 +6,8 @@ import { Plus, Trash2 } from 'lucide-vue-next';
 import { ref } from 'vue';
 
 // Components
-import RoutineCard from '@/components/RoutineCard.vue';
-import RoutineFormModal from '@/components/RoutineFormModal.vue';
+import RoutineCard from '@/components/skin/RoutineCard.vue';
+import RoutineFormModal from '@/components/skin/RoutineFormModal.vue';
 
 defineOptions({ layout: DashboardLayout });
 

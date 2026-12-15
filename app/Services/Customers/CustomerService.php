@@ -1,10 +1,12 @@
 <?php
 
-namespace App\Services;
+namespace App\Services\Customers;
 
 use App\Exceptions\DomainException;
 use App\Models\User;
 use App\Notifications\GiftReceivedNotification;
+use App\Services\FcmService;
+use App\Services\Rewards\RewardService;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 

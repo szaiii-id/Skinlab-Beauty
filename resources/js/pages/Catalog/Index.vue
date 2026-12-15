@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import ProductCard from '@/components/ProductCard.vue';
+import ProductCard from '@/components/catalog/ProductCard.vue';
 import AppNavbarLayout from '@/layouts/app/AppNavbarLayout.vue';
 import { Head, Link, router } from '@inertiajs/vue3';
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';

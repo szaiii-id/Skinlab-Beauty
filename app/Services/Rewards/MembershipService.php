@@ -1,9 +1,10 @@
 <?php
 
-namespace App\Services;
+namespace App\Services\Rewards;
 
 use App\Models\User;
 use App\Models\UserMembership;
+use App\Services\FcmService;
 
 // Import FCM
 

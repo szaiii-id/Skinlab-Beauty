@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import ProductCard from '@/components/ProductCard.vue';
+import ProductCard from '@/components/catalog/ProductCard.vue';
 import { RefreshCw, ScanFace, ShoppingBag, Sparkles } from 'lucide-vue-next';
 
 defineProps({

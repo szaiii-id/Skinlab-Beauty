@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services;
+namespace App\Services\Rewards;
 
 use App\Models\PointTransaction;
 use App\Models\Reward;

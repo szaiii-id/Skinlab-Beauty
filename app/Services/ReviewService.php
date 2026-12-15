@@ -6,6 +6,7 @@ use App\Exceptions\DomainException;
 use App\Models\Order;
 use App\Models\Review;
 use App\Models\User;
+use App\Services\Rewards\PointService;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;

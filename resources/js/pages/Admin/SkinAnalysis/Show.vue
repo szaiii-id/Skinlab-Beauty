@@ -20,7 +20,7 @@ import Swal from 'sweetalert2';
 import { computed, ref } from 'vue';
 
 // 1. IMPORT REUSABLE COMPONENT
-import GiftVoucherModal from '@/components/GiftVoucherModal.vue';
+import GiftVoucherModal from '@/components/rewards/GiftVoucherModal.vue';
 
 defineOptions({ layout: AdminLayout });
 
