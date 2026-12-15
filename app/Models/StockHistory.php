@@ -21,4 +21,3 @@ class StockHistory extends Model
         ]);
     }
 }
-

@@ -11,7 +11,7 @@ class UserMembership extends Model
         'user_id',
         'tier',
         'total_spend',
-        'last_upgraded_at'
+        'last_upgraded_at',
     ];
 
     public function user(): BelongsTo

@@ -10,22 +10,22 @@ class Reward extends Model
     use HasFactory;
 
     protected $fillable = [
-        'name', 
-        'description', 
+        'name',
+        'description',
         'image',
         'points_required',
         'type', // 'fixed', 'percent'
-        'value', 
+        'value',
         'min_spend',
-        'stock', 
+        'stock',
         'max_per_user',
         'validity_days',
         'is_claim_only',
-        'is_active'
+        'is_active',
     ];
 
     protected $casts = [
         'is_active' => 'boolean',
-        'is_claim_only' => 'boolean'
+        'is_claim_only' => 'boolean',
     ];
 }

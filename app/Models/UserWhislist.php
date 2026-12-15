@@ -18,14 +18,14 @@ class UserWhislist extends Model
     ];
 
     protected $with = [
-        'productVariant'
+        'productVariant',
     ];
 
     /**
      * Get the user that owns the UserWhislist
      *
      * @return \Illu
-     * minate\Database\Eloquent\Relations\BelongsTo
+     *               minate\Database\Eloquent\Relations\BelongsTo
      */
     public function user(): BelongsTo
     {

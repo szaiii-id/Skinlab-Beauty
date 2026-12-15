@@ -21,8 +21,6 @@ class Transaction extends Model
 
     /**
      * Get the order that owns the Transaction
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
     public function order(): BelongsTo
     {
