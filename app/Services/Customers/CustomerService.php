@@ -2,6 +2,7 @@
 
 namespace App\Services\Customers;
 
+use App\Enums\OrderStatus;
 use App\Events\Customers\GiftSentToUser;
 use App\Exceptions\DomainException;
 use App\Models\User;
@@ -78,7 +79,7 @@ class CustomerService
 
         // === MANUAL CALCULATION (untuk frontend) ===
         $users->getCollection()->transform(function ($user) {
-            $completedOrders = $user->orders->where('order_status', 'completed');
+            $completedOrders = $user->orders->where('order_status', OrderStatus::Completed);
 
             $user->orders_count = $user->orders->count();
             $user->completed_orders_count = $completedOrders->count();

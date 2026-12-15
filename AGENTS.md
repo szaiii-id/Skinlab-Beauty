@@ -66,12 +66,12 @@ treat this file as the setup source of truth, and `docs/refactor/` as the refact
   restores it in `OrderService::processPaymentFailure`.
 - Midtrans webhook `POST /api/midtrans-callback` is CSRF-exempt and guards against
   double processing via `payment_status === 'paid'`.
-- Komerce shipping uses a **hardcoded sandbox URL** in `app/Services/ShippingService.php`.
-- Order statuses are not enums yet: `Order` defines 5 constants but code uses ~13
-  strings (`pickup_scheduled`, `schedule_pickup`, `PICKUP_SCHEDULED`, `canceled` vs
-  `cancelled`, `paid`). Frontend reads go through `resources/js/lib/order-status.ts`
-  (normalizes spellings). Backend enum + data migration is issue #5 — do not add
-  new spellings.
+- Komerce base URL comes from `KOMERCE_API_BASE_URL` (defaults to the sandbox
+  endpoint in `config/services.php`); set the production URL in real deployments.
+- Order statuses are a PHP enum (`App\Enums\OrderStatus`, cast on
+  `Order::$order_status`); legacy spellings were normalized by migration.
+  Backend code compares enum cases; DB-level queries may still bind values.
+  `Order::STATUS_*` constants delegate to the enum cases.
 - Image paths: products `products/<slug>-<random10>.webp`, variants
   `products/variants/<SKU>-<random6>.webp`. DB stores the relative path; accessors
   wrap it with `Storage::url()`.
@@ -114,7 +114,7 @@ treat this file as the setup source of truth, and `docs/refactor/` as the refact
 
 ## Testing state
 
-- PHP: 133 tests passing (`php artisan test` via Sail), including domain suites
+- PHP: 140 tests passing (`php artisan test` via Sail), including domain suites
   for checkout/payment/stock, reward redemption, cart, review/return, admin
   role matrix, and product contract (`tests/Feature/Domain`), plus regression
   suites for error handling, order-tracking ownership, and shared Inertia

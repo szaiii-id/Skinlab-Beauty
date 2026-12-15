@@ -60,12 +60,12 @@ class AdminOrderListingTest extends TestCase
             );
     }
 
-    public function test_schedule_pickup_filter_matches_all_spellings(): void
+    public function test_schedule_pickup_filter_accepts_legacy_alias(): void
     {
         $user = User::factory()->create();
-        $this->order($user, 'schedule_pickup');
         $this->order($user, 'pickup_scheduled');
-        $this->order($user, 'PICKUP_SCHEDULED');
+        $this->order($user, 'pickup_scheduled');
+        $this->order($user, 'pickup_scheduled');
         $this->order($user, 'pending');
 
         $this->actingAs($this->admin, 'admin')

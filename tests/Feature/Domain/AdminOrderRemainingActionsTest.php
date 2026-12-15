@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\Domain;
 
+use App\Enums\OrderStatus;
+
 use App\Models\Admin;
 use App\Models\Order;
 use App\Models\OrderCancellation;
@@ -68,7 +70,7 @@ class AdminOrderRemainingActionsTest extends TestCase
             ])
             ->assertSessionHas('success', 'Cancellation request rejected. Order continued.');
 
-        $this->assertSame('processing', $order->fresh()->order_status);
+        $this->assertSame(OrderStatus::Processing, $order->fresh()->order_status);
         $this->assertDatabaseHas('order_cancellations', [
             'order_id' => $order->id,
             'status' => 'rejected',
@@ -87,7 +89,7 @@ class AdminOrderRemainingActionsTest extends TestCase
             ])
             ->assertSessionHas('success');
 
-        $this->assertSame('processing', $order->fresh()->order_status);
+        $this->assertSame(OrderStatus::Processing, $order->fresh()->order_status);
         $this->assertSame(0, OrderCancellation::where('order_id', $order->id)->count());
     }
 
@@ -104,7 +106,7 @@ class AdminOrderRemainingActionsTest extends TestCase
             ])
             ->assertSessionHas('success', '2 orders updated to processing.');
 
-        $this->assertSame('processing', $first->fresh()->order_status);
-        $this->assertSame('processing', $second->fresh()->order_status);
+        $this->assertSame(OrderStatus::Processing, $first->fresh()->order_status);
+        $this->assertSame(OrderStatus::Processing, $second->fresh()->order_status);
     }
 }

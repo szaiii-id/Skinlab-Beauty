@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\Domain;
 
+use App\Enums\OrderStatus;
+
 use App\Models\Admin;
 use App\Models\Order;
 use App\Models\OrderItem;
@@ -66,7 +68,7 @@ class AdminOrderActionsTest extends TestCase
             ->put(route('admin.orders.update', $order->id), ['order_status' => 'processing'])
             ->assertSessionHas('success');
 
-        $this->assertSame('processing', $order->fresh()->order_status);
+        $this->assertSame(OrderStatus::Processing, $order->fresh()->order_status);
     }
 
     public function test_update_rejects_completing_before_shipped(): void
@@ -77,7 +79,7 @@ class AdminOrderActionsTest extends TestCase
             ->put(route('admin.orders.update', $order->id), ['order_status' => 'completed'])
             ->assertSessionHas('error', 'Order must be shipped before completing.');
 
-        $this->assertSame('pending', $order->fresh()->order_status);
+        $this->assertSame(OrderStatus::Pending, $order->fresh()->order_status);
     }
 
     public function test_update_shipped_requires_pickup_and_stores_resi(): void
@@ -88,7 +90,7 @@ class AdminOrderActionsTest extends TestCase
             ->put(route('admin.orders.update', $order->id), ['order_status' => 'shipped'])
             ->assertSessionHas('error', 'Please schedule pickup first before marking as shipped.');
 
-        $this->assertSame('processing', $order->fresh()->order_status);
+        $this->assertSame(OrderStatus::Processing, $order->fresh()->order_status);
 
         [$pickup] = $this->orderWithItem('pickup_scheduled', 5, 1);
 
@@ -99,7 +101,7 @@ class AdminOrderActionsTest extends TestCase
             ])
             ->assertSessionHas('success');
 
-        $this->assertSame('shipped', $pickup->fresh()->order_status);
+        $this->assertSame(OrderStatus::Shipped, $pickup->fresh()->order_status);
         $this->assertSame('RESI-123', $pickup->fresh()->resi_number);
     }
 
@@ -111,7 +113,7 @@ class AdminOrderActionsTest extends TestCase
             ->post(route('admin.orders.cancel', $order->id), ['reason' => 'stok bermasalah'])
             ->assertSessionHas('success', 'Order cancelled successfully.');
 
-        $this->assertSame('cancelled', $order->fresh()->order_status);
+        $this->assertSame(OrderStatus::Cancelled, $order->fresh()->order_status);
         $this->assertSame(5, $variant->fresh()->stock);
         $this->assertDatabaseHas('order_cancellations', [
             'order_id' => $order->id,
@@ -128,7 +130,7 @@ class AdminOrderActionsTest extends TestCase
             ->post(route('admin.orders.cancel', $order->id), ['reason' => 'terlalu lambat'])
             ->assertSessionHas('error', 'Cannot cancel finished order.');
 
-        $this->assertSame('completed', $order->fresh()->order_status);
+        $this->assertSame(OrderStatus::Completed, $order->fresh()->order_status);
         $this->assertSame(3, $variant->fresh()->stock);
     }
 
@@ -201,9 +203,9 @@ class AdminOrderActionsTest extends TestCase
             ])
             ->assertSessionHas('success', '2 orders cancelled successfully. 1 failed.');
 
-        $this->assertSame('cancelled', $first->fresh()->order_status);
-        $this->assertSame('cancelled', $second->fresh()->order_status);
-        $this->assertSame('completed', $done->fresh()->order_status);
+        $this->assertSame(OrderStatus::Cancelled, $first->fresh()->order_status);
+        $this->assertSame(OrderStatus::Cancelled, $second->fresh()->order_status);
+        $this->assertSame(OrderStatus::Completed, $done->fresh()->order_status);
         $this->assertSame(3, $firstVariant->fresh()->stock);
         $this->assertSame(3, $secondVariant->fresh()->stock);
     }

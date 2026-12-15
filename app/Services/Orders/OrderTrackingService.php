@@ -2,6 +2,7 @@
 
 namespace App\Services\Orders;
 
+use App\Enums\OrderStatus;
 use App\Models\Order;
 use Carbon\Carbon;
 
@@ -51,7 +52,7 @@ class OrderTrackingService
         }
 
         // --- PHASE 3: PICKUP SCHEDULED (T0 + 4 Hours) ---
-        if (in_array($order->order_status, ['pickup_scheduled', 'shipped', 'completed'])) {
+        if (in_array($order->order_status, [OrderStatus::PickupScheduled, OrderStatus::Shipped, OrderStatus::Completed], true)) {
             $history[] = [
                 'date' => $t0->copy()->addHours(4)->format('Y-m-d H:i'),
                 'description' => 'Seller has scheduled pickup.',
@@ -65,7 +66,7 @@ class OrderTrackingService
         }
 
         // --- PHASE 4: SHIPPED (The Long Journey) ---
-        if (in_array($order->order_status, ['shipped', 'completed'])) {
+        if (in_array($order->order_status, [OrderStatus::Shipped, OrderStatus::Completed], true)) {
 
             // 1. Picked Up: Next Day (H+1) at 10:00 AM
             $t1_pickup = $t0->copy()->addDay()->setHour(10)->setMinute(rand(0, 59));
@@ -109,7 +110,7 @@ class OrderTrackingService
         }
 
         // --- PHASE 5: COMPLETED (H+3 Afternoon) ---
-        if ($order->order_status === 'completed') {
+        if ($order->order_status === OrderStatus::Completed) {
             // Recalculate T5 base to prevent variable scope issues
             $tBaseForDelivery = $t0->copy()->addDays(3)->setHour(9)->setMinute(30);
 

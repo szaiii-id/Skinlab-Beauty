@@ -151,7 +151,7 @@ class ShippingController extends Controller
 
             return response()->json([
                 'status' => 'success',
-                'local_status' => $order->order_status,
+                'local_status' => $order->order_status?->value,
                 'komerce_data' => $data,
             ]);
         } catch (\Throwable $e) {

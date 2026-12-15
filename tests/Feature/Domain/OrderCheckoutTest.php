@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\Domain;
 
+use App\Enums\OrderStatus;
+
 use App\Exceptions\DomainException;
 use App\Models\Order;
 use App\Models\Product;
@@ -61,7 +63,7 @@ class OrderCheckoutTest extends TestCase
             ['variant_id' => $variant->id, 'quantity' => 2],
         ]));
 
-        $this->assertSame('pending', $order->order_status);
+        $this->assertSame(OrderStatus::Pending, $order->order_status);
         $this->assertSame('unpaid', $order->payment_status);
         $this->assertEquals(200000, $order->subtotal);
         $this->assertEquals(210000, $order->total_amount);
@@ -214,7 +216,7 @@ class OrderCheckoutTest extends TestCase
 
         $fresh = $order->fresh();
         $this->assertSame('paid', $fresh->payment_status);
-        $this->assertSame('processing', $fresh->order_status);
+        $this->assertSame(OrderStatus::Processing, $fresh->order_status);
         // 250000 / 10000 = 25 points, granted exactly once.
         $this->assertSame(25, (int) $this->user->fresh()->current_points);
     }
@@ -234,7 +236,7 @@ class OrderCheckoutTest extends TestCase
 
         $fresh = $order->fresh();
         $this->assertSame('failed', $fresh->payment_status);
-        $this->assertSame('cancelled', $fresh->order_status);
+        $this->assertSame(OrderStatus::Cancelled, $fresh->order_status);
         $this->assertSame(10, $variant->fresh()->stock);
     }
 }

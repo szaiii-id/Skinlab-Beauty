@@ -2,6 +2,7 @@
 
 namespace App\Services\Orders;
 
+use App\Enums\OrderStatus;
 use App\Events\Orders\AdminOrderCancelled;
 use App\Events\Orders\AdminOrderStatusChanged;
 use App\Events\Orders\CancellationRejectedByAdmin;
@@ -46,17 +47,9 @@ class AdminOrderService
         }
 
         if ($status !== 'all') {
-            if ($status === 'schedule_pickup') {
-                $query->where(function ($q) {
-                    $q->where('order_status', 'schedule_pickup')
-                        ->orWhere('order_status', 'PICKUP_SCHEDULED')
-                        ->orWhere('order_status', 'pickup_scheduled')
-                        ->orWhere('order_status', 'like', '%pickup%')
-                        ->orWhere('order_status', 'like', '%PICKUP%');
-                });
-            } else {
-                $query->where('order_status', $status);
-            }
+            // Legacy filter spellings collapse onto the canonical value.
+            $resolved = OrderStatus::fromLegacy($status);
+            $query->where('order_status', $resolved ?? $status);
         }
 
         if ($date) {
@@ -77,11 +70,7 @@ class AdminOrderService
         return [
             'pending' => Order::where('order_status', 'pending')->count(),
             'processing' => Order::where('order_status', 'processing')->count(),
-            'schedule_pickup' => Order::where(function ($q) {
-                $q->where('order_status', 'schedule_pickup')
-                    ->orWhere('order_status', 'pickup_scheduled')
-                    ->orWhere('order_status', 'PICKUP_SCHEDULED');
-            })->count(),
+            'schedule_pickup' => Order::where('order_status', OrderStatus::PickupScheduled)->count(),
             'shipped' => Order::where('order_status', 'shipped')->count(),
             'cancellation_requested' => Order::where('order_status', 'cancellation_requested')->count(),
         ];
@@ -95,22 +84,21 @@ class AdminOrderService
      */
     public function updateStatus(Order $order, array $validated): void
     {
-        $currentStatus = strtolower($order->order_status);
-        $newStatus = strtolower($validated['order_status']);
+        $currentStatus = $order->order_status;
+        $newStatus = OrderStatus::fromLegacy($validated['order_status']);
 
-        if ($newStatus === 'completed' && $currentStatus !== 'shipped') {
+        if ($newStatus === OrderStatus::Completed && $currentStatus !== OrderStatus::Shipped) {
             throw new DomainException('Order must be shipped before completing.');
         }
 
-        $allowedForShipped = ['schedule_pickup', 'pickup_scheduled'];
-        if ($newStatus === 'shipped' && ! in_array($currentStatus, $allowedForShipped)) {
+        if ($newStatus === OrderStatus::Shipped && $currentStatus !== OrderStatus::PickupScheduled) {
             throw new DomainException('Please schedule pickup first before marking as shipped.');
         }
 
-        DB::transaction(function () use ($order, $validated) {
-            $updateData = ['order_status' => $validated['order_status']];
+        DB::transaction(function () use ($order, $validated, $newStatus) {
+            $updateData = ['order_status' => $newStatus];
 
-            if (strtolower($validated['order_status']) === 'shipped' && ! empty($validated['resi_number'])) {
+            if ($newStatus === OrderStatus::Shipped && ! empty($validated['resi_number'])) {
                 $updateData['resi_number'] = $validated['resi_number'];
             }
 
@@ -119,7 +107,7 @@ class AdminOrderService
             Log::info('Order updated successfully', [
                 'order_id' => $order->id,
                 'old_status' => $order->getOriginal('order_status'),
-                'new_status' => $validated['order_status'],
+                'new_status' => $newStatus?->value,
             ]);
         });
 
@@ -133,7 +121,7 @@ class AdminOrderService
      */
     public function cancelByAdmin(Order $order, string $reason): void
     {
-        if ($order->order_status === Order::STATUS_COMPLETED || $order->order_status === Order::STATUS_CANCELLED) {
+        if (in_array($order->order_status, [OrderStatus::Completed, OrderStatus::Cancelled], true)) {
             throw new DomainException('Cannot cancel finished order.');
         }
 
@@ -186,13 +174,13 @@ class AdminOrderService
             try {
                 $order = Order::with('items')->find($id);
 
-                if (! $order || in_array($order->order_status, ['completed', 'cancelled'])) {
+                if (! $order || in_array($order->order_status, [OrderStatus::Completed, OrderStatus::Cancelled], true)) {
                     $failed++;
 
                     continue;
                 }
 
-                $order->update(['order_status' => 'cancelled']);
+                $order->update(['order_status' => OrderStatus::Cancelled]);
                 $order->notes = ($order->notes ?? '')."\n[Bulk Cancelled]: ".$reason;
                 $order->save();
 
@@ -225,7 +213,7 @@ class AdminOrderService
             try {
                 $order = Order::with('items.productVariant', 'shippingAddress')->find($id);
 
-                if ($order && ! $order->shipping_tracking_number && $order->order_status === 'processing') {
+                if ($order && ! $order->shipping_tracking_number && $order->order_status === OrderStatus::Processing) {
                     $this->shippingService->bookShipment($order);
                     $success++;
                 } else {
@@ -266,7 +254,7 @@ class AdminOrderService
 
     public function bulkUpdateStatus(array $ids, string $status): int
     {
-        return Order::whereIn('id', $ids)->update(['order_status' => $status]);
+        return Order::whereIn('id', $ids)->update(['order_status' => OrderStatus::from($status)]);
     }
 
     private function restockItems(Order $order): void
@@ -328,7 +316,7 @@ class AdminOrderService
                 ]);
             }
 
-            $order->update(['order_status' => 'processing']);
+            $order->update(['order_status' => OrderStatus::Processing]);
         });
 
         event(new CancellationRejectedByAdmin($order));

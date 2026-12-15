@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\OrderStatus;
 use App\Exceptions\DomainException;
 use App\Http\Requests\CancelOrderRequest;
 use App\Models\Order;
@@ -134,11 +135,11 @@ class OrderController extends Controller
             abort(404);
         }
 
-        if ($order->order_status !== 'shipped') {
+        if ($order->order_status !== OrderStatus::Shipped) {
             return back()->with('toast_error', 'Order must be shipped before marking as completed.');
         }
 
-        $order->update(['order_status' => 'completed']);
+        $order->update(['order_status' => OrderStatus::Completed]);
 
         return back()->with('toast_success', 'Thank you! Order marked as completed.');
     }
@@ -167,7 +168,7 @@ class OrderController extends Controller
             'data' => [
                 'waybill' => $order->shipping_tracking_number ?? 'ON-PROCESS',
                 'courier' => $tracking['courier'],
-                'status' => strtoupper($order->order_status),
+                'status' => strtoupper($order->order_status->value),
                 'history' => $tracking['history'],
             ],
         ]);

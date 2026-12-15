@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\Domain;
 
+use App\Enums\OrderStatus;
+
 use App\Models\Order;
 use App\Models\User;
 use App\Models\UserAddress;
@@ -54,7 +56,7 @@ class PolicyOwnershipTest extends TestCase
             ->post(route('orders.complete', $order->id))
             ->assertNotFound();
 
-        $this->assertSame('shipped', $order->fresh()->order_status);
+        $this->assertSame(OrderStatus::Shipped, $order->fresh()->order_status);
     }
 
     public function test_owner_can_complete_shipped_order(): void
@@ -66,7 +68,7 @@ class PolicyOwnershipTest extends TestCase
             ->post(route('orders.complete', $order->id))
             ->assertSessionHas('toast_success');
 
-        $this->assertSame('completed', $order->fresh()->order_status);
+        $this->assertSame(OrderStatus::Completed, $order->fresh()->order_status);
     }
 
     public function test_address_update_by_other_user_returns_404_and_changes_nothing(): void

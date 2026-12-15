@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\Domain;
 
+use App\Enums\OrderStatus;
+
 use App\Exceptions\DomainException;
 use App\Models\Order;
 use App\Models\OrderReturn;
@@ -99,7 +101,7 @@ class ReviewAndReturnTest extends TestCase
             'status' => 'pending',
             'solution' => 'refund',
         ]);
-        $this->assertSame('return_requested', $order->fresh()->order_status);
+        $this->assertSame(OrderStatus::ReturnRequested, $order->fresh()->order_status);
     }
 
     public function test_duplicate_return_is_rejected(): void

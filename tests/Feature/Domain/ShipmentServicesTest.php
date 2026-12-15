@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\Domain;
 
+use App\Enums\OrderStatus;
+
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\ProductVariant;
@@ -148,7 +150,7 @@ class ShipmentServicesTest extends TestCase
         $fresh = $order->fresh();
         $this->assertNull($fresh->shipping_tracking_number);
         $this->assertNull($fresh->shipping_label_url);
-        $this->assertSame(Order::STATUS_CANCELLED, $fresh->order_status);
+        $this->assertSame(OrderStatus::Cancelled, $fresh->order_status);
     }
 
     public function test_track_shipment_falls_back_to_pending_pickup_on_400(): void
@@ -177,7 +179,7 @@ class ShipmentServicesTest extends TestCase
         $service->updateStatusFromWebhook(['awb' => 'KMR-RET', 'status' => 'RETUR']);
         $service->updateStatusFromWebhook(['cnote' => 'KMR-MISSING', 'status' => 'DELIVERED']);
 
-        $this->assertSame('completed', $delivered->fresh()->order_status);
+        $this->assertSame(OrderStatus::Completed, $delivered->fresh()->order_status);
         $this->assertSame(Order::STATUS_CANCELLED, $returned->fresh()->order_status);
     }
 
