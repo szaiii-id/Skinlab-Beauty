@@ -2,6 +2,7 @@
 
 namespace App\Services\Orders;
 
+use App\Enums\OrderStatus;
 use App\Events\Orders\CancellationRequestedByCustomer;
 use App\Events\Orders\OrderCancelledByCustomer;
 use App\Events\Orders\OrderPaid;
@@ -98,7 +99,7 @@ class OrderService
                 'total_amount' => 0,
                 'payment_method' => $data['payment_method'],
                 'payment_status' => 'unpaid',
-                'order_status' => 'pending',
+                'order_status' => OrderStatus::Pending,
                 'notes' => $data['notes'] ?? null,
             ]);
 
@@ -175,7 +176,7 @@ class OrderService
             $capturedOrder = $order;
 
             // Gunakan Constants agar konsisten
-            if (! in_array($order->order_status, [Order::STATUS_PENDING, Order::STATUS_PROCESSING, 'paid'])) { // Sesuaikan jika ada status 'paid' khusus
+            if (! in_array($order->order_status, [OrderStatus::Pending, OrderStatus::Processing, OrderStatus::Paid], true)) {
                 throw new DomainException('Pesanan tidak dapat dibatalkan pada tahap ini.');
             }
 
@@ -192,7 +193,7 @@ class OrderService
             );
 
             // Skenario A: Masih Pending (Belum diproses gudang) -> Auto Cancel
-            if ($order->order_status === Order::STATUS_PENDING) {
+            if ($order->order_status === OrderStatus::Pending) {
 
                 // Update Order Status
                 $order->update(['order_status' => Order::STATUS_CANCELLED]);
@@ -217,7 +218,7 @@ class OrderService
 
             // Skenario B: Sudah Dibayar/Proses -> Butuh Approval Admin
             else {
-                $order->update(['order_status' => 'cancellation_requested']);
+                $order->update(['order_status' => OrderStatus::CancellationRequested]);
 
                 return ['status' => 'requested', 'message' => 'Cancellation request submitted. Waiting for admin approval.'];
             }
@@ -248,7 +249,7 @@ class OrderService
             // 1. Update Status
             $order->update([
                 'payment_status' => 'paid',
-                'order_status' => 'processing',
+                'order_status' => OrderStatus::Processing,
             ]);
 
             // 2. Grant Rewards (Points & Membership)

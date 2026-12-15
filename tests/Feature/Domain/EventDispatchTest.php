@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Domain;
 
+use App\Enums\OrderStatus;
 use App\Events\Membership\MembershipUpgraded;
 use App\Events\Orders\AdminOrderCancelled;
 use App\Events\Orders\OrderPaid;
@@ -110,7 +111,7 @@ class EventDispatchTest extends TestCase
         app(AdminOrderService::class)->cancelByAdmin($order, 'uji event');
 
         Notification::assertSentTo($user, OrderCancelled::class);
-        $this->assertSame('cancelled', $order->fresh()->order_status);
+        $this->assertSame(OrderStatus::Cancelled, $order->fresh()->order_status);
     }
 
     public function test_review_submitted_listener_sends_points_push(): void

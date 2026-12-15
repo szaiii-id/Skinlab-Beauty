@@ -2,6 +2,7 @@
 
 namespace App\Services\Shipping;
 
+use App\Enums\OrderStatus;
 use App\Models\Order;
 use Exception;
 use Illuminate\Support\Facades\Log;
@@ -149,7 +150,7 @@ class ShipmentBookingService
             $data = $result['data'];
 
             // 5. Update local status
-            Order::whereIn('id', $orderIds)->update(['order_status' => 'pickup_scheduled']);
+            Order::whereIn('id', $orderIds)->update(['order_status' => OrderStatus::PickupScheduled]);
 
             Log::info('Updated order status to pickup_scheduled for IDs:', $orderIds);
 

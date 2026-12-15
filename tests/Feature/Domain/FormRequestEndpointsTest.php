@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Domain;
 
+use App\Enums\OrderStatus;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\ProductVariant;
@@ -108,14 +109,14 @@ class FormRequestEndpointsTest extends TestCase
             ->post(route('orders.cancel', $order->id), ['reason' => 'x'])
             ->assertSessionHasErrors(['reason']);
 
-        $this->assertSame('pending', $order->fresh()->order_status);
+        $this->assertSame(OrderStatus::Pending, $order->fresh()->order_status);
 
         $this->actingAs($this->user)
             ->post(route('orders.cancel', $order->id), ['reason' => 'berubah pikiran'])
             ->assertSessionHas('toast_success');
 
         $fresh = $order->fresh();
-        $this->assertSame('cancelled', $fresh->order_status);
+        $this->assertSame(OrderStatus::Cancelled, $fresh->order_status);
         $this->assertSame(4, $variant->fresh()->stock);
         $this->assertDatabaseHas('order_cancellations', [
             'order_id' => $order->id,

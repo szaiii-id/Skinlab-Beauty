@@ -2,6 +2,7 @@
 
 namespace App\Services\Orders;
 
+use App\Enums\OrderStatus;
 use App\Exceptions\DomainException;
 use App\Models\Order;
 use App\Models\OrderReturn;
@@ -27,7 +28,7 @@ class OrderReturnService
 
         // 2. Validasi Status Order
         // Hanya boleh retur jika status 'completed' (barang sudah diterima)
-        if ($order->order_status !== 'completed') {
+        if ($order->order_status !== OrderStatus::Completed) {
             throw new DomainException('Pengembalian hanya dapat diajukan untuk pesanan yang sudah selesai.');
         }
 
@@ -57,7 +58,7 @@ class OrderReturnService
 
             // C. Update Status Order Utama
             // Agar user tahu order ini sedang dalam masalah/retur
-            $order->update(['order_status' => 'return_requested']);
+            $order->update(['order_status' => OrderStatus::ReturnRequested]);
         });
     }
 }

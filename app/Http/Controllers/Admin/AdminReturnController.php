@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Enums\OrderStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Order;
 use App\Models\OrderReturn;
@@ -93,7 +94,7 @@ class AdminReturnController extends Controller
                 ]);
 
                 // 3. Update Order Status
-                $order->update(['order_status' => 'returned']);
+                $order->update(['order_status' => OrderStatus::Returned]);
 
                 // 4. LOGIKA RESTOCK
                 // Hanya jalankan jika Admin mencentang checkbox "Return to Stock?"
@@ -124,7 +125,7 @@ class AdminReturnController extends Controller
                 ]);
 
                 // 2. Kembalikan Status Order ke Completed
-                $order->update(['order_status' => 'completed']);
+                $order->update(['order_status' => OrderStatus::Completed]);
 
                 $message = 'Return request rejected. Order reverted to completed.';
 

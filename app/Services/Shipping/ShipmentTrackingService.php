@@ -2,6 +2,7 @@
 
 namespace App\Services\Shipping;
 
+use App\Enums\OrderStatus;
 use App\Models\Order;
 use Exception;
 use Illuminate\Support\Facades\Log;
@@ -90,16 +91,16 @@ class ShipmentTrackingService
 
                 // Map Courier Status to Local Status
                 if (in_array($courierStatus, ['DELIVERED', 'POD'])) {
-                    $newStatus = 'completed';
+                    $newStatus = OrderStatus::Completed;
                 } elseif (in_array($courierStatus, ['RETUR', 'RETURNED'])) {
                     $newStatus = Order::STATUS_CANCELLED;
                 } elseif (in_array($courierStatus, ['ON PROCESS', 'MANIFEST'])) {
-                    $newStatus = 'shipped';
+                    $newStatus = OrderStatus::Shipped;
                 }
 
                 if ($newStatus !== $order->order_status) {
                     $order->update(['order_status' => $newStatus]);
-                    Log::info("Order #{$order->id} status updated to {$newStatus} via Webhook");
+                    Log::info("Order #{$order->id} status updated to {$newStatus->value} via Webhook");
                 }
             }
         }

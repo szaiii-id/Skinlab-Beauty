@@ -33,7 +33,7 @@ class OrderStatusUpdated extends Notification implements ShouldQueue
     {
         return [
             'title' => 'Order Update',
-            'body' => 'Order #'.$this->order->order_number.' is now: '.ucfirst($this->order->order_status),
+            'body' => 'Order #'.$this->order->order_number.' is now: '.ucfirst($this->order->order_status?->value ?? ''),
             'link' => url('/user/orders/'.$this->order->id),
         ];
     }
@@ -42,7 +42,7 @@ class OrderStatusUpdated extends Notification implements ShouldQueue
     {
         return [
             'title' => 'Order Update',
-            'message' => 'Status changed to '.ucfirst($this->order->order_status),
+            'message' => 'Status changed to '.ucfirst($this->order->order_status?->value ?? ''),
             'order_id' => $this->order->id,
             'link' => '/user/orders/'.$this->order->id, // Tambahkan link
             'type' => 'order_update',
