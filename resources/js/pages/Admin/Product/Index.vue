@@ -1,15 +1,16 @@
 <script setup lang="ts">
 import PaginationLinks from '@/components/Admin/PaginationLinks.vue';
 import AdminLayout from '@/layouts/AdminLayout.vue';
+import type { CatalogProduct, Paginator } from '@/lib/catalog-types';
 import { Head, Link, router } from '@inertiajs/vue3';
 import debounce from 'lodash/debounce';
 import Swal from 'sweetalert2';
 import { ref, watch } from 'vue';
 
-const props = defineProps({
-    products: Object,
-    filters: Object,
-});
+const props = defineProps<{
+    products: Paginator<CatalogProduct>;
+    filters: { search?: string | null };
+}>();
 
 const search = ref(props.filters.search || '');
 

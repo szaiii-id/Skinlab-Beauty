@@ -1,17 +1,32 @@
 <script setup lang="ts">
 import AdminLayout from '@/layouts/AdminLayout.vue';
+import type {
+    AdminProductEdit,
+    AdminVariantForm,
+    CatalogBrandRef,
+    CatalogCategoryRef,
+} from '@/lib/catalog-types';
 import { Head, Link, router, useForm } from '@inertiajs/vue3';
 import Swal from 'sweetalert2';
 import { onMounted, ref } from 'vue';
 
 // --- PROPS ---
-const props = defineProps({
-    brands: Array,
-    categories: Array,
-    skinTypes: Array,
-    skinConcerns: Array,
-    product: { type: Object, default: null },
-});
+const props = withDefaults(
+    defineProps<{
+        brands?: CatalogBrandRef[];
+        categories?: CatalogCategoryRef[];
+        skinTypes?: string[];
+        skinConcerns?: string[];
+        product?: AdminProductEdit | null;
+    }>(),
+    {
+        brands: () => [],
+        categories: () => [],
+        skinTypes: () => [],
+        skinConcerns: () => [],
+        product: null,
+    },
+);
 
 // --- CONSTANTS ---
 const UNIT_OPTIONS = ['ml', 'gram', 'pcs', 'pack', 'set', 'sheet'];
@@ -34,7 +49,17 @@ const parseVolume = (volumeStr: string) => {
 };
 
 // Form Initialization
-const form = useForm({
+const form = useForm<{
+    _method: string;
+    id: number | null;
+    name: string;
+    description: string;
+    brand_id: number | string;
+    category_id: number | string;
+    suitability_tags: string[];
+    thumbnail: File | null;
+    variants: AdminVariantForm[];
+}>({
     _method: isEditing ? 'put' : 'post',
     id: props.product?.id || null,
     name: props.product?.name || '',
@@ -45,10 +70,11 @@ const form = useForm({
     thumbnail: null as File | null,
 
     variants: props.product?.variants?.length
-        ? props.product.variants.map((v: any) => {
-              const parsed = parseVolume(v.volume);
+        ? props.product.variants.map((v) => {
+              const parsed = parseVolume(v.volume ?? '');
               return {
                   ...v,
+                  volume: v.volume ?? '',
                   image_file: null,
                   preview: v.image_url,
                   // Field Khusus UI (Pisah Angka & Satuan)
@@ -125,10 +151,10 @@ const submit = () => {
         }
     });
 
-    const routeName = isEditing
+    const routeName: string = isEditing
         ? 'admin.products.update'
         : 'admin.products.store';
-    const routeParams = isEditing ? form.id : undefined;
+    const routeParams = isEditing ? (form.id ?? undefined) : undefined;
 
     form.post(route(routeName, routeParams), {
         forceFormData: true,

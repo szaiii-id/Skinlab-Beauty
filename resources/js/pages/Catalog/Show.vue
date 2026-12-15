@@ -3,8 +3,10 @@ import ProductReviews from '@/components/catalog/ProductReviews.vue';
 import { useCart } from '@/composables/useCart';
 import { useWishlist } from '@/composables/useWishlist';
 import AppNavbarLayout from '@/layouts/app/AppNavbarLayout.vue';
+import type { CatalogProduct, CatalogReview } from '@/lib/catalog-types';
 import { formatIDR } from '@/lib/format';
 import { Head, router, usePage } from '@inertiajs/vue3';
+import type { Swiper as SwiperType } from 'swiper';
 import { computed, ref, watch } from 'vue';
 // Icons Lengkap
 import {
@@ -35,16 +37,21 @@ import { Swiper, SwiperSlide } from 'swiper/vue';
 
 defineOptions({ layout: AppNavbarLayout });
 
-const props = defineProps({
-    product: Object,
-    wishlistItems: { type: Array, default: () => [] },
-});
+const props = withDefaults(
+    defineProps<{
+        product: CatalogProduct;
+        wishlistItems?: (string | number)[];
+    }>(),
+    { wishlistItems: () => [] },
+);
 
 // --- STATE ---
 const defaultVariant =
     props.product.variants.find((v) => v.stock > 0) ||
     props.product.variants[0];
-const selectedVariantId = ref(defaultVariant?.variant_id || '');
+const selectedVariantId = ref<number | string>(
+    defaultVariant?.variant_id || '',
+);
 const quantity = ref(1);
 const isDescExpanded = ref(false);
 
@@ -56,7 +63,7 @@ const wishlistMessage = ref('');
 
 // Swiper
 const modules = [Pagination, Navigation, EffectFade];
-const swiperInstance = ref(null);
+const swiperInstance = ref<SwiperType | null>(null);
 
 // Composables
 const { addToCart, isAddingToCart } = useCart();
@@ -65,7 +72,7 @@ const { addToWishlist, removeFromWishlist, isAdding, isRemoving } =
 
 // --- LOGIC IMAGE ---
 const allImages = computed(() => {
-    const images = [];
+    const images: { src: string; id: string | number }[] = [];
     if (props.product.thumbnail)
         images.push({ src: props.product.thumbnail, id: 'main' });
     if (props.product.variants?.length > 0) {
@@ -80,7 +87,7 @@ const allImages = computed(() => {
     return images;
 });
 
-const onSwiper = (swiper) => {
+const onSwiper = (swiper: SwiperType) => {
     swiperInstance.value = swiper;
 };
 
@@ -116,14 +123,17 @@ const isLowStock = computed(
 );
 const isWished = computed(() =>
     (props.wishlistItems || []).includes(
-        currentVariant.value?.variant_id.toString(),
+        currentVariant.value?.variant_id.toString() ?? '',
     ),
 );
 
 const averageRating = computed(() => {
     if (!props.product.reviews?.length) return 0;
-    const total = props.product.reviews.reduce((acc, r) => acc + r.rating, 0);
-    return (total / props.product.reviews.length).toFixed(1);
+    const total = props.product.reviews.reduce(
+        (acc: number, r: CatalogReview) => acc + r.rating,
+        0,
+    );
+    return Number((total / props.product.reviews.length).toFixed(1));
 });
 
 // --- LOGIC HARGA & DISKON ---
@@ -154,7 +164,7 @@ const discountPercentage = computed(() => {
 
 const discountLabel = computed(() => {
     if (!hasDiscount.value) return '';
-    return currentVariant.value.discount_info?.type === 'percent'
+    return currentVariant.value?.discount_info?.type === 'percent'
         ? `${discountPercentage.value}% OFF`
         : 'SAVE';
 });
@@ -467,7 +477,7 @@ const handleWishlistClick = () => {
                                         class="pt-0.5 text-sm font-bold text-gray-800"
                                         >{{
                                             averageRating > 0
-                                                ? averageRating
+                                                ? averageRating.toFixed(1)
                                                 : 'New'
                                         }}</span
                                     >

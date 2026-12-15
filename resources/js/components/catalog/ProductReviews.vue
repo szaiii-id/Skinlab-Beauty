@@ -1,19 +1,20 @@
 <script setup lang="ts">
+import type { CatalogReview } from '@/lib/catalog-types';
 import { ImageIcon, ShieldCheck, Star, Store, X } from 'lucide-vue-next';
 import { computed, ref } from 'vue';
 
-const props = defineProps({
-    reviews: {
-        type: Array,
-        default: () => [],
-    },
-});
+const props = withDefaults(
+    defineProps<{
+        reviews?: CatalogReview[];
+    }>(),
+    { reviews: () => [] },
+);
 
 // --- LIGHTBOX STATE ---
 const showLightbox = ref(false);
-const activeImage = ref(null);
+const activeImage = ref<string | null>(null);
 
-const openLightbox = (imageUrl) => {
+const openLightbox = (imageUrl: string) => {
     activeImage.value = imageUrl;
     showLightbox.value = true;
     document.body.style.overflow = 'hidden';
@@ -29,24 +30,24 @@ const closeLightbox = () => {
 const averageRating = computed(() => {
     if (!props.reviews.length) return 0;
     const sum = props.reviews.reduce((acc, r) => acc + r.rating, 0);
-    return (sum / props.reviews.length).toFixed(1);
+    return Number((sum / props.reviews.length).toFixed(1));
 });
 
 const totalReviews = computed(() => props.reviews.length);
 
 const starCounts = computed(() => {
-    const counts = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+    const counts: Record<number, number> = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
     props.reviews.forEach((r) => counts[r.rating]++);
     return counts;
 });
 
-const getPercentage = (star) => {
+const getPercentage = (star: number) => {
     if (!totalReviews.value) return 0;
     return Math.round((starCounts.value[star] / totalReviews.value) * 100);
 };
 
 // --- HELPERS ---
-const formatDate = (dateString) => {
+const formatDate = (dateString: string) => {
     return new Date(dateString).toLocaleDateString('en-US', {
         year: 'numeric',
         month: 'short',
@@ -54,7 +55,8 @@ const formatDate = (dateString) => {
     });
 };
 
-const getInitials = (name) => (name ? name.charAt(0).toUpperCase() : 'U');
+const getInitials = (name?: string | null) =>
+    name ? name.charAt(0).toUpperCase() : 'U';
 </script>
 
 <template>
@@ -79,7 +81,7 @@ const getInitials = (name) => (name ? name.charAt(0).toUpperCase() : 'U');
                     >
                         <span
                             class="text-5xl font-black tracking-tighter text-gray-900 md:text-6xl"
-                            >{{ averageRating }}</span
+                            >{{ averageRating.toFixed(1) }}</span
                         >
                         <span
                             class="mb-2 text-lg font-bold text-gray-400 md:text-xl"
@@ -249,7 +251,8 @@ const getInitials = (name) => (name ? name.charAt(0).toUpperCase() : 'U');
                                         {{
                                             formatDate(
                                                 review.reply_at ||
-                                                    review.updated_at,
+                                                    review.updated_at ||
+                                                    review.created_at,
                                             )
                                         }}
                                     </span>
@@ -301,7 +304,7 @@ const getInitials = (name) => (name ? name.charAt(0).toUpperCase() : 'U');
                 </button>
 
                 <img
-                    :src="activeImage"
+                    :src="activeImage ?? undefined"
                     class="max-h-[85vh] max-w-full animate-in rounded-lg object-contain shadow-2xl duration-300 select-none zoom-in-95"
                     @click.stop
                 />
