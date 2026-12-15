@@ -6,6 +6,7 @@ use App\Exceptions\DomainException;
 use App\Models\Order;
 use App\Models\OrderCancellation;
 use App\Models\ProductVariant;
+use App\Notifications\CancellationRejected;
 use App\Notifications\OrderCancelled;
 use App\Notifications\OrderStatusUpdated;
 use App\Services\ShippingService;
@@ -292,5 +293,49 @@ class AdminOrderService
         } catch (\Throwable $e) {
             Log::warning('Courier cancellation failed', ['exception' => $e]);
         }
+    }
+
+    /**
+     * Generates labels for every booked order in the list. Orders without
+     * a Komerce number are skipped; per-order failures are logged and
+     * never stop the rest of the batch.
+     *
+     * @param  array<int, int|string>  $orderIds
+     */
+    public function bulkPrintLabels(array $orderIds): void
+    {
+        foreach ($orderIds as $orderId) {
+            try {
+                $order = Order::find($orderId);
+
+                if ($order && $order->shipping_tracking_number) {
+                    $this->shippingService->generateLabel($order);
+                }
+            } catch (\Throwable $e) {
+                Log::error('Bulk label printing failed', ['order_id' => $orderId, 'exception' => $e]);
+            }
+        }
+    }
+
+    /**
+     * Rejects a customer's cancellation request: marks the cancellation
+     * rejected (when one exists) and reverts the order to processing.
+     */
+    public function rejectCancellation(Order $order, string $adminNote): void
+    {
+        DB::transaction(function () use ($order, $adminNote) {
+            if ($order->cancellation) {
+                $order->cancellation->update([
+                    'status' => 'rejected',
+                    'admin_note' => $adminNote,
+                ]);
+            }
+
+            $order->update(['order_status' => 'processing']);
+
+            if ($order->user) {
+                $order->user->notify(new CancellationRejected($order));
+            }
+        });
     }
 }

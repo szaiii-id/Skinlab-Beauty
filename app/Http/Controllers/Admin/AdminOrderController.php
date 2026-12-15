@@ -5,19 +5,15 @@ namespace App\Http\Controllers\Admin;
 use App\Exceptions\DomainException;
 use App\Http\Controllers\Controller;
 use App\Models\Order;
-use App\Notifications\CancellationRejected;
 use App\Services\Orders\AdminOrderService;
 use App\Services\Orders\ShippingLabelService;
-use App\Services\ShippingService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Inertia\Inertia;
 
 class AdminOrderController extends Controller
 {
     public function __construct(
-        protected ShippingService $shippingService,
         protected AdminOrderService $adminOrderService,
         protected ShippingLabelService $shippingLabelService
     ) {}
@@ -236,26 +232,14 @@ class AdminOrderController extends Controller
      */
     public function bulkPrintLabels(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'order_ids' => 'required|array',
             'order_ids.*' => 'exists:orders,id',
         ]);
 
-        $orderIds = $request->order_ids;
+        $this->adminOrderService->bulkPrintLabels($validated['order_ids']);
 
-        // Generate PDF untuk masing-masing order
-        foreach ($orderIds as $orderId) {
-            try {
-                $order = Order::find($orderId);
-                if ($order && $order->shipping_tracking_number) {
-                    $this->shippingService->generateLabel($order);
-                }
-            } catch (\Throwable $e) {
-                Log::error('Bulk label printing failed', ['order_id' => $orderId, 'exception' => $e]);
-            }
-        }
-
-        return back()->with('success', 'Labels generation initiated for '.count($orderIds).' orders.');
+        return back()->with('success', 'Labels generation initiated for '.count($validated['order_ids']).' orders.');
     }
 
     /**
@@ -295,81 +279,15 @@ class AdminOrderController extends Controller
     }
 
     /**
-     * Track Shipment
-     */
-    public function track($id)
-    {
-        try {
-            $order = Order::findOrFail($id);
-            $trackingData = $this->shippingService->trackShipment($order);
-
-            return response()->json([
-                'success' => true,
-                'data' => $trackingData,
-            ]);
-
-        } catch (\Throwable $e) {
-            Log::error('Shipment tracking failed', ['exception' => $e]);
-
-            return response()->json([
-                'success' => false,
-                'message' => __('errors.shipping'),
-            ], 500);
-        }
-    }
-
-    /**
-     * Get Order Detail from Komerce
-     */
-    public function getKomerceDetail($id)
-    {
-        try {
-            $order = Order::findOrFail($id);
-            $detail = $this->shippingService->getOrderDetail($order);
-
-            return response()->json([
-                'success' => true,
-                'data' => $detail,
-            ]);
-
-        } catch (\Throwable $e) {
-            Log::error('Shipment detail lookup failed', ['exception' => $e]);
-
-            return response()->json([
-                'success' => false,
-                'message' => __('errors.shipping'),
-            ], 500);
-        }
-    }
-
-    /**
      * Reject Cancellation Request (Revert status to Processing)
      */
     public function rejectCancellation(Request $request, $id)
     {
-        $request->validate(['admin_note' => 'required|string|min:5']);
+        $validated = $request->validate(['admin_note' => 'required|string|min:5']);
 
-        DB::transaction(function () use ($request, $id) {
-            $order = Order::with('cancellation')->findOrFail($id);
+        $order = Order::with('cancellation')->findOrFail($id);
 
-            // 1. Update Cancellation Table
-            if ($order->cancellation) {
-                $order->cancellation->update([
-                    'status' => 'rejected',
-                    'admin_note' => $request->admin_note,
-                ]);
-            }
-
-            // 2. Revert Order Status (Usually back to 'processing' since it was paid)
-            $order->update(['order_status' => 'processing']);
-
-            if ($order->user) {
-                $order->user->notify(new CancellationRejected($order));
-            }
-
-            // 3. Optional: Send Notification to User
-            // $this->fcmService->send(...)
-        });
+        $this->adminOrderService->rejectCancellation($order, $validated['admin_note']);
 
         return back()->with('success', 'Cancellation request rejected. Order continued.');
     }
