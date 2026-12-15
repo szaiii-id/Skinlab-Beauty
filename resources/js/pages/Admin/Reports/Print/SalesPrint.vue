@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { formatIDR } from '@/lib/format';
+import type { ReportData, ReportFilters, ReportUser } from '@/lib/report-types';
 import { router } from '@inertiajs/vue3';
 import {
     AlertTriangle,
@@ -15,12 +16,12 @@ import {
 } from 'lucide-vue-next';
 import { computed } from 'vue';
 
-const props = defineProps({
-    data: Object,
-    filters: Object,
-    user: Object,
-    current_time: String,
-});
+const props = defineProps<{
+    data: ReportData;
+    filters: ReportFilters;
+    user: ReportUser;
+    current_time: string;
+}>();
 
 const activeTab = computed(() => props.filters.tab || 'sales');
 
@@ -60,7 +61,7 @@ const reportSubtitle = computed(() => {
     }
 });
 
-const formatDate = (dateString) =>
+const formatDate = (dateString?: string | null) =>
     dateString
         ? new Date(dateString).toLocaleDateString('id-ID', {
               day: '2-digit',
@@ -286,7 +287,7 @@ const downloadExcel = () => {
                                         <td
                                             class="p-3 pl-4 font-serif text-lg text-slate-400 italic"
                                         >
-                                            #{{ i + 1 }}
+                                            #{{ Number(i) + 1 }}
                                         </td>
                                         <td
                                             class="p-3 font-bold text-slate-800"
@@ -585,7 +586,7 @@ const downloadExcel = () => {
                                         <div
                                             class="flex h-8 w-8 items-center justify-center rounded-full border border-amber-200 bg-amber-100 text-xs font-bold text-amber-700"
                                         >
-                                            {{ i + 1 }}
+                                            {{ Number(i) + 1 }}
                                         </div>
                                     </td>
                                     <td class="p-4">

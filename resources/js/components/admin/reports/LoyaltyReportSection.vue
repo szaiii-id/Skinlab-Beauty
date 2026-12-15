@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { formatIDR } from '@/lib/format';
+import type { ReportData } from '@/lib/report-types';
 import { Crown } from 'lucide-vue-next';
 
-defineProps({
-    data: { type: Object, default: () => ({}) },
-});
+defineProps<{
+    data: ReportData;
+}>();
 </script>
 
 <template>
@@ -28,7 +29,7 @@ defineProps({
                         <div
                             class="flex h-8 w-8 items-center justify-center rounded-full bg-white/20 text-xs font-bold"
                         >
-                            {{ i + 1 }}
+                            {{ Number(i) + 1 }}
                         </div>
                         <div>
                             <p class="text-sm font-bold">

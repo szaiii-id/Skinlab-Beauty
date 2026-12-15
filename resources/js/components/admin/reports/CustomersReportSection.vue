@@ -1,7 +1,8 @@
 <script setup lang="ts">
-defineProps({
-    data: { type: Object, default: () => ({}) },
-});
+import type { ReportData } from '@/lib/report-types';
+defineProps<{
+    data: ReportData;
+}>();
 </script>
 
 <template>

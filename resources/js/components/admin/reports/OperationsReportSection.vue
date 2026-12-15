@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { formatDateTime as formatDate, formatIDR } from '@/lib/format';
+import type { ReportData } from '@/lib/report-types';
 import { AlertTriangle, ShieldAlert } from 'lucide-vue-next';
 
-defineProps({
-    data: { type: Object, default: () => ({}) },
-});
+defineProps<{
+    data: ReportData;
+}>();
 </script>
 
 <template>
