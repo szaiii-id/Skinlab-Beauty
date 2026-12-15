@@ -3,9 +3,9 @@
 namespace App\Services;
 
 use App\Models\PointTransaction;
-use App\Models\UserReward;
 use App\Models\Reward;
 use App\Models\User;
+use App\Models\UserReward;
 use Exception;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -20,7 +20,7 @@ class PointService
                 'user_id' => $user->id,
                 'amount' => $amount,
                 'source_type' => $source,
-                'description' => $desc
+                'description' => $desc,
             ]);
             $user->increment('current_points', $amount);
         });
@@ -30,11 +30,11 @@ class PointService
     public function redeemReward(User $user, Reward $reward)
     {
         if ($user->current_points < $reward->points_required) {
-            throw new \Exception("Poin tidak cukup.");
+            throw new \Exception('Poin tidak cukup.');
         }
 
         if ($reward->stock <= 0) {
-            throw new \Exception("Stok hadiah habis.");
+            throw new \Exception('Stok hadiah habis.');
         }
 
         return DB::transaction(function () use ($user, $reward) {
@@ -43,13 +43,13 @@ class PointService
                 'user_id' => $user->id,
                 'amount' => -($reward->points_required),
                 'source_type' => 'redeem',
-                'description' => "Tukar: " . $reward->name
+                'description' => 'Tukar: '.$reward->name,
             ]);
             $user->decrement('current_points', $reward->points_required);
 
             // 2. Buat Voucher User
-            $code = 'RWD-' . strtoupper(Str::random(6));
-            
+            $code = 'RWD-'.strtoupper(Str::random(6));
+
             $userReward = UserReward::create([
                 'user_id' => $user->id,
                 'reward_id' => $reward->id,
@@ -67,7 +67,7 @@ class PointService
     public function deductPoints(User $user, int $amount, string $type, string $description): void
     {
         if ($user->current_points < $amount) {
-            throw new Exception("Not enough points.");
+            throw new Exception('Not enough points.');
         }
 
         // Create negative transaction
@@ -76,7 +76,7 @@ class PointService
             'amount' => -$amount, // Negative value
             'source_type' => $type,
             'description' => $description,
-            'current_balance' => $user->current_points - $amount
+            'current_balance' => $user->current_points - $amount,
         ]);
 
         $user->decrement('current_points', $amount);

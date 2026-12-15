@@ -16,10 +16,10 @@ class StoreReviewRequest extends FormRequest
     {
         return [
             'product_id' => 'required|exists:products,id',
-            'order_id'   => 'required|exists:orders,id',
-            'rating'     => 'required|integer|min:1|max:5',
-            'comment'    => 'nullable|string|max:500',
-            'image'      => 'nullable|image|max:2048'
+            'order_id' => 'required|exists:orders,id',
+            'rating' => 'required|integer|min:1|max:5',
+            'comment' => 'nullable|string|max:500',
+            'image' => 'nullable|image|max:2048',
         ];
     }
 }

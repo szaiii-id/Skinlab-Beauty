@@ -15,7 +15,7 @@ return new class extends Migration
             $table->string('custom_product_name')->nullable();
             $table->integer('step_order')->default(1);
             $table->enum('period', ['am', 'pm']);
-            $table->string('note')->nullable(); 
+            $table->string('note')->nullable();
             $table->timestamps();
         });
     }

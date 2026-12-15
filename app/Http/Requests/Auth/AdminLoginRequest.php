@@ -34,7 +34,7 @@ class AdminLoginRequest extends FormRequest
 
         // 2. Coba Login dengan Guard 'admin'
         if (! Auth::guard('admin')->attempt($this->only('email', 'password'), $this->boolean('remember'))) {
-            
+
             // Jika Gagal: Catat kegagalan (Hit Rate Limiter)
             RateLimiter::hit($this->throttleKey());
 
@@ -46,10 +46,10 @@ class AdminLoginRequest extends FormRequest
         // 3. Cek apakah akun Aktif/Suspend?
         // (Ini kode dari controller lama Anda, dipindah ke sini biar rapi)
         $user = Auth::guard('admin')->user();
-        if (!$user->is_active) {
-            
+        if (! $user->is_active) {
+
             Auth::guard('admin')->logout(); // Tendang keluar
-            
+
             throw ValidationException::withMessages([
                 'email' => 'Akun dinonaktifkan. Hubungi Super Admin.',
             ]);

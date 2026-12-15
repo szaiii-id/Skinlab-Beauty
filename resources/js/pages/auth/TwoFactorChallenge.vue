@@ -91,9 +91,9 @@ const codeValue = computed<string>(() => code.value.join(''));
                         </div>
                         <InputError :message="errors.code" />
                     </div>
-                    <Button 
-                        type="submit" 
-                        class="w-full bg-rose-600 hover:bg-rose-700 text-white font-medium py-3 px-4 rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg" 
+                    <Button
+                        type="submit"
+                        class="w-full transform rounded-lg bg-rose-600 px-4 py-3 font-medium text-white shadow-lg transition-all duration-300 hover:scale-105 hover:bg-rose-700"
                         :disabled="processing"
                     >
                         Continue
@@ -102,7 +102,7 @@ const codeValue = computed<string>(() => code.value.join(''));
                         <span>or you can </span>
                         <button
                             type="button"
-                            class="text-rose-600 hover:text-rose-700 font-medium underline"
+                            class="font-medium text-rose-600 underline hover:text-rose-700"
                             @click="() => toggleRecoveryMode(clearErrors)"
                         >
                             {{ authConfigContent.toggleText }}
@@ -127,9 +127,9 @@ const codeValue = computed<string>(() => code.value.join(''));
                         class="border-gray-300 focus:border-rose-500 focus:ring-rose-500"
                     />
                     <InputError :message="errors.recovery_code" />
-                    <Button 
-                        type="submit" 
-                        class="w-full bg-rose-600 hover:bg-rose-700 text-white font-medium py-3 px-4 rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg" 
+                    <Button
+                        type="submit"
+                        class="w-full transform rounded-lg bg-rose-600 px-4 py-3 font-medium text-white shadow-lg transition-all duration-300 hover:scale-105 hover:bg-rose-700"
                         :disabled="processing"
                     >
                         Continue
@@ -139,7 +139,7 @@ const codeValue = computed<string>(() => code.value.join(''));
                         <span>or you can </span>
                         <button
                             type="button"
-                            class="text-rose-600 hover:text-rose-700 font-medium underline"
+                            class="font-medium text-rose-600 underline hover:text-rose-700"
                             @click="() => toggleRecoveryMode(clearErrors)"
                         >
                             {{ authConfigContent.toggleText }}

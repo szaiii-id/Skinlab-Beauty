@@ -16,7 +16,7 @@ class RewardSeeder extends Seeder
             ['name' => 'Diskon Rp 10.000'],
             [
                 'description' => 'Potongan langsung.',
-                'points_required' => 100, 
+                'points_required' => 100,
                 'type' => 'discount_fixed',
                 'value' => 10000,
                 'min_spend' => 50000, // Syarat 50rb
@@ -36,11 +36,11 @@ class RewardSeeder extends Seeder
                 ->where('reward_id', $r1->id)
                 ->exists();
 
-            if (!$hasVoucher) {
+            if (! $hasVoucher) {
                 UserReward::create([
                     'user_id' => $user->id,
                     'reward_id' => $r1->id,
-                    'code' => 'GIFT-' . $user->id . '-' . strtoupper(uniqid()), // Kode unik per user
+                    'code' => 'GIFT-'.$user->id.'-'.strtoupper(uniqid()), // Kode unik per user
                     'is_used' => false,
                     'expires_at' => now()->addMonth(),
                 ]);
@@ -48,5 +48,3 @@ class RewardSeeder extends Seeder
         }
     }
 }
-
-

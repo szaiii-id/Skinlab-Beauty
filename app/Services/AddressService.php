@@ -4,8 +4,8 @@ namespace App\Services;
 
 use App\Models\UserAddress;
 use Illuminate\Support\Facades\DB;
-use Laravolt\Indonesia\Models\District;
 use Laravolt\Indonesia\Models\City;
+use Laravolt\Indonesia\Models\District;
 
 class AddressService
 {
@@ -20,7 +20,7 @@ class AddressService
     {
         // 1. Auto-Map Komerce ID via Service
         $data['komerce_destination_id'] = $this->resolveKomerceId(
-            $data['district_code'], 
+            $data['district_code'],
             $data['city_code']
         );
 
@@ -29,9 +29,10 @@ class AddressService
 
         return DB::transaction(function () use ($data, $userId) {
             // Jika user set sebagai default, matikan default yang lain
-            if (!empty($data['is_default'])) {
+            if (! empty($data['is_default'])) {
                 $this->resetDefaultAddress($userId);
             }
+
             return UserAddress::create($data);
         });
     }
@@ -42,14 +43,15 @@ class AddressService
         if (isset($data['district_code']) || isset($data['city_code'])) {
             $distCode = $data['district_code'] ?? $address->district_code;
             $cityCode = $data['city_code'] ?? $address->city_code;
-            
+
             $data['komerce_destination_id'] = $this->resolveKomerceId($distCode, $cityCode);
         }
 
         return DB::transaction(function () use ($address, $data) {
-            if (!empty($data['is_default'])) {
+            if (! empty($data['is_default'])) {
                 $this->resetDefaultAddress($address->user_id, $address->id);
             }
+
             return $address->update($data);
         });
     }
@@ -64,8 +66,10 @@ class AddressService
     public function setAsDefault(int $userId, int $addressId): bool
     {
         $address = UserAddress::where('user_id', $userId)->find($addressId);
-        
-        if (!$address) return false;
+
+        if (! $address) {
+            return false;
+        }
 
         DB::transaction(function () use ($userId, $addressId) {
             $this->resetDefaultAddress($userId);
@@ -84,7 +88,7 @@ class AddressService
             // Panggil Service Komerce (Cache Enabled)
             return $this->komerceService->findDestinationId($district->name, $city->name);
         }
-        
+
         return null;
     }
 

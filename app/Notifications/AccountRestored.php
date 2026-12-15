@@ -2,11 +2,11 @@
 
 namespace App\Notifications;
 
+use App\Channels\FcmChannel;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
-use Illuminate\Notifications\Notification;
-use App\Channels\FcmChannel; // Import Custom Channel
+use Illuminate\Notifications\Notification; // Import Custom Channel
 
 class AccountRestored extends Notification implements ShouldQueue
 {
@@ -30,8 +30,8 @@ class AccountRestored extends Notification implements ShouldQueue
     {
         return [
             'title' => 'Welcome Back! 👋',
-            'body'  => 'Your account has been restored. Happy shopping!',
-            'link'  => url('/') 
+            'body' => 'Your account has been restored. Happy shopping!',
+            'link' => url('/'),
         ];
     }
 
@@ -41,13 +41,13 @@ class AccountRestored extends Notification implements ShouldQueue
     public function toMail($notifiable)
     {
         return (new MailMessage)
-                    ->success() // Warna Hijau (Sukses)
-                    ->subject('Good News: Your Account Has Been Restored')
-                    ->greeting('Hello ' . $notifiable->name . ',')
-                    ->line('The suspension on your account has been lifted.')
-                    ->line('You can now log in and shop as usual.')
-                    ->action('Login Now', url('/login'))
-                    ->line('Thank you for your patience.');
+            ->success() // Warna Hijau (Sukses)
+            ->subject('Good News: Your Account Has Been Restored')
+            ->greeting('Hello '.$notifiable->name.',')
+            ->line('The suspension on your account has been lifted.')
+            ->line('You can now log in and shop as usual.')
+            ->action('Login Now', url('/login'))
+            ->line('Thank you for your patience.');
     }
 
     /**
@@ -56,10 +56,10 @@ class AccountRestored extends Notification implements ShouldQueue
     public function toArray($notifiable)
     {
         return [
-            'title'   => 'Account Restored',
+            'title' => 'Account Restored',
             'message' => 'Your account is active again. Welcome back!',
-            'type'    => 'system_info',
-            'link'    => '/'
+            'type' => 'system_info',
+            'link' => '/',
         ];
     }
 }

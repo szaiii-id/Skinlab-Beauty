@@ -1,8 +1,8 @@
-<script setup>
-import { ref, onMounted } from 'vue';
+<script setup lang="ts">
+import DashboardLayout from '@/layouts/DashboardLayout.vue';
 import { Head, router } from '@inertiajs/vue3';
 import axios from 'axios';
-import DashboardLayout from '@/layouts/DashboardLayout.vue';
+import { onMounted, ref } from 'vue';
 
 // Components
 import DashboardHero from '@/components/DashboardHero.vue';
@@ -16,7 +16,7 @@ const props = defineProps({
     auth: Object,
     recentOrders: Array,
     stats: Object,
-    midtrans_client_key: String
+    midtrans_client_key: String,
 });
 
 // --- TRACKING LOGIC ---
@@ -26,7 +26,7 @@ const isLoadingTrack = ref(false);
 
 const handleTrackPackage = async (order) => {
     if (!order.shipping_tracking_number) return;
-    
+
     isTrackingModalOpen.value = true;
     isLoadingTrack.value = true;
     trackingData.value = null;
@@ -34,8 +34,10 @@ const handleTrackPackage = async (order) => {
     try {
         const response = await axios.get(`/api/orders/${order.id}/track`);
         trackingData.value = response.data.data;
-    } catch (e) {
-        trackingData.value = { error: "Gagal melacak paket. Silakan coba lagi nanti." };
+    } catch {
+        trackingData.value = {
+            error: 'Gagal melacak paket. Silakan coba lagi nanti.',
+        };
     } finally {
         isLoadingTrack.value = false;
     }
@@ -47,7 +49,7 @@ const handlePayNow = (snapToken) => {
         window.snap.pay(snapToken, {
             onSuccess: () => router.reload(),
             onPending: () => router.reload(),
-            onError: () => alert("Pembayaran Gagal")
+            onError: () => alert('Pembayaran Gagal'),
         });
     }
 };
@@ -63,33 +65,24 @@ onMounted(() => {
 <template>
     <Head title="Dashboard" />
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-10">
-        
+    <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 md:py-10 lg:px-8">
         <div class="space-y-6 md:space-y-10">
-            
-            <DashboardHero 
-                :user="auth.user" 
-                :points="stats.points" 
-            />
+            <DashboardHero :user="auth.user" :points="stats.points" />
 
-            <DashboardStats 
-                :stats="stats" 
-            />
+            <DashboardStats :stats="stats" />
 
-            <RecentOrders 
-                :orders="recentOrders" 
+            <RecentOrders
+                :orders="recentOrders"
                 @track="handleTrackPackage"
                 @pay="handlePayNow"
             />
-            
         </div>
 
-        <TrackingModal 
-            :show="isTrackingModalOpen" 
+        <TrackingModal
+            :show="isTrackingModalOpen"
             :loading="isLoadingTrack"
             :data="trackingData"
             @close="isTrackingModalOpen = false"
         />
-
     </div>
 </template>

@@ -2,15 +2,15 @@
 
 namespace App\Services;
 
-use App\Models\Reward;
-use App\Models\UserReward;
-use App\Models\User;
+use App\Exceptions\DomainException;
 use App\Models\PointTransaction;
+use App\Models\Reward;
+use App\Models\User;
+use App\Models\UserReward;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
-use Exception;
 
 class RewardService
 {
@@ -47,7 +47,7 @@ class RewardService
         return UserReward::with('reward')
             ->where('user_id', $userId)
             ->where('is_used', false)
-            ->where(function($q) {
+            ->where(function ($q) {
                 $q->whereNull('expires_at')->orWhere('expires_at', '>', now());
             })
             ->latest()
@@ -69,7 +69,7 @@ class RewardService
                     'amount' => $t->amount,
                     'description' => $t->description,
                     'date' => $t->created_at->format('d M Y'),
-                    'is_positive' => $t->amount > 0
+                    'is_positive' => $t->amount > 0,
                 ];
             })->toArray();
     }
@@ -80,24 +80,32 @@ class RewardService
     public function redeemReward(User $user, int $rewardId): UserReward
     {
         return DB::transaction(function () use ($user, $rewardId) {
-            
+
             $reward = Reward::where('id', $rewardId)->lockForUpdate()->first();
 
             // Validasi
-            if (!$reward) throw new Exception("Reward not found.");
-            if (!$reward->is_active) throw new Exception("Reward is currently inactive.");
-            if ($reward->is_claim_only) throw new Exception("This reward cannot be redeemed with points.");
-            
-            if ($reward->stock <= 0) throw new Exception("Out of stock!");
+            if (! $reward) {
+                throw new DomainException(__('errors.not_found'));
+            }
+            if (! $reward->is_active) {
+                throw new DomainException('Reward ini sedang tidak tersedia.');
+            }
+            if ($reward->is_claim_only) {
+                throw new DomainException('Reward ini tidak dapat ditukar dengan poin.');
+            }
+
+            if ($reward->stock <= 0) {
+                throw new DomainException('Stok reward sudah habis.');
+            }
 
             if ($user->current_points < $reward->points_required) {
-                throw new Exception("Insufficient points.");
+                throw new DomainException('Poin Anda belum cukup untuk menukar reward ini.');
             }
 
             if ($reward->max_per_user > 0) {
                 $count = UserReward::where('user_id', $user->id)->where('reward_id', $rewardId)->count();
                 if ($count >= $reward->max_per_user) {
-                    throw new Exception("Redemption limit reached for this reward.");
+                    throw new DomainException('Anda sudah mencapai batas penukaran untuk reward ini.');
                 }
             }
 
@@ -106,7 +114,7 @@ class RewardService
                 'user_id' => $user->id,
                 'amount' => -($reward->points_required),
                 'source_type' => 'redeem',
-                'description' => "Redeem: {$reward->name}"
+                'description' => "Redeem: {$reward->name}",
             ]);
             $user->decrement('current_points', $reward->points_required);
 
@@ -114,13 +122,13 @@ class RewardService
             $userReward = UserReward::create([
                 'user_id' => $user->id,
                 'reward_id' => $reward->id,
-                'code' => 'RWD-' . strtoupper(Str::random(8)),
+                'code' => 'RWD-'.strtoupper(Str::random(8)),
                 'source' => 'redeem',
                 'type' => $reward->type,
                 'value' => $reward->value,
                 'min_spend' => $reward->min_spend,
                 'expires_at' => now()->addDays($reward->validity_days),
-                'is_used' => false
+                'is_used' => false,
             ]);
 
             // 3. Kurangi Stok
@@ -139,19 +147,25 @@ class RewardService
     public function claimReward(User $user, int $rewardId): UserReward
     {
         return DB::transaction(function () use ($user, $rewardId) {
-            
+
             $reward = Reward::where('id', $rewardId)->lockForUpdate()->first();
 
             // Validasi (Lebih longgar, tanpa cek poin & is_claim_only)
-            if (!$reward) throw new Exception("Reward not found.");
-            if (!$reward->is_active) throw new Exception("Reward is inactive.");
-            if ($reward->stock <= 0) throw new Exception("Out of stock!");
+            if (! $reward) {
+                throw new DomainException(__('errors.not_found'));
+            }
+            if (! $reward->is_active) {
+                throw new DomainException('Reward ini sedang tidak tersedia.');
+            }
+            if ($reward->stock <= 0) {
+                throw new DomainException('Stok reward sudah habis.');
+            }
 
             // Tetap cek limit per user agar tidak double send (Opsional, bisa dihapus jika Admin boleh kirim berkali-kali)
             if ($reward->max_per_user > 0) {
                 $count = UserReward::where('user_id', $user->id)->where('reward_id', $rewardId)->count();
                 if ($count >= $reward->max_per_user) {
-                    throw new Exception("User already reached the limit for this reward.");
+                    throw new DomainException('Pengguna sudah mencapai batas penerimaan reward ini.');
                 }
             }
 
@@ -159,13 +173,13 @@ class RewardService
             $userReward = UserReward::create([
                 'user_id' => $user->id,
                 'reward_id' => $reward->id,
-                'code' => 'GIFT-' . strtoupper(Str::random(8)), // Prefix GIFT biar spesial
+                'code' => 'GIFT-'.strtoupper(Str::random(8)), // Prefix GIFT biar spesial
                 'source' => 'gift',
                 'type' => $reward->type,
                 'value' => $reward->value,
                 'min_spend' => $reward->min_spend,
                 'expires_at' => now()->addDays($reward->validity_days),
-                'is_used' => false
+                'is_used' => false,
             ]);
 
             // 2. Kurangi Stok

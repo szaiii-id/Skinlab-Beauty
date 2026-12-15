@@ -1,4 +1,4 @@
-<?php 
+<?php
 
 namespace App\Repositories;
 
@@ -39,8 +39,9 @@ class CategoryRepository
     public function delete(Category $category): bool
     {
         if ($category->products()->exists()) {
-            return $category->delete(); 
+            return $category->delete();
         }
+
         return $category->forceDelete();
     }
 }

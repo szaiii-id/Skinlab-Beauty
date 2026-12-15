@@ -6,8 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\Reward;
 use App\Services\RewardService; // Inject Service untuk Clear Cache
 use Illuminate\Http\Request;
-use Inertia\Inertia;
 use Illuminate\Support\Facades\Storage;
+use Inertia\Inertia;
 
 class RewardController extends Controller
 {
@@ -24,7 +24,7 @@ class RewardController extends Controller
     public function index()
     {
         return Inertia::render('Admin/Rewards/Index', [
-            'rewards' => Reward::latest()->paginate(10)
+            'rewards' => Reward::latest()->paginate(10),
         ]);
     }
 
@@ -38,20 +38,20 @@ class RewardController extends Controller
             'description' => 'nullable|string',
             'image' => 'nullable|image|max:2048', // Validasi Gambar
             'points_required' => 'required|integer|min:0',
-            
+
             // Validasi Logic Diskon
             'type' => 'required|in:fixed,percent,free_shipping',
             'value' => 'required|integer|min:0',
             'min_spend' => 'required|integer|min:0',
-            
+
             // Validasi Stok & Aturan
             'stock' => 'required|integer|min:0',
             'max_per_user' => 'required|integer|min:0', // 0 = Unlimited
             'validity_days' => 'required|integer|min:1',
-            
+
             // Toggles
             'is_claim_only' => 'boolean',
-            'is_active' => 'boolean'
+            'is_active' => 'boolean',
         ]);
 
         // Handle Image Upload
@@ -73,7 +73,7 @@ class RewardController extends Controller
     public function update(Request $request, $id)
     {
         $reward = Reward::findOrFail($id);
-        
+
         $data = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable|string',
@@ -86,7 +86,7 @@ class RewardController extends Controller
             'max_per_user' => 'required|integer|min:0',
             'validity_days' => 'required|integer|min:1',
             'is_claim_only' => 'boolean',
-            'is_active' => 'boolean'
+            'is_active' => 'boolean',
         ]);
 
         if ($request->hasFile('image')) {
@@ -111,16 +111,16 @@ class RewardController extends Controller
     public function destroy($id)
     {
         $reward = Reward::findOrFail($id);
-        
+
         if ($reward->image) {
             Storage::disk('public')->delete($reward->image);
         }
-        
+
         $reward->delete();
 
         // Clear Cache setelah delete
         $this->rewardService->clearCatalogCache();
-        
+
         return redirect()->back()->with('success', 'Reward deleted.');
     }
 }

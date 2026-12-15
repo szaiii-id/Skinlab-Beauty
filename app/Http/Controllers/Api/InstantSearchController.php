@@ -27,6 +27,7 @@ class InstantSearchController extends Controller
         }
 
         $result = $this->productRepository->getInstantSearchResult($query, 8);
+
         return response()->json($result);
     }
 

@@ -11,6 +11,7 @@ class GiftReceivedNotification extends Notification implements ShouldQueue
     use Queueable;
 
     protected $rewardName;
+
     protected $code;
 
     public function __construct($rewardName, $code)
@@ -35,7 +36,7 @@ class GiftReceivedNotification extends Notification implements ShouldQueue
             'action_url' => '/rewards', // Link saat diklik
             'type' => 'gift',
             'icon' => 'Gift', // Penanda icon untuk frontend
-            'created_at' => now() // Timestamp
+            'created_at' => now(), // Timestamp
         ];
     }
 }

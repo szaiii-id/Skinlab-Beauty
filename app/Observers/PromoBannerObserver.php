@@ -4,6 +4,7 @@ namespace App\Observers;
 
 use App\Models\PromoBanner;
 use Illuminate\Support\Facades\Cache;
+
 class PromoBannerObserver
 {
     private const CACHE_KEY = 'promo_banners:active';

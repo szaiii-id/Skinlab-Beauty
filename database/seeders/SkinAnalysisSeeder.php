@@ -3,11 +3,10 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-use App\Models\UserSkinProfile; // Pastikan model ini ada
+// Pastikan model ini ada
+use Faker\Factory as Faker;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
-use Faker\Factory as Faker;
-use Carbon\Carbon;
 
 class SkinAnalysisSeeder extends Seeder
 {
@@ -16,7 +15,7 @@ class SkinAnalysisSeeder extends Seeder
         'Dry Skin',
         'Normal Skin',
         'Oily Skin',
-        'Combination Skin'
+        'Combination Skin',
     ];
 
     const CONCERNS_LIST = [
@@ -28,20 +27,21 @@ class SkinAnalysisSeeder extends Seeder
         'Sensitive',
         'Anti Aging',
         'Pores',
-        'Blackheads'
+        'Blackheads',
     ];
 
     public function run(): void
     {
         $faker = Faker::create('id_ID');
 
-        $this->command->info("🚀 Memulai seeding User Skin Profile...");
-        
+        $this->command->info('🚀 Memulai seeding User Skin Profile...');
+
         // 1. Ambil User (5000 sampel cukup)
         $users = User::select('id')->inRandomOrder()->limit(5000)->get();
 
         if ($users->isEmpty()) {
-            $this->command->error("❌ User kosong. Jalankan UserSeeder dulu.");
+            $this->command->error('❌ User kosong. Jalankan UserSeeder dulu.');
+
             return;
         }
 
@@ -51,7 +51,9 @@ class SkinAnalysisSeeder extends Seeder
 
         foreach ($users as $user) {
             // Skenario: Hanya 60% user yang mengisi Skin Analysis
-            if (rand(1, 100) > 60) continue;
+            if (rand(1, 100) > 60) {
+                continue;
+            }
 
             // 1. Pilih Tipe Kulit Random
             $skinType = $faker->randomElement(self::SKIN_TYPES);
@@ -86,10 +88,10 @@ class SkinAnalysisSeeder extends Seeder
         }
 
         // Insert Sisa
-        if (!empty($profilesBuffer)) {
+        if (! empty($profilesBuffer)) {
             DB::table('user_skin_profiles')->insertOrIgnore($profilesBuffer);
         }
 
-        $this->command->info("✅ Sukses! Data Skin Profile dummy berhasil dibuat.");
+        $this->command->info('✅ Sukses! Data Skin Profile dummy berhasil dibuat.');
     }
 }

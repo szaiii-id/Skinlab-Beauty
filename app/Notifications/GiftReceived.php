@@ -2,14 +2,15 @@
 
 namespace App\Notifications;
 
-use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue; // Required for Queue
+use App\Channels\FcmChannel;
+use Illuminate\Bus\Queueable; // Required for Queue
+use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Notification;
-use App\Channels\FcmChannel; 
 
 class GiftReceived extends Notification implements ShouldQueue
 {
     use Queueable;
+
     protected $reward;
 
     public function __construct($reward)
@@ -30,8 +31,8 @@ class GiftReceived extends Notification implements ShouldQueue
     {
         return [
             'title' => 'HOORAY! You Received a Gift 🎁',
-            'body'  => 'Congratulations! You got: ' . $this->reward->name,
-            'link'  => url('/user/rewards')
+            'body' => 'Congratulations! You got: '.$this->reward->name,
+            'link' => url('/user/rewards'),
         ];
     }
 
@@ -41,9 +42,9 @@ class GiftReceived extends Notification implements ShouldQueue
     public function toArray($notifiable)
     {
         return [
-            'title'   => 'New Gift',
+            'title' => 'New Gift',
             'message' => $this->reward->name,
-            'link'    => '/user/rewards'
+            'link' => '/user/rewards',
         ];
     }
 }

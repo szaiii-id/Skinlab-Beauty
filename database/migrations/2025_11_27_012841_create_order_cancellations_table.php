@@ -14,9 +14,9 @@ return new class extends Migration
         Schema::create('order_cancellations', function (Blueprint $table) {
             $table->id();
             $table->foreignId('order_id')->constrained()->onDelete('cascade');
-            $table->text('reason'); 
-            $table->string('status')->default('pending'); 
-            $table->text('admin_note')->nullable(); 
+            $table->text('reason');
+            $table->string('status')->default('pending');
+            $table->text('admin_note')->nullable();
             $table->timestamps();
         });
     }

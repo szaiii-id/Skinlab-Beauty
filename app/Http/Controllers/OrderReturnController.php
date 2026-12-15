@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\StoreOrderReturnRequest; // Gunakan Request khusus tadi
+use App\Exceptions\DomainException;
+use App\Http\Requests\StoreOrderReturnRequest;
 use App\Services\OrderReturnService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 
 class OrderReturnController extends Controller
 {
@@ -31,9 +33,16 @@ class OrderReturnController extends Controller
             // Gunakan 'toast_success' agar konsisten dengan Cart/Wishlist Controller
             return back()->with('toast_success', 'Return request submitted. Please wait for Admin verification.');
 
-        } catch (\Exception $e) {
-            // Tangkap error dari Service (misal: Order tidak ketemu, Status salah, dll)
+        } catch (DomainException $e) {
             return back()->with('toast_error', $e->getMessage());
+        } catch (\Throwable $e) {
+            Log::error('Return request failed', [
+                'user_id' => Auth::id(),
+                'order_id' => $orderId,
+                'exception' => $e,
+            ]);
+
+            return back()->with('toast_error', __('errors.return'));
         }
     }
 }

@@ -4,14 +4,15 @@ namespace App\Services;
 
 use App\Models\Brand;
 use App\Repositories\BrandRepository;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Str;
 
 class BrandService
 {
-    private const CACHE_TAG_BRANDS = 'brands'; 
+    private const CACHE_TAG_BRANDS = 'brands';
+
     private const CACHE_TTL = 86400; // 24 Hours
 
     protected BrandRepository $brandRepository;
@@ -49,22 +50,20 @@ class BrandService
 
     // --- ADMIN METHODS (ELASTICSEARCH & WRITE) ---
 
-/**
-     * Search using Elasticsearch via Scout
+    /**
+     * Search brands for the admin table.
      * Updated: Now includes product count
      */
     public function searchForAdmin(string $query = '', int $perPage = 10): LengthAwarePaginator
     {
-        if (empty($query)) {
-            // Jika tidak mencari, ambil dari DB + Hitung Produk
-            return Brand::withCount('products') // <--- TAMBAHAN PENTING
-                ->latest()
-                ->paginate($perPage);
-        }
-
-        // Jika mencari via Elasticsearch
-        return Brand::search("*{$query}*")
-            ->query(fn ($builder) => $builder->withCount('products')) // <--- TAMBAHAN PENTING (Hydrate dengan count)
+        return Brand::withCount('products')
+            ->when($query !== '', function ($builder) use ($query) {
+                $builder->where(function ($inner) use ($query) {
+                    $inner->where('name', 'like', "%{$query}%")
+                        ->orWhere('slug', 'like', "%{$query}%");
+                });
+            })
+            ->latest()
             ->paginate($perPage);
     }
 
@@ -86,7 +85,9 @@ class BrandService
     public function updateBrand(int $id, array $data): bool
     {
         $brand = $this->brandRepository->findById($id);
-        if (!$brand) return false;
+        if (! $brand) {
+            return false;
+        }
 
         // Update slug if name changes (optional)
         if (empty($data['slug']) && isset($data['name']) && $data['name'] !== $brand->name) {
@@ -104,7 +105,9 @@ class BrandService
     public function deleteBrand(int $id): bool
     {
         $brand = $this->brandRepository->findById($id);
-        if (!$brand) return false;
+        if (! $brand) {
+            return false;
+        }
 
         $deleted = $this->brandRepository->delete($brand);
 

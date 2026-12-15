@@ -1,4 +1,4 @@
-<?php 
+<?php
 
 namespace App\Repositories;
 
@@ -38,7 +38,7 @@ class BrandRepository
     public function delete(Brand $brand): bool
     {
         if ($brand->products()->exists()) {
-            return $brand->delete(); 
+            return $brand->delete();
         }
 
         return $brand->forceDelete();

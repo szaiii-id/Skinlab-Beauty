@@ -1,11 +1,19 @@
-<script setup>
+<script setup lang="ts">
 import { useForm } from '@inertiajs/vue3';
+import {
+    AlertCircle,
+    CheckCircle2,
+    ChevronDown,
+    DollarSign,
+    RefreshCw,
+    UploadCloud,
+    X,
+} from 'lucide-vue-next';
 import Swal from 'sweetalert2';
-import { X, UploadCloud, CheckCircle2, AlertCircle, ChevronDown, DollarSign, RefreshCw } from 'lucide-vue-next';
 
 const props = defineProps({
     show: Boolean,
-    order: Object
+    order: Object,
 });
 
 const emit = defineEmits(['close', 'success']);
@@ -24,7 +32,7 @@ const submitReturn = () => {
             icon: 'warning',
             title: 'Missing Evidence',
             text: 'Please upload a photo or video proof.',
-            confirmButtonColor: '#ea580c'
+            confirmButtonColor: '#ea580c',
         });
         return;
     }
@@ -36,11 +44,11 @@ const submitReturn = () => {
     }
 
     // 3. Send Request
-    const url = route('orders.return', props.order.id); 
+    const url = route('orders.return', props.order.id);
 
     form.post(url, {
         preserveScroll: true,
-        forceFormData: true, 
+        forceFormData: true,
         onSuccess: () => {
             emit('success');
             emit('close');
@@ -49,273 +57,522 @@ const submitReturn = () => {
                 icon: 'success',
                 title: 'Request Submitted',
                 text: 'Your return request has been sent for approval.',
-                confirmButtonColor: '#ea580c'
+                confirmButtonColor: '#ea580c',
             });
         },
         onError: (errors) => {
-            console.error("Validation Errors:", errors);
+            console.error('Validation Errors:', errors);
             const firstError = Object.values(errors)[0];
             Swal.fire({
                 icon: 'error',
                 title: 'Submission Failed',
                 text: firstError || 'Please check your input.',
-                confirmButtonColor: '#ef4444'
+                confirmButtonColor: '#ef4444',
             });
-        }
+        },
     });
 };
 </script>
 
 <template>
     <div v-if="show">
-        
-        <div class="fixed inset-0 z-[100] bg-gray-900/70 backdrop-blur-sm transition-opacity" @click="$emit('close')"></div>
+        <div
+            class="fixed inset-0 z-[100] bg-gray-900/70 backdrop-blur-sm transition-opacity"
+            @click="$emit('close')"
+        ></div>
 
-        <div class="hidden md:flex fixed inset-0 z-[101] items-center justify-center p-4 pointer-events-none">
-            
-            <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-200 border border-gray-200 pointer-events-auto">
-                
-                <div class="px-6 py-4 border-b border-gray-100 flex justify-between items-center bg-white rounded-t-2xl shrink-0">
+        <div
+            class="pointer-events-none fixed inset-0 z-[101] hidden items-center justify-center p-4 md:flex"
+        >
+            <div
+                class="pointer-events-auto flex max-h-[90vh] w-full max-w-lg animate-in flex-col rounded-2xl border border-gray-200 bg-white shadow-2xl duration-200 zoom-in-95"
+            >
+                <div
+                    class="flex shrink-0 items-center justify-between rounded-t-2xl border-b border-gray-100 bg-white px-6 py-4"
+                >
                     <div>
-                        <h3 class="font-bold text-xl text-gray-900">Request Return</h3>
-                        <p class="text-sm text-gray-500 mt-0.5">Order #{{ order?.order_number || order?.id }}</p>
+                        <h3 class="text-xl font-bold text-gray-900">
+                            Request Return
+                        </h3>
+                        <p class="mt-0.5 text-sm text-gray-500">
+                            Order #{{ order?.order_number || order?.id }}
+                        </p>
                     </div>
-                    <button @click="$emit('close')" class="p-2 bg-gray-50 hover:bg-gray-100 text-gray-500 hover:text-red-600 rounded-full transition-colors">
-                        <X class="w-5 h-5" />
+                    <button
+                        @click="$emit('close')"
+                        class="rounded-full bg-gray-50 p-2 text-gray-500 transition-colors hover:bg-gray-100 hover:text-red-600"
+                    >
+                        <X class="h-5 w-5" />
                     </button>
                 </div>
 
-                <div class="p-6 overflow-y-auto flex-1 custom-scrollbar bg-white">
-                    
+                <div
+                    class="custom-scrollbar flex-1 overflow-y-auto bg-white p-6"
+                >
                     <div class="mb-6">
-                        <label class="block text-sm font-bold text-gray-800 mb-2">Why are you returning this?</label>
+                        <label
+                            class="mb-2 block text-sm font-bold text-gray-800"
+                            >Why are you returning this?</label
+                        >
                         <div class="relative">
-                            <select v-model="form.reason" class="w-full appearance-none bg-gray-50 border border-gray-300 text-gray-900 font-medium text-sm rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-orange-500 block p-3.5 pr-8 transition-shadow cursor-pointer">
+                            <select
+                                v-model="form.reason"
+                                class="block w-full cursor-pointer appearance-none rounded-xl border border-gray-300 bg-gray-50 p-3.5 pr-8 text-sm font-medium text-gray-900 transition-shadow focus:border-orange-500 focus:ring-2 focus:ring-orange-500"
+                            >
                                 <option>Damaged / Not Working</option>
                                 <option>Product Mismatch (Wrong Item)</option>
                                 <option>Incomplete Package</option>
                                 <option>Defective Quality</option>
                             </select>
-                            <div class="absolute inset-y-0 right-0 flex items-center px-3 pointer-events-none text-gray-500">
-                                <ChevronDown class="w-4 h-4" />
+                            <div
+                                class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-500"
+                            >
+                                <ChevronDown class="h-4 w-4" />
                             </div>
                         </div>
-                        <p v-if="form.errors.reason" class="text-red-600 text-xs mt-1">{{ form.errors.reason }}</p>
+                        <p
+                            v-if="form.errors.reason"
+                            class="mt-1 text-xs text-red-600"
+                        >
+                            {{ form.errors.reason }}
+                        </p>
                     </div>
 
                     <div class="mb-6">
-                        <label class="block text-sm font-bold text-gray-800 mb-2">Description</label>
-                        <textarea 
-                            v-model="form.description" 
+                        <label
+                            class="mb-2 block text-sm font-bold text-gray-800"
+                            >Description</label
+                        >
+                        <textarea
+                            v-model="form.description"
                             rows="3"
-                            class="w-full bg-gray-50 border border-gray-300 rounded-xl p-3 text-sm text-gray-900 placeholder:text-gray-400 focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-shadow"
+                            class="w-full rounded-xl border border-gray-300 bg-gray-50 p-3 text-sm text-gray-900 transition-shadow placeholder:text-gray-400 focus:border-orange-500 focus:ring-2 focus:ring-orange-500"
                             placeholder="Please describe the issue in detail (min 10 chars)..."
                         ></textarea>
-                        <p v-if="form.errors.description" class="text-red-600 text-xs mt-1">{{ form.errors.description }}</p>
+                        <p
+                            v-if="form.errors.description"
+                            class="mt-1 text-xs text-red-600"
+                        >
+                            {{ form.errors.description }}
+                        </p>
                     </div>
 
                     <div class="mb-6">
-                        <label class="block text-sm font-bold text-gray-800 mb-3">Preferred Solution</label>
+                        <label
+                            class="mb-3 block text-sm font-bold text-gray-800"
+                            >Preferred Solution</label
+                        >
                         <div class="grid grid-cols-2 gap-4">
-                            <label class="relative cursor-pointer group">
-                                <input type="radio" value="refund" v-model="form.solution" class="peer sr-only">
-                                <div class="p-4 rounded-xl border-2 border-gray-200 bg-white peer-checked:border-orange-500 peer-checked:bg-orange-50 hover:border-orange-300 transition-all text-center h-full flex flex-col items-center justify-center gap-2">
-                                    <div class="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center text-orange-600">
-                                        <DollarSign class="w-5 h-5" />
+                            <label class="group relative cursor-pointer">
+                                <input
+                                    type="radio"
+                                    value="refund"
+                                    v-model="form.solution"
+                                    class="peer sr-only"
+                                />
+                                <div
+                                    class="flex h-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-gray-200 bg-white p-4 text-center transition-all peer-checked:border-orange-500 peer-checked:bg-orange-50 hover:border-orange-300"
+                                >
+                                    <div
+                                        class="flex h-10 w-10 items-center justify-center rounded-full bg-orange-100 text-orange-600"
+                                    >
+                                        <DollarSign class="h-5 w-5" />
                                     </div>
-                                    <span class="text-sm font-bold text-gray-700 peer-checked:text-orange-800">Refund Money</span>
+                                    <span
+                                        class="text-sm font-bold text-gray-700 peer-checked:text-orange-800"
+                                        >Refund Money</span
+                                    >
                                 </div>
-                                <div class="absolute top-3 right-3 opacity-0 peer-checked:opacity-100 transition-opacity">
-                                    <CheckCircle2 class="w-5 h-5 text-orange-600 fill-white" />
+                                <div
+                                    class="absolute top-3 right-3 opacity-0 transition-opacity peer-checked:opacity-100"
+                                >
+                                    <CheckCircle2
+                                        class="h-5 w-5 fill-white text-orange-600"
+                                    />
                                 </div>
                             </label>
 
-                            <label class="relative cursor-pointer group">
-                                <input type="radio" value="exchange" v-model="form.solution" class="peer sr-only">
-                                <div class="p-4 rounded-xl border-2 border-gray-200 bg-white peer-checked:border-orange-500 peer-checked:bg-orange-50 hover:border-orange-300 transition-all text-center h-full flex flex-col items-center justify-center gap-2">
-                                    <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600">
-                                        <RefreshCw class="w-5 h-5" />
+                            <label class="group relative cursor-pointer">
+                                <input
+                                    type="radio"
+                                    value="exchange"
+                                    v-model="form.solution"
+                                    class="peer sr-only"
+                                />
+                                <div
+                                    class="flex h-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-gray-200 bg-white p-4 text-center transition-all peer-checked:border-orange-500 peer-checked:bg-orange-50 hover:border-orange-300"
+                                >
+                                    <div
+                                        class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-blue-600"
+                                    >
+                                        <RefreshCw class="h-5 w-5" />
                                     </div>
-                                    <span class="text-sm font-bold text-gray-700 peer-checked:text-orange-800">Exchange Item</span>
+                                    <span
+                                        class="text-sm font-bold text-gray-700 peer-checked:text-orange-800"
+                                        >Exchange Item</span
+                                    >
                                 </div>
-                                <div class="absolute top-3 right-3 opacity-0 peer-checked:opacity-100 transition-opacity">
-                                    <CheckCircle2 class="w-5 h-5 text-orange-600 fill-white" />
+                                <div
+                                    class="absolute top-3 right-3 opacity-0 transition-opacity peer-checked:opacity-100"
+                                >
+                                    <CheckCircle2
+                                        class="h-5 w-5 fill-white text-orange-600"
+                                    />
                                 </div>
                             </label>
                         </div>
                     </div>
 
                     <div class="mb-2">
-                        <label class="block text-sm font-bold text-gray-800 mb-2">Upload Evidence</label>
-                        <div class="relative group">
-                            <input type="file" @input="form.evidence = $event.target.files[0]" 
-                                class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" 
+                        <label
+                            class="mb-2 block text-sm font-bold text-gray-800"
+                            >Upload Evidence</label
+                        >
+                        <div class="group relative">
+                            <input
+                                type="file"
+                                @input="form.evidence = $event.target.files[0]"
+                                class="absolute inset-0 z-10 h-full w-full cursor-pointer opacity-0"
                                 accept="image/*,video/*"
                             />
-                            <div class="border-2 border-dashed border-gray-300 rounded-xl p-6 flex flex-col items-center justify-center bg-gray-50 group-hover:bg-orange-50 group-hover:border-orange-300 transition-colors"
-                                :class="{'border-red-500 bg-red-50': form.errors.evidence}">
-                                
+                            <div
+                                class="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-gray-300 bg-gray-50 p-6 transition-colors group-hover:border-orange-300 group-hover:bg-orange-50"
+                                :class="{
+                                    'border-red-500 bg-red-50':
+                                        form.errors.evidence,
+                                }"
+                            >
                                 <div v-if="!form.evidence">
-                                    <div class="w-12 h-12 bg-white rounded-full shadow-sm flex items-center justify-center mb-3 mx-auto border border-gray-200">
-                                        <UploadCloud class="w-6 h-6 text-gray-400 group-hover:text-orange-500" />
+                                    <div
+                                        class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full border border-gray-200 bg-white shadow-sm"
+                                    >
+                                        <UploadCloud
+                                            class="h-6 w-6 text-gray-400 group-hover:text-orange-500"
+                                        />
                                     </div>
-                                    <p class="text-sm font-bold text-gray-700 text-center">Click to upload proof</p>
-                                    <p class="text-xs text-gray-500 mt-1 text-center">Photo or Video (Max 50MB)</p>
+                                    <p
+                                        class="text-center text-sm font-bold text-gray-700"
+                                    >
+                                        Click to upload proof
+                                    </p>
+                                    <p
+                                        class="mt-1 text-center text-xs text-gray-500"
+                                    >
+                                        Photo or Video (Max 50MB)
+                                    </p>
                                 </div>
-                                
-                                <div v-else class="flex items-center gap-3 w-full">
-                                    <div class="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                                        <CheckCircle2 class="w-6 h-6 text-orange-600" />
+
+                                <div
+                                    v-else
+                                    class="flex w-full items-center gap-3"
+                                >
+                                    <div
+                                        class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-orange-100"
+                                    >
+                                        <CheckCircle2
+                                            class="h-6 w-6 text-orange-600"
+                                        />
                                     </div>
-                                    <div class="flex-1 min-w-0">
-                                        <p class="text-sm font-bold text-gray-900 truncate">{{ form.evidence.name }}</p>
-                                        <p class="text-xs text-gray-500">{{ (form.evidence.size / 1024 / 1024).toFixed(2) }} MB</p>
+                                    <div class="min-w-0 flex-1">
+                                        <p
+                                            class="truncate text-sm font-bold text-gray-900"
+                                        >
+                                            {{ form.evidence.name }}
+                                        </p>
+                                        <p class="text-xs text-gray-500">
+                                            {{
+                                                (
+                                                    form.evidence.size /
+                                                    1024 /
+                                                    1024
+                                                ).toFixed(2)
+                                            }}
+                                            MB
+                                        </p>
                                     </div>
-                                    <button @click.prevent="form.evidence = null" class="text-gray-400 hover:text-red-500 z-20 p-2">
-                                        <X class="w-5 h-5" />
+                                    <button
+                                        @click.prevent="form.evidence = null"
+                                        class="z-20 p-2 text-gray-400 hover:text-red-500"
+                                    >
+                                        <X class="h-5 w-5" />
                                     </button>
                                 </div>
                             </div>
                         </div>
-                        <p v-if="form.errors.evidence" class="text-red-600 text-xs mt-1 flex items-center gap-1 font-medium">
-                            <AlertCircle class="w-3 h-3" /> {{ form.errors.evidence }}
+                        <p
+                            v-if="form.errors.evidence"
+                            class="mt-1 flex items-center gap-1 text-xs font-medium text-red-600"
+                        >
+                            <AlertCircle class="h-3 w-3" />
+                            {{ form.errors.evidence }}
                         </p>
-                        
+
                         <div v-if="form.progress" class="mt-3">
-                            <div class="flex justify-between text-xs font-bold text-gray-600 mb-1">
+                            <div
+                                class="mb-1 flex justify-between text-xs font-bold text-gray-600"
+                            >
                                 <span>Uploading...</span>
                                 <span>{{ form.progress.percentage }}%</span>
                             </div>
-                            <div class="w-full bg-gray-200 rounded-full h-2 overflow-hidden">
-                                <div class="bg-orange-500 h-2 rounded-full transition-all duration-300" :style="{ width: form.progress.percentage + '%' }"></div>
+                            <div
+                                class="h-2 w-full overflow-hidden rounded-full bg-gray-200"
+                            >
+                                <div
+                                    class="h-2 rounded-full bg-orange-500 transition-all duration-300"
+                                    :style="{
+                                        width: form.progress.percentage + '%',
+                                    }"
+                                ></div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="bg-gray-50 px-6 py-4 border-t border-gray-100 flex justify-end gap-3 rounded-b-2xl shrink-0">
-                    <button @click="$emit('close')" class="px-5 py-2.5 bg-white border border-gray-300 text-gray-700 rounded-xl hover:bg-gray-100 hover:text-gray-900 text-sm font-bold transition-all shadow-sm">
+                <div
+                    class="flex shrink-0 justify-end gap-3 rounded-b-2xl border-t border-gray-100 bg-gray-50 px-6 py-4"
+                >
+                    <button
+                        @click="$emit('close')"
+                        class="rounded-xl border border-gray-300 bg-white px-5 py-2.5 text-sm font-bold text-gray-700 shadow-sm transition-all hover:bg-gray-100 hover:text-gray-900"
+                    >
                         Cancel
                     </button>
-                    <button @click="submitReturn" :disabled="form.processing" class="px-5 py-2.5 bg-gradient-to-r from-orange-500 to-orange-600 text-white rounded-xl hover:from-orange-600 hover:to-orange-700 text-sm font-bold shadow-md shadow-orange-200 disabled:opacity-70 disabled:cursor-not-allowed flex items-center gap-2 transition-all">
-                        <span v-if="form.processing" class="animate-spin">⏳</span>
-                        {{ form.processing ? 'Submitting...' : 'Submit Request' }}
+                    <button
+                        @click="submitReturn"
+                        :disabled="form.processing"
+                        class="flex items-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-orange-200 transition-all hover:from-orange-600 hover:to-orange-700 disabled:cursor-not-allowed disabled:opacity-70"
+                    >
+                        <span v-if="form.processing" class="animate-spin"
+                            >⏳</span
+                        >
+                        {{
+                            form.processing ? 'Submitting...' : 'Submit Request'
+                        }}
                     </button>
                 </div>
             </div>
         </div>
 
-        <div class="md:hidden fixed inset-x-0 bottom-0 z-[101] flex flex-col max-h-[90vh] animate-in slide-in-from-bottom duration-300">
-            <div class="bg-white rounded-t-[2rem] shadow-[0_-10px_40px_rgba(0,0,0,0.2)] flex flex-col flex-1 overflow-hidden">
-                
-                <div class="w-full flex justify-center pt-3 pb-2 bg-white" @click="$emit('close')">
-                    <div class="w-12 h-1.5 bg-gray-300 rounded-full"></div>
+        <div
+            class="fixed inset-x-0 bottom-0 z-[101] flex max-h-[90vh] animate-in flex-col duration-300 slide-in-from-bottom md:hidden"
+        >
+            <div
+                class="flex flex-1 flex-col overflow-hidden rounded-t-[2rem] bg-white shadow-[0_-10px_40px_rgba(0,0,0,0.2)]"
+            >
+                <div
+                    class="flex w-full justify-center bg-white pt-3 pb-2"
+                    @click="$emit('close')"
+                >
+                    <div class="h-1.5 w-12 rounded-full bg-gray-300"></div>
                 </div>
 
-                <div class="px-5 pb-4 border-b border-gray-100 bg-white sticky top-0 z-10 flex justify-between items-center">
+                <div
+                    class="sticky top-0 z-10 flex items-center justify-between border-b border-gray-100 bg-white px-5 pb-4"
+                >
                     <div>
-                        <h3 class="font-bold text-gray-900 text-lg">Request Return</h3>
-                        <p class="text-xs text-gray-500">Order #{{ order?.order_number }}</p>
+                        <h3 class="text-lg font-bold text-gray-900">
+                            Request Return
+                        </h3>
+                        <p class="text-xs text-gray-500">
+                            Order #{{ order?.order_number }}
+                        </p>
                     </div>
-                    <button @click="$emit('close')" class="p-2 bg-gray-100 rounded-full text-gray-500">
-                        <ChevronDown class="w-5 h-5" />
+                    <button
+                        @click="$emit('close')"
+                        class="rounded-full bg-gray-100 p-2 text-gray-500"
+                    >
+                        <ChevronDown class="h-5 w-5" />
                     </button>
                 </div>
 
-                <div class="overflow-y-auto flex-1 bg-gray-50/30 p-5 space-y-5">
-                    
-                    <div class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm">
-                        <label class="block text-xs font-bold text-gray-800 mb-2 uppercase tracking-wide">Return Reason</label>
+                <div class="flex-1 space-y-5 overflow-y-auto bg-gray-50/30 p-5">
+                    <div
+                        class="rounded-xl border border-gray-100 bg-white p-4 shadow-sm"
+                    >
+                        <label
+                            class="mb-2 block text-xs font-bold tracking-wide text-gray-800 uppercase"
+                            >Return Reason</label
+                        >
                         <div class="relative">
-                            <select v-model="form.reason" class="w-full appearance-none bg-gray-50 border border-gray-200 text-gray-900 font-medium text-sm rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-orange-500 block p-3 pr-8">
+                            <select
+                                v-model="form.reason"
+                                class="block w-full appearance-none rounded-xl border border-gray-200 bg-gray-50 p-3 pr-8 text-sm font-medium text-gray-900 focus:border-orange-500 focus:ring-2 focus:ring-orange-500"
+                            >
                                 <option>Damaged / Not Working</option>
                                 <option>Product Mismatch</option>
                                 <option>Incomplete Package</option>
                                 <option>Defective Quality</option>
                             </select>
-                            <div class="absolute inset-y-0 right-0 flex items-center px-3 pointer-events-none text-gray-500">
-                                <ChevronDown class="w-4 h-4" />
+                            <div
+                                class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-500"
+                            >
+                                <ChevronDown class="h-4 w-4" />
                             </div>
                         </div>
                     </div>
 
-                    <div class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm">
-                        <label class="block text-xs font-bold text-gray-800 mb-2 uppercase tracking-wide">Issue Description</label>
-                        <textarea 
-                            v-model="form.description" 
+                    <div
+                        class="rounded-xl border border-gray-100 bg-white p-4 shadow-sm"
+                    >
+                        <label
+                            class="mb-2 block text-xs font-bold tracking-wide text-gray-800 uppercase"
+                            >Issue Description</label
+                        >
+                        <textarea
+                            v-model="form.description"
                             rows="3"
-                            class="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 text-sm text-gray-900 focus:ring-2 focus:ring-orange-500 focus:border-orange-500"
+                            class="w-full rounded-xl border border-gray-200 bg-gray-50 p-3 text-sm text-gray-900 focus:border-orange-500 focus:ring-2 focus:ring-orange-500"
                             placeholder="Describe the issue in detail..."
                         ></textarea>
                     </div>
 
-                    <div class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm">
-                        <label class="block text-xs font-bold text-gray-800 mb-3 uppercase tracking-wide">Preferred Solution</label>
+                    <div
+                        class="rounded-xl border border-gray-100 bg-white p-4 shadow-sm"
+                    >
+                        <label
+                            class="mb-3 block text-xs font-bold tracking-wide text-gray-800 uppercase"
+                            >Preferred Solution</label
+                        >
                         <div class="grid grid-cols-2 gap-3">
-                            <label class="relative cursor-pointer group">
-                                <input type="radio" value="refund" v-model="form.solution" class="peer sr-only">
-                                <div class="p-3 rounded-xl border border-gray-200 bg-gray-50 peer-checked:border-orange-500 peer-checked:bg-orange-50 transition-all text-center h-full flex flex-col items-center justify-center gap-1.5">
-                                    <DollarSign class="w-5 h-5 text-gray-400 peer-checked:text-orange-600" />
-                                    <span class="text-xs font-bold text-gray-700 peer-checked:text-orange-800">Refund</span>
+                            <label class="group relative cursor-pointer">
+                                <input
+                                    type="radio"
+                                    value="refund"
+                                    v-model="form.solution"
+                                    class="peer sr-only"
+                                />
+                                <div
+                                    class="flex h-full flex-col items-center justify-center gap-1.5 rounded-xl border border-gray-200 bg-gray-50 p-3 text-center transition-all peer-checked:border-orange-500 peer-checked:bg-orange-50"
+                                >
+                                    <DollarSign
+                                        class="h-5 w-5 text-gray-400 peer-checked:text-orange-600"
+                                    />
+                                    <span
+                                        class="text-xs font-bold text-gray-700 peer-checked:text-orange-800"
+                                        >Refund</span
+                                    >
                                 </div>
                             </label>
 
-                            <label class="relative cursor-pointer group">
-                                <input type="radio" value="exchange" v-model="form.solution" class="peer sr-only">
-                                <div class="p-3 rounded-xl border border-gray-200 bg-gray-50 peer-checked:border-orange-500 peer-checked:bg-orange-50 transition-all text-center h-full flex flex-col items-center justify-center gap-1.5">
-                                    <RefreshCw class="w-5 h-5 text-gray-400 peer-checked:text-orange-600" />
-                                    <span class="text-xs font-bold text-gray-700 peer-checked:text-orange-800">Exchange</span>
+                            <label class="group relative cursor-pointer">
+                                <input
+                                    type="radio"
+                                    value="exchange"
+                                    v-model="form.solution"
+                                    class="peer sr-only"
+                                />
+                                <div
+                                    class="flex h-full flex-col items-center justify-center gap-1.5 rounded-xl border border-gray-200 bg-gray-50 p-3 text-center transition-all peer-checked:border-orange-500 peer-checked:bg-orange-50"
+                                >
+                                    <RefreshCw
+                                        class="h-5 w-5 text-gray-400 peer-checked:text-orange-600"
+                                    />
+                                    <span
+                                        class="text-xs font-bold text-gray-700 peer-checked:text-orange-800"
+                                        >Exchange</span
+                                    >
                                 </div>
                             </label>
                         </div>
                     </div>
 
-                    <div class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm">
-                        <label class="block text-xs font-bold text-gray-800 mb-2 uppercase tracking-wide">Photo/Video Proof</label>
-                        <div class="relative group">
-                            <input type="file" @input="form.evidence = $event.target.files[0]" 
-                                class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" 
+                    <div
+                        class="rounded-xl border border-gray-100 bg-white p-4 shadow-sm"
+                    >
+                        <label
+                            class="mb-2 block text-xs font-bold tracking-wide text-gray-800 uppercase"
+                            >Photo/Video Proof</label
+                        >
+                        <div class="group relative">
+                            <input
+                                type="file"
+                                @input="form.evidence = $event.target.files[0]"
+                                class="absolute inset-0 z-10 h-full w-full cursor-pointer opacity-0"
                                 accept="image/*,video/*"
                             />
-                            
-                            <div v-if="!form.evidence" class="border-2 border-dashed border-gray-300 rounded-xl p-6 flex flex-col items-center justify-center bg-gray-50">
-                                <UploadCloud class="w-8 h-8 text-gray-400 mb-2" />
-                                <p class="text-xs font-bold text-gray-700">Upload Proof</p>
+
+                            <div
+                                v-if="!form.evidence"
+                                class="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-gray-300 bg-gray-50 p-6"
+                            >
+                                <UploadCloud
+                                    class="mb-2 h-8 w-8 text-gray-400"
+                                />
+                                <p class="text-xs font-bold text-gray-700">
+                                    Upload Proof
+                                </p>
                             </div>
-                            
-                            <div v-else class="flex items-center gap-3 w-full bg-orange-50 p-3 rounded-xl border border-orange-100">
-                                <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center flex-shrink-0 shadow-sm">
-                                    <CheckCircle2 class="w-5 h-5 text-orange-600" />
+
+                            <div
+                                v-else
+                                class="flex w-full items-center gap-3 rounded-xl border border-orange-100 bg-orange-50 p-3"
+                            >
+                                <div
+                                    class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-white shadow-sm"
+                                >
+                                    <CheckCircle2
+                                        class="h-5 w-5 text-orange-600"
+                                    />
                                 </div>
-                                <div class="flex-1 min-w-0">
-                                    <p class="text-xs font-bold text-gray-900 truncate">{{ form.evidence.name }}</p>
-                                    <p class="text-[10px] text-gray-500">{{ (form.evidence.size / 1024 / 1024).toFixed(2) }} MB</p>
+                                <div class="min-w-0 flex-1">
+                                    <p
+                                        class="truncate text-xs font-bold text-gray-900"
+                                    >
+                                        {{ form.evidence.name }}
+                                    </p>
+                                    <p class="text-[10px] text-gray-500">
+                                        {{
+                                            (
+                                                form.evidence.size /
+                                                1024 /
+                                                1024
+                                            ).toFixed(2)
+                                        }}
+                                        MB
+                                    </p>
                                 </div>
-                                <button @click.prevent="form.evidence = null" class="text-gray-400 hover:text-red-500 z-20 p-2 bg-white rounded-full shadow-sm">
-                                    <X class="w-4 h-4" />
+                                <button
+                                    @click.prevent="form.evidence = null"
+                                    class="z-20 rounded-full bg-white p-2 text-gray-400 shadow-sm hover:text-red-500"
+                                >
+                                    <X class="h-4 w-4" />
                                 </button>
                             </div>
                         </div>
                     </div>
-
                 </div>
 
-                <div class="p-4 bg-white border-t border-gray-100">
-                    <button @click="submitReturn" :disabled="form.processing" class="w-full py-3.5 bg-gradient-to-r from-orange-500 to-orange-600 text-white rounded-xl font-bold shadow-lg shadow-orange-200 flex items-center justify-center gap-2 active:scale-95 transition-transform">
-                        <span v-if="form.processing" class="animate-spin">⏳</span>
-                        {{ form.processing ? 'Submitting...' : 'Submit Request' }}
+                <div class="border-t border-gray-100 bg-white p-4">
+                    <button
+                        @click="submitReturn"
+                        :disabled="form.processing"
+                        class="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 py-3.5 font-bold text-white shadow-lg shadow-orange-200 transition-transform active:scale-95"
+                    >
+                        <span v-if="form.processing" class="animate-spin"
+                            >⏳</span
+                        >
+                        {{
+                            form.processing ? 'Submitting...' : 'Submit Request'
+                        }}
                     </button>
                 </div>
-
             </div>
         </div>
-
     </div>
 </template>
 
 <style scoped>
-.custom-scrollbar::-webkit-scrollbar { width: 6px; }
-.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
-.custom-scrollbar::-webkit-scrollbar-thumb { background-color: #e5e7eb; border-radius: 20px; }
-.custom-scrollbar::-webkit-scrollbar-thumb:hover { background-color: #d1d5db; }
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: #e5e7eb;
+    border-radius: 20px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: #d1d5db;
+}
 </style>

@@ -15,18 +15,17 @@ class AdminProductResource extends JsonResource
             'description' => $this->description,
             'brand_id' => $this->brand_id,
             'category_id' => $this->category_id,
-            'thumbnail' => $this->thumbnail, 
+            'thumbnail' => $this->thumbnail,
             'suitability_tags' => $this->suitability_tags ?? [],
-            
-           
+
             'variants' => $this->variants->map(function ($variant) {
                 return [
                     'id' => $variant->id,
                     'volume' => $variant->volume,
-                    'price' => (float) $variant->price, 
-                    'stock' => (int) $variant->stock,  
+                    'price' => (float) $variant->price,
+                    'stock' => (int) $variant->stock,
                     'sku' => $variant->sku,
-                    'image_url' => $variant->image_url, 
+                    'image_url' => $variant->image_url,
                 ];
             }),
         ];

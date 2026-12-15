@@ -3,12 +3,15 @@
 namespace Tests\Feature\Auth;
 
 use App\Models\User;
-use Illuminate\Auth\Events\Verified;
+use App\Models\VerificationCode;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Event;
-use Illuminate\Support\Facades\URL;
 use Tests\TestCase;
 
+/**
+ * The application verifies email with a 6-digit code (not the default signed
+ * URL), so these tests exercise the real flow: request a code, post it back,
+ * then the account is verified and logged in.
+ */
 class EmailVerificationTest extends TestCase
 {
     use RefreshDatabase;
@@ -17,94 +20,91 @@ class EmailVerificationTest extends TestCase
     {
         $user = User::factory()->unverified()->create();
 
-        $response = $this->actingAs($user)->get(route('verification.notice'));
-
-        $response->assertStatus(200);
+        $this->actingAs($user)
+            ->withSession(['verification_email' => $user->email])
+            ->get(route('verification.notice'))
+            ->assertStatus(200);
     }
 
-    public function test_email_can_be_verified()
+    public function test_email_can_be_verified_with_a_valid_code()
     {
         $user = User::factory()->unverified()->create();
 
-        Event::fake();
+        VerificationCode::create([
+            'user_id' => $user->id,
+            'code' => '123456',
+            'expires_at' => now()->addMinutes(10),
+        ]);
 
-        $verificationUrl = URL::temporarySignedRoute(
-            'verification.verify',
-            now()->addMinutes(60),
-            ['id' => $user->id, 'hash' => sha1($user->email)]
-        );
+        $response = $this->post(route('verification.verify'), [
+            'email' => $user->email,
+            'code' => '123456',
+        ]);
 
-        $response = $this->actingAs($user)->get($verificationUrl);
-
-        Event::assertDispatched(Verified::class);
-        $this->assertTrue($user->fresh()->hasVerifiedEmail());
-        $response->assertRedirect(route('dashboard', absolute: false).'?verified=1');
+        $this->assertNotNull($user->fresh()->email_verified_at);
+        $this->assertAuthenticatedAs($user->fresh());
+        $response->assertRedirect(route('home', absolute: false));
+        $this->assertSame(0, VerificationCode::where('user_id', $user->id)->count());
     }
 
-    public function test_email_is_not_verified_with_invalid_hash()
+    public function test_email_is_not_verified_with_an_invalid_code()
     {
         $user = User::factory()->unverified()->create();
 
-        Event::fake();
+        VerificationCode::create([
+            'user_id' => $user->id,
+            'code' => '123456',
+            'expires_at' => now()->addMinutes(10),
+        ]);
 
-        $verificationUrl = URL::temporarySignedRoute(
-            'verification.verify',
-            now()->addMinutes(60),
-            ['id' => $user->id, 'hash' => sha1('wrong-email')]
-        );
+        $this->from(route('verification.notice'))
+            ->post(route('verification.verify'), [
+                'email' => $user->email,
+                'code' => '000000',
+            ])
+            ->assertSessionHasErrors('code');
 
-        $this->actingAs($user)->get($verificationUrl);
-
-        Event::assertNotDispatched(Verified::class);
-        $this->assertFalse($user->fresh()->hasVerifiedEmail());
+        $this->assertNull($user->fresh()->email_verified_at);
+        $this->assertGuest();
     }
 
-    public function test_email_is_not_verified_with_invalid_user_id(): void
+    public function test_email_is_not_verified_with_an_expired_code()
     {
         $user = User::factory()->unverified()->create();
 
-        Event::fake();
+        VerificationCode::create([
+            'user_id' => $user->id,
+            'code' => '123456',
+            'expires_at' => now()->subMinute(),
+        ]);
 
-        $verificationUrl = URL::temporarySignedRoute(
-            'verification.verify',
-            now()->addMinutes(60),
-            ['id' => 123, 'hash' => sha1($user->email)]
-        );
+        $this->from(route('verification.notice'))
+            ->post(route('verification.verify'), [
+                'email' => $user->email,
+                'code' => '123456',
+            ])
+            ->assertSessionHasErrors('code');
 
-        $this->actingAs($user)->get($verificationUrl);
-
-        Event::assertNotDispatched(Verified::class);
-        $this->assertFalse($user->fresh()->hasVerifiedEmail());
+        $this->assertNull($user->fresh()->email_verified_at);
     }
 
-    public function test_verified_user_is_redirected_to_dashboard_from_verification_prompt(): void
+    public function test_verified_user_is_redirected_away_from_the_verification_prompt(): void
     {
         $user = User::factory()->create();
 
-        Event::fake();
-
-        $response = $this->actingAs($user)->get(route('verification.notice'));
-
-        Event::assertNotDispatched(Verified::class);
-        $response->assertRedirect(route('dashboard', absolute: false));
+        $this->actingAs($user)
+            ->get(route('verification.notice'))
+            ->assertRedirect(route('home', absolute: false));
     }
 
-    public function test_already_verified_user_visiting_verification_link_is_redirected_without_firing_event_again(): void
+    public function test_verification_restarts_when_the_code_is_missing(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->unverified()->create();
 
-        Event::fake();
+        $this->actingAs($user)
+            ->get(route('verification.notice'))
+            ->assertStatus(200);
 
-        $verificationUrl = URL::temporarySignedRoute(
-            'verification.verify',
-            now()->addMinutes(60),
-            ['id' => $user->id, 'hash' => sha1($user->email)]
-        );
-
-        $this->actingAs($user)->get($verificationUrl)
-            ->assertRedirect(route('dashboard', absolute: false).'?verified=1');
-
-        Event::assertNotDispatched(Verified::class);
-        $this->assertTrue($user->fresh()->hasVerifiedEmail());
+        $this->assertSame(1, VerificationCode::where('user_id', $user->id)->count());
     }
 }

@@ -16,8 +16,10 @@ class CartService
         $cartSession = Session::get('cart', []);
         $freshCart = [];
         $hasChanges = false;
-        
-        if (empty($cartSession)) return [];
+
+        if (empty($cartSession)) {
+            return [];
+        }
 
         $variantIds = array_keys($cartSession);
 
@@ -46,15 +48,15 @@ class CartService
                 'product_slug' => $variant->product->slug,
                 'name' => $variant->product->name, // Nama Produk Saja
                 'volume' => $variant->volume, // Varian pisah biar rapi
-                
+
                 'price' => $variant->price, // Harga Asli
                 'final_price' => $variant->final_price, // Harga Diskon (dari Model)
                 'discount_info' => $variant->discount_info, // Badge Diskon
-                
+
                 'image_url' => $variant->image, // Pakai Accessor (bisa gambar varian/produk)
                 'stock' => $variant->stock,
                 'quantity' => $requestedQty,
-                
+
                 // INFO TAMBAHAN (Biar Keren di UI):
                 'brand_name' => $variant->product->brand->name ?? '',
                 'category_name' => $variant->product->category->name ?? '',
@@ -68,7 +70,7 @@ class CartService
             $sessionToSave = [];
             foreach ($freshCart as $id => $item) {
                 $sessionToSave[$id] = [
-                    'quantity' => $item['quantity']
+                    'quantity' => $item['quantity'],
                     // Kita tidak simpan harga/nama di session lagi, biar selalu fresh dari DB
                 ];
             }
@@ -83,7 +85,7 @@ class CartService
         // Validasi Stok Sebelum Add
         $variant = ProductVariant::find($variantId);
 
-        if (!$variant) {
+        if (! $variant) {
             throw ValidationException::withMessages(['product' => 'Product not found.']);
         }
 
@@ -92,18 +94,18 @@ class CartService
         }
 
         $cart = Session::get('cart', []);
-        
+
         // Cek qty yang sudah ada di cart
         $currentQty = isset($cart[$variantId]) ? $cart[$variantId]['quantity'] : 0;
         $newQty = $currentQty + $quantity;
 
         if ($newQty > $variant->stock) {
-             throw ValidationException::withMessages(['quantity' => "Maksimal pembelian {$variant->stock} item."]);
+            throw ValidationException::withMessages(['quantity' => "Maksimal pembelian {$variant->stock} item."]);
         }
 
         // Simpan ID & Qty saja di session (Data lain ambil live di getCart)
         $cart[$variantId] = [
-            'quantity' => $newQty
+            'quantity' => $newQty,
         ];
 
         Session::put('cart', $cart);
@@ -112,7 +114,9 @@ class CartService
     public function updateQuantity(int $variantId, int $quantity): void
     {
         $cart = Session::get('cart', []);
-        if (!isset($cart[$variantId])) return;
+        if (! isset($cart[$variantId])) {
+            return;
+        }
 
         $variant = ProductVariant::find($variantId);
         if ($variant && $quantity > $variant->stock) {

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -11,18 +12,16 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Cache;
 use Laravel\Fortify\TwoFactorAuthenticatable;
-use Laravel\Scout\Searchable;
-use App\Models\UserSkinProfile;
 
-class User extends Authenticatable 
+class User extends Authenticatable implements MustVerifyEmail
 {
-    use HasFactory, Notifiable, TwoFactorAuthenticatable, Searchable;
+    use HasFactory, Notifiable, TwoFactorAuthenticatable;
 
     protected $fillable = [
         'name',
         'email',
         'password',
-        'current_points', 
+        'current_points',
         'is_banned',
         'banned_at',
         'ban_reason',
@@ -50,45 +49,6 @@ class User extends Authenticatable
     }
 
     /**
-     * Searchable configuration
-     */
-    public function searchableAs(): string
-    {
-        return 'users_index_v1';
-    }
-
-    public function shouldBeSearchable(): bool
-    {
-        return !$this->is_banned && $this->email_verified_at !== null;
-    }
-
-    public function toSearchableArray(): array
-    {
-        // PERBAIKAN: Gunakan order_status bukan status
-        $this->loadMissing([
-            'orders' => function ($query) {
-                $query->select('user_id', 'order_status', 'total_amount', 'created_at') // PERBAIKAN
-                      ->where('order_status', 'completed'); // PERBAIKAN
-            }
-        ]);
-        
-        $lastOrder = $this->orders->sortByDesc('created_at')->first();
-        
-        return [
-            'id' => $this->id,
-            'name' => $this->name,
-            'email' => $this->email,
-            'created_at' => $this->created_at ? $this->created_at->timestamp : 0,
-            'total_spend' => (int) $this->orders->sum('total_amount'),
-            'order_count' => $this->orders->count(),
-            'last_order_date' => $lastOrder ? $lastOrder->created_at->timestamp : 0,
-            'is_banned' => (bool) $this->is_banned,
-            'has_verified_email' => !is_null($this->email_verified_at),
-            'current_points' => (int) $this->current_points,
-        ];
-    }
-
-    /**
      * Accessor for total spend - PERBAIKAN
      */
     public function getTotalSpendAttribute(): int
@@ -96,7 +56,7 @@ class User extends Authenticatable
         return Cache::remember(
             "user_{$this->id}_total_spend",
             3600,
-            fn() => $this->orders()->where('order_status', 'completed')->sum('total_amount') ?? 0 // PERBAIKAN
+            fn () => $this->orders()->where('order_status', 'completed')->sum('total_amount') ?? 0 // PERBAIKAN
         );
     }
 
@@ -108,7 +68,7 @@ class User extends Authenticatable
         return Cache::remember(
             "user_{$this->id}_order_count",
             3600,
-            fn() => $this->orders()->count()
+            fn () => $this->orders()->count()
         );
     }
 
@@ -120,7 +80,7 @@ class User extends Authenticatable
         return Cache::remember(
             "user_{$this->id}_last_order",
             3600,
-            fn() => $this->orders()->latest()->first()?->created_at
+            fn () => $this->orders()->latest()->first()?->created_at
         );
     }
 
@@ -130,10 +90,10 @@ class User extends Authenticatable
     public function getIsSleepingAttribute(): bool
     {
         $lastOrder = $this->last_order_date;
-        if (!$lastOrder) {
+        if (! $lastOrder) {
             return true;
         }
-        
+
         return $lastOrder->diffInDays(now()) > 90;
     }
 
@@ -183,7 +143,7 @@ class User extends Authenticatable
     public function wishlist(): BelongsToMany
     {
         return $this->belongsToMany(ProductVariant::class, 'user_wishlist')
-                    ->withTimestamps();
+            ->withTimestamps();
     }
 
     /**
@@ -202,7 +162,7 @@ class User extends Authenticatable
         return Cache::remember(
             "user_{$this->id}_wishlist_count",
             300,
-            fn() => $this->wishlist()->count()
+            fn () => $this->wishlist()->count()
         );
     }
 
@@ -239,7 +199,7 @@ class User extends Authenticatable
     public function scopeActive($query)
     {
         return $query->where('is_banned', false)
-                    ->whereNotNull('email_verified_at');
+            ->whereNotNull('email_verified_at');
     }
 
     /**
@@ -259,8 +219,8 @@ class User extends Authenticatable
     {
         return $query->whereHas('completedOrders', function ($q) {
             $q->selectRaw('user_id, SUM(total_amount) as total_spend, COUNT(*) as order_count')
-              ->groupBy('user_id')
-              ->havingRaw('SUM(total_amount) >= ? OR COUNT(*) >= ?', [2000000, 5]);
+                ->groupBy('user_id')
+                ->havingRaw('SUM(total_amount) >= ? OR COUNT(*) >= ?', [2000000, 5]);
         });
     }
 
@@ -268,10 +228,10 @@ class User extends Authenticatable
     {
         return $query->whereHas('orders', function ($q) {
             $q->select('user_id')
-            ->where('order_status', 'completed')
-            ->groupBy('user_id')
-            ->havingRaw('COUNT(*) = 1')
-            ->havingRaw('MAX(created_at) >= ?', [now()->subDays(30)]);
+                ->where('order_status', 'completed')
+                ->groupBy('user_id')
+                ->havingRaw('COUNT(*) = 1')
+                ->havingRaw('MAX(created_at) >= ?', [now()->subDays(30)]);
         });
     }
 
@@ -283,7 +243,7 @@ class User extends Authenticatable
         return $this->hasOne(UserMembership::class)->withDefault([
             'tier' => 'Bronze',
             'total_spend' => 0,
-            'benefits' => []
+            'benefits' => [],
         ]);
     }
 
@@ -308,7 +268,7 @@ class User extends Authenticatable
     {
         return $this->belongsTo(Admin::class, 'banned_by');
     }
-    
+
     /**
      * Get all ban requests for this user
      */
@@ -316,7 +276,7 @@ class User extends Authenticatable
     {
         return $this->hasMany(BanRequest::class);
     }
-    
+
     /**
      * Check if user has pending ban request
      */
@@ -326,7 +286,7 @@ class User extends Authenticatable
             ->where('status', BanRequest::STATUS_PENDING)
             ->exists();
     }
-    
+
     /**
      * Ban this user
      */
@@ -336,15 +296,15 @@ class User extends Authenticatable
             'is_banned' => true,
             'banned_at' => now(),
             'ban_reason' => $reason,
-            'banned_by' => $admin?->id
+            'banned_by' => $admin?->id,
         ]);
-        
+
         // Clear cache jika perlu
         $this->clearCache();
-        
+
         return true;
     }
-    
+
     /**
      * Unban this user
      */
@@ -354,25 +314,25 @@ class User extends Authenticatable
             'is_banned' => false,
             'banned_at' => null,
             'ban_reason' => null,
-            'banned_by' => null
+            'banned_by' => null,
         ]);
-        
+
         $this->clearCache();
-        
+
         return true;
     }
-    
+
     /**
      * Check if user can be banned
      */
     public function canBeBanned(): bool
     {
-        return !$this->is_banned && !$this->hasPendingBanRequest();
+        return ! $this->is_banned && ! $this->hasPendingBanRequest();
     }
 
-    public function fcm_tokens() 
+    public function fcm_tokens()
     {
-        return $this->hasMany(FcmToken::class); 
+        return $this->hasMany(FcmToken::class);
     }
 
     /**

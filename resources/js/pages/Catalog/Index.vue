@@ -1,22 +1,22 @@
-<script setup>
-import { Head, Link, router } from '@inertiajs/vue3'; 
-import { ref, computed, onMounted, onUnmounted, nextTick, watch } from 'vue';
-import AppNavbarLayout from '@/layouts/app/AppNavbarLayout.vue';
+<script setup lang="ts">
 import ProductCard from '@/components/ProductCard.vue';
+import AppNavbarLayout from '@/layouts/app/AppNavbarLayout.vue';
+import { Head, Link, router } from '@inertiajs/vue3';
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 
 defineOptions({ layout: AppNavbarLayout });
 
 const props = defineProps({
-    products: [Object, Array], 
+    products: [Object, Array],
     filterTitle: { type: String, default: null },
-    bannerImage: { type: String, default: null } 
+    bannerImage: { type: String, default: null },
 });
 
 // --- HELPER ---
 const extractProducts = (data) => {
     if (!data) return [];
-    if (Array.isArray(data)) return data; 
-    if (data.data && Array.isArray(data.data)) return data.data; 
+    if (Array.isArray(data)) return data;
+    if (data.data && Array.isArray(data.data)) return data.data;
     return [];
 };
 
@@ -31,36 +31,46 @@ const observerTarget = ref(null);
 let observer = null;
 
 // --- WATCHER ---
-watch(() => props.products, (newVal) => {
-    const page = newVal?.current_page || newVal?.meta?.current_page || 1;
-    
-    if (page === 1) {
-        allProducts.value = extractProducts(newVal);
-        nextUrl.value = newVal?.links?.next || null;
-        isLoading.value = false;
-        autoLoadAttempts.value = 0;
-        if (nextUrl.value) checkIfContentIsShort();
-    } else {
-        nextUrl.value = newVal?.links?.next || null;
-    }
-}, { deep: true });
+watch(
+    () => props.products,
+    (newVal) => {
+        const page = newVal?.current_page || newVal?.meta?.current_page || 1;
+
+        if (page === 1) {
+            allProducts.value = extractProducts(newVal);
+            nextUrl.value = newVal?.links?.next || null;
+            isLoading.value = false;
+            autoLoadAttempts.value = 0;
+            if (nextUrl.value) checkIfContentIsShort();
+        } else {
+            nextUrl.value = newVal?.links?.next || null;
+        }
+    },
+    { deep: true },
+);
 
 // --- FUNGSI PEMBERSIH URL ---
 const cleanUrl = () => {
     if (typeof window !== 'undefined') {
         const url = new URL(window.location.href);
-        url.searchParams.delete('page'); 
+        url.searchParams.delete('page');
         window.history.replaceState({}, '', url.toString());
     }
 };
 
 // --- INFINITE SCROLL ---
 const checkIfContentIsShort = async () => {
-    if (!nextUrl.value || isLoading.value || autoLoadAttempts.value >= maxAutoLoadAttempts) return;
+    if (
+        !nextUrl.value ||
+        isLoading.value ||
+        autoLoadAttempts.value >= maxAutoLoadAttempts
+    )
+        return;
     await nextTick();
     setTimeout(() => {
-        if (!observerTarget.value) return; 
-        const isPageShort = document.body.offsetHeight < window.innerHeight * 1.5;
+        if (!observerTarget.value) return;
+        const isPageShort =
+            document.body.offsetHeight < window.innerHeight * 1.5;
         if (isPageShort && nextUrl.value) {
             autoLoadAttempts.value++;
             loadMoreProducts();
@@ -71,32 +81,44 @@ const checkIfContentIsShort = async () => {
 const loadMoreProducts = () => {
     if (!nextUrl.value || isLoading.value) return;
     isLoading.value = true;
-    
-    router.get(nextUrl.value, {}, {
-        preserveScroll: true,
-        preserveState: true,
-        only: ['products'], 
-        onSuccess: (page) => {
-            const newProducts = page.props.products;
-            const newItems = extractProducts(newProducts);
-            
-            if (newItems.length > 0) {
-                const currentIds = new Set(allProducts.value.map(p => p.id));
-                const uniqueItems = newItems.filter(p => !currentIds.has(p.id));
-                allProducts.value.push(...uniqueItems);
-                
-                nextUrl.value = newProducts.links?.next || null;
-                
-                cleanUrl();
 
-                if (nextUrl.value) checkIfContentIsShort();
-            } else {
-                nextUrl.value = null;
-            }
+    router.get(
+        nextUrl.value,
+        {},
+        {
+            preserveScroll: true,
+            preserveState: true,
+            only: ['products'],
+            onSuccess: (page) => {
+                const newProducts = page.props.products;
+                const newItems = extractProducts(newProducts);
+
+                if (newItems.length > 0) {
+                    const currentIds = new Set(
+                        allProducts.value.map((p) => p.id),
+                    );
+                    const uniqueItems = newItems.filter(
+                        (p) => !currentIds.has(p.id),
+                    );
+                    allProducts.value.push(...uniqueItems);
+
+                    nextUrl.value = newProducts.links?.next || null;
+
+                    cleanUrl();
+
+                    if (nextUrl.value) checkIfContentIsShort();
+                } else {
+                    nextUrl.value = null;
+                }
+            },
+            onError: () => {
+                isLoading.value = false;
+            },
+            onFinish: () => {
+                isLoading.value = false;
+            },
         },
-        onError: () => { isLoading.value = false; },
-        onFinish: () => { isLoading.value = false; }
-    });
+    );
 };
 
 onMounted(() => {
@@ -104,62 +126,108 @@ onMounted(() => {
     if (url.searchParams.has('page') && url.searchParams.get('page') > 1) {
         url.searchParams.delete('page');
         window.location.replace(url.toString());
-        return; 
+        return;
     }
 
     if (observerTarget.value) {
-        observer = new IntersectionObserver((entries) => {
-            if (entries[0].isIntersecting && nextUrl.value && !isLoading.value) {
-                loadMoreProducts();
-            }
-        }, { rootMargin: '200px' });
+        observer = new IntersectionObserver(
+            (entries) => {
+                if (
+                    entries[0].isIntersecting &&
+                    nextUrl.value &&
+                    !isLoading.value
+                ) {
+                    loadMoreProducts();
+                }
+            },
+            { rootMargin: '200px' },
+        );
         observer.observe(observerTarget.value);
     }
-    
+
     if ((allProducts.value?.length || 0) <= 8) {
         checkIfContentIsShort();
     }
 });
 
-onUnmounted(() => { if (observer) observer.disconnect(); });
+onUnmounted(() => {
+    if (observer) observer.disconnect();
+});
 
 const hasMorePages = computed(() => !!nextUrl.value);
 const isListEmpty = computed(() => (allProducts.value?.length || 0) === 0);
 </script>
 
 <template>
-    <Head :title="filterTitle || 'Product Catalog'" /> 
+    <Head :title="filterTitle || 'Product Catalog'" />
 
-    <div class="bg-rose-50 min-h-screen">
-        <div class="max-w-7xl mx-auto py-8 md:py-12 px-4 sm:px-6 lg:px-8">
-            
-            <div class="text-center mb-6 md:mb-8">
-                <h1 class="text-2xl md:text-4xl font-light text-gray-900 tracking-tight">
+    <div class="min-h-screen bg-rose-50">
+        <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 md:py-12 lg:px-8">
+            <div class="mb-6 text-center md:mb-8">
+                <h1
+                    class="text-2xl font-light tracking-tight text-gray-900 md:text-4xl"
+                >
                     {{ filterTitle || 'Our Product Collection' }}
                 </h1>
             </div>
 
-            <div v-if="isListEmpty" class="text-center py-20 bg-white rounded-xl shadow-sm border border-gray-100">
-                <h3 class="text-lg font-medium text-gray-900">No products found.</h3>
-                <Link href="/" class="px-6 py-2 bg-rose-600 text-white rounded-full mt-4 inline-block font-medium">
+            <div
+                v-if="isListEmpty"
+                class="rounded-xl border border-gray-100 bg-white py-20 text-center shadow-sm"
+            >
+                <h3 class="text-lg font-medium text-gray-900">
+                    No products found.
+                </h3>
+                <Link
+                    href="/"
+                    class="mt-4 inline-block rounded-full bg-rose-600 px-6 py-2 font-medium text-white"
+                >
                     Back to Home
                 </Link>
             </div>
 
             <div v-else>
-                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-6">
-                    <ProductCard 
-                        v-for="product in allProducts" 
-                        :key="product.id" 
-                        :product="product" 
+                <div
+                    class="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-6 lg:grid-cols-4"
+                >
+                    <ProductCard
+                        v-for="product in allProducts"
+                        :key="product.id"
+                        :product="product"
                     />
                 </div>
 
-                <div class="mt-8 md:mt-12 text-center min-h-[50px]">
-                    <div v-if="hasMorePages" ref="observerTarget" class="flex justify-center py-4">
-                         <div v-if="isLoading" class="flex items-center space-x-2 text-rose-600">
-                            <svg class="animate-spin h-5 w-5" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
-                            <span class="text-sm font-medium">Loading more...</span>
+                <div class="mt-8 min-h-[50px] text-center md:mt-12">
+                    <div
+                        v-if="hasMorePages"
+                        ref="observerTarget"
+                        class="flex justify-center py-4"
+                    >
+                        <div
+                            v-if="isLoading"
+                            class="flex items-center space-x-2 text-rose-600"
+                        >
+                            <svg
+                                class="h-5 w-5 animate-spin"
+                                viewBox="0 0 24 24"
+                            >
+                                <circle
+                                    class="opacity-25"
+                                    cx="12"
+                                    cy="12"
+                                    r="10"
+                                    stroke="currentColor"
+                                    stroke-width="4"
+                                ></circle>
+                                <path
+                                    class="opacity-75"
+                                    fill="currentColor"
+                                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                                ></path>
+                            </svg>
+                            <span class="text-sm font-medium"
+                                >Loading more...</span
+                            >
                         </div>
                     </div>
                 </div>

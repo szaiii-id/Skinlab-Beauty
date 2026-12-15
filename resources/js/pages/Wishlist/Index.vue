@@ -1,18 +1,27 @@
-<script setup>
-import { Head, router, Link } from '@inertiajs/vue3';
+<script setup lang="ts">
 import DashboardLayout from '@/layouts/DashboardLayout.vue';
-import { ref, computed, onMounted, onUnmounted } from 'vue';
-import { useCart } from '@/composables/useCart';
-import { Trash2, ShoppingCart, ArrowRight, HeartOff, Star, AlertCircle, PackageCheck, PackageX, Package, Store, Eye, Tag } from 'lucide-vue-next';
+import { Head, Link, router } from '@inertiajs/vue3';
+import {
+    AlertCircle,
+    ArrowRight,
+    Eye,
+    HeartOff,
+    Package,
+    PackageCheck,
+    PackageX,
+    ShoppingCart,
+    Store,
+    Tag,
+    Trash2,
+} from 'lucide-vue-next';
 import Swal from 'sweetalert2';
+import { computed, onMounted, onUnmounted, ref } from 'vue';
 
 defineOptions({ layout: DashboardLayout });
 
 const props = defineProps({
-    wishlist: [Array, Object]
+    wishlist: [Array, Object],
 });
-
-const { addToCart } = useCart();
 
 // --- INFINITE SCROLL ---
 const ITEMS_PER_PAGE = 6;
@@ -21,25 +30,42 @@ const observerTarget = ref(null);
 let observer = null;
 
 const allWishlistEntries = computed(() => Object.values(props.wishlist || {}));
-const visibleWishlist = computed(() => allWishlistEntries.value.slice(0, displayLimit.value));
-const hasMoreItems = computed(() => displayLimit.value < allWishlistEntries.value.length);
+const visibleWishlist = computed(() =>
+    allWishlistEntries.value.slice(0, displayLimit.value),
+);
+const hasMoreItems = computed(
+    () => displayLimit.value < allWishlistEntries.value.length,
+);
 
 const loadMore = () => {
-    if (hasMoreItems.value) setTimeout(() => { displayLimit.value += ITEMS_PER_PAGE; }, 300);
+    if (hasMoreItems.value)
+        setTimeout(() => {
+            displayLimit.value += ITEMS_PER_PAGE;
+        }, 300);
 };
 
 onMounted(() => {
-    observer = new IntersectionObserver((entries) => {
-        if (entries[0].isIntersecting && hasMoreItems.value) loadMore();
-    }, { rootMargin: '100px' });
+    observer = new IntersectionObserver(
+        (entries) => {
+            if (entries[0].isIntersecting && hasMoreItems.value) loadMore();
+        },
+        { rootMargin: '100px' },
+    );
     if (observerTarget.value) observer.observe(observerTarget.value);
 });
-onUnmounted(() => { if (observer) observer.disconnect(); });
+onUnmounted(() => {
+    if (observer) observer.disconnect();
+});
 
 const wishlistItemsCount = computed(() => allWishlistEntries.value.length);
 
 // --- HELPERS ---
-const formatCurrency = (amount) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(amount || 0);
+const formatCurrency = (amount) =>
+    new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        minimumFractionDigits: 0,
+    }).format(amount || 0);
 
 const getImageUrl = (path) => {
     if (!path) return '/images/default-product.png';
@@ -62,246 +88,451 @@ const getSavedAmount = (item) => {
 
 // Helper Stok
 const getStockStatus = (stock) => {
-    if (stock <= 0) return { label: 'Sold Out', color: 'text-gray-400', bg: 'bg-gray-100 border-gray-200', icon: PackageX };
-    if (stock < 5) return { label: `Hurry! Only ${stock} left`, color: 'text-orange-600', bg: 'bg-orange-50 border-orange-100', icon: AlertCircle, animate: true };
-    return { label: 'In Stock', color: 'text-emerald-600', bg: 'bg-emerald-50 border-emerald-100', icon: PackageCheck };
+    if (stock <= 0)
+        return {
+            label: 'Sold Out',
+            color: 'text-gray-400',
+            bg: 'bg-gray-100 border-gray-200',
+            icon: PackageX,
+        };
+    if (stock < 5)
+        return {
+            label: `Hurry! Only ${stock} left`,
+            color: 'text-orange-600',
+            bg: 'bg-orange-50 border-orange-100',
+            icon: AlertCircle,
+            animate: true,
+        };
+    return {
+        label: 'In Stock',
+        color: 'text-emerald-600',
+        bg: 'bg-emerald-50 border-emerald-100',
+        icon: PackageCheck,
+    };
 };
 
 // --- ACTIONS ---
 const removeFromWishlist = (item) => {
     Swal.fire({
         title: 'Remove?',
-        text: "Remove this item from wishlist?",
+        text: 'Remove this item from wishlist?',
         icon: 'warning',
         showCancelButton: true,
         confirmButtonColor: '#f43f5e',
         cancelButtonColor: '#e5e7eb',
         confirmButtonText: 'Yes, Remove',
-        customClass: { popup: 'rounded-2xl' }
+        customClass: { popup: 'rounded-2xl' },
     }).then((result) => {
-        if (result.isConfirmed) router.delete(`/wishlist/${item.variant_id}`, { preserveScroll: true });
+        if (result.isConfirmed)
+            router.delete(`/wishlist/${item.variant_id}`, {
+                preserveScroll: true,
+            });
     });
 };
 
 const moveToCart = (item) => {
     if (item.stock <= 0) return;
-    router.post(`/wishlist/${item.variant_id}/move-to-cart`, {}, {
-        preserveScroll: true,
-        onSuccess: () => Swal.fire({ icon: 'success', title: 'Moved to Cart', timer: 1500, showConfirmButton: false, toast: true, position: 'top-end' }),
-        onError: () => Swal.fire('Oops...', 'Failed to move item.', 'error')
-    });
+    router.post(
+        `/wishlist/${item.variant_id}/move-to-cart`,
+        {},
+        {
+            preserveScroll: true,
+            onSuccess: () =>
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Moved to Cart',
+                    timer: 1500,
+                    showConfirmButton: false,
+                    toast: true,
+                    position: 'top-end',
+                }),
+            onError: () =>
+                Swal.fire('Oops...', 'Failed to move item.', 'error'),
+        },
+    );
 };
 </script>
 
 <template>
     <Head title="My Wishlist" />
 
-    <div class="min-h-screen bg-[#F8F9FA] py-6 sm:py-12 pb-24 sm:pb-12">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            
-            <div class="mb-6 sm:mb-10 flex items-end justify-between border-b border-gray-200 pb-4 sm:pb-6">
+    <div class="min-h-screen bg-[#F8F9FA] py-6 pb-24 sm:py-12 sm:pb-12">
+        <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+            <div
+                class="mb-6 flex items-end justify-between border-b border-gray-200 pb-4 sm:mb-10 sm:pb-6"
+            >
                 <div>
-                    <h1 class="text-2xl sm:text-3xl font-black text-gray-900 tracking-tight mb-0.5 sm:mb-1">My Wishlist</h1>
-                    <p class="text-xs sm:text-sm text-gray-500 font-medium">{{ wishlistItemsCount }} items saved for later</p>
+                    <h1
+                        class="mb-0.5 text-2xl font-black tracking-tight text-gray-900 sm:mb-1 sm:text-3xl"
+                    >
+                        My Wishlist
+                    </h1>
+                    <p class="text-xs font-medium text-gray-500 sm:text-sm">
+                        {{ wishlistItemsCount }} items saved for later
+                    </p>
                 </div>
             </div>
 
-            <div v-if="wishlistItemsCount === 0" class="bg-white rounded-[2rem] shadow-sm border border-gray-100 p-10 sm:p-20 text-center">
-                <div class="w-20 h-20 sm:w-24 sm:h-24 bg-rose-50 rounded-full flex items-center justify-center mx-auto mb-6">
-                    <HeartOff class="w-8 h-8 sm:w-10 sm:h-10 text-rose-400" />
+            <div
+                v-if="wishlistItemsCount === 0"
+                class="rounded-[2rem] border border-gray-100 bg-white p-10 text-center shadow-sm sm:p-20"
+            >
+                <div
+                    class="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-rose-50 sm:h-24 sm:w-24"
+                >
+                    <HeartOff class="h-8 w-8 text-rose-400 sm:h-10 sm:w-10" />
                 </div>
-                <h3 class="text-xl sm:text-2xl font-bold text-gray-900 mb-2">Your wishlist is empty</h3>
-                <button @click="router.get('/catalog')" class="mt-4 inline-flex items-center gap-2 px-6 py-3 sm:px-8 sm:py-3 bg-gradient-to-r from-rose-500 to-pink-600 text-white font-bold rounded-xl hover:shadow-lg hover:shadow-rose-200 hover:-translate-y-1 transition-all duration-300 text-sm sm:text-base">
-                    Browse Products <ArrowRight class="w-4 h-4" />
+                <h3 class="mb-2 text-xl font-bold text-gray-900 sm:text-2xl">
+                    Your wishlist is empty
+                </h3>
+                <button
+                    @click="router.get('/catalog')"
+                    class="mt-4 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 px-6 py-3 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-rose-200 sm:px-8 sm:py-3 sm:text-base"
+                >
+                    Browse Products <ArrowRight class="h-4 w-4" />
                 </button>
             </div>
 
             <div v-else class="space-y-4 sm:space-y-6">
-                
                 <div v-for="(item, key) in visibleWishlist" :key="key">
-                    
-                    <div class="block sm:hidden bg-white rounded-2xl border border-gray-100 p-4 shadow-sm hover:shadow-md transition-all relative overflow-hidden"
-                         :class="{'opacity-80 grayscale-[0.5]': item.stock <= 0}">
-                        
+                    <div
+                        class="relative block overflow-hidden rounded-2xl border border-gray-100 bg-white p-4 shadow-sm transition-all hover:shadow-md sm:hidden"
+                        :class="{
+                            'opacity-80 grayscale-[0.5]': item.stock <= 0,
+                        }"
+                    >
                         <div class="flex gap-3">
-                            <div class="shrink-0 w-20 h-20 bg-[#F9FAFB] rounded-xl border border-gray-100 overflow-hidden relative">
-                                <img :src="getImageUrl(item.image_url)" :alt="item.name" class="w-full h-full object-contain mix-blend-multiply" />
-                                <div v-if="item.stock <= 0" class="absolute inset-0 bg-black/50 flex items-center justify-center">
-                                    <span class="text-[9px] font-bold text-white uppercase tracking-wider">Sold Out</span>
+                            <div
+                                class="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-gray-100 bg-[#F9FAFB]"
+                            >
+                                <img
+                                    :src="getImageUrl(item.image_url)"
+                                    :alt="item.name"
+                                    class="h-full w-full object-contain mix-blend-multiply"
+                                />
+                                <div
+                                    v-if="item.stock <= 0"
+                                    class="absolute inset-0 flex items-center justify-center bg-black/50"
+                                >
+                                    <span
+                                        class="text-[9px] font-bold tracking-wider text-white uppercase"
+                                        >Sold Out</span
+                                    >
                                 </div>
                             </div>
 
-                            <div class="flex-1 min-w-0 flex flex-col justify-between">
+                            <div
+                                class="flex min-w-0 flex-1 flex-col justify-between"
+                            >
                                 <div>
-                                    <div class="flex items-center gap-1 mb-1">
-                                        <Store class="w-3 h-3 text-rose-400" />
-                                        <span v-if="item.brand_name" class="text-[9px] font-bold text-gray-400 uppercase truncate">{{ item.brand_name }}</span>
+                                    <div class="mb-1 flex items-center gap-1">
+                                        <Store class="h-3 w-3 text-rose-400" />
+                                        <span
+                                            v-if="item.brand_name"
+                                            class="truncate text-[9px] font-bold text-gray-400 uppercase"
+                                            >{{ item.brand_name }}</span
+                                        >
                                     </div>
-                                    <h3 class="text-sm font-bold text-gray-900 leading-tight line-clamp-2 mb-1" @click="router.get(`/products/${item.product_slug}/${item.product_id}`)">
+                                    <h3
+                                        class="mb-1 line-clamp-2 text-sm leading-tight font-bold text-gray-900"
+                                        @click="
+                                            router.get(
+                                                `/products/${item.product_slug}/${item.product_id}`,
+                                            )
+                                        "
+                                    >
                                         {{ item.name }}
                                     </h3>
-                                    <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-medium bg-gray-100 text-gray-600 border border-gray-200">
+                                    <span
+                                        class="inline-flex items-center rounded border border-gray-200 bg-gray-100 px-1.5 py-0.5 text-[9px] font-medium text-gray-600"
+                                    >
                                         {{ item.volume }}
                                     </span>
                                 </div>
 
                                 <div class="mt-1">
-                                    <div v-if="Number(item.final_price) < Number(item.price) && Number(item.final_price) > 0">
+                                    <div
+                                        v-if="
+                                            Number(item.final_price) <
+                                                Number(item.price) &&
+                                            Number(item.final_price) > 0
+                                        "
+                                    >
                                         <div class="flex items-center gap-1">
-                                            <span class="text-[10px] text-gray-400 line-through">{{ formatCurrency(item.price) }}</span>
-                                            <span class="text-[9px] font-bold text-rose-600 bg-rose-50 px-1 rounded">-{{ getDiscountPercent(item) }}%</span>
+                                            <span
+                                                class="text-[10px] text-gray-400 line-through"
+                                                >{{
+                                                    formatCurrency(item.price)
+                                                }}</span
+                                            >
+                                            <span
+                                                class="rounded bg-rose-50 px-1 text-[9px] font-bold text-rose-600"
+                                                >-{{
+                                                    getDiscountPercent(item)
+                                                }}%</span
+                                            >
                                         </div>
-                                        <div class="text-sm font-black text-rose-600">{{ formatCurrency(item.final_price) }}</div>
+                                        <div
+                                            class="text-sm font-black text-rose-600"
+                                        >
+                                            {{
+                                                formatCurrency(item.final_price)
+                                            }}
+                                        </div>
                                     </div>
-                                    <div v-else class="text-sm font-black text-gray-900">{{ formatCurrency(item.price) }}</div>
+                                    <div
+                                        v-else
+                                        class="text-sm font-black text-gray-900"
+                                    >
+                                        {{ formatCurrency(item.price) }}
+                                    </div>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="h-px bg-gray-100 my-3"></div>
+                        <div class="my-3 h-px bg-gray-100"></div>
 
                         <div class="flex flex-col gap-3">
-                            <div class="flex justify-between items-center">
-                                <div class="flex items-center gap-1 text-[9px] font-bold px-2 py-1 rounded border uppercase"
-                                    :class="[getStockStatus(item.stock).color, getStockStatus(item.stock).bg]">
-                                    <component :is="getStockStatus(item.stock).icon" class="w-3 h-3" />
+                            <div class="flex items-center justify-between">
+                                <div
+                                    class="flex items-center gap-1 rounded border px-2 py-1 text-[9px] font-bold uppercase"
+                                    :class="[
+                                        getStockStatus(item.stock).color,
+                                        getStockStatus(item.stock).bg,
+                                    ]"
+                                >
+                                    <component
+                                        :is="getStockStatus(item.stock).icon"
+                                        class="h-3 w-3"
+                                    />
                                     {{ getStockStatus(item.stock).label }}
                                 </div>
-                                <button @click="removeFromWishlist(item)" class="text-gray-400 hover:text-red-500 text-xs flex items-center gap-1 font-medium">
-                                    <Trash2 class="w-3.5 h-3.5" /> Remove
+                                <button
+                                    @click="removeFromWishlist(item)"
+                                    class="flex items-center gap-1 text-xs font-medium text-gray-400 hover:text-red-500"
+                                >
+                                    <Trash2 class="h-3.5 w-3.5" /> Remove
                                 </button>
                             </div>
-                            
+
                             <div class="flex gap-2">
-                                <Link :href="`/products/${item.product_slug}/${item.product_id}`" 
-                                      class="p-2.5 bg-white border border-gray-200 rounded-xl text-gray-500 hover:bg-gray-50 hover:text-blue-600 transition-colors shadow-sm">
-                                    <Eye class="w-4 h-4" />
+                                <Link
+                                    :href="`/products/${item.product_slug}/${item.product_id}`"
+                                    class="rounded-xl border border-gray-200 bg-white p-2.5 text-gray-500 shadow-sm transition-colors hover:bg-gray-50 hover:text-blue-600"
+                                >
+                                    <Eye class="h-4 w-4" />
                                 </Link>
-                                <button 
+                                <button
                                     @click="moveToCart(item)"
                                     :disabled="item.stock <= 0"
-                                    class="flex-1 flex items-center justify-center gap-2 bg-gradient-to-r from-rose-500 to-pink-600 text-white text-xs font-bold rounded-xl shadow-md shadow-rose-200 active:scale-95 transition-all disabled:from-gray-300 disabled:to-gray-400 disabled:shadow-none"
+                                    class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 text-xs font-bold text-white shadow-md shadow-rose-200 transition-all active:scale-95 disabled:from-gray-300 disabled:to-gray-400 disabled:shadow-none"
                                 >
-                                    <ShoppingCart class="w-3.5 h-3.5" /> Move to Cart
+                                    <ShoppingCart class="h-3.5 w-3.5" /> Move to
+                                    Cart
                                 </button>
                             </div>
                         </div>
                     </div>
 
-
-                    <div class="hidden sm:flex bg-white rounded-3xl border border-gray-100 p-4 shadow-sm hover:shadow-lg hover:border-rose-100 transition-all duration-300 flex-col sm:flex-row group relative overflow-hidden"
-                         :class="{'opacity-80': item.stock <= 0}">
-                        
-                        <div class="relative w-48 aspect-square shrink-0">
-                            <div class="w-full h-full bg-[#F9FAFB] rounded-2xl p-4 flex items-center justify-center relative overflow-hidden border border-gray-50">
-                                <img 
-                                    :src="getImageUrl(item.image_url)" 
+                    <div
+                        class="group relative hidden flex-col overflow-hidden rounded-3xl border border-gray-100 bg-white p-4 shadow-sm transition-all duration-300 hover:border-rose-100 hover:shadow-lg sm:flex sm:flex-row"
+                        :class="{ 'opacity-80': item.stock <= 0 }"
+                    >
+                        <div class="relative aspect-square w-48 shrink-0">
+                            <div
+                                class="relative flex h-full w-full items-center justify-center overflow-hidden rounded-2xl border border-gray-50 bg-[#F9FAFB] p-4"
+                            >
+                                <img
+                                    :src="getImageUrl(item.image_url)"
                                     :alt="item.name"
-                                    class="w-full h-full object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-110"
-                                    :class="{'grayscale': item.stock <= 0}"
+                                    class="h-full w-full object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-110"
+                                    :class="{ grayscale: item.stock <= 0 }"
                                 />
-                                <div v-if="item.stock <= 0" class="absolute inset-0 bg-white/60 flex items-center justify-center backdrop-blur-[1px] z-10">
-                                    <span class="bg-gray-800 text-white px-4 py-1.5 rounded-full font-bold text-xs uppercase tracking-wider shadow-lg">Sold Out</span>
+                                <div
+                                    v-if="item.stock <= 0"
+                                    class="absolute inset-0 z-10 flex items-center justify-center bg-white/60 backdrop-blur-[1px]"
+                                >
+                                    <span
+                                        class="rounded-full bg-gray-800 px-4 py-1.5 text-xs font-bold tracking-wider text-white uppercase shadow-lg"
+                                        >Sold Out</span
+                                    >
                                 </div>
                             </div>
                         </div>
 
-                        <div class="flex-1 p-4 flex flex-col justify-center min-w-0">
-                            
-                            <div class="flex items-center gap-2 mb-1.5">
-                                <Store class="w-3 h-3 text-rose-400" />
-                                <span v-if="item.brand_name" class="text-[10px] font-extrabold text-rose-500 uppercase tracking-widest truncate">
+                        <div
+                            class="flex min-w-0 flex-1 flex-col justify-center p-4"
+                        >
+                            <div class="mb-1.5 flex items-center gap-2">
+                                <Store class="h-3 w-3 text-rose-400" />
+                                <span
+                                    v-if="item.brand_name"
+                                    class="truncate text-[10px] font-extrabold tracking-widest text-rose-500 uppercase"
+                                >
                                     {{ item.brand_name }}
                                 </span>
-                                <span v-if="item.category_name" class="text-[10px] font-bold text-gray-400 uppercase tracking-wide truncate border-l border-gray-200 pl-2">
+                                <span
+                                    v-if="item.category_name"
+                                    class="truncate border-l border-gray-200 pl-2 text-[10px] font-bold tracking-wide text-gray-400 uppercase"
+                                >
                                     {{ item.category_name }}
                                 </span>
                             </div>
 
-                            <h3 class="font-bold text-gray-900 text-lg leading-snug mb-3 cursor-pointer hover:text-rose-600 transition-colors" 
-                                @click="router.get(`/products/${item.product_slug}/${item.product_id}`)">
+                            <h3
+                                class="mb-3 cursor-pointer text-lg leading-snug font-bold text-gray-900 transition-colors hover:text-rose-600"
+                                @click="
+                                    router.get(
+                                        `/products/${item.product_slug}/${item.product_id}`,
+                                    )
+                                "
+                            >
                                 {{ item.name }}
                             </h3>
 
-                            <div class="flex flex-wrap items-center gap-3 mb-4">
-                                <div class="flex items-center gap-1.5 text-xs font-medium text-gray-700 bg-gray-50 border border-gray-200 px-2.5 py-1 rounded-lg">
-                                    <Package class="w-3.5 h-3.5 text-gray-400" />
+                            <div class="mb-4 flex flex-wrap items-center gap-3">
+                                <div
+                                    class="flex items-center gap-1.5 rounded-lg border border-gray-200 bg-gray-50 px-2.5 py-1 text-xs font-medium text-gray-700"
+                                >
+                                    <Package
+                                        class="h-3.5 w-3.5 text-gray-400"
+                                    />
                                     {{ item.volume }}
                                 </div>
-                                
-                                <div class="flex items-center gap-1.5 text-[10px] font-bold px-2.5 py-1 rounded-lg border uppercase tracking-wide"
-                                    :class="[getStockStatus(item.stock).color, getStockStatus(item.stock).bg]">
-                                    <component :is="getStockStatus(item.stock).icon" class="w-3.5 h-3.5" />
+
+                                <div
+                                    class="flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[10px] font-bold tracking-wide uppercase"
+                                    :class="[
+                                        getStockStatus(item.stock).color,
+                                        getStockStatus(item.stock).bg,
+                                    ]"
+                                >
+                                    <component
+                                        :is="getStockStatus(item.stock).icon"
+                                        class="h-3.5 w-3.5"
+                                    />
                                     {{ getStockStatus(item.stock).label }}
                                 </div>
                             </div>
 
-                            <div v-if="item.tags && item.tags.length" class="flex flex-wrap gap-2 mt-auto">
-                                <span v-for="tag in item.tags.slice(0, 3)" :key="tag" 
-                                      class="text-[9px] font-bold text-indigo-600 bg-indigo-50 border border-indigo-100 px-2 py-0.5 rounded uppercase flex items-center gap-1">
-                                    <Tag class="w-3 h-3" /> {{ tag }}
+                            <div
+                                v-if="item.tags && item.tags.length"
+                                class="mt-auto flex flex-wrap gap-2"
+                            >
+                                <span
+                                    v-for="tag in item.tags.slice(0, 3)"
+                                    :key="tag"
+                                    class="flex items-center gap-1 rounded border border-indigo-100 bg-indigo-50 px-2 py-0.5 text-[9px] font-bold text-indigo-600 uppercase"
+                                >
+                                    <Tag class="h-3 w-3" /> {{ tag }}
                                 </span>
                             </div>
                         </div>
 
-                        <div class="p-4 w-64 flex flex-col justify-center gap-4 border-l border-gray-50 bg-gray-50/30 rounded-r-3xl">
-                            
+                        <div
+                            class="flex w-64 flex-col justify-center gap-4 rounded-r-3xl border-l border-gray-50 bg-gray-50/30 p-4"
+                        >
                             <div class="text-left">
-                                <p class="text-[10px] text-gray-400 font-bold uppercase mb-0.5">Price</p>
-                                
-                                <div v-if="Number(item.final_price) < Number(item.price) && Number(item.final_price) > 0" class="flex flex-col items-start">
-                                    <div class="flex items-center gap-2 mb-1">
-                                        <span v-if="item.discount_type === 'fixed'" class="bg-blue-600 text-white text-[9px] font-bold px-2 py-0.5 rounded shadow-sm">
-                                            SAVE {{ formatCurrency(getSavedAmount(item)) }}
+                                <p
+                                    class="mb-0.5 text-[10px] font-bold text-gray-400 uppercase"
+                                >
+                                    Price
+                                </p>
+
+                                <div
+                                    v-if="
+                                        Number(item.final_price) <
+                                            Number(item.price) &&
+                                        Number(item.final_price) > 0
+                                    "
+                                    class="flex flex-col items-start"
+                                >
+                                    <div class="mb-1 flex items-center gap-2">
+                                        <span
+                                            v-if="
+                                                item.discount_type === 'fixed'
+                                            "
+                                            class="rounded bg-blue-600 px-2 py-0.5 text-[9px] font-bold text-white shadow-sm"
+                                        >
+                                            SAVE
+                                            {{
+                                                formatCurrency(
+                                                    getSavedAmount(item),
+                                                )
+                                            }}
                                         </span>
-                                        <span v-else-if="getDiscountPercent(item) > 0" class="bg-rose-500 text-white text-[9px] font-bold px-2 py-0.5 rounded shadow-sm animate-pulse">
+                                        <span
+                                            v-else-if="
+                                                getDiscountPercent(item) > 0
+                                            "
+                                            class="animate-pulse rounded bg-rose-500 px-2 py-0.5 text-[9px] font-bold text-white shadow-sm"
+                                        >
                                             {{ getDiscountPercent(item) }}% OFF
                                         </span>
-                                        <span class="text-xs text-gray-400 line-through decoration-rose-300">{{ formatCurrency(item.price) }}</span>
+                                        <span
+                                            class="text-xs text-gray-400 line-through decoration-rose-300"
+                                            >{{
+                                                formatCurrency(item.price)
+                                            }}</span
+                                        >
                                     </div>
-                                    <div class="text-2xl font-black text-rose-600 tracking-tight">{{ formatCurrency(item.final_price) }}</div>
+                                    <div
+                                        class="text-2xl font-black tracking-tight text-rose-600"
+                                    >
+                                        {{ formatCurrency(item.final_price) }}
+                                    </div>
                                 </div>
-                                
+
                                 <div v-else>
-                                    <div class="text-2xl font-black text-gray-900 tracking-tight">{{ formatCurrency(item.price) }}</div>
+                                    <div
+                                        class="text-2xl font-black tracking-tight text-gray-900"
+                                    >
+                                        {{ formatCurrency(item.price) }}
+                                    </div>
                                 </div>
                             </div>
 
                             <div class="flex flex-col gap-2.5">
-                                <button 
+                                <button
                                     @click="moveToCart(item)"
                                     :disabled="item.stock <= 0"
-                                    class="flex-1 flex items-center justify-center gap-2 px-4 py-3 bg-gradient-to-r from-rose-500 to-pink-600 text-white text-xs font-bold uppercase tracking-wide rounded-xl shadow-md shadow-rose-200 hover:shadow-lg hover:scale-[1.02] active:scale-95 transition-all disabled:from-gray-300 disabled:to-gray-400 disabled:cursor-not-allowed disabled:shadow-none"
+                                    class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 px-4 py-3 text-xs font-bold tracking-wide text-white uppercase shadow-md shadow-rose-200 transition-all hover:scale-[1.02] hover:shadow-lg active:scale-95 disabled:cursor-not-allowed disabled:from-gray-300 disabled:to-gray-400 disabled:shadow-none"
                                 >
-                                    <ShoppingCart class="w-3.5 h-3.5" /> Move to Cart
+                                    <ShoppingCart class="h-3.5 w-3.5" /> Move to
+                                    Cart
                                 </button>
 
                                 <div class="flex gap-2">
-                                    <Link 
+                                    <Link
                                         :href="`/products/${item.product_slug}/${item.product_id}`"
-                                        class="flex-1 p-2.5 bg-white border border-rose-100 text-rose-400 rounded-xl hover:border-rose-200 hover:text-white hover:bg-rose-400 transition-all shadow-sm flex justify-center items-center"
+                                        class="flex flex-1 items-center justify-center rounded-xl border border-rose-100 bg-white p-2.5 text-rose-400 shadow-sm transition-all hover:border-rose-200 hover:bg-rose-400 hover:text-white"
                                         title="View Details"
                                     >
-                                        <Eye class="w-4 h-4" />
+                                        <Eye class="h-4 w-4" />
                                     </Link>
-                                    <button 
+                                    <button
                                         @click="removeFromWishlist(item)"
-                                        class="flex-1 p-2.5 bg-white border border-rose-100 text-rose-400 rounded-xl hover:border-rose-200 hover:text-white hover:bg-rose-400 transition-all shadow-sm flex justify-center items-center"
+                                        class="flex flex-1 items-center justify-center rounded-xl border border-rose-100 bg-white p-2.5 text-rose-400 shadow-sm transition-all hover:border-rose-200 hover:bg-rose-400 hover:text-white"
                                         title="Remove"
                                     >
-                                        <Trash2 class="w-4 h-4" />
+                                        <Trash2 class="h-4 w-4" />
                                     </button>
                                 </div>
                             </div>
                         </div>
-
                     </div>
                 </div>
-
             </div>
 
-            <div v-if="hasMoreItems" ref="observerTarget" class="py-12 text-center">
-                 <span class="inline-block px-4 py-1 bg-gray-100 rounded-full text-[10px] font-bold text-gray-400 uppercase tracking-widest animate-pulse">Loading...</span>
+            <div
+                v-if="hasMoreItems"
+                ref="observerTarget"
+                class="py-12 text-center"
+            >
+                <span
+                    class="inline-block animate-pulse rounded-full bg-gray-100 px-4 py-1 text-[10px] font-bold tracking-widest text-gray-400 uppercase"
+                    >Loading...</span
+                >
             </div>
         </div>
     </div>

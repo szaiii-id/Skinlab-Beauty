@@ -2,11 +2,11 @@
 
 namespace Database\Seeders;
 
+use Carbon\Carbon;
+use Faker\Factory as Faker;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
-use Carbon\Carbon;
 use Illuminate\Support\Str;
-use Faker\Factory as Faker;
 
 class OrderSeeder extends Seeder
 {
@@ -28,7 +28,8 @@ class OrderSeeder extends Seeder
             ->get();
 
         if ($variants->isEmpty()) {
-            $this->command->error("❌ Varian Produk kosong! Jalankan ProductSeeder dulu.");
+            $this->command->error('❌ Varian Produk kosong! Jalankan ProductSeeder dulu.');
+
             return;
         }
 
@@ -41,42 +42,42 @@ class OrderSeeder extends Seeder
 
         $totalUsers = $query->count();
         $this->command->info("🚀 Memulai Seeding Orders (Gabungan Lengkap) untuk {$totalUsers} users...");
-        
+
         $bar = $this->command->getOutput()->createProgressBar($totalUsers);
         $bar->start();
 
         // 3. Eksekusi Chunking (Per 500 User)
         $query->orderBy('user_id')->chunk(500, function ($users) use ($faker, $variants, $bar) {
-            
+
             $orderItemsBuffer = [];
             $cancellationsBuffer = [];
             $returnsBuffer = [];
 
             DB::transaction(function () use ($users, $faker, $variants, &$orderItemsBuffer, &$cancellationsBuffer, &$returnsBuffer) {
                 foreach ($users as $user) {
-                    
+
                     // LIMIT: 1-2 Order per user (Agar Total Order 50k - 100k, tidak overload)
                     $orderCount = rand(1, 2);
 
                     for ($i = 0; $i < $orderCount; $i++) {
-                        
+
                         // === A. DISTRIBUSI WAKTU TERJAMIN (WEIGHTED) ===
                         $chance = rand(1, 100);
                         $transactionDate = Carbon::now();
 
-                        if ($chance <= 15) { 
+                        if ($chance <= 15) {
                             $transactionDate->subHours(rand(1, 23)); // Hari Ini
-                        } elseif ($chance <= 35) { 
+                        } elseif ($chance <= 35) {
                             $transactionDate->subDays(rand(1, 6))->subHours(rand(1, 12)); // Minggu Ini
-                        } elseif ($chance <= 65) { 
+                        } elseif ($chance <= 65) {
                             $transactionDate->subMonths(rand(1, 11)); // Bulan Lalu
-                        } else { 
+                        } else {
                             $transactionDate->subYears(rand(1, 2)); // Tahun Lalu
                         }
 
                         // === B. STATUS (Logika Referensi Anda) ===
                         $statusData = $this->generateStatusByDate($transactionDate);
-                        
+
                         // === C. ITEMS ===
                         $cartItems = $variants->random(rand(1, 4));
                         $subtotal = 0;
@@ -102,8 +103,10 @@ class OrderSeeder extends Seeder
                         // === D. KEUANGAN & DISKON ===
                         $shippingCost = rand(10000, 50000);
                         $discount = (rand(1, 100) > 80) ? rand(5000, 20000) : 0; // 20% user dapat diskon
-                        if ($discount > $subtotal) $discount = 0; // Safety
-                        
+                        if ($discount > $subtotal) {
+                            $discount = 0;
+                        } // Safety
+
                         $totalAmount = ($subtotal - $discount) + $shippingCost;
 
                         // === E. DATA TAMBAHAN (Resi, Komerce, dll) ===
@@ -114,18 +117,18 @@ class OrderSeeder extends Seeder
                         // Hanya generate resi jika status memungkinkan
                         if (in_array($statusData['order_status'], ['shipped', 'completed', 'return_requested', 'returned'])) {
                             $resi = strtoupper(Str::random(12));
-                            $trackNo = 'KOM-' . strtoupper(Str::random(10));
+                            $trackNo = 'KOM-'.strtoupper(Str::random(10));
                             $komerceId = rand(10000, 99999);
                         }
 
                         // === F. INSERT HEADER (FIX ANTI BENTROK) ===
                         // Format: ORD-TGL-USERID-ACAK (Pasti Unik)
-                        $uniqueOrderNumber = 'ORD-' . $transactionDate->format('Ymd') . '-' . $user->user_id . '-' . strtoupper(Str::random(4));
+                        $uniqueOrderNumber = 'ORD-'.$transactionDate->format('Ymd').'-'.$user->user_id.'-'.strtoupper(Str::random(4));
 
                         $orderId = DB::table('orders')->insertGetId([
                             'user_id' => $user->user_id,
                             'shipping_address_id' => $user->address_id,
-                            'order_number' => $uniqueOrderNumber, 
+                            'order_number' => $uniqueOrderNumber,
                             'subtotal' => $subtotal,
                             'shipping_cost' => $shippingCost,
                             'discount_amount' => $discount,
@@ -178,16 +181,24 @@ class OrderSeeder extends Seeder
                 }
 
                 // J. BULK INSERT (Aman & Cepat)
-                if (!empty($orderItemsBuffer)) {
-                    foreach (array_chunk($orderItemsBuffer, 1000) as $chunk) DB::table('order_items')->insert($chunk);
+                if (! empty($orderItemsBuffer)) {
+                    foreach (array_chunk($orderItemsBuffer, 1000) as $chunk) {
+                        DB::table('order_items')->insert($chunk);
+                    }
                 }
-                
+
                 // Gunakan try-catch pada tabel sekunder jaga-jaga struktur beda
-                if (!empty($cancellationsBuffer)) {
-                    try { DB::table('order_cancellations')->insert($cancellationsBuffer); } catch (\Exception $e) {}
+                if (! empty($cancellationsBuffer)) {
+                    try {
+                        DB::table('order_cancellations')->insert($cancellationsBuffer);
+                    } catch (\Exception $e) {
+                    }
                 }
-                if (!empty($returnsBuffer)) {
-                    try { DB::table('order_returns')->insert($returnsBuffer); } catch (\Exception $e) {}
+                if (! empty($returnsBuffer)) {
+                    try {
+                        DB::table('order_returns')->insert($returnsBuffer);
+                    } catch (\Exception $e) {
+                    }
                 }
             });
 
@@ -205,9 +216,14 @@ class OrderSeeder extends Seeder
         // 1. Order Lama (> 30 hari) -> Pasti selesai/batal/retur
         if ($daysAgo > 30) {
             $chance = rand(1, 100);
-            if ($chance <= 85) return ['order_status' => 'completed', 'payment_status' => 'paid'];
-            if ($chance <= 95) return ['order_status' => 'cancelled', 'payment_status' => 'failed'];
-            return ['order_status' => 'returned', 'payment_status' => 'paid']; 
+            if ($chance <= 85) {
+                return ['order_status' => 'completed', 'payment_status' => 'paid'];
+            }
+            if ($chance <= 95) {
+                return ['order_status' => 'cancelled', 'payment_status' => 'failed'];
+            }
+
+            return ['order_status' => 'returned', 'payment_status' => 'paid'];
         }
 
         // 2. Order Mingguan (> 7 Hari) -> Dikirim atau Selesai
@@ -221,10 +237,11 @@ class OrderSeeder extends Seeder
             'processing' => 'paid',
             'pickup_scheduled' => 'paid',
             'shipped' => 'paid',
-            'cancellation_requested' => 'paid'
+            'cancellation_requested' => 'paid',
         ];
-        
+
         $key = array_rand($statuses);
+
         return ['order_status' => $key, 'payment_status' => $statuses[$key]];
     }
 }

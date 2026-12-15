@@ -3,54 +3,45 @@
 namespace App\Exports\Reports\Sales;
 
 use App\Models\Order;
-use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Concerns\FromQuery;
+use Maatwebsite\Excel\Concerns\ShouldAutoSize;
+use Maatwebsite\Excel\Concerns\WithColumnWidths;
+use Maatwebsite\Excel\Concerns\WithCustomStartCell;
+use Maatwebsite\Excel\Concerns\WithDrawings;
+use Maatwebsite\Excel\Concerns\WithEvents;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
 use Maatwebsite\Excel\Concerns\WithStyles;
-use Maatwebsite\Excel\Concerns\WithDrawings;
 use Maatwebsite\Excel\Concerns\WithTitle;
-use Maatwebsite\Excel\Concerns\ShouldAutoSize;
-use Maatwebsite\Excel\Concerns\WithCustomStartCell;
-use Maatwebsite\Excel\Concerns\WithColumnWidths;
 use Maatwebsite\Excel\Events\AfterSheet;
-use Maatwebsite\Excel\Concerns\WithEvents;
-use PhpOffice\PhpSpreadsheet\Worksheet\Drawing;
-use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 use PhpOffice\PhpSpreadsheet\Style\Alignment;
 use PhpOffice\PhpSpreadsheet\Style\Border;
 use PhpOffice\PhpSpreadsheet\Style\Fill;
+use PhpOffice\PhpSpreadsheet\Worksheet\Drawing;
+use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
-class DailyTransactionSheet implements 
-    FromQuery, 
-    WithHeadings, 
-    WithMapping, 
-    WithStyles, 
-    WithDrawings, 
-    WithTitle, 
-    ShouldAutoSize, 
-    WithCustomStartCell,
-    WithColumnWidths,
-    WithEvents // <--- Tambahan Penting untuk Custom Layout
+class DailyTransactionSheet implements FromQuery, ShouldAutoSize, WithColumnWidths, WithCustomStartCell, WithDrawings, WithEvents, WithHeadings, WithMapping, WithStyles, WithTitle // <--- Tambahan Penting untuk Custom Layout
 {
     protected $startDate;
+
     protected $endDate;
+
     protected $summary;
 
     public function __construct($start, $end)
     {
         $this->startDate = $start;
         $this->endDate = $end;
-        
+
         // Hitung Summary dulu untuk ditampilkan di Excel
         $this->summary = Order::where('order_status', 'completed')
             ->whereBetween('created_at', [$start, $end])
-            ->selectRaw("
+            ->selectRaw('
                 SUM(total_amount) as gross_revenue,
                 COUNT(id) as total_orders,
                 AVG(total_amount) as aov,
                 SUM(shipping_cost) as shipping
-            ")->first();
+            ')->first();
     }
 
     public function title(): string
@@ -111,10 +102,10 @@ class DailyTransactionSheet implements
 
     public function drawings()
     {
-        $drawing = new Drawing();
+        $drawing = new Drawing;
         $drawing->setName('Logo');
         $path = public_path('images/logo.png');
-        
+
         if (file_exists($path)) {
             $drawing->setPath($path);
             $drawing->setHeight(80);
@@ -131,7 +122,7 @@ class DailyTransactionSheet implements
     public function registerEvents(): array
     {
         return [
-            AfterSheet::class => function(AfterSheet $event) {
+            AfterSheet::class => function (AfterSheet $event) {
                 $sheet = $event->sheet;
                 $gross = $this->summary->gross_revenue ?? 0;
                 $orders = $this->summary->total_orders ?? 0;
@@ -148,8 +139,8 @@ class DailyTransactionSheet implements
 
                 // 2. JUDUL LAPORAN
                 $sheet->setCellValue('A2', 'SALES REVENUE REPORT');
-                $sheet->setCellValue('A3', 'Period: ' . $this->startDate . ' - ' . $this->endDate);
-                $sheet->setCellValue('A4', 'Generated on: ' . now()->format('d M Y H:i'));
+                $sheet->setCellValue('A3', 'Period: '.$this->startDate.' - '.$this->endDate);
+                $sheet->setCellValue('A4', 'Generated on: '.now()->format('d M Y H:i'));
 
                 // Styling Judul
                 $sheet->getDelegate()->getStyle('A2')->applyFromArray([
@@ -158,22 +149,22 @@ class DailyTransactionSheet implements
 
                 // 3. MEMBUAT "SUMMARY CARDS" (Baris 9-13)
                 // Kita manual isi cell untuk Gross Revenue, Total Order, dll
-                
+
                 // --- CARD 1: GROSS REVENUE (Cell A10) ---
-                $sheet->setCellValue('A10', "GROSS REVENUE\nRp " . number_format($gross, 0, ',', '.'));
+                $sheet->setCellValue('A10', "GROSS REVENUE\nRp ".number_format($gross, 0, ',', '.'));
                 $sheet->getDelegate()->getStyle('A10')->applyFromArray($this->cardStyle());
                 $sheet->getDelegate()->getRowDimension('10')->setRowHeight(50); // Tinggi Card
 
                 // --- CARD 2: TOTAL ORDERS (Cell B10) ---
-                $sheet->setCellValue('B10', "TOTAL ORDERS\n" . number_format($orders));
+                $sheet->setCellValue('B10', "TOTAL ORDERS\n".number_format($orders));
                 $sheet->getDelegate()->getStyle('B10')->applyFromArray($this->cardStyle());
 
                 // --- CARD 3: AVG VALUE (Cell C10) ---
-                $sheet->setCellValue('C10', "AVG. ORDER VALUE\nRp " . number_format($aov, 0, ',', '.'));
+                $sheet->setCellValue('C10', "AVG. ORDER VALUE\nRp ".number_format($aov, 0, ',', '.'));
                 $sheet->getDelegate()->getStyle('C10')->applyFromArray($this->cardStyle());
 
                 // --- CARD 4: SHIPPING (Cell D10) ---
-                $sheet->setCellValue('D10', "SHIPPING INCOME\nRp " . number_format($ship, 0, ',', '.'));
+                $sheet->setCellValue('D10', "SHIPPING INCOME\nRp ".number_format($ship, 0, ',', '.'));
                 $sheet->getDelegate()->getStyle('D10')->applyFromArray($this->cardStyle());
             },
         ];
@@ -202,11 +193,11 @@ class DailyTransactionSheet implements
         ]);
 
         // Format Uang di Kolom Tabel
-        $sheet->getStyle('D17:D' . $sheet->getHighestRow())->getNumberFormat()->setFormatCode('"Rp "#,##0');
-        $sheet->getStyle('E17:E' . $sheet->getHighestRow())->getNumberFormat()->setFormatCode('"Rp "#,##0');
+        $sheet->getStyle('D17:D'.$sheet->getHighestRow())->getNumberFormat()->setFormatCode('"Rp "#,##0');
+        $sheet->getStyle('E17:E'.$sheet->getHighestRow())->getNumberFormat()->setFormatCode('"Rp "#,##0');
 
         // Border Tipis untuk Data
-        $sheet->getStyle('A16:F' . $sheet->getHighestRow())->applyFromArray([
+        $sheet->getStyle('A16:F'.$sheet->getHighestRow())->applyFromArray([
             'borders' => ['allBorders' => ['borderStyle' => Border::BORDER_THIN, 'color' => ['argb' => 'FFCBD5E1']]],
         ]);
     }
