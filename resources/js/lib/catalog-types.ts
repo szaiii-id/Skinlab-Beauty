@@ -108,3 +108,16 @@ export interface AdminProductEdit {
     suitability_tags?: string[];
     variants?: CatalogVariant[];
 }
+
+/** Field shape of the admin product create/edit Inertia form. */
+export interface AdminProductFormData {
+    _method: string;
+    id: number | null;
+    name: string;
+    description: string;
+    brand_id: number | string;
+    category_id: number | string;
+    suitability_tags: string[];
+    thumbnail: File | null;
+    variants: AdminVariantForm[];
+}
