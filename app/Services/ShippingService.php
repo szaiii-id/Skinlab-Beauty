@@ -31,8 +31,9 @@ class ShippingService
         $this->deliveryKey = (string) (config('rajaongkir.delivery_key') ?? '');
 
         $this->baseUrlCheckRates = config('rajaongkir.base_url').'/calculate/domestic-cost';
-        // Sandbox Base URL for Komerce (Booking/Tracking/Pickup)
-        $this->baseUrlBooking = 'https://api-sandbox.collaborator.komerce.id/order/api/v1';
+        // Komerce base URL for booking/tracking/pickup. Defaults to the
+        // sandbox endpoint; set KOMERCE_API_BASE_URL in production.
+        $this->baseUrlBooking = (string) (config('services.komerce.base_url') ?? '');
 
         $this->originId = (int) config('rajaongkir.origin_id');
     }

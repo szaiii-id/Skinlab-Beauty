@@ -2,8 +2,16 @@
 
 namespace App\Services\Orders;
 
+use App\Exceptions\DomainException;
 use App\Models\Order;
+use App\Models\OrderCancellation;
+use App\Models\ProductVariant;
+use App\Notifications\OrderCancelled;
+use App\Notifications\OrderStatusUpdated;
+use App\Services\ShippingService;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 /**
  * Read-side queries for the admin order listing.
@@ -15,6 +23,10 @@ use Illuminate\Contracts\Pagination\LengthAwarePaginator;
  */
 class AdminOrderService
 {
+    public function __construct(
+        protected ShippingService $shippingService
+    ) {}
+
     public function search(?string $search, string $status, ?string $date): LengthAwarePaginator
     {
         $query = Order::with(['user', 'items'])->latest();
@@ -71,5 +83,214 @@ class AdminOrderService
             'shipped' => Order::where('order_status', 'shipped')->count(),
             'cancellation_requested' => Order::where('order_status', 'cancellation_requested')->count(),
         ];
+    }
+
+    /**
+     * Validates and applies a manual status transition, notifying the
+     * customer inside the same transaction as the status change.
+     *
+     * @param  array{order_status: string, resi_number?: string|null}  $validated
+     */
+    public function updateStatus(Order $order, array $validated): void
+    {
+        $currentStatus = strtolower($order->order_status);
+        $newStatus = strtolower($validated['order_status']);
+
+        if ($newStatus === 'completed' && $currentStatus !== 'shipped') {
+            throw new DomainException('Order must be shipped before completing.');
+        }
+
+        $allowedForShipped = ['schedule_pickup', 'pickup_scheduled'];
+        if ($newStatus === 'shipped' && ! in_array($currentStatus, $allowedForShipped)) {
+            throw new DomainException('Please schedule pickup first before marking as shipped.');
+        }
+
+        DB::transaction(function () use ($order, $validated) {
+            $updateData = ['order_status' => $validated['order_status']];
+
+            if (strtolower($validated['order_status']) === 'shipped' && ! empty($validated['resi_number'])) {
+                $updateData['resi_number'] = $validated['resi_number'];
+            }
+
+            $order->update($updateData);
+
+            if ($order->user) {
+                $order->user->notify(new OrderStatusUpdated($order));
+            }
+
+            Log::info('Order updated successfully', [
+                'order_id' => $order->id,
+                'old_status' => $order->getOriginal('order_status'),
+                'new_status' => $validated['order_status'],
+            ]);
+        });
+    }
+
+    /**
+     * Force-cancels an order on behalf of an admin: records/approves the
+     * cancellation, cancels the order, notifies the customer, restores
+     * stock, and cancels any courier booking.
+     */
+    public function cancelByAdmin(Order $order, string $reason): void
+    {
+        if ($order->order_status === Order::STATUS_COMPLETED || $order->order_status === Order::STATUS_CANCELLED) {
+            throw new DomainException('Cannot cancel finished order.');
+        }
+
+        DB::transaction(function () use ($order, $reason) {
+            if ($order->cancellation) {
+                $order->cancellation->update([
+                    'status' => 'approved',
+                    'admin_note' => $reason,
+                ]);
+            } else {
+                OrderCancellation::create([
+                    'order_id' => $order->id,
+                    'reason' => 'Force Cancelled by Admin',
+                    'status' => 'approved',
+                    'admin_note' => $reason,
+                ]);
+            }
+
+            $order->update([
+                'order_status' => Order::STATUS_CANCELLED,
+                'notes' => $order->notes."\n[Admin Cancelled]: ".$reason,
+            ]);
+
+            if ($order->user) {
+                $order->user->notify(new OrderCancelled($order));
+            }
+
+            $this->restockItems($order);
+
+            if ($order->payment_status === Order::PAYMENT_PAID) {
+                Log::info("Perlu Refund Manual untuk Order #{$order->order_number}");
+            }
+
+            $this->cancelCourierBooking($order);
+        });
+    }
+
+    /**
+     * Cancels many orders in bulk. Finished orders and unknown ids count
+     * as failures; one failing order never stops the rest. Bulk cancel
+     * deliberately does not create cancellation records or notify users.
+     *
+     * @param  array<int, int|string>  $ids
+     * @return array{success: int, failed: int}
+     */
+    public function bulkCancel(array $ids, string $reason): array
+    {
+        $success = 0;
+        $failed = 0;
+
+        foreach ($ids as $id) {
+            try {
+                $order = Order::with('items')->find($id);
+
+                if (! $order || in_array($order->order_status, ['completed', 'cancelled'])) {
+                    $failed++;
+
+                    continue;
+                }
+
+                $order->update(['order_status' => 'cancelled']);
+                $order->notes = ($order->notes ?? '')."\n[Bulk Cancelled]: ".$reason;
+                $order->save();
+
+                $this->restockItems($order);
+                $this->cancelCourierBooking($order);
+
+                $success++;
+            } catch (\Throwable $e) {
+                Log::error('Bulk cancellation failed', ['order_id' => $id, 'exception' => $e]);
+                $failed++;
+            }
+        }
+
+        return ['success' => $success, 'failed' => $failed];
+    }
+
+    /**
+     * Books shipments for every eligible order (processing, not yet
+     * booked). Ineligible orders and per-order failures count as failed.
+     *
+     * @param  array<int, int|string>  $ids
+     * @return array{success: int, failed: int}
+     */
+    public function bulkBook(array $ids): array
+    {
+        $success = 0;
+        $failed = 0;
+
+        foreach ($ids as $id) {
+            try {
+                $order = Order::with('items.productVariant', 'shippingAddress')->find($id);
+
+                if ($order && ! $order->shipping_tracking_number && $order->order_status === 'processing') {
+                    $this->shippingService->bookShipment($order);
+                    $success++;
+                } else {
+                    $failed++;
+                }
+            } catch (\Throwable $e) {
+                Log::error('Bulk booking failed', ['order_id' => $id, 'exception' => $e]);
+                $failed++;
+            }
+        }
+
+        return ['success' => $success, 'failed' => $failed];
+    }
+
+    /**
+     * Books a single order with the courier, rejecting orders that
+     * already have a Komerce order number.
+     *
+     * @return array{order_no?: string}
+     */
+    public function book(Order $order): array
+    {
+        if ($order->shipping_tracking_number) {
+            throw new DomainException('Order already booked.');
+        }
+
+        return $this->shippingService->bookShipment($order);
+    }
+
+    /**
+     * @param  array<int, int|string>  $orderIds
+     * @return array<string, mixed>
+     */
+    public function schedulePickup(array $orderIds, string $date, string $time, string $vehicle): array
+    {
+        return $this->shippingService->schedulePickup($orderIds, $date, $time, $vehicle);
+    }
+
+    public function bulkUpdateStatus(array $ids, string $status): int
+    {
+        return Order::whereIn('id', $ids)->update(['order_status' => $status]);
+    }
+
+    private function restockItems(Order $order): void
+    {
+        foreach ($order->items as $item) {
+            if ($item->product_variant_id) {
+                ProductVariant::where('id', $item->product_variant_id)
+                    ->increment('stock', $item->quantity);
+            }
+        }
+    }
+
+    private function cancelCourierBooking(Order $order): void
+    {
+        if (! $order->shipping_tracking_number) {
+            return;
+        }
+
+        try {
+            $this->shippingService->cancelBooking($order);
+        } catch (\Throwable $e) {
+            Log::warning('Courier cancellation failed', ['exception' => $e]);
+        }
     }
 }
