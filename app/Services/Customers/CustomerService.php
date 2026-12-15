@@ -2,25 +2,18 @@
 
 namespace App\Services\Customers;
 
+use App\Events\Customers\GiftSentToUser;
 use App\Exceptions\DomainException;
 use App\Models\User;
-use App\Notifications\GiftReceivedNotification;
-use App\Services\FcmService;
 use App\Services\Rewards\RewardService;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 class CustomerService
 {
-    protected RewardService $rewardService;
-
-    protected FcmService $fcmService;
-
-    public function __construct(RewardService $rewardService, FcmService $fcmService)
-    {
-        $this->rewardService = $rewardService;
-        $this->fcmService = $fcmService;
-    }
+    public function __construct(
+        protected RewardService $rewardService
+    ) {}
 
     /**
      * Get filtered users dengan logic baru
@@ -217,21 +210,13 @@ class CustomerService
                 // 3. Proses Claim
                 $voucher = $this->rewardService->claimReward($user, $rewardId);
 
-                // 4. Kirim Notifikasi
-                $user->notify(new GiftReceivedNotification(
-                    $voucher->reward->name,
-                    $voucher->code
-                ));
-
-                // 5. Kirim FCM
-                $this->fcmService->sendToUser(
-                    $user->id,
-                    'Hadiah untuk Anda',
-                    "Anda menerima {$voucher->reward->name}. Cek kode voucher di halaman Reward.",
-                    '/rewards'
-                );
+                $rewardName = $voucher->reward->name;
 
                 DB::commit();
+
+                // Notify only after the voucher is durably committed.
+                event(new GiftSentToUser($user, $voucher, $rewardName));
+
                 $successCount++;
 
             } catch (\Throwable $e) {

@@ -2,6 +2,23 @@
 
 namespace App\Providers;
 
+use App\Events\Customers\GiftSentToUser;
+use App\Events\Membership\MembershipUpgraded;
+use App\Events\Orders\AdminOrderCancelled;
+use App\Events\Orders\AdminOrderStatusChanged;
+use App\Events\Orders\CancellationRejectedByAdmin;
+use App\Events\Orders\CancellationRequestedByCustomer;
+use App\Events\Orders\OrderCancelledByCustomer;
+use App\Events\Orders\OrderPaid;
+use App\Events\Orders\OrderPaymentFailed;
+// Models & Observers
+use App\Events\Reviews\ReviewSubmitted;
+use App\Events\Skin\RoutineCompleted;
+use App\Listeners\Customers\SendGiftNotifications;
+use App\Listeners\Membership\SendMembershipNotifications;
+use App\Listeners\Orders\SendOrderNotifications;
+use App\Listeners\Reviews\SendReviewNotifications;
+use App\Listeners\Skin\SendRoutineNotifications;
 use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Product;
@@ -11,10 +28,8 @@ use App\Observers\BrandObserver;
 use App\Observers\CategoryObserver;
 use App\Observers\ProductObserver;
 use App\Observers\PromoBannerObserver;
-// Models & Observers
 use App\Observers\VariantObserver;
 use Illuminate\Auth\Events\Registered;
-use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Event;
@@ -46,19 +61,25 @@ class AppServiceProvider extends ServiceProvider
             'server_group_url' => 'https://android.googleapis.com/gcm/notification',
             'timeout' => 30.0,
         ]);
-        // 1. TRUST PROXIES (WAJIB AGAR NGROK TERBACA HTTPS)
-        Request::setTrustedProxies(
-            ['*'],
-            Request::HEADER_X_FORWARDED_FOR |
-            Request::HEADER_X_FORWARDED_HOST |
-            Request::HEADER_X_FORWARDED_PORT |
-            Request::HEADER_X_FORWARDED_PROTO |
-            Request::HEADER_X_FORWARDED_AWS_ELB
-        );
+        // Trusted proxies are configured in bootstrap/app.php from the
+        // TRUSTED_PROXIES env var; do not override them here.
 
         Event::listen(Registered::class, function ($event) {
             Log::info('Auto verification disabled', ['user_id' => $event->user->id]);
         });
+
+        // Domain events -> notifications (services dispatch after commit).
+        Event::listen(OrderPaid::class, [SendOrderNotifications::class, 'onOrderPaid']);
+        Event::listen(OrderPaymentFailed::class, [SendOrderNotifications::class, 'onOrderPaymentFailed']);
+        Event::listen(OrderCancelledByCustomer::class, [SendOrderNotifications::class, 'onOrderCancelledByCustomer']);
+        Event::listen(CancellationRequestedByCustomer::class, [SendOrderNotifications::class, 'onCancellationRequested']);
+        Event::listen(AdminOrderStatusChanged::class, [SendOrderNotifications::class, 'onAdminOrderStatusChanged']);
+        Event::listen(AdminOrderCancelled::class, [SendOrderNotifications::class, 'onAdminOrderCancelled']);
+        Event::listen(CancellationRejectedByAdmin::class, [SendOrderNotifications::class, 'onCancellationRejected']);
+        Event::listen(ReviewSubmitted::class, [SendReviewNotifications::class, 'onReviewSubmitted']);
+        Event::listen(MembershipUpgraded::class, [SendMembershipNotifications::class, 'onMembershipUpgraded']);
+        Event::listen(GiftSentToUser::class, [SendGiftNotifications::class, 'onGiftSent']);
+        Event::listen(RoutineCompleted::class, [SendRoutineNotifications::class, 'onRoutineCompleted']);
         JsonResource::withoutWrapping();
         PromoBanner::observe(PromoBannerObserver::class);
         Product::observe(ProductObserver::class);

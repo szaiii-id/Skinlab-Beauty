@@ -2,26 +2,16 @@
 
 namespace App\Services\Rewards;
 
+use App\Events\Membership\MembershipUpgraded;
 use App\Models\User;
 use App\Models\UserMembership;
-use App\Services\FcmService;
-
-// Import FCM
+use Illuminate\Support\Facades\DB;
 
 class MembershipService
 {
-    protected $pointService;
-
-    protected $fcmService;
-
-    // Inject PointService
-    public function __construct(PointService $pointService)
-    {
-        $this->pointService = $pointService;
-
-        // Inisialisasi FcmService (bisa juga via dependency injection)
-        $this->fcmService = new FcmService;
-    }
+    public function __construct(
+        protected PointService $pointService
+    ) {}
 
     /**
      * Cek dan Update Level User berdasarkan total belanja
@@ -75,13 +65,8 @@ class MembershipService
                 "Selamat! Naik level ke $newTier"
             );
 
-            // C. Kirim Notifikasi ke User via Firebase
-            $this->fcmService->sendToUser(
-                $user->id,
-                "Level Up! Kamu sekarang {$newTier} Member",
-                "Selamat! Nikmati keuntungan eksklusif dan bonus poin sebagai member {$newTier}.",
-                '/rewards' // Link ke halaman rewards
-            );
+            // C. Notify via event (after any surrounding transaction commits).
+            DB::afterCommit(fn () => event(new MembershipUpgraded($user, $newTier)));
         }
     }
 }
