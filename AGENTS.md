@@ -22,7 +22,7 @@ treat this file as the setup source of truth, and `docs/refactor/` as the refact
 - Backend style: `vendor/bin/pint` (rewrites files); read-only check is `vendor/bin/pint --test`.
 - Frontend: `npm run lint` runs ESLint **with `--fix`**; `npm run format` runs Prettier
   **with `--write`**. Read-only check: `npm run format:check`.
-- `npm run typecheck` exists (`vue-tsc`) but reports ~571 legacy errors; it is
+- `npm run typecheck` exists (`vue-tsc`) but reports ~237 legacy errors; it is
   tracked debt (issue #6), not yet a CI gate. The Orders and Catalog areas
   (`pages/Admin/Orders`, `pages/Catalog`, `components/orders`,
   `components/catalog`, `pages/Admin/Product`, `useAdminOrder*` composables,
@@ -30,11 +30,12 @@ treat this file as the setup source of truth, and `docs/refactor/` as the refact
   `components/skin`, `pages/SkincareRoutine`, `pages/Admin/SkinAnalysis`,
   `pages/Admin/Reports`, `components/admin/reports`, `components/addresses`,
   `pages/Profile`, `pages/Orders`, `pages/Checkout`, `pages/Cart`,
-  `pages/Wishlist`, `components/ShippingSelection`)
+  `pages/Wishlist`, `components/ShippingSelection`, `pages/Admin/BanRequests`,
+  `pages/Admin/Customers`, `pages/Admin/Returns`, `pages/Admin/Reviews`)
   are at zero — keep them that way. Shared payload types live in
   `lib/order-types.ts`, `lib/catalog-types.ts`, `lib/reward-types.ts`, and
-  `lib/skin-types.ts`, `lib/report-types.ts`, `lib/address-types.ts`, and
-  `lib/shipping-types.ts`. Do not lower TS strictness
+  `lib/skin-types.ts`, `lib/report-types.ts`, `lib/address-types.ts`,
+  `lib/shipping-types.ts`, and `lib/admin-types.ts`. Do not lower TS strictness
   globally just to make it pass.
 - Python syntax check for recovered export scripts is not a project script; use `php -l` for PHP files.
 

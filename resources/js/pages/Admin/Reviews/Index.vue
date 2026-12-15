@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import PaginationLinks from '@/components/Admin/PaginationLinks.vue';
 import AdminLayout from '@/layouts/AdminLayout.vue';
+import type { AdminReviewRow } from '@/lib/admin-types';
+import type { Paginator } from '@/lib/catalog-types';
 import { Head, router, useForm } from '@inertiajs/vue3';
 import {
     Eye,
@@ -23,10 +25,10 @@ import { ref, watch } from 'vue';
 
 defineOptions({ layout: AdminLayout });
 
-const props = defineProps({
-    reviews: Object,
-    filters: Object,
-});
+const props = defineProps<{
+    reviews: Paginator<AdminReviewRow>;
+    filters: { search?: string | null; rating?: string | number | null };
+}>();
 
 // --- State Management ---
 const search = ref(props.filters.search || '');
@@ -34,16 +36,16 @@ const ratingFilter = ref(props.filters.rating || 'all');
 
 // --- Modal State (Reply) ---
 const showReplyModal = ref(false);
-const selectedReview = ref(null);
+const selectedReview = ref<AdminReviewRow | null>(null);
 const replyForm = useForm({
     reply: '',
 });
 
 // --- LIGHTBOX STATE (POPUP GAMBAR) ---
 const showLightbox = ref(false);
-const activeImage = ref(null);
+const activeImage = ref<string | null>(null);
 
-const openLightbox = (imageUrl) => {
+const openLightbox = (imageUrl: string) => {
     activeImage.value = imageUrl;
     showLightbox.value = true;
     // Mencegah scroll pada body background saat popup terbuka
@@ -58,7 +60,7 @@ const closeLightbox = () => {
 };
 
 // --- Search & Filter Watcher ---
-let timeout = null;
+let timeout: ReturnType<typeof setTimeout> | undefined;
 watch([search, ratingFilter], () => {
     clearTimeout(timeout);
     timeout = setTimeout(() => {
@@ -75,7 +77,7 @@ watch([search, ratingFilter], () => {
 
 // --- Actions ---
 
-const toggleHidden = (review) => {
+const toggleHidden = (review: AdminReviewRow) => {
     router.patch(
         route('admin.reviews.toggle', review.id),
         {},
@@ -83,7 +85,7 @@ const toggleHidden = (review) => {
     );
 };
 
-const deleteReview = (id) => {
+const deleteReview = (id: number) => {
     Swal.fire({
         title: 'Delete Review?',
         text: "This action is permanent. Use 'Hide' for temporary removal.",
@@ -93,7 +95,6 @@ const deleteReview = (id) => {
         confirmButtonText: 'Yes, Delete',
         cancelButtonColor: '#6b7280',
         background: '#fff',
-        borderRadius: '1rem',
     }).then((result) => {
         if (result.isConfirmed) {
             router.delete(route('admin.reviews.destroy', id));
@@ -102,7 +103,7 @@ const deleteReview = (id) => {
 };
 
 // Open Modal & Pre-fill Data
-const openReplyModal = (review) => {
+const openReplyModal = (review: AdminReviewRow) => {
     selectedReview.value = review;
     replyForm.reply = review.admin_reply || '';
     showReplyModal.value = true;
@@ -110,7 +111,7 @@ const openReplyModal = (review) => {
 
 // Submit Reply Form
 const submitReply = () => {
-    if (!replyForm.reply.trim()) return;
+    if (!replyForm.reply.trim() || !selectedReview.value) return;
 
     replyForm.post(route('admin.reviews.reply', selectedReview.value.id), {
         preserveScroll: true,
@@ -128,7 +129,7 @@ const submitReply = () => {
     });
 };
 
-const formatDate = (date) =>
+const formatDate = (date: string) =>
     new Date(date).toLocaleDateString('en-GB', {
         day: 'numeric',
         month: 'short',
@@ -460,7 +461,7 @@ const formatDate = (date) =>
                                     :key="i"
                                     class="h-3 w-3"
                                     :class="
-                                        i <= selectedReview?.rating
+                                        i <= (selectedReview?.rating ?? 0)
                                             ? 'fill-amber-400 text-amber-400'
                                             : 'text-gray-300'
                                     "
@@ -536,7 +537,7 @@ const formatDate = (date) =>
             </button>
 
             <img
-                :src="activeImage"
+                :src="activeImage ?? undefined"
                 class="max-h-[85vh] max-w-full animate-in rounded-lg object-contain shadow-2xl duration-300 select-none zoom-in-95"
                 @click.stop
             />

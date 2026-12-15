@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import PaginationLinks from '@/components/Admin/PaginationLinks.vue';
 import AdminLayout from '@/layouts/AdminLayout.vue';
+import type { AdminCustomerRow, AdminSummaryUser } from '@/lib/admin-types';
+import type { Paginator } from '@/lib/catalog-types';
 import { formatIDR } from '@/lib/format';
+import type { RewardRow } from '@/lib/reward-types';
 import { Head, router } from '@inertiajs/vue3';
 import axios from 'axios';
 import {
@@ -22,6 +25,7 @@ import {
     User,
 } from 'lucide-vue-next';
 import Swal from 'sweetalert2';
+import type { Component } from 'vue';
 import { computed, ref, watch } from 'vue';
 
 // IMPORT THE SEPARATED COMPONENT
@@ -29,20 +33,20 @@ import GiftVoucherModal from '@/components/rewards/GiftVoucherModal.vue';
 
 defineOptions({ layout: AdminLayout });
 
-const props = defineProps({
-    users: Object,
-    filters: Object,
-    giftRewards: Array,
-    currentAdmin: Object,
-});
+const props = defineProps<{
+    users: Paginator<AdminCustomerRow>;
+    filters: { search?: string | null; filter?: string | null };
+    giftRewards: RewardRow[];
+    currentAdmin: AdminSummaryUser;
+}>();
 
 // State
 const search = ref(props.filters?.search || '');
 const filter = ref(props.filters?.filter ?? 'all');
 
-const selectedUsers = ref(new Set());
+const selectedUsers = ref<Set<number>>(new Set());
 const isSelectAllPage = ref(false);
-const searchDebounce = ref(null);
+const searchDebounce = ref<number | undefined>(undefined);
 
 // Gift Modal State (Boolean only, logic is in component)
 const showGiftModal = ref(false);
@@ -57,7 +61,10 @@ const banEvidence = ref('');
 
 // Computed Filters
 const filterInfo = computed(() => {
-    const infos = {
+    const infos: Record<
+        string,
+        { label: string; icon: Component; desc: string }
+    > = {
         all: {
             label: 'All Customers',
             icon: TrendingUp,
@@ -106,11 +113,13 @@ const canRequestBan = computed(
 
 // Formatter
 
-const formatDate = (dateString) => {
+const formatDate = (dateString?: string | null) => {
     if (!dateString) return 'Never';
     const date = new Date(dateString);
     const now = new Date();
-    const diffDays = Math.floor((now - date) / (1000 * 60 * 60 * 24));
+    const diffDays = Math.floor(
+        (now.getTime() - date.getTime()) / (1000 * 60 * 60 * 24),
+    );
     if (diffDays === 0) return 'Today';
     if (diffDays === 1) return 'Yesterday';
     if (diffDays < 7) return `${diffDays} days ago`;
@@ -142,7 +151,7 @@ watch([search, filter], () => {
 });
 
 // Selection Logic
-const toggleSelectUser = (id) => {
+const toggleSelectUser = (id: number) => {
     if (selectedUsers.value.has(id)) selectedUsers.value.delete(id);
     else selectedUsers.value.add(id);
     updateSelectAllState();
@@ -231,8 +240,11 @@ const submitBanRequest = async () => {
             }
         } catch (error) {
             let errorMsg = 'Something went wrong';
-            if (error.response?.data?.message)
-                errorMsg = error.response.data.message;
+            const axiosError = error as {
+                response?: { data?: { message?: string } };
+            };
+            if (axiosError.response?.data?.message)
+                errorMsg = axiosError.response.data.message;
             Swal.fire({ icon: 'error', title: 'Failed', text: errorMsg });
         } finally {
             isSubmittingBan.value = false;
@@ -607,24 +619,29 @@ const openGiftModal = () => {
                                 class="inline-block rounded-lg border px-3 py-1.5 text-sm font-bold shadow-sm"
                                 :class="{
                                     'border-emerald-100 bg-emerald-50 text-emerald-700':
-                                        (user.orders_sum_total_amount || 0) <
-                                        1000000,
+                                        Number(
+                                            user.orders_sum_total_amount || 0,
+                                        ) < 1000000,
                                     'border-amber-100 bg-amber-50 text-amber-700':
-                                        (user.orders_sum_total_amount || 0) >=
-                                            1000000 &&
-                                        (user.orders_sum_total_amount || 0) <
-                                            2000000,
+                                        Number(
+                                            user.orders_sum_total_amount || 0,
+                                        ) >= 1000000 &&
+                                        Number(
+                                            user.orders_sum_total_amount || 0,
+                                        ) < 2000000,
                                     'border-brand-100 bg-brand-50 text-brand-700':
-                                        (user.orders_sum_total_amount || 0) >=
-                                        2000000,
+                                        Number(
+                                            user.orders_sum_total_amount || 0,
+                                        ) >= 2000000,
                                     'opacity-60': user.is_banned,
                                 }"
                             >
                                 {{ formatIDR(user.orders_sum_total_amount) }}
                                 <span
                                     v-if="
-                                        (user.orders_sum_total_amount || 0) >=
-                                            2000000 && !user.is_banned
+                                        Number(
+                                            user.orders_sum_total_amount || 0,
+                                        ) >= 2000000 && !user.is_banned
                                     "
                                     class="ml-1"
                                     >👑</span

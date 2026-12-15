@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import AdminLayout from '@/layouts/AdminLayout.vue';
+import type { ReturnRequestRow } from '@/lib/admin-types';
 import { formatIDR } from '@/lib/format';
 import { Head, Link, router } from '@inertiajs/vue3';
 import {
@@ -19,14 +20,14 @@ import { ref } from 'vue';
 
 defineOptions({ layout: AdminLayout });
 
-const props = defineProps({
-    returnRequest: Object,
-});
+const props = defineProps<{
+    returnRequest: ReturnRequestRow;
+}>();
 
 const isProcessing = ref(false);
 
 // Helper: Status Color
-const getStatusColor = (status) => {
+const getStatusColor = (status: string) => {
     switch (status) {
         case 'pending':
             return 'bg-amber-100 text-amber-800 border-amber-200';
@@ -40,7 +41,7 @@ const getStatusColor = (status) => {
 };
 
 // Helper: Format Date
-const formatDate = (date) =>
+const formatDate = (date: string) =>
     new Date(date).toLocaleDateString('en-GB', {
         day: 'numeric',
         month: 'short',
@@ -50,14 +51,14 @@ const formatDate = (date) =>
     });
 
 // Helper: Detect File Type
-const isVideo = (path) => {
+const isVideo = (path?: string | null) => {
     if (!path) return false;
-    const ext = path.split('.').pop().toLowerCase();
+    const ext = (path.split('.').pop() ?? '').toLowerCase();
     return ['mp4', 'mov', 'avi', 'webm'].includes(ext);
 };
 
 // Action Handler (Approve/Reject) with Manual Restock Checkbox
-const handleAction = (action) => {
+const handleAction = (action: string) => {
     const isApprove = action === 'approve';
 
     // HTML for Approve (With Restock Checkbox)
@@ -102,7 +103,12 @@ const handleAction = (action) => {
         reverseButtons: true,
         focusConfirm: false,
         preConfirm: () => {
-            const note = document.getElementById('swal-note').value;
+            const note =
+                (
+                    document.getElementById(
+                        'swal-note',
+                    ) as HTMLTextAreaElement | null
+                )?.value ?? '';
 
             // Validate Note for Rejection
             if (!isApprove && !note) {
@@ -114,9 +120,12 @@ const handleAction = (action) => {
 
             return {
                 note: note,
-                restock: document.getElementById('swal-restock')
-                    ? document.getElementById('swal-restock').checked
-                    : false,
+                restock:
+                    (
+                        document.getElementById(
+                            'swal-restock',
+                        ) as HTMLInputElement | null
+                    )?.checked ?? false,
             };
         },
     }).then((result) => {
@@ -385,10 +394,10 @@ const handleAction = (action) => {
                         </div>
                         <div class="overflow-hidden">
                             <p class="truncate text-sm font-bold text-gray-900">
-                                {{ returnRequest.order.user.name }}
+                                {{ returnRequest.order?.user?.name }}
                             </p>
                             <p class="truncate text-xs text-gray-500">
-                                {{ returnRequest.order.user.email }}
+                                {{ returnRequest.order?.user?.email }}
                             </p>
                         </div>
                     </div>
@@ -405,14 +414,16 @@ const handleAction = (action) => {
                                 "
                                 class="font-mono font-bold text-orange-600 hover:underline"
                             >
-                                #{{ returnRequest.order.order_number }}
+                                #{{ returnRequest.order?.order_number }}
                             </Link>
                         </div>
                         <div class="flex justify-between">
                             <span class="text-gray-500">Total Amount</span>
                             <span class="font-bold text-gray-900">
                                 {{
-                                    formatIDR(returnRequest.order.total_amount)
+                                    formatIDR(
+                                        returnRequest.order?.total_amount ?? 0,
+                                    )
                                 }}</span
                             >
                         </div>
@@ -420,7 +431,7 @@ const handleAction = (action) => {
                             <span class="text-gray-500">Payment</span>
                             <span
                                 class="font-medium text-gray-700 capitalize"
-                                >{{ returnRequest.order.payment_method }}</span
+                                >{{ returnRequest.order?.payment_method }}</span
                             >
                         </div>
                     </div>

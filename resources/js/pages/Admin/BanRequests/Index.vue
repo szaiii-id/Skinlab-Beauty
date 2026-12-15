@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import PaginationLinks from '@/components/Admin/PaginationLinks.vue';
 import AdminLayout from '@/layouts/AdminLayout.vue';
+import type { AdminSummaryUser, BanRequestRow } from '@/lib/admin-types';
+import type { Paginator } from '@/lib/catalog-types';
 import { Head, router } from '@inertiajs/vue3';
 import axios from 'axios';
 import {
@@ -17,22 +19,23 @@ import { ref } from 'vue';
 
 defineOptions({ layout: AdminLayout });
 
-const props = defineProps({
-    requests: Object,
-    filters: Object,
-    currentAdmin: Object,
-});
+const props = defineProps<{
+    requests: Paginator<BanRequestRow>;
+    filters: { status?: string | null };
+    currentAdmin: AdminSummaryUser;
+}>();
 
 // State
 const activeTab = ref(props.filters.status || 'pending');
 const showRejectModal = ref(false);
 const showDetailModal = ref(false);
-const selectedRequest = ref(null);
+const selectedRequest = ref<BanRequestRow | null>(null);
 const rejectReason = ref('');
 const isProcessing = ref(false);
 
 // Formatters
-const formatDate = (dateString) => {
+const formatDate = (dateString?: string | null) => {
+    if (!dateString) return '-';
     return new Date(dateString).toLocaleDateString('en-GB', {
         day: 'numeric',
         month: 'short',
@@ -42,8 +45,9 @@ const formatDate = (dateString) => {
     });
 };
 
-const getReasonLabel = (reason) => {
-    const labels = {
+const getReasonLabel = (reason?: string | null) => {
+    if (!reason) return '-';
+    const labels: Record<string, string> = {
         return_abuse: 'Return Abuse',
         fraud: 'Fraud / Scam',
         toxic_behavior: 'Toxic Behavior',
@@ -61,7 +65,7 @@ const tabs = [
     { id: 'rejected', label: 'Rejected', icon: XCircle },
 ];
 
-const changeTab = (tabId) => {
+const changeTab = (tabId: string) => {
     activeTab.value = tabId;
     router.get(
         route('admin.ban-requests.index'),
@@ -75,13 +79,13 @@ const changeTab = (tabId) => {
 };
 
 // Actions
-const openDetail = (req) => {
+const openDetail = (req: BanRequestRow) => {
     selectedRequest.value = req;
     showDetailModal.value = true;
 };
 
 // --- FUNGSI APPROVE ---
-const approveRequest = async (req) => {
+const approveRequest = async (req: BanRequestRow) => {
     const result = await Swal.fire({
         title: 'Approve & Ban User?',
         html: `
@@ -123,14 +127,14 @@ const approveRequest = async (req) => {
 };
 
 // --- FUNGSI REJECT ---
-const openRejectModal = (req) => {
+const openRejectModal = (req: BanRequestRow) => {
     selectedRequest.value = req;
     rejectReason.value = '';
     showRejectModal.value = true;
 };
 
 const submitReject = async () => {
-    if (!rejectReason.value.trim()) return;
+    if (!rejectReason.value.trim() || !selectedRequest.value) return;
 
     isProcessing.value = true;
     try {
@@ -263,7 +267,7 @@ const submitReject = async () => {
                             </span>
                             <p
                                 class="mt-1 line-clamp-2 text-sm text-gray-600"
-                                :title="req.description"
+                                :title="req.description ?? undefined"
                             >
                                 {{ req.description }}
                             </p>
@@ -363,7 +367,7 @@ const submitReject = async () => {
                 class="flex items-center justify-between border-b border-gray-100 bg-gray-50/50 px-6 py-4"
             >
                 <h3 class="text-lg font-bold text-gray-900">
-                    Request Details #{{ selectedRequest.id }}
+                    Request Details #{{ selectedRequest?.id }}
                 </h3>
                 <button
                     @click="showDetailModal = false"
@@ -375,17 +379,17 @@ const submitReject = async () => {
 
             <div class="max-h-[70vh] overflow-y-auto p-6">
                 <div
-                    v-if="selectedRequest.status !== 'pending'"
+                    v-if="selectedRequest?.status !== 'pending'"
                     class="mb-6 flex items-start gap-3 rounded-xl border p-4"
                     :class="
-                        selectedRequest.status === 'approved'
+                        selectedRequest?.status === 'approved'
                             ? 'border-red-100 bg-red-50'
                             : 'border-gray-200 bg-gray-50'
                     "
                 >
                     <div class="mt-0.5">
                         <CheckCircle2
-                            v-if="selectedRequest.status === 'approved'"
+                            v-if="selectedRequest?.status === 'approved'"
                             class="h-5 w-5 text-red-600"
                         />
                         <XCircle v-else class="h-5 w-5 text-gray-500" />
@@ -394,13 +398,13 @@ const submitReject = async () => {
                         <h4
                             class="text-sm font-bold"
                             :class="
-                                selectedRequest.status === 'approved'
+                                selectedRequest?.status === 'approved'
                                     ? 'text-red-900'
                                     : 'text-gray-900'
                             "
                         >
                             {{
-                                selectedRequest.status === 'approved'
+                                selectedRequest?.status === 'approved'
                                     ? 'Request Approved (User Banned)'
                                     : 'Request Rejected'
                             }}
@@ -409,16 +413,16 @@ const submitReject = async () => {
                         <p class="mt-1 text-sm text-gray-700">
                             Reviewed by
                             <strong>{{
-                                selectedRequest.reviewer?.name
+                                selectedRequest?.reviewer?.name
                             }}</strong>
-                            on {{ formatDate(selectedRequest.reviewed_at) }}
+                            on {{ formatDate(selectedRequest?.reviewed_at) }}
                         </p>
 
                         <p
-                            v-if="selectedRequest.review_notes"
+                            v-if="selectedRequest?.review_notes"
                             class="mt-2 rounded-lg border border-red-100 bg-white/60 p-3 text-sm font-medium whitespace-pre-wrap text-gray-900"
                         >
-                            {{ selectedRequest.review_notes }}
+                            {{ selectedRequest?.review_notes }}
                         </p>
                     </div>
                 </div>
@@ -436,14 +440,14 @@ const submitReject = async () => {
                                 <div
                                     class="flex h-10 w-10 items-center justify-center rounded-full border border-brand-100 bg-brand-100 text-sm font-bold text-brand-700"
                                 >
-                                    {{ selectedRequest.user?.name?.charAt(0) }}
+                                    {{ selectedRequest?.user?.name?.charAt(0) }}
                                 </div>
                                 <div>
                                     <p class="font-bold text-gray-900">
-                                        {{ selectedRequest.user?.name }}
+                                        {{ selectedRequest?.user?.name }}
                                     </p>
                                     <p class="text-xs text-gray-500">
-                                        {{ selectedRequest.user?.email }}
+                                        {{ selectedRequest?.user?.email }}
                                     </p>
                                 </div>
                             </div>
@@ -455,7 +459,7 @@ const submitReject = async () => {
                                 >Reason Category</label
                             >
                             <p class="mt-1 text-sm font-medium text-gray-900">
-                                {{ getReasonLabel(selectedRequest.reason) }}
+                                {{ getReasonLabel(selectedRequest?.reason) }}
                             </p>
                         </div>
 
@@ -465,15 +469,15 @@ const submitReject = async () => {
                                 >Requested By</label
                             >
                             <p class="mt-1 text-sm text-gray-900">
-                                {{ selectedRequest.requester?.name }}
+                                {{ selectedRequest?.requester?.name }}
                                 <span class="text-gray-400"
                                     >({{
-                                        selectedRequest.requester?.role
+                                        selectedRequest?.requester?.role
                                     }})</span
                                 >
                             </p>
                             <p class="text-xs text-gray-400">
-                                {{ formatDate(selectedRequest.created_at) }}
+                                {{ formatDate(selectedRequest?.created_at) }}
                             </p>
                         </div>
                     </div>
@@ -487,11 +491,11 @@ const submitReject = async () => {
                             <div
                                 class="mt-1 rounded-lg border border-gray-200 bg-gray-50 p-3 text-sm leading-relaxed font-medium text-gray-900"
                             >
-                                {{ selectedRequest.description }}
+                                {{ selectedRequest?.description }}
                             </div>
                         </div>
 
-                        <div v-if="selectedRequest.evidence">
+                        <div v-if="selectedRequest?.evidence">
                             <label
                                 class="text-xs font-bold text-gray-400 uppercase"
                                 >Evidence / Notes</label
@@ -500,10 +504,10 @@ const submitReject = async () => {
                                 class="mt-1 rounded-lg border border-gray-200 bg-gray-50 p-3 font-sans text-sm font-medium whitespace-pre-wrap text-gray-900"
                             >
                                 {{
-                                    selectedRequest.evidence?.notes ||
-                                    (typeof selectedRequest.evidence ===
+                                    selectedRequest?.evidence?.notes ||
+                                    (typeof selectedRequest?.evidence ===
                                     'string'
-                                        ? selectedRequest.evidence
+                                        ? selectedRequest?.evidence
                                         : 'No notes provided.')
                                 }}
                             </div>
@@ -514,7 +518,7 @@ const submitReject = async () => {
 
             <div
                 v-if="
-                    selectedRequest.status === 'pending' &&
+                    selectedRequest?.status === 'pending' &&
                     currentAdmin.is_super_admin
                 "
                 class="flex justify-end gap-3 border-t border-gray-100 bg-gray-50 px-6 py-4"
