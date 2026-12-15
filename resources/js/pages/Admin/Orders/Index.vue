@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import PaginationLinks from '@/components/Admin/PaginationLinks.vue';
 import CancellationReviewModal from '@/components/CancellationReviewModal.vue';
+import AdminCancelOrdersModal from '@/components/orders/admin/AdminCancelOrdersModal.vue';
+import SchedulePickupModal from '@/components/orders/admin/SchedulePickupModal.vue';
+import { useAdminOrderSelection } from '@/composables/useAdminOrderSelection';
 import AdminLayout from '@/layouts/AdminLayout.vue';
 import { formatIDR } from '@/lib/format';
 import {
-    isFinalOrderStatus,
     normalizeOrderStatus,
     orderStatusClass,
     orderStatusLabel,
@@ -33,7 +35,7 @@ import {
     XCircle,
 } from 'lucide-vue-next';
 import Swal from 'sweetalert2';
-import { computed, ref, watch } from 'vue';
+import { ref, watch } from 'vue';
 
 defineOptions({ layout: AdminLayout });
 
@@ -48,9 +50,27 @@ const search = ref(props.filters.search || '');
 const statusFilter = ref(props.filters.status || 'all');
 const searchDebounce = ref(null);
 
-// State Bulk Action
-const selectedOrders = ref(new Set());
-const isSelectAllPage = ref(false);
+// State & logic bulk action (see composables/useAdminOrderSelection)
+const {
+    selectedOrders,
+    isSelectAllPage,
+    canSelectOrder,
+    ordersForGetResi,
+    canGetResi,
+    ordersForSchedulePickup,
+    canSchedulePickup,
+    ordersForPrintLabels,
+    canPrintLabels,
+    ordersForMarkShipped,
+    canMarkShipped,
+    ordersForMarkCompleted,
+    canMarkCompleted,
+    ordersForCancel,
+    canCancel,
+    toggleSelectOrder,
+    toggleSelectAllPage,
+    clearSelection,
+} = useAdminOrderSelection(() => props.orders);
 
 // State Loading untuk masing-masing bulk action
 const isGettingResi = ref(false);
@@ -125,143 +145,12 @@ watch([search, statusFilter], () => {
                 preserveState: true,
                 replace: true,
                 onBefore: () => {
-                    selectedOrders.value.clear();
-                    isSelectAllPage.value = false;
+                    clearSelection();
                 },
             },
         );
     }, 300);
 });
-
-// Helper Functions
-
-const canSelectOrder = (order) => {
-    return !isFinalOrderStatus(order.order_status);
-};
-
-// Computed: Filter orders untuk berbagai bulk actions
-const selectedOrderObjects = computed(() => {
-    return Array.from(selectedOrders.value)
-        .map((id) => props.orders.data.find((o) => o.id === id))
-        .filter((order) => order);
-});
-
-// 1. Get Resi (Book Shipment) - untuk orders yang processing TANPA order_no Komerce
-const ordersForGetResi = computed(() => {
-    return selectedOrderObjects.value.filter(
-        (order) =>
-            order.order_status === 'processing' &&
-            !order.shipping_tracking_number,
-    );
-});
-
-const canGetResi = computed(() => {
-    return ordersForGetResi.value.length > 0;
-});
-
-// 2. Schedule Pickup - untuk orders yang processing DENGAN order_no Komerce
-const ordersForSchedulePickup = computed(() => {
-    return selectedOrderObjects.value.filter(
-        (order) =>
-            order.order_status === 'processing' &&
-            order.shipping_tracking_number,
-    );
-});
-
-const canSchedulePickup = computed(() => {
-    return ordersForSchedulePickup.value.length > 0;
-});
-
-// 3. Print Labels - untuk orders yang sudah di-schedule (pickup_scheduled)
-const ordersForPrintLabels = computed(() => {
-    return selectedOrderObjects.value.filter(
-        (order) =>
-            normalizeOrderStatus(order.order_status) === 'pickup_scheduled' &&
-            order.shipping_tracking_number,
-    );
-});
-
-const canPrintLabels = computed(() => {
-    return ordersForPrintLabels.value.length > 0;
-});
-
-// 4. Mark as Shipped - untuk orders yang pickup_scheduled
-const ordersForMarkShipped = computed(() => {
-    return selectedOrderObjects.value.filter(
-        (order) =>
-            normalizeOrderStatus(order.order_status) === 'pickup_scheduled',
-    );
-});
-
-const canMarkShipped = computed(() => {
-    return ordersForMarkShipped.value.length > 0;
-});
-
-// 5. Mark as Completed - untuk orders yang shipped
-const ordersForMarkCompleted = computed(() => {
-    return selectedOrderObjects.value.filter(
-        (order) => order.order_status === 'shipped',
-    );
-});
-
-const canMarkCompleted = computed(() => {
-    return ordersForMarkCompleted.value.length > 0;
-});
-
-// 6. Cancel Orders - untuk orders yang belum completed/cancelled
-const ordersForCancel = computed(() => {
-    return selectedOrderObjects.value.filter(
-        (order) =>
-            !['completed', 'cancelled', 'returned'].includes(
-                order.order_status,
-            ),
-    );
-});
-
-const canCancel = computed(() => {
-    return ordersForCancel.value.length > 0;
-});
-
-// Selection Logic
-const toggleSelectOrder = (id) => {
-    if (selectedOrders.value.has(id)) {
-        selectedOrders.value.delete(id);
-    } else {
-        selectedOrders.value.add(id);
-    }
-    updateSelectAllState();
-};
-
-const toggleSelectAllPage = () => {
-    if (isSelectAllPage.value) {
-        selectedOrders.value.clear();
-    } else {
-        props.orders.data.forEach((order) => {
-            if (canSelectOrder(order)) {
-                selectedOrders.value.add(order.id);
-            }
-        });
-    }
-    isSelectAllPage.value = !isSelectAllPage.value;
-};
-
-const updateSelectAllState = () => {
-    if (props.orders.data.length === 0) {
-        isSelectAllPage.value = false;
-        return;
-    }
-
-    const selectableOrders = props.orders.data.filter(canSelectOrder);
-
-    if (selectableOrders.length === 0) {
-        isSelectAllPage.value = false;
-        return;
-    }
-
-    isSelectAllPage.value = selectableOrders.every((order) =>
-        selectedOrders.value.has(order.id),
-    );
-};
 
 // BULK ACTIONS
 const bulkGetResi = () => {
@@ -1133,203 +1022,25 @@ const submitCancel = () => {
         </div>
     </div>
 
-    <!-- CANCEL MODAL -->
-    <div
-        v-if="showCancelModal"
-        class="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
-    >
-        <div
-            class="w-full max-w-md animate-in rounded-2xl border-2 border-red-200 bg-white p-6 shadow-2xl zoom-in-95"
-        >
-            <div class="mb-6 flex items-center gap-3">
-                <div
-                    class="flex h-12 w-12 items-center justify-center rounded-full border-2 border-red-200 bg-gradient-to-br from-red-100 to-rose-100"
-                >
-                    <Ban class="h-6 w-6 text-red-600" />
-                </div>
-                <div>
-                    <h3 class="text-xl font-bold text-gray-900">
-                        Cancel {{ cancelForm.order_ids.length }} Orders
-                    </h3>
-                    <p class="mt-1 text-sm text-gray-600">
-                        This action will cancel selected orders and restore
-                        stock quantity.
-                    </p>
-                </div>
-            </div>
+    <AdminCancelOrdersModal
+        v-model:reason="cancelForm.reason"
+        :show="showCancelModal"
+        :count="cancelForm.order_ids.length"
+        :submitting="isCancelling"
+        @close="
+            showCancelModal = false;
+            cancelForm.reason = '';
+        "
+        @submit="submitCancel"
+    />
 
-            <div class="mb-6">
-                <label class="mb-2 block text-sm font-semibold text-gray-800">
-                    Cancellation Reason <span class="text-red-500">*</span>
-                </label>
-                <textarea
-                    v-model="cancelForm.reason"
-                    rows="4"
-                    class="w-full resize-none rounded-xl border-2 border-gray-300 bg-white p-3 text-sm text-gray-900 placeholder-gray-400 focus:border-red-500 focus:ring-red-500"
-                    placeholder="Please provide detailed reason for cancellation (minimum 5 characters)..."
-                ></textarea>
-                <div class="mt-2 flex items-center justify-between">
-                    <p class="text-xs text-gray-500">
-                        This note will be visible in order history.
-                    </p>
-                    <p
-                        class="text-xs"
-                        :class="
-                            cancelForm.reason.length >= 5
-                                ? 'text-green-600'
-                                : 'text-red-600'
-                        "
-                    >
-                        {{ cancelForm.reason.length }}/5 characters
-                    </p>
-                </div>
-            </div>
-
-            <div class="flex gap-3">
-                <button
-                    @click="
-                        showCancelModal = false;
-                        cancelForm.reason = '';
-                    "
-                    class="flex-1 rounded-xl border-2 border-gray-300 py-3 text-sm font-bold text-gray-700 transition-colors hover:bg-gray-50"
-                >
-                    Cancel
-                </button>
-                <button
-                    @click="submitCancel"
-                    :disabled="isCancelling || cancelForm.reason.length < 5"
-                    class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 py-3 text-sm font-bold text-white shadow-lg shadow-red-200 transition-all hover:from-red-700 hover:to-rose-700 disabled:cursor-not-allowed disabled:opacity-50"
-                >
-                    <Loader2 v-if="isCancelling" class="h-4 w-4 animate-spin" />
-                    {{
-                        isCancelling
-                            ? 'Processing...'
-                            : `Cancel ${cancelForm.order_ids.length} Orders`
-                    }}
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- SCHEDULE PICKUP MODAL -->
-    <div
-        v-if="showScheduleModal"
-        class="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
-    >
-        <div
-            class="w-full max-w-md animate-in rounded-2xl border-2 border-emerald-200 bg-white p-6 shadow-2xl zoom-in-95"
-        >
-            <div class="mb-7 flex items-center justify-between">
-                <div class="flex items-center gap-3.5">
-                    <div
-                        class="flex h-12 w-12 items-center justify-center rounded-full border-2 border-emerald-200 bg-gradient-to-br from-emerald-100 to-green-100"
-                    >
-                        <CalendarClock class="h-6 w-6 text-emerald-600" />
-                    </div>
-                    <div>
-                        <h3 class="text-xl font-bold text-gray-900">
-                            Schedule Physical Pickup
-                        </h3>
-                        <p class="text-sm text-gray-600">
-                            Call courier to pick up packages.
-                        </p>
-                    </div>
-                </div>
-                <button
-                    @click="showScheduleModal = false"
-                    class="text-xl text-gray-500 transition-colors hover:text-emerald-700"
-                >
-                    ✕
-                </button>
-            </div>
-
-            <div class="space-y-5">
-                <div>
-                    <label
-                        class="mb-2 block text-sm font-semibold text-gray-800"
-                        >Pickup Date</label
-                    >
-                    <input
-                        v-model="scheduleForm.pickup_date"
-                        type="date"
-                        class="w-full rounded-lg border-2 border-gray-300 bg-white px-3 py-2.5 text-base text-gray-900 shadow-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500"
-                        :min="new Date().toISOString().split('T')[0]"
-                    />
-                </div>
-                <div>
-                    <label
-                        class="mb-2 block text-sm font-semibold text-gray-800"
-                        >Pickup Time</label
-                    >
-                    <input
-                        v-model="scheduleForm.pickup_time"
-                        type="time"
-                        class="w-full rounded-lg border-2 border-gray-300 bg-white px-3 py-2.5 text-base text-gray-900 shadow-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500"
-                    />
-                    <p class="mt-2 text-xs text-gray-600">
-                        Must be at least 90 mins from now.
-                    </p>
-                </div>
-                <div>
-                    <label
-                        class="mb-2 block text-sm font-semibold text-gray-800"
-                        >Vehicle Type</label
-                    >
-                    <select
-                        v-model="scheduleForm.pickup_vehicle"
-                        class="w-full rounded-lg border-2 border-gray-300 bg-white px-3 py-2.5 text-base text-gray-900 shadow-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500"
-                    >
-                        <option value="Motor">Motorcycle (&lt; 5kg)</option>
-                        <option value="Mobil">Car (Bulk / Medium)</option>
-                        <option value="Truk">Truck (Large / Heavy)</option>
-                    </select>
-                </div>
-
-                <!-- Order Info -->
-                <div
-                    class="mt-5 rounded-lg border-2 border-emerald-200 bg-gradient-to-r from-emerald-50 to-green-50 p-4"
-                >
-                    <p class="mb-2 text-sm font-semibold text-gray-900">
-                        {{ scheduleForm.order_ids.length }} Orders Ready for
-                        Schedule Pickup
-                    </p>
-                    <div
-                        class="max-h-24 space-y-1 overflow-y-auto text-xs text-emerald-700"
-                    >
-                        <div
-                            v-for="orderId in scheduleForm.order_ids"
-                            :key="orderId"
-                            class="flex items-center gap-2"
-                        >
-                            <span class="font-mono">#{{ orderId }}</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="mt-8 flex gap-3">
-                <button
-                    @click="showScheduleModal = false"
-                    class="flex-1 rounded-lg border-2 border-gray-300 py-3 text-base font-bold text-gray-800 transition-colors hover:border-emerald-400 hover:bg-emerald-50"
-                >
-                    Cancel
-                </button>
-                <button
-                    @click="submitSchedulePickup"
-                    :disabled="isSchedulingPickup"
-                    class="flex flex-1 items-center justify-center gap-2.5 rounded-lg bg-gradient-to-r from-emerald-600 to-green-600 py-3 text-base font-bold text-white shadow-md transition-all duration-300 hover:from-emerald-700 hover:to-green-700 hover:shadow-lg"
-                >
-                    <Loader2
-                        v-if="isSchedulingPickup"
-                        class="h-5 w-5 animate-spin"
-                    />
-                    {{
-                        isSchedulingPickup ? 'Scheduling...' : 'Schedule Pickup'
-                    }}
-                </button>
-            </div>
-        </div>
-    </div>
+    <SchedulePickupModal
+        v-model:form="scheduleForm"
+        :show="showScheduleModal"
+        :submitting="isSchedulingPickup"
+        @close="showScheduleModal = false"
+        @submit="submitSchedulePickup"
+    />
     <CancellationReviewModal
         :show="showReviewModal"
         :order="reviewOrder"
