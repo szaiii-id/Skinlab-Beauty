@@ -17,8 +17,10 @@ use App\Models\UserReward;
 use App\Services\PaymentService;
 use App\Services\Rewards\MembershipService;
 use App\Services\Rewards\PointService;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 
 class OrderService
 {
@@ -27,6 +29,28 @@ class OrderService
         protected PointService $pointService,
         protected MembershipService $membershipService
     ) {}
+
+    /**
+     * Create the order row with a collision-proof order number.
+     * Format: ORD-<unix time>-<10 random alphanumerics>; retries a
+     * few times if the unique index ever rejects a number.
+     */
+    private function createOrderWithUniqueNumber(array $attributes): Order
+    {
+        for ($attempt = 1; $attempt <= 5; $attempt++) {
+            try {
+                return Order::create(array_merge($attributes, [
+                    'order_number' => 'ORD-'.time().'-'.Str::upper(Str::random(10)),
+                ]));
+            } catch (UniqueConstraintViolationException $e) {
+                if ($attempt === 5) {
+                    throw $e;
+                }
+            }
+        }
+
+        throw new DomainException('Gagal membuat nomor pesanan unik.'); // unreachable
+    }
 
     public function createOrder(User $user, array $data): Order
     {
@@ -87,10 +111,14 @@ class OrderService
             }
 
             // 3. Create Order Header
-            $order = Order::create([
+            // NOTE: the old 'ORD-'.time().rand(1000, 9999) number had
+            // only 9.000 possibilities per second, so parallel
+            // checkouts collided on the unique index (proven by
+            // CheckoutConcurrencyTest). Use a CSPRNG suffix and
+            // retry on the astronomically unlikely collision.
+            $order = $this->createOrderWithUniqueNumber([
                 'user_id' => $user->id,
                 'shipping_address_id' => $data['shipping_address_id'],
-                'order_number' => 'ORD-'.time().rand(1000, 9999),
                 'subtotal' => 0,
                 'shipping_cost' => $data['shipping_cost'],
                 'shipping_courier' => $data['shipping_courier'],
