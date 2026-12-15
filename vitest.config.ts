@@ -23,22 +23,24 @@ export default defineConfig({
             reporter: ['text', 'json-summary'],
             // Ratchet thresholds (only ever raised). Baselines measured
             // 2026-12-16: lib lines 93.88 / branches 90.24; composables
-            // lines 14.74 / branches 11.44 (most composables not yet
-            // unit-tested — floors rise as coverage work lands, per
-            // docs/superpowers/plans/2026-12-16-professional-test-coverage.md).
+            // lines 14.74 / branches 11.44 initially, then 25.74 / 23.36
+            // after useRegions/useProductForm/useAddressForm/
+            // useCustomerOrders tests landed the same day. Floors sit
+            // ~2pts below the latest baseline and rise as more
+            // composables get unit tests (see docs/refactor/08-*.md).
             thresholds: {
-                lines: 15,
-                branches: 13,
-                functions: 17,
+                lines: 25,
+                branches: 24,
+                functions: 25,
                 'resources/js/lib/**': {
                     lines: 91,
                     branches: 88,
                     functions: 80,
                 },
                 'resources/js/composables/**': {
-                    lines: 13,
-                    branches: 10,
-                    functions: 15,
+                    lines: 23,
+                    branches: 21,
+                    functions: 23,
                 },
             },
         },

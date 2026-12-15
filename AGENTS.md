@@ -120,23 +120,30 @@ treat this file as the setup source of truth, and `docs/refactor/` as the refact
 
 ## Testing state
 
-- PHP: 227 tests passing (`php artisan test` via Sail), including domain suites
+- PHP: 257 tests passing (`php artisan test` via Sail), including domain suites
   for checkout/payment/stock, reward redemption, cart, review/return, admin
   role matrix, and product contract (`tests/Feature/Domain`), plus regression
   suites for error handling, order-tracking ownership, and shared Inertia
-  props (`tests/Feature/Errors`, `tests/Feature/Security`).
-- Frontend: 71 Vitest tests (`npm run test:unit`) — unit for `lib/format`,
-  `lib/order-status`, and composables (`useSalesChart`,
-  `useAdminOrderSelection/DetailActions`, `useCartPage`,
-  `useTaxonomyCrud`, `useWishlistPage`, `useAboutPage`), component tests
+  props (`tests/Feature/Errors`, `tests/Feature/Security`). Line coverage
+  baseline 54.80% (Services 84.55%) is ratchet-gated in CI by
+  `scripts/coverage_gate.py`; per-feature/role coverage matrix lives in
+  `docs/refactor/08-matrik-cakupan-test.md`.
+- Frontend: 109 Vitest tests (`npm run test:unit`; coverage via
+  `npm run test:coverage`, ratchet thresholds in `vitest.config.ts`) — unit
+  for `lib/format`, `lib/order-status`, and composables (`useSalesChart`,
+  `useAdminOrderSelection/DetailActions`, `useCartPage`, `useTaxonomyCrud`,
+  `useWishlistPage`, `useAboutPage`, `useRegions`, `useProductForm`,
+  `useAddressForm`, `useCustomerOrders`), component tests
   for `ProductCard`, `PaginationLinks`, `CustomerOrderCard`, and
-  `WishlistItemDesktopCard`. Playwright: 13 journeys (`e2e/smoke.spec.ts`
+  `WishlistItemDesktopCard`. Playwright: 14 journeys (`e2e/smoke.spec.ts`
   guest smoke, `e2e/authenticated.spec.ts` login → cart → COD checkout +
   admin login, `e2e/journeys.spec.ts` register→OTP verify via Mailpit,
-  catalog search→wishlist→cart, sold-out negative path, admin stock edit
-    - warehouse denial, `e2e/accessibility.spec.ts` axe WCAG scans against
-      `E2ETestSeeder` fixtures; `npm run test:e2e`).
-- Pyramid plan: `docs/refactor/04-testing-piramida.md`.
+  wrong-OTP rejection, catalog search→wishlist→cart, sold-out negative
+  path, admin stock edit + warehouse denial,
+  `e2e/accessibility.spec.ts` axe WCAG scans against
+  `E2ETestSeeder` fixtures; `npm run test:e2e`).
+- Pyramid plan: `docs/refactor/04-testing-piramida.md`; coverage matrix:
+  `docs/refactor/08-matrik-cakupan-test.md`.
 - Factories exist for User, Category, Brand, Product, ProductVariant,
   UserAddress, Order, OrderItem, Reward, UserReward, OrderReturn, Review.
 

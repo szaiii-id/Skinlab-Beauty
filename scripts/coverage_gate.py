@@ -5,11 +5,14 @@ Reads a PHPUnit clover XML file, aggregates line coverage per top-level
 directory under app/, prints a table, and exits non-zero when a gated
 directory (or the total) falls below its floor.
 
-Floors are a RATCHET: they only ever go up. They were set on 2026-12-16
-from the first honest baseline measurement (PCOV driver, 227 tests):
-TOTAL 50.17 -> floor 49.0, app/Services 78.26 -> 77.0, app/Http 30.99 -> 30.0.
-The ~1pt gap absorbs minor driver differences between local Sail and CI.
-When a PR raises coverage, raise the matching floor in the same PR.
+Floors are a RATCHET: they only ever go up. History (PCOV driver):
+- 2026-12-16 baseline (227 tests): TOTAL 50.17, Services 78.26, Http 30.99
+  -> floors 49.0 / 77.0 / 30.0.
+- 2026-12-16 after gap-closing bundle (257 tests): TOTAL 54.80,
+  Services 84.55, Http 30.99 -> floors 53.0 / 83.0 / 30.0.
+The ~1-1.5pt gap below each baseline absorbs minor driver differences
+between local Sail and CI. When a PR raises coverage, raise the matching
+floor in the same PR.
 
 Note: PCOV does not emit branch (conditional) metrics in clover, so this
 gate checks line coverage only. Branch sensitivity of money-critical code
@@ -23,8 +26,8 @@ from collections import defaultdict
 
 # directory under app/ -> minimum line coverage percent
 FLOORS = {
-    "TOTAL": 49.0,
-    "app/Services": 77.0,
+    "TOTAL": 53.0,
+    "app/Services": 83.0,
     "app/Http": 30.0,
 }
 
