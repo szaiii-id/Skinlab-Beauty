@@ -22,6 +22,7 @@ class DatabaseSeeder extends Seeder
             // CategorySeeder::class,
             // BrandSeeder::class,
             // ProductSeeder::class,
+            // RecoveredProductSeeder::class, // katalog asli dari file storage (DB lama hilang)
             // PromoBannerSeeder::class,
             ProvincesSeeder::class,
             CitiesSeeder::class,
