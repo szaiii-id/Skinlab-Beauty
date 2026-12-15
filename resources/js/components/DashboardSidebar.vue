@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import MemberCardModal from '@/components/rewards/MemberCardModal.vue';
+import type { SidebarBadges } from '@/lib/admin-types';
+import type { OrderUser } from '@/lib/order-types';
 import { router, usePage } from '@inertiajs/vue3';
 import {
     Calendar,
@@ -17,7 +19,11 @@ import { computed, ref } from 'vue';
 const page = usePage();
 
 // --- 1. DATA USER ---
-const user = computed(() => page.props.auth.user);
+const user = computed(
+    () =>
+        (page.props.auth as { user?: OrderUser | null } | undefined)?.user ??
+        null,
+);
 const userTier = computed(() => user.value?.membership?.tier || 'Bronze');
 
 // Helper Warna Membership
@@ -35,7 +41,17 @@ const membershipColor = computed(() => {
 const showCard = ref(false);
 
 // --- 2. DATA BADGES (Dari Middleware) ---
-const badges = computed(() => page.props.sidebar_badges || {});
+const badges = computed<SidebarBadges>(
+    () =>
+        (page.props.sidebar_badges as SidebarBadges | undefined) || {
+            cart_count: 0,
+            wishlist_count: 0,
+            order_status: null,
+            has_rewards: false,
+            has_routine: false,
+            has_skin_analysis: false,
+        },
+);
 
 // --- 3. LOGIC ORDER BADGE (BENTUK PILL / LONJONG) ---
 const getOrderBadge = () => {

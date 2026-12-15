@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { AdminCounts } from '@/lib/admin-types';
 import { Link, usePage } from '@inertiajs/vue3';
 import { computed, onMounted, ref } from 'vue'; // Tambah computed
 
@@ -6,7 +7,21 @@ const page = usePage();
 
 // --- ROLE PERMISSION HELPER (BARU) ---
 // Fungsi ini mengecek apakah user yang login punya hak akses
-const userRole = computed(() => page.props.auth.user.role);
+const userRole = computed(
+    () =>
+        (page.props.auth as { user?: { role?: string } | null } | undefined)
+            ?.user?.role || '',
+);
+// Admin-only counters shared via Inertia (empty array for customers).
+const counts = computed<AdminCounts>(
+    () =>
+        (page.props.counts as AdminCounts | undefined) || {
+            open_orders: 0,
+            pending_returns: 0,
+            pending_bans: 0,
+            pending_reviews: 0,
+        },
+);
 
 const can = (roles: string[]) => {
     return roles.includes(userRole.value);
@@ -278,10 +293,10 @@ const isActive = (routeName: string) => {
                         </svg>
                         <span class="flex-1">Orders</span>
                         <span
-                            v-if="page.props.counts?.open_orders > 0"
+                            v-if="counts?.open_orders > 0"
                             class="ml-auto rounded-full bg-brand-600 px-2 py-0.5 text-[10px] font-bold text-white shadow-sm"
                         >
-                            {{ page.props.counts.open_orders }}
+                            {{ counts.open_orders }}
                         </span>
                     </Link>
                     <Link
@@ -313,10 +328,10 @@ const isActive = (routeName: string) => {
                         </svg>
                         <span class="flex-1">Returns</span>
                         <span
-                            v-if="page.props.counts?.pending_returns > 0"
+                            v-if="counts?.pending_returns > 0"
                             class="ml-auto rounded-full bg-brand-600 px-2 py-0.5 text-[10px] font-bold text-white shadow-sm"
                         >
-                            {{ page.props.counts.pending_returns }}
+                            {{ counts.pending_returns }}
                         </span>
                     </Link>
                 </div>
@@ -418,10 +433,10 @@ const isActive = (routeName: string) => {
                         </svg>
                         <span class="flex-1">Customer Reviews</span>
                         <span
-                            v-if="page.props.counts?.pending_reviews > 0"
+                            v-if="counts?.pending_reviews > 0"
                             class="ml-auto rounded-full bg-brand-600 px-2 py-0.5 text-[10px] font-bold text-white shadow-sm"
                         >
-                            {{ page.props.counts.pending_reviews }}
+                            {{ counts.pending_reviews }}
                         </span>
                     </Link>
 
@@ -564,10 +579,10 @@ const isActive = (routeName: string) => {
                         </svg>
                         <span class="flex-1">Ban Requests</span>
                         <span
-                            v-if="page.props.counts?.pending_bans > 0"
+                            v-if="counts?.pending_bans > 0"
                             class="ml-auto rounded-full bg-brand-600 px-2 py-0.5 text-[10px] font-bold text-white shadow-sm"
                         >
-                            {{ page.props.counts.pending_bans }}
+                            {{ counts.pending_bans }}
                         </span>
                     </Link>
 

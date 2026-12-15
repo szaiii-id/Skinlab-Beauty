@@ -10,6 +10,7 @@ export interface OrderUser {
     name: string;
     email: string;
     phone_number?: string | null;
+    membership?: { tier?: string } | null;
 }
 
 export interface OrderRegion {

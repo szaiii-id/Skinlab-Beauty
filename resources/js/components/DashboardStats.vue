@@ -1,10 +1,22 @@
 <script setup lang="ts">
+import type { CustomerDashboardStats } from '@/lib/admin-types';
 import { Link } from '@inertiajs/vue3';
 import { CheckCircle2, ChevronRight, ScanFace, Ticket } from 'lucide-vue-next';
 
-defineProps({
-    stats: Object, // { skin_type, routine_progress, routine_count, voucher_count }
-});
+withDefaults(
+    defineProps<{
+        stats?: CustomerDashboardStats;
+    }>(),
+    {
+        stats: () => ({
+            points: 0,
+            voucher_count: 0,
+            skin_type: null,
+            routine_progress: 0,
+            routine_count: '0/0',
+        }),
+    },
+);
 </script>
 
 <template>

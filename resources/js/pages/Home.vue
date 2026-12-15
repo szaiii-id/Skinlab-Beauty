@@ -2,18 +2,29 @@
 import ProductCard from '@/components/catalog/ProductCard.vue';
 import PromoCarousel from '@/components/PromoCarousel.vue';
 import AppNavbarLayout from '@/layouts/app/AppNavbarLayout.vue';
+import type { PromoBannerSlide } from '@/lib/admin-types';
+import type { CatalogProduct } from '@/lib/catalog-types';
 import { Head, Link } from '@inertiajs/vue3'; // Head & Link digabung importnya
 import { Flame, ScanFace, Sparkles } from 'lucide-vue-next';
 
 defineOptions({ layout: AppNavbarLayout });
 
-defineProps({
-    newReleases: Array,
-    bestSellers: Array,
-    promoBanners: Array,
-    recommendedProducts: Array,
-    userSkinType: String,
-});
+withDefaults(
+    defineProps<{
+        newReleases?: CatalogProduct[];
+        bestSellers?: CatalogProduct[];
+        promoBanners?: PromoBannerSlide[];
+        recommendedProducts?: CatalogProduct[];
+        userSkinType?: string | null;
+    }>(),
+    {
+        newReleases: () => [],
+        bestSellers: () => [],
+        promoBanners: () => [],
+        recommendedProducts: () => [],
+        userSkinType: null,
+    },
+);
 </script>
 
 <template>

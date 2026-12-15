@@ -15,7 +15,10 @@ defineProps<{
     orders: RecentOrderRow[];
 }>();
 
-defineEmits(['track', 'pay']);
+defineEmits<{
+    track: [order: RecentOrderRow];
+    pay: [snapToken?: string | null];
+}>();
 
 // Helpers
 </script>

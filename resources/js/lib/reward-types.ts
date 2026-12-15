@@ -32,8 +32,8 @@ export interface PointHistoryRow {
     id: number;
     amount: number;
     description?: string | null;
-    source_type?: string | null;
-    created_at?: string;
+    date: string;
+    is_positive: boolean;
 }
 
 export interface MemberCardUser {

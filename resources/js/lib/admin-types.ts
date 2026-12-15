@@ -192,3 +192,53 @@ export interface DashboardOrderStats {
     pickup: number;
     shipped: number;
 }
+
+/** Shared Inertia props from HandleInertiaRequests (sidebar badges). */
+export interface SidebarBadges {
+    cart_count: number;
+    wishlist_count: number;
+    order_status: string | null;
+    has_rewards: boolean;
+    has_routine: boolean;
+    has_skin_analysis: boolean;
+}
+
+/** Admin-only counters shared via Inertia `counts` prop. */
+export interface AdminCounts {
+    open_orders: number;
+    pending_returns: number;
+    pending_bans: number;
+    pending_reviews: number;
+}
+
+/** Customer dashboard stats (DashboardService::getUserStats). */
+export interface CustomerDashboardStats {
+    points: number;
+    voucher_count: number;
+    skin_type?: string | null;
+    routine_progress: number;
+    routine_count: string;
+}
+
+/** Database notification row as consumed by NotificationDropdown. */
+export interface AppNotification {
+    id: number | string;
+    data: {
+        title?: string;
+        message?: string;
+        body?: string;
+        type?: string;
+        time?: string;
+        action_url?: string;
+    };
+    created_at: string;
+    read_at?: string | null;
+}
+
+/** Promo banner slide (PromoBannerResource). */
+export interface PromoBannerSlide {
+    id: number;
+    title?: string;
+    subtitle?: string | null;
+    image?: string | null;
+}

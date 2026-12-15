@@ -1,7 +1,13 @@
 <script setup lang="ts">
+import type { PointHistoryRow } from '@/lib/reward-types';
 import { ArrowDownLeft, ArrowUpRight, Clock, Wallet } from 'lucide-vue-next';
 
-defineProps({ history: Array });
+withDefaults(
+    defineProps<{
+        history?: PointHistoryRow[];
+    }>(),
+    { history: () => [] },
+);
 </script>
 
 <template>
