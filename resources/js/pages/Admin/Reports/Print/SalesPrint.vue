@@ -88,19 +88,19 @@ const downloadExcel = () => {
         class="min-h-screen bg-gray-100 font-sans text-slate-800 print:min-h-0 print:bg-white"
     >
         <div
-            class="fixed top-0 right-0 left-0 z-50 flex items-center justify-between bg-rose-600 px-6 py-3 text-white shadow-lg print:hidden"
+            class="fixed top-0 right-0 left-0 z-50 flex items-center justify-between bg-brand-600 px-6 py-3 text-white shadow-lg print:hidden"
         >
             <div class="flex items-center gap-4">
                 <button
                     @click="goBack"
-                    class="rounded-full p-2 text-white/80 transition hover:bg-rose-700 hover:text-white"
+                    class="rounded-full p-2 text-white/80 transition hover:bg-brand-700 hover:text-white"
                     title="Back"
                 >
                     <ArrowLeft class="h-5 w-5" />
                 </button>
                 <span class="text-sm font-medium tracking-wide"
                     >Preview:
-                    <span class="font-bold text-rose-100 uppercase">{{
+                    <span class="font-bold text-brand-100 uppercase">{{
                         activeTab
                     }}</span></span
                 >
@@ -114,7 +114,7 @@ const downloadExcel = () => {
                 </button>
                 <button
                     @click="printPage"
-                    class="flex items-center gap-2 rounded-lg border border-rose-700 bg-rose-800 px-4 py-2 text-xs font-bold tracking-wider text-white uppercase shadow-sm transition hover:bg-rose-900"
+                    class="flex items-center gap-2 rounded-lg border border-brand-700 bg-brand-700 px-4 py-2 text-xs font-bold tracking-wider text-white uppercase shadow-sm transition hover:bg-brand-700"
                 >
                     <Printer class="h-4 w-4" /> Print PDF
                 </button>
@@ -128,7 +128,7 @@ const downloadExcel = () => {
                 class="page-section relative print:flex print:min-h-screen print:flex-col"
             >
                 <div
-                    class="flex items-center justify-between border-b border-rose-100 px-12 py-10"
+                    class="flex items-center justify-between border-b border-brand-100 px-12 py-10"
                     :class="
                         activeTab === 'inventory'
                             ? 'bg-slate-900 text-white'
@@ -142,7 +142,7 @@ const downloadExcel = () => {
                                 :class="
                                     activeTab === 'inventory'
                                         ? 'bg-slate-700 text-slate-300'
-                                        : 'bg-rose-600 text-white'
+                                        : 'bg-brand-600 text-white'
                                 "
                             >
                                 OFFICIAL REPORT
@@ -153,7 +153,7 @@ const downloadExcel = () => {
                             :class="
                                 activeTab === 'inventory'
                                     ? 'text-white'
-                                    : 'text-rose-950'
+                                    : 'text-brand-700'
                             "
                         >
                             {{ reportTitle }}
@@ -182,7 +182,7 @@ const downloadExcel = () => {
                         :class="
                             activeTab === 'inventory'
                                 ? 'border-slate-500'
-                                : 'border-rose-900'
+                                : 'border-brand-700'
                         "
                     >
                         <img
@@ -397,13 +397,13 @@ const downloadExcel = () => {
                             </div>
 
                             <div
-                                class="overflow-hidden rounded-2xl border border-rose-200"
+                                class="overflow-hidden rounded-2xl border border-brand-100"
                             >
                                 <div
-                                    class="border-b border-rose-100 bg-rose-50 px-6 py-4"
+                                    class="border-b border-brand-100 bg-brand-50 px-6 py-4"
                                 >
                                     <h3
-                                        class="flex items-center gap-2 text-xs font-bold tracking-wide text-rose-800 uppercase"
+                                        class="flex items-center gap-2 text-xs font-bold tracking-wide text-brand-700 uppercase"
                                     >
                                         <AlertTriangle class="h-4 w-4" /> Urgent
                                         Restock (Low Stock &lt; 10)
@@ -415,7 +415,7 @@ const downloadExcel = () => {
                                             <span
                                                 v-for="item in data.lowStockItems"
                                                 :key="item.sku"
-                                                class="rounded border border-rose-200 bg-white px-2 py-1 text-[10px] font-bold text-rose-600 shadow-sm"
+                                                class="rounded border border-brand-100 bg-white px-2 py-1 text-[10px] font-bold text-brand-700 shadow-sm"
                                             >
                                                 {{ item.name }} ({{
                                                     item.stock
@@ -465,7 +465,7 @@ const downloadExcel = () => {
                                             class="h-2 w-full overflow-hidden rounded-full bg-slate-100"
                                         >
                                             <div
-                                                class="h-full bg-rose-400"
+                                                class="h-full bg-brand-600"
                                                 :style="{
                                                     width: `${(stat.count / (data.skinStats[0]?.count || 1)) * 100}%`,
                                                 }"
@@ -489,7 +489,7 @@ const downloadExcel = () => {
                                         class="flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-4 py-2"
                                     >
                                         <div
-                                            class="h-2 w-2 rounded-full bg-rose-500"
+                                            class="h-2 w-2 rounded-full bg-brand-600"
                                         ></div>
                                         <span
                                             class="text-sm font-medium text-slate-700"
@@ -766,7 +766,7 @@ const downloadExcel = () => {
                                     <td class="p-3 font-bold text-slate-800">
                                         {{ ban.user?.name }}
                                     </td>
-                                    <td class="p-3 text-rose-600">
+                                    <td class="p-3 text-brand-700">
                                         {{ ban.reason }}
                                     </td>
                                     <td class="p-3 text-xs">
@@ -777,7 +777,7 @@ const downloadExcel = () => {
                                             class="rounded border px-2 py-1 text-[10px] font-bold uppercase"
                                             :class="
                                                 ban.status === 'approved'
-                                                    ? 'border-rose-200 bg-rose-100 text-rose-800'
+                                                    ? 'border-brand-100 bg-brand-100 text-brand-700'
                                                     : 'bg-slate-100 text-slate-600'
                                             "
                                         >
@@ -998,7 +998,7 @@ const downloadExcel = () => {
                                     :class="{
                                         'border-emerald-200 bg-emerald-100 text-emerald-800':
                                             log.type === 'IN',
-                                        'border-rose-200 bg-rose-100 text-rose-800':
+                                        'border-brand-100 bg-brand-100 text-brand-700':
                                             log.type === 'OUT',
                                         'border-blue-200 bg-blue-100 text-blue-800':
                                             log.type === 'MATCH',
@@ -1012,7 +1012,7 @@ const downloadExcel = () => {
                                 class="border border-slate-300 px-3 py-2 text-right font-mono font-bold"
                                 :class="{
                                     'text-emerald-600': log.type === 'IN',
-                                    'text-rose-600': log.type === 'OUT',
+                                    'text-brand-700': log.type === 'OUT',
                                     'text-blue-600': log.type === 'MATCH',
                                 }"
                             >

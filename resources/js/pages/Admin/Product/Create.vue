@@ -113,7 +113,7 @@ const removeVariant = (index: number) => {
         Swal.fire({
             icon: 'warning',
             text: 'Min 1 variant required.',
-            confirmButtonColor: '#db2777',
+            confirmButtonColor: '#4c7a5b',
         });
 };
 
@@ -136,7 +136,7 @@ const submit = () => {
             Swal.fire({
                 icon: 'success',
                 title: isEditing ? 'Updated!' : 'Published!',
-                confirmButtonColor: '#db2777',
+                confirmButtonColor: '#4c7a5b',
                 timer: 2000,
             });
             router.visit(route('admin.products.index'));
@@ -147,7 +147,7 @@ const submit = () => {
                 icon: 'error',
                 title: 'Check Form',
                 text: 'Please fix validation errors.',
-                confirmButtonColor: '#db2777',
+                confirmButtonColor: '#4c7a5b',
             });
         },
     });
@@ -182,7 +182,7 @@ const submit = () => {
                 <button
                     @click="submit"
                     :disabled="form.processing"
-                    class="flex items-center gap-2 rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 px-6 py-2.5 text-sm font-bold text-white shadow-lg shadow-pink-200 transition-all hover:-translate-y-0.5 hover:shadow-pink-300"
+                    class="flex items-center gap-2 rounded-xl bg-brand-600 px-6 py-2.5 text-sm font-bold text-white shadow-lg shadow-brand-100 transition-all hover:-translate-y-0.5 hover:shadow-brand-100"
                 >
                     <svg
                         v-if="form.processing"
@@ -230,7 +230,7 @@ const submit = () => {
                         <input
                             v-model="form.name"
                             type="text"
-                            class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 font-medium text-gray-900 transition-all placeholder:text-gray-400 focus:border-pink-500 focus:ring-2 focus:ring-pink-500/20 focus:outline-none"
+                            class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 font-medium text-gray-900 transition-all placeholder:text-gray-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 focus:outline-none"
                             placeholder="e.g. 5% Niacinamide Barrier Serum"
                         />
                         <p
@@ -248,7 +248,7 @@ const submit = () => {
                         <textarea
                             v-model="form.description"
                             rows="3"
-                            class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 font-medium text-gray-900 transition-all placeholder:text-gray-400 focus:border-pink-500 focus:ring-2 focus:ring-pink-500/20 focus:outline-none"
+                            class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 font-medium text-gray-900 transition-all placeholder:text-gray-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 focus:outline-none"
                             placeholder="Describe the product benefits..."
                         ></textarea>
                         <p
@@ -282,7 +282,7 @@ const submit = () => {
                             >
                             <select
                                 v-model="form.brand_id"
-                                class="w-full cursor-pointer rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm font-medium text-gray-900 shadow-sm transition-all hover:border-pink-300 focus:ring-2 focus:ring-pink-500"
+                                class="w-full cursor-pointer rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm font-medium text-gray-900 shadow-sm transition-all hover:border-brand-600 focus:ring-2 focus:ring-brand-600"
                             >
                                 <option value="" disabled>Select Brand</option>
                                 <option
@@ -307,7 +307,7 @@ const submit = () => {
                             >
                             <select
                                 v-model="form.category_id"
-                                class="w-full cursor-pointer rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm font-medium text-gray-900 shadow-sm transition-all hover:border-pink-300 focus:ring-2 focus:ring-pink-500"
+                                class="w-full cursor-pointer rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm font-medium text-gray-900 shadow-sm transition-all hover:border-brand-600 focus:ring-2 focus:ring-brand-600"
                             >
                                 <option value="" disabled>
                                     Select Category
@@ -344,7 +344,7 @@ const submit = () => {
                     </div>
                     <div class="flex flex-1 flex-col justify-center p-6">
                         <div
-                            class="group relative flex aspect-[4/3] w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-2xl border-2 border-dashed border-gray-300 bg-gray-50 transition-all hover:border-pink-500 hover:bg-pink-50/30"
+                            class="group relative flex aspect-[4/3] w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-2xl border-2 border-dashed border-gray-300 bg-gray-50 transition-all hover:border-brand-600 hover:bg-brand-50/30"
                         >
                             <img
                                 v-if="thumbnailPreview"
@@ -356,7 +356,7 @@ const submit = () => {
                                     class="mb-3 inline-block rounded-full border border-gray-100 bg-white p-3 shadow-sm transition-transform group-hover:scale-110"
                                 >
                                     <svg
-                                        class="h-8 w-8 text-pink-500"
+                                        class="h-8 w-8 text-brand-600"
                                         fill="none"
                                         stroke="currentColor"
                                         viewBox="0 0 24 24"
@@ -431,8 +431,8 @@ const submit = () => {
                                         :class="[
                                             'inline-block rounded-xl border px-4 py-2 text-xs font-bold shadow-sm transition-all duration-200',
                                             form.suitability_tags.includes(type)
-                                                ? 'scale-105 transform border-pink-600 bg-pink-600 text-white shadow-pink-200'
-                                                : 'border-gray-200 bg-white text-gray-600 hover:border-pink-300 hover:text-pink-600',
+                                                ? 'scale-105 transform border-brand-600 bg-brand-600 text-white shadow-brand-100'
+                                                : 'border-gray-200 bg-white text-gray-600 hover:border-brand-600 hover:text-brand-700',
                                         ]"
                                     >
                                         {{ type }}
@@ -465,8 +465,8 @@ const submit = () => {
                                             form.suitability_tags.includes(
                                                 concern,
                                             )
-                                                ? 'scale-105 transform border-pink-600 bg-pink-600 text-white shadow-pink-200'
-                                                : 'border-gray-200 bg-white text-gray-600 hover:border-pink-300 hover:text-pink-600',
+                                                ? 'scale-105 transform border-brand-600 bg-brand-600 text-white shadow-brand-100'
+                                                : 'border-gray-200 bg-white text-gray-600 hover:border-brand-600 hover:text-brand-700',
                                         ]"
                                     >
                                         {{ concern }}
@@ -497,7 +497,7 @@ const submit = () => {
                     <button
                         type="button"
                         @click="addVariant"
-                        class="rounded-lg bg-pink-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm shadow-pink-200 transition-colors hover:bg-pink-700"
+                        class="rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm shadow-brand-100 transition-colors hover:bg-brand-700"
                     >
                         + Add Row
                     </button>
@@ -533,11 +533,11 @@ const submit = () => {
                             <tr
                                 v-for="(variant, index) in form.variants"
                                 :key="index"
-                                class="group transition-colors hover:bg-pink-50/10"
+                                class="group transition-colors hover:bg-brand-50/10"
                             >
                                 <td class="px-4 py-3 text-center align-middle">
                                     <div
-                                        class="group/img relative mx-auto h-10 w-10 cursor-pointer overflow-hidden rounded-lg border border-gray-200 bg-gray-100 transition-colors hover:border-pink-500"
+                                        class="group/img relative mx-auto h-10 w-10 cursor-pointer overflow-hidden rounded-lg border border-gray-200 bg-gray-100 transition-colors hover:border-brand-600"
                                     >
                                         <img
                                             v-if="variant.preview"
@@ -546,7 +546,7 @@ const submit = () => {
                                         />
                                         <div
                                             v-else
-                                            class="flex h-full w-full items-center justify-center text-gray-300 group-hover/img:text-pink-500"
+                                            class="flex h-full w-full items-center justify-center text-gray-300 group-hover/img:text-brand-600"
                                         >
                                             <svg
                                                 class="h-5 w-5"
@@ -577,7 +577,7 @@ const submit = () => {
 
                                 <td class="px-4 py-3 align-middle">
                                     <div
-                                        class="flex h-10 w-full overflow-hidden rounded-lg border border-gray-300 shadow-sm transition-all focus-within:border-pink-500 focus-within:ring-2 focus-within:ring-pink-500"
+                                        class="flex h-10 w-full overflow-hidden rounded-lg border border-gray-300 shadow-sm transition-all focus-within:border-brand-600 focus-within:ring-2 focus-within:ring-brand-600"
                                     >
                                         <input
                                             v-model="variant.volume_val"
@@ -638,7 +638,7 @@ const submit = () => {
                                     <input
                                         v-model="variant.price"
                                         type="number"
-                                        class="h-10 w-full rounded-lg border border-gray-300 bg-white px-3 text-sm font-medium text-gray-900 focus:border-pink-500 focus:ring-1 focus:ring-pink-500"
+                                        class="h-10 w-full rounded-lg border border-gray-300 bg-white px-3 text-sm font-medium text-gray-900 focus:border-brand-600 focus:ring-1 focus:ring-brand-600"
                                         placeholder="0"
                                     />
                                 </td>
@@ -647,7 +647,7 @@ const submit = () => {
                                     <input
                                         v-model="variant.stock"
                                         type="number"
-                                        class="h-10 w-24 rounded-lg border border-gray-300 bg-white px-3 text-sm font-medium text-gray-900 focus:border-pink-500 focus:ring-1 focus:ring-pink-500"
+                                        class="h-10 w-24 rounded-lg border border-gray-300 bg-white px-3 text-sm font-medium text-gray-900 focus:border-brand-600 focus:ring-1 focus:ring-brand-600"
                                         placeholder="0"
                                     />
                                 </td>
@@ -656,7 +656,7 @@ const submit = () => {
                                     <input
                                         v-model="variant.sku"
                                         type="text"
-                                        class="h-10 w-full rounded-lg border border-gray-300 bg-gray-50 px-3 font-mono text-xs text-gray-500 transition-colors focus:border-pink-500 focus:bg-white focus:ring-1 focus:ring-pink-500"
+                                        class="h-10 w-full rounded-lg border border-gray-300 bg-gray-50 px-3 font-mono text-xs text-gray-500 transition-colors focus:border-brand-600 focus:bg-white focus:ring-1 focus:ring-brand-600"
                                         placeholder="Auto-generated"
                                     />
                                 </td>

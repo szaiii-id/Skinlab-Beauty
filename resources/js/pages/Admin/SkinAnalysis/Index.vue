@@ -148,9 +148,9 @@ const formatDate = (date) =>
                     class="flex items-center gap-3 text-3xl font-bold tracking-tight text-slate-800"
                 >
                     <div
-                        class="rounded-xl border border-rose-100 bg-rose-50 p-2"
+                        class="rounded-xl border border-brand-100 bg-brand-50 p-2"
                     >
-                        <Activity class="h-6 w-6 text-rose-500" />
+                        <Activity class="h-6 w-6 text-brand-600" />
                     </div>
                     Skin Analysis Database
                 </h1>
@@ -162,15 +162,15 @@ const formatDate = (date) =>
 
             <div
                 v-if="selectedIds.size > 0"
-                class="flex animate-in items-center gap-3 rounded-xl border border-rose-200 bg-white p-2 pl-5 shadow-lg shadow-rose-100 slide-in-from-right-5 fade-in"
+                class="flex animate-in items-center gap-3 rounded-xl border border-brand-100 bg-white p-2 pl-5 shadow-lg shadow-brand-100 slide-in-from-right-5 fade-in"
             >
-                <span class="mr-2 text-sm font-bold text-rose-700"
+                <span class="mr-2 text-sm font-bold text-brand-700"
                     >{{ selectedIds.size }} Selected</span
                 >
 
                 <button
                     @click="showGiftModal = true"
-                    class="flex items-center gap-2 rounded-lg border border-rose-200 bg-white px-4 py-2 text-xs font-bold text-rose-600 shadow-sm transition-all hover:bg-rose-50"
+                    class="flex items-center gap-2 rounded-lg border border-brand-100 bg-white px-4 py-2 text-xs font-bold text-brand-700 shadow-sm transition-all hover:bg-brand-50"
                 >
                     <Gift class="h-4 w-4" /> Send Gift
                 </button>
@@ -180,7 +180,7 @@ const formatDate = (date) =>
                 <button
                     @click="submitBulkRecommend"
                     :disabled="isProcessingBulk"
-                    class="flex items-center gap-2 rounded-lg bg-rose-600 px-4 py-2 text-xs font-bold text-white shadow-md transition-all hover:bg-rose-700 disabled:cursor-not-allowed disabled:opacity-70"
+                    class="flex items-center gap-2 rounded-lg bg-brand-600 px-4 py-2 text-xs font-bold text-white shadow-md transition-all hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-70"
                 >
                     <Loader2
                         v-if="isProcessingBulk"
@@ -202,12 +202,12 @@ const formatDate = (date) =>
             >
                 <div class="mb-2 flex items-start justify-between">
                     <div
-                        class="rounded-xl bg-rose-50 p-2.5 text-rose-500 transition-colors group-hover:bg-rose-500 group-hover:text-white"
+                        class="rounded-xl bg-brand-50 p-2.5 text-brand-600 transition-colors group-hover:bg-brand-600 group-hover:text-white"
                     >
                         <Activity class="h-5 w-5" />
                     </div>
                     <span
-                        class="rounded-full bg-rose-50 px-2 py-1 text-xs font-semibold text-rose-600"
+                        class="rounded-full bg-brand-50 px-2 py-1 text-xs font-semibold text-brand-700"
                         >Total</span
                     >
                 </div>
@@ -285,23 +285,23 @@ const formatDate = (date) =>
         >
             <div class="group relative w-full sm:w-80">
                 <Search
-                    class="absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400 transition-colors group-focus-within:text-rose-500"
+                    class="absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400 transition-colors group-focus-within:text-brand-600"
                 />
                 <input
                     v-model="search"
                     type="text"
                     placeholder="Search by name or email..."
-                    class="w-full rounded-xl border border-slate-200 bg-white py-2.5 pr-4 pl-10 text-sm font-medium text-slate-700 placeholder-slate-400 shadow-sm transition-all focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20"
+                    class="w-full rounded-xl border border-slate-200 bg-white py-2.5 pr-4 pl-10 text-sm font-medium text-slate-700 placeholder-slate-400 shadow-sm transition-all focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20"
                 />
             </div>
 
             <div class="group relative w-full sm:w-56">
                 <Filter
-                    class="absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400 transition-colors group-focus-within:text-rose-500"
+                    class="absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400 transition-colors group-focus-within:text-brand-600"
                 />
                 <select
                     v-model="typeFilter"
-                    class="w-full cursor-pointer appearance-none rounded-xl border border-slate-200 bg-white py-2.5 pr-10 pl-10 text-sm font-medium text-slate-700 shadow-sm transition-all hover:border-slate-300 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20"
+                    class="w-full cursor-pointer appearance-none rounded-xl border border-slate-200 bg-white py-2.5 pr-10 pl-10 text-sm font-medium text-slate-700 shadow-sm transition-all hover:border-slate-300 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20"
                 >
                     <option value="all">All Skin Types</option>
                     <option value="Oily Skin">Oily Skin</option>
@@ -345,7 +345,7 @@ const formatDate = (date) =>
                                         profiles.data.length > 0
                                     "
                                     @change="toggleSelectAll"
-                                    class="h-4 w-4 cursor-pointer rounded border-slate-300 text-rose-600 focus:ring-rose-500"
+                                    class="h-4 w-4 cursor-pointer rounded border-slate-300 text-brand-700 focus:ring-brand-600"
                                 />
                             </th>
                             <th
@@ -382,7 +382,7 @@ const formatDate = (date) =>
                             class="group transition-colors"
                             :class="
                                 selectedIds.has(profile.id)
-                                    ? 'bg-rose-50/30'
+                                    ? 'bg-brand-50/30'
                                     : 'hover:bg-slate-50/50'
                             "
                         >
@@ -391,7 +391,7 @@ const formatDate = (date) =>
                                     type="checkbox"
                                     :checked="selectedIds.has(profile.id)"
                                     @change="toggleSelect(profile.id)"
-                                    class="h-4 w-4 cursor-pointer rounded border-slate-300 text-rose-600 focus:ring-rose-500"
+                                    class="h-4 w-4 cursor-pointer rounded border-slate-300 text-brand-700 focus:ring-brand-600"
                                 />
                             </td>
 
@@ -408,7 +408,7 @@ const formatDate = (date) =>
                                     </div>
                                     <div>
                                         <p
-                                            class="text-sm font-bold text-slate-800 transition-colors group-hover:text-rose-600"
+                                            class="text-sm font-bold text-slate-800 transition-colors group-hover:text-brand-700"
                                         >
                                             {{ profile.user.name }}
                                         </p>
@@ -464,11 +464,11 @@ const formatDate = (date) =>
                                             profile.id,
                                         )
                                     "
-                                    class="group/btn inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-600 transition-all hover:border-rose-200 hover:text-rose-600 hover:shadow-sm"
+                                    class="group/btn inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-600 transition-all hover:border-brand-100 hover:text-brand-700 hover:shadow-sm"
                                 >
                                     Analyze
                                     <ChevronRight
-                                        class="h-3.5 w-3.5 text-slate-400 transition-colors group-hover/btn:text-rose-500"
+                                        class="h-3.5 w-3.5 text-slate-400 transition-colors group-hover/btn:text-brand-600"
                                     />
                                 </Link>
                             </td>
@@ -501,7 +501,7 @@ const formatDate = (date) =>
                     <PaginationLinks
                         :links="profiles.links"
                         item-class="inline-flex min-h-11 items-center rounded-lg px-3 py-1.5 text-xs font-bold transition-all"
-                        active-class="bg-rose-500 text-white shadow-md shadow-rose-200"
+                        active-class="bg-brand-600 text-white shadow-md shadow-brand-100"
                         inactive-class="text-slate-500 hover:bg-white hover:text-slate-700"
                     />
                 </div>

@@ -27,10 +27,10 @@ defineEmits<{
 
 <template>
     <div
-        class="relative overflow-hidden rounded-2xl border border-pink-200 bg-white p-6 shadow-sm"
+        class="relative overflow-hidden rounded-2xl border border-brand-100 bg-white p-6 shadow-sm"
     >
         <div
-            class="absolute -top-12 -right-12 h-40 w-40 rounded-full bg-gradient-to-br from-pink-100 to-rose-100 opacity-50 blur-2xl"
+            class="absolute -top-12 -right-12 h-40 w-40 rounded-full bg-brand-50 opacity-50 blur-2xl"
         ></div>
         <h3 class="relative z-10 mb-5 text-lg font-bold text-gray-900">
             Shipping Actions
@@ -47,7 +47,7 @@ defineEmits<{
                 <button
                     @click="$emit('book')"
                     :disabled="isBooking"
-                    class="flex w-full items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 py-3.5 text-base font-bold text-white shadow-md transition-all duration-300 hover:from-pink-700 hover:to-rose-700 hover:shadow-lg"
+                    class="flex w-full items-center justify-center gap-2.5 rounded-xl bg-brand-600 py-3.5 text-base font-bold text-white shadow-md transition-all duration-300 hover:bg-brand-700 hover:shadow-lg"
                 >
                     <Loader2 v-if="isBooking" class="h-5 w-5 animate-spin" />
                     <Truck v-else class="h-5 w-5" />
@@ -67,7 +67,7 @@ defineEmits<{
                 "
             >
                 <div
-                    class="mb-4 rounded-xl border border-blue-200 bg-gradient-to-br from-blue-50 to-pink-50 p-4"
+                    class="mb-4 rounded-xl border border-blue-200 bg-brand-50 p-4"
                 >
                     <p
                         class="mb-2 text-xs font-bold tracking-wider text-blue-700 uppercase"
@@ -91,7 +91,7 @@ defineEmits<{
                         </p>
                         <button
                             @click="$emit('schedule')"
-                            class="flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-pink-600 to-rose-600 py-2.5 font-bold text-white transition-all duration-300 hover:from-pink-700 hover:to-rose-700"
+                            class="flex w-full items-center justify-center gap-2 rounded-lg bg-brand-600 py-2.5 font-bold text-white transition-all duration-300 hover:bg-brand-700"
                         >
                             <CalendarClock class="h-4.5 w-4.5" />
                             Schedule Pickup
@@ -103,23 +103,23 @@ defineEmits<{
             <!-- STATUS: pickup_scheduled - sudah dijadwalkan -->
             <div v-else-if="isPickupScheduled">
                 <div
-                    class="mb-5 rounded-xl border border-pink-200 bg-gradient-to-br from-pink-50 to-violet-50 p-5"
+                    class="mb-5 rounded-xl border border-brand-100 bg-brand-50 p-5"
                 >
                     <p
-                        class="mb-2 text-xs font-bold tracking-wider text-pink-700 uppercase"
+                        class="mb-2 text-xs font-bold tracking-wider text-brand-700 uppercase"
                     >
                         Scheduled for Pickup
                     </p>
                     <div class="mb-3 flex items-center gap-2.5">
-                        <Calendar class="h-5 w-5 text-pink-600" />
-                        <p class="text-lg font-bold text-pink-900">
+                        <Calendar class="h-5 w-5 text-brand-700" />
+                        <p class="text-lg font-bold text-brand-700">
                             Pickup Scheduled
                         </p>
                     </div>
 
                     <div class="mb-4">
                         <p
-                            class="mb-1.5 text-xs font-bold tracking-wider text-pink-700 uppercase"
+                            class="mb-1.5 text-xs font-bold tracking-wider text-brand-700 uppercase"
                         >
                             Tracking Number (AWB)
                         </p>
@@ -137,7 +137,7 @@ defineEmits<{
                     </div>
 
                     <!-- ACTION: Mark as Shipped -->
-                    <div class="border-t border-pink-200 pt-4">
+                    <div class="border-t border-brand-100 pt-4">
                         <p class="mb-3 text-sm text-gray-700">
                             Has courier picked up the package?
                         </p>
@@ -153,7 +153,7 @@ defineEmits<{
                 <!-- Reschedule Pickup Button -->
                 <button
                     @click="$emit('schedule')"
-                    class="flex w-full items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 py-3.5 text-base font-bold text-white shadow-md transition-all duration-300 hover:from-pink-700 hover:to-rose-700 hover:shadow-lg"
+                    class="flex w-full items-center justify-center gap-2.5 rounded-xl bg-brand-600 py-3.5 text-base font-bold text-white shadow-md transition-all duration-300 hover:bg-brand-700 hover:shadow-lg"
                 >
                     <CalendarClock class="h-5 w-5" />
                     Reschedule Pickup
@@ -222,10 +222,12 @@ defineEmits<{
             <!-- STATUS: cancelled -->
             <div
                 v-else-if="normalizedStatus === 'cancelled'"
-                class="rounded-xl border-2 border-dashed border-rose-300 bg-rose-50 py-5 text-center"
+                class="rounded-xl border-2 border-dashed border-brand-600 bg-brand-50 py-5 text-center"
             >
-                <XCircle class="mx-auto mb-2.5 h-10 w-10 text-rose-400" />
-                <p class="text-base font-bold text-rose-800">Order Cancelled</p>
+                <XCircle class="mx-auto mb-2.5 h-10 w-10 text-brand-600" />
+                <p class="text-base font-bold text-brand-700">
+                    Order Cancelled
+                </p>
             </div>
 
             <!-- STATUS: pending -->

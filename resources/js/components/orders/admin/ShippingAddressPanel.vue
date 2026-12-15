@@ -12,9 +12,9 @@ defineProps({
             class="mb-5 flex items-center gap-3 text-lg font-bold text-gray-900"
         >
             <div
-                class="flex h-9 w-9 items-center justify-center rounded-lg border border-pink-200 bg-pink-100"
+                class="flex h-9 w-9 items-center justify-center rounded-lg border border-brand-100 bg-brand-100"
             >
-                <MapPin class="h-5 w-5 text-pink-600" />
+                <MapPin class="h-5 w-5 text-brand-700" />
             </div>
             Shipping Address
         </h3>
@@ -22,11 +22,13 @@ defineProps({
             <p class="text-base font-bold text-gray-900">
                 {{ order.shipping_address?.receiver_name }}
             </p>
-            <p class="flex items-center gap-1.5 font-medium text-pink-700">
+            <p class="flex items-center gap-1.5 font-medium text-brand-700">
                 <Phone class="h-4 w-4" aria-hidden="true" />
                 {{ order.shipping_address?.phone_number }}
             </p>
-            <div class="mt-3 rounded-lg border border-pink-200 bg-pink-50 p-4">
+            <div
+                class="mt-3 rounded-lg border border-brand-100 bg-brand-50 p-4"
+            >
                 <p class="leading-relaxed text-gray-800">
                     {{ order.shipping_address?.full_address }}
                 </p>

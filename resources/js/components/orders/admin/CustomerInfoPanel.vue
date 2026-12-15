@@ -12,15 +12,15 @@ defineProps({
             class="mb-5 flex items-center gap-3 text-lg font-bold text-gray-900"
         >
             <div
-                class="flex h-9 w-9 items-center justify-center rounded-lg border border-pink-200 bg-pink-100"
+                class="flex h-9 w-9 items-center justify-center rounded-lg border border-brand-100 bg-brand-100"
             >
-                <User class="h-5 w-5 text-pink-600" />
+                <User class="h-5 w-5 text-brand-700" />
             </div>
             Customer
         </h3>
         <div class="mb-4 flex items-center gap-3.5">
             <div
-                class="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-pink-500 to-rose-600 font-bold text-white shadow"
+                class="flex h-12 w-12 items-center justify-center rounded-full bg-brand-600 font-bold text-white shadow"
             >
                 {{ order.user?.name.charAt(0) }}
             </div>
@@ -35,7 +35,7 @@ defineProps({
         </div>
         <div
             v-if="order.user?.phone_number"
-            class="flex items-center gap-1.5 text-sm font-semibold text-pink-700"
+            class="flex items-center gap-1.5 text-sm font-semibold text-brand-700"
         >
             <Phone class="h-4 w-4" aria-hidden="true" />
             {{ order.user.phone_number }}

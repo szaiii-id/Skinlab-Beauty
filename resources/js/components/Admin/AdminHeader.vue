@@ -30,7 +30,7 @@ const greeting = computed(() => {
             <a
                 href="/"
                 target="_blank"
-                class="hidden items-center text-xs font-semibold text-gray-500 transition-colors hover:text-pink-600 md:flex"
+                class="hidden items-center text-xs font-semibold text-gray-500 transition-colors hover:text-brand-700 md:flex"
             >
                 <svg
                     class="mr-1.5 h-4 w-4"
@@ -56,13 +56,13 @@ const greeting = computed(() => {
                         {{ user.name }}
                     </p>
                     <span
-                        class="inline-block rounded-full bg-pink-100 px-2 py-0.5 text-[10px] font-bold tracking-wider text-pink-700 uppercase"
+                        class="inline-block rounded-full bg-brand-100 px-2 py-0.5 text-[10px] font-bold tracking-wider text-brand-700 uppercase"
                     >
                         {{ user.role }}
                     </span>
                 </div>
                 <div
-                    class="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-tr from-pink-500 to-rose-600 text-sm font-bold text-white shadow-md ring-2 shadow-pink-200 ring-white"
+                    class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-600 text-sm font-bold text-white shadow-md ring-2 shadow-brand-100 ring-white"
                 >
                     {{ user.name.charAt(0) }}
                 </div>

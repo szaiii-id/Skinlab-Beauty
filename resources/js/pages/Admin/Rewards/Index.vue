@@ -96,7 +96,7 @@ const getStockStatus = (stock) => {
             </div>
             <button
                 @click="openForm()"
-                class="flex w-full items-center justify-center gap-2 rounded-xl bg-rose-600 px-5 py-2.5 text-sm font-bold text-white shadow-md transition-all hover:bg-rose-700 sm:w-auto"
+                class="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-bold text-white shadow-md transition-all hover:bg-brand-700 sm:w-auto"
             >
                 <Plus class="h-5 w-5" /> New Reward
             </button>
@@ -144,7 +144,7 @@ const getStockStatus = (stock) => {
                     <tr
                         v-for="reward in rewards.data"
                         :key="reward.id"
-                        class="transition-colors hover:bg-rose-50/50"
+                        class="transition-colors hover:bg-brand-50/50"
                     >
                         <td
                             class="px-6 py-4 text-sm font-medium whitespace-nowrap text-gray-900"
@@ -178,7 +178,7 @@ const getStockStatus = (stock) => {
                                 :class="
                                     reward.type === 'percent'
                                         ? 'bg-blue-100 text-blue-600'
-                                        : 'bg-rose-100 text-rose-600'
+                                        : 'bg-brand-100 text-brand-700'
                                 "
                                 class="rounded-full px-2 py-0.5 text-xs font-bold uppercase"
                             >
@@ -275,7 +275,7 @@ const getStockStatus = (stock) => {
                                     :class="
                                         reward.type === 'percent'
                                             ? 'border-blue-100 bg-blue-50 text-blue-600'
-                                            : 'border-rose-100 bg-rose-50 text-rose-600'
+                                            : 'border-brand-100 bg-brand-50 text-brand-700'
                                     "
                                     class="rounded-md border px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase"
                                 >

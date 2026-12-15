@@ -129,13 +129,13 @@ const submit = () => {
                                 <input
                                     v-model="form.name"
                                     type="text"
-                                    class="w-full rounded-2xl border-none bg-slate-50 px-5 py-3.5 font-medium text-slate-800 placeholder-slate-400 transition-all focus:bg-white focus:ring-2 focus:ring-rose-200"
+                                    class="w-full rounded-2xl border-none bg-slate-50 px-5 py-3.5 font-medium text-slate-800 placeholder-slate-400 transition-all focus:bg-white focus:ring-2 focus:ring-brand-100"
                                     placeholder="e.g. Sarah Jenkins"
                                     required
                                 />
                                 <p
                                     v-if="form.errors.name"
-                                    class="text-xs font-medium text-rose-500"
+                                    class="text-xs font-medium text-brand-600"
                                 >
                                     {{ form.errors.name }}
                                 </p>
@@ -148,13 +148,13 @@ const submit = () => {
                                 <input
                                     v-model="form.email"
                                     type="email"
-                                    class="w-full rounded-2xl border-none bg-slate-50 px-5 py-3.5 font-medium text-slate-800 placeholder-slate-400 transition-all focus:bg-white focus:ring-2 focus:ring-rose-200"
+                                    class="w-full rounded-2xl border-none bg-slate-50 px-5 py-3.5 font-medium text-slate-800 placeholder-slate-400 transition-all focus:bg-white focus:ring-2 focus:ring-brand-100"
                                     placeholder="staff@skinlab.com"
                                     required
                                 />
                                 <p
                                     v-if="form.errors.email"
-                                    class="text-xs font-medium text-rose-500"
+                                    class="text-xs font-medium text-brand-600"
                                 >
                                     {{ form.errors.email }}
                                 </p>
@@ -215,9 +215,9 @@ const submit = () => {
                                     class="peer sr-only"
                                 />
                                 <div
-                                    class="relative h-full rounded-2xl border-2 border-slate-100 bg-white p-5 transition-all peer-checked:border-rose-400 peer-checked:bg-rose-50/50 hover:border-rose-200"
+                                    class="relative h-full rounded-2xl border-2 border-slate-100 bg-white p-5 transition-all peer-checked:border-brand-600 peer-checked:bg-brand-50/50 hover:border-brand-100"
                                 >
-                                    <div class="mb-2 font-bold text-rose-500">
+                                    <div class="mb-2 font-bold text-brand-600">
                                         Super Admin
                                     </div>
                                     <p class="text-xs text-slate-400">
@@ -228,7 +228,7 @@ const submit = () => {
                         </div>
                         <p
                             v-if="form.errors.role"
-                            class="text-xs font-medium text-rose-500"
+                            class="text-xs font-medium text-brand-600"
                         >
                             {{ form.errors.role }}
                         </p>
@@ -253,7 +253,7 @@ const submit = () => {
                             <input
                                 v-model="form.password"
                                 type="password"
-                                class="w-full rounded-2xl border-none bg-slate-50 px-5 py-3.5 font-medium text-slate-800 placeholder-slate-400 transition-all focus:bg-white focus:ring-2 focus:ring-rose-200"
+                                class="w-full rounded-2xl border-none bg-slate-50 px-5 py-3.5 font-medium text-slate-800 placeholder-slate-400 transition-all focus:bg-white focus:ring-2 focus:ring-brand-100"
                                 :placeholder="
                                     isEdit
                                         ? 'Leave empty to keep current password'
@@ -262,7 +262,7 @@ const submit = () => {
                             />
                             <p
                                 v-if="form.errors.password"
-                                class="text-xs font-medium text-rose-500"
+                                class="text-xs font-medium text-brand-600"
                             >
                                 {{ form.errors.password }}
                             </p>
@@ -278,7 +278,7 @@ const submit = () => {
                         <button
                             type="submit"
                             :disabled="form.processing"
-                            class="flex-1 transform rounded-2xl bg-gradient-to-r from-rose-500 to-pink-600 px-8 py-4 font-bold text-white shadow-xl shadow-rose-200 transition-all hover:-translate-y-1 hover:from-rose-600 hover:to-pink-700"
+                            class="flex-1 transform rounded-2xl bg-brand-600 px-8 py-4 font-bold text-white shadow-xl shadow-brand-100 transition-all hover:-translate-y-1 hover:bg-brand-700"
                         >
                             {{
                                 isEdit ? 'Save Changes' : 'Create Staff Account'

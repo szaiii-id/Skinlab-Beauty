@@ -35,7 +35,7 @@ const deleteProduct = (id: number) => {
         text: 'All variants will be deleted too!',
         icon: 'warning',
         showCancelButton: true,
-        confirmButtonColor: '#db2777',
+        confirmButtonColor: '#4c7a5b',
         confirmButtonText: 'Yes, delete it!',
     }).then((result) => {
         if (result.isConfirmed) {
@@ -68,7 +68,7 @@ const deleteProduct = (id: number) => {
 
             <Link
                 :href="route('admin.products.create')"
-                class="flex items-center gap-2 rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 px-5 py-2.5 font-bold text-white shadow-lg shadow-pink-200 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-pink-300"
+                class="flex items-center gap-2 rounded-xl bg-brand-600 px-5 py-2.5 font-bold text-white shadow-lg shadow-brand-100 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-brand-100"
             >
                 <svg
                     class="h-5 w-5"
@@ -94,7 +94,7 @@ const deleteProduct = (id: number) => {
                 <input
                     v-model="search"
                     type="text"
-                    class="w-full max-w-md rounded-xl border border-gray-200 bg-white py-2.5 pr-4 pl-4 text-sm font-medium text-gray-900 transition-all placeholder:text-gray-400 focus:ring-2 focus:ring-pink-500 focus:outline-none"
+                    class="w-full max-w-md rounded-xl border border-gray-200 bg-white py-2.5 pr-4 pl-4 text-sm font-medium text-gray-900 transition-all placeholder:text-gray-400 focus:ring-2 focus:ring-brand-600 focus:outline-none"
                     placeholder="Search by name, SKU, or brand..."
                 />
             </div>
@@ -103,7 +103,7 @@ const deleteProduct = (id: number) => {
                 <table class="w-full border-collapse text-left">
                     <thead>
                         <tr
-                            class="bg-pink-50/30 text-xs font-extrabold tracking-wider text-gray-700 uppercase"
+                            class="bg-brand-50/30 text-xs font-extrabold tracking-wider text-gray-700 uppercase"
                         >
                             <th class="rounded-tl-2xl px-6 py-4">
                                 Product Info
@@ -119,7 +119,7 @@ const deleteProduct = (id: number) => {
                         <tr
                             v-for="product in products.data"
                             :key="product.id"
-                            class="group transition-colors hover:bg-pink-50/20"
+                            class="group transition-colors hover:bg-brand-50/20"
                         >
                             <td class="px-6 py-4">
                                 <div class="flex items-center gap-4">
@@ -209,7 +209,7 @@ const deleteProduct = (id: number) => {
                                                 product.id,
                                             )
                                         "
-                                        class="rounded-lg p-2 text-gray-400 transition-all hover:bg-pink-50 hover:text-pink-600"
+                                        class="rounded-lg p-2 text-gray-400 transition-all hover:bg-brand-50 hover:text-brand-700"
                                     >
                                         <svg
                                             class="h-4 w-4"
@@ -269,8 +269,8 @@ const deleteProduct = (id: number) => {
                     <PaginationLinks
                         :links="products.links"
                         item-class="inline-flex min-h-11 items-center rounded-lg px-3 py-1.5 text-xs font-medium transition-all"
-                        active-class="bg-pink-600 text-white shadow-md"
-                        inactive-class="text-gray-500 hover:bg-white hover:text-pink-600"
+                        active-class="bg-brand-600 text-white shadow-md"
+                        inactive-class="text-gray-500 hover:bg-white hover:text-brand-700"
                         disabled-class="opacity-50"
                     />
                 </div>

@@ -147,8 +147,7 @@ const formatDate = (date) =>
                 <h1
                     class="flex items-center gap-3 text-4xl font-black tracking-tight text-gray-900"
                 >
-                    <span
-                        class="bg-gradient-to-r from-pink-500 to-rose-600 bg-clip-text text-transparent"
+                    <span class="bg-brand-600 bg-clip-text text-transparent"
                         >User Reviews</span
                     >
                 </h1>
@@ -164,7 +163,7 @@ const formatDate = (date) =>
                     />
                     <select
                         v-model="ratingFilter"
-                        class="cursor-pointer appearance-none rounded-xl border border-gray-200 bg-white py-2.5 pr-8 pl-10 text-sm font-bold text-gray-700 shadow-sm transition-colors hover:border-pink-300 focus:border-pink-500 focus:ring-pink-500"
+                        class="cursor-pointer appearance-none rounded-xl border border-gray-200 bg-white py-2.5 pr-8 pl-10 text-sm font-bold text-gray-700 shadow-sm transition-colors hover:border-brand-600 focus:border-brand-600 focus:ring-brand-600"
                     >
                         <option value="all">All Stars</option>
                         <option value="5">5 Stars Only</option>
@@ -183,7 +182,7 @@ const formatDate = (date) =>
                         v-model="search"
                         type="text"
                         placeholder="Search content..."
-                        class="w-full rounded-xl border border-gray-200 bg-white py-2.5 pr-4 pl-10 text-sm text-gray-900 shadow-sm transition-all placeholder:text-gray-400 focus:border-pink-500 focus:ring-pink-500"
+                        class="w-full rounded-xl border border-gray-200 bg-white py-2.5 pr-4 pl-10 text-sm text-gray-900 shadow-sm transition-all placeholder:text-gray-400 focus:border-brand-600 focus:ring-brand-600"
                     />
                 </div>
             </div>
@@ -200,7 +199,7 @@ const formatDate = (date) =>
                 :class="[
                     review.is_hidden
                         ? 'border-red-100 bg-red-50/30'
-                        : 'border-gray-100 hover:border-pink-200 hover:shadow-xl hover:shadow-pink-500/5',
+                        : 'border-gray-100 hover:border-brand-100 hover:shadow-xl hover:shadow-brand-100',
                 ]"
             >
                 <div
@@ -287,7 +286,7 @@ const formatDate = (date) =>
 
                 <div class="mt-auto px-6">
                     <div
-                        class="flex items-center gap-2 rounded-xl border border-gray-100 bg-gray-50 p-2 transition-colors group-hover:border-pink-100 group-hover:bg-pink-50/50"
+                        class="flex items-center gap-2 rounded-xl border border-gray-100 bg-gray-50 p-2 transition-colors group-hover:border-brand-100 group-hover:bg-brand-50/50"
                     >
                         <div
                             class="h-8 w-8 flex-shrink-0 rounded-lg border border-gray-100 bg-white p-0.5"
@@ -301,7 +300,7 @@ const formatDate = (date) =>
                             />
                         </div>
                         <p
-                            class="line-clamp-1 text-xs font-bold text-gray-600 transition-colors group-hover:text-pink-700"
+                            class="line-clamp-1 text-xs font-bold text-gray-600 transition-colors group-hover:text-brand-700"
                         >
                             {{ review.product?.name }}
                         </p>
@@ -337,7 +336,7 @@ const formatDate = (date) =>
                         :class="
                             review.admin_reply
                                 ? 'text-blue-600 hover:bg-blue-50'
-                                : 'text-gray-600 hover:bg-white hover:text-pink-600 hover:shadow-sm'
+                                : 'text-gray-600 hover:bg-white hover:text-brand-700 hover:shadow-sm'
                         "
                     >
                         <Reply class="h-3.5 w-3.5" />
@@ -393,7 +392,7 @@ const formatDate = (date) =>
                     ratingFilter = 'all';
                     search = '';
                 "
-                class="mt-4 text-sm font-bold text-pink-600 hover:underline"
+                class="mt-4 text-sm font-bold text-brand-700 hover:underline"
             >
                 Clear Filters
             </button>
@@ -406,7 +405,7 @@ const formatDate = (date) =>
                 <PaginationLinks
                     :links="reviews.links"
                     item-class="inline-flex min-h-11 items-center rounded-xl px-4 py-2 text-sm font-bold transition-all"
-                    active-class="bg-pink-600 text-white shadow-md shadow-pink-200"
+                    active-class="bg-brand-600 text-white shadow-md shadow-brand-100"
                     inactive-class="text-gray-500 hover:bg-gray-50 hover:text-gray-900"
                 />
             </div>
@@ -430,7 +429,7 @@ const formatDate = (date) =>
                         <h3
                             class="flex items-center gap-2 text-xl font-black text-gray-900"
                         >
-                            <Reply class="h-5 w-5 text-pink-600" /> Reply to
+                            <Reply class="h-5 w-5 text-brand-700" /> Reply to
                             Review
                         </h3>
                         <p class="mt-1 text-xs text-gray-500">
@@ -485,7 +484,7 @@ const formatDate = (date) =>
                         <textarea
                             v-model="replyForm.reply"
                             rows="5"
-                            class="w-full resize-none rounded-2xl border-gray-200 bg-white p-4 text-sm text-gray-900 shadow-sm transition-all placeholder:text-gray-400 focus:border-pink-500 focus:ring-4 focus:ring-pink-500/10"
+                            class="w-full resize-none rounded-2xl border-gray-200 bg-white p-4 text-sm text-gray-900 shadow-sm transition-all placeholder:text-gray-400 focus:border-brand-600 focus:ring-4 focus:ring-brand-600/10"
                             placeholder="Type a thank you note or apology here..."
                         ></textarea>
                         <div class="mt-2 ml-1 flex justify-between">
@@ -513,7 +512,7 @@ const formatDate = (date) =>
                     <button
                         @click="submitReply"
                         :disabled="replyForm.processing || !replyForm.reply"
-                        class="flex items-center gap-2 rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 px-6 py-2.5 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-pink-200 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50"
+                        class="flex items-center gap-2 rounded-xl bg-brand-600 px-6 py-2.5 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand-100 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         <span v-if="replyForm.processing" class="animate-spin"
                             >⏳</span

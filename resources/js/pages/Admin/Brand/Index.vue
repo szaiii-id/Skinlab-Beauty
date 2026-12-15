@@ -70,7 +70,7 @@ const submit = () => {
                     text: 'Brand has been updated.',
                     timer: 1500,
                     showConfirmButton: false,
-                    confirmButtonColor: '#db2777',
+                    confirmButtonColor: '#4c7a5b',
                 });
             },
         });
@@ -84,7 +84,7 @@ const submit = () => {
                     text: 'New brand added.',
                     timer: 1500,
                     showConfirmButton: false,
-                    confirmButtonColor: '#db2777',
+                    confirmButtonColor: '#4c7a5b',
                 });
             },
         });
@@ -97,7 +97,7 @@ const deleteBrand = (id: number) => {
         text: 'This might affect products linked to this brand!',
         icon: 'warning',
         showCancelButton: true,
-        confirmButtonColor: '#db2777',
+        confirmButtonColor: '#4c7a5b',
         cancelButtonColor: '#9ca3af',
         confirmButtonText: 'Yes, delete it!',
     }).then((result) => {
@@ -133,7 +133,7 @@ const deleteBrand = (id: number) => {
 
             <button
                 @click="openCreateModal"
-                class="flex items-center gap-2 rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 px-5 py-2.5 font-bold text-white shadow-lg shadow-pink-200 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-pink-300"
+                class="flex items-center gap-2 rounded-xl bg-brand-600 px-5 py-2.5 font-bold text-white shadow-lg shadow-brand-100 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-brand-100"
             >
                 <svg
                     class="h-5 w-5"
@@ -179,7 +179,7 @@ const deleteBrand = (id: number) => {
                     <input
                         v-model="search"
                         type="text"
-                        class="w-full rounded-xl border border-gray-200 bg-white py-2.5 pr-4 pl-10 text-sm font-medium text-gray-900 transition-all placeholder:text-gray-400 focus:ring-2 focus:ring-pink-500 focus:outline-none"
+                        class="w-full rounded-xl border border-gray-200 bg-white py-2.5 pr-4 pl-10 text-sm font-medium text-gray-900 transition-all placeholder:text-gray-400 focus:ring-2 focus:ring-brand-600 focus:outline-none"
                         placeholder="Search brands..."
                     />
                 </div>
@@ -190,7 +190,7 @@ const deleteBrand = (id: number) => {
                 <table class="w-full border-collapse text-left">
                     <thead>
                         <tr
-                            class="bg-pink-50/30 text-xs font-extrabold tracking-wider text-gray-700 uppercase"
+                            class="bg-brand-50/30 text-xs font-extrabold tracking-wider text-gray-700 uppercase"
                         >
                             <th class="rounded-tl-2xl px-6 py-4">Brand Name</th>
                             <th class="px-6 py-4">Slug</th>
@@ -204,11 +204,11 @@ const deleteBrand = (id: number) => {
                         <tr
                             v-for="brand in brands.data"
                             :key="brand.id"
-                            class="group transition-colors hover:bg-pink-50/20"
+                            class="group transition-colors hover:bg-brand-50/20"
                         >
                             <td class="px-6 py-4">
                                 <span
-                                    class="text-sm font-bold text-gray-900 transition-colors group-hover:text-pink-700"
+                                    class="text-sm font-bold text-gray-900 transition-colors group-hover:text-brand-700"
                                 >
                                     {{ brand.name }}
                                 </span>
@@ -233,7 +233,7 @@ const deleteBrand = (id: number) => {
                                 >
                                     <button
                                         @click="openEditModal(brand)"
-                                        class="rounded-lg p-2 text-gray-400 transition-all hover:bg-pink-50 hover:text-pink-600"
+                                        class="rounded-lg p-2 text-gray-400 transition-all hover:bg-brand-50 hover:text-brand-700"
                                     >
                                         <svg
                                             class="h-4 w-4"
@@ -294,8 +294,8 @@ const deleteBrand = (id: number) => {
                     <PaginationLinks
                         :links="brands.links"
                         item-class="inline-flex min-h-11 items-center rounded-lg px-3 py-1.5 text-xs font-medium transition-all"
-                        active-class="bg-pink-600 text-white shadow-md"
-                        inactive-class="text-gray-500 hover:bg-white hover:text-pink-600"
+                        active-class="bg-brand-600 text-white shadow-md"
+                        inactive-class="text-gray-500 hover:bg-white hover:text-brand-700"
                         disabled-class="opacity-50"
                     />
                 </div>
@@ -326,7 +326,7 @@ const deleteBrand = (id: number) => {
                         <input
                             v-model="form.name"
                             type="text"
-                            class="mt-1 w-full rounded-xl border bg-white px-4 py-3 text-sm font-bold text-gray-900 transition-all placeholder:text-gray-400 focus:ring-2 focus:ring-pink-500"
+                            class="mt-1 w-full rounded-xl border bg-white px-4 py-3 text-sm font-bold text-gray-900 transition-all placeholder:text-gray-400 focus:ring-2 focus:ring-brand-600"
                             placeholder="e.g. Somethinc"
                             autofocus
                         />
@@ -348,7 +348,7 @@ const deleteBrand = (id: number) => {
                         <button
                             type="submit"
                             :disabled="form.processing"
-                            class="flex-1 rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 px-4 py-3 text-sm font-bold text-white shadow-lg hover:shadow-pink-300"
+                            class="flex-1 rounded-xl bg-brand-600 px-4 py-3 text-sm font-bold text-white shadow-lg hover:shadow-brand-100"
                         >
                             {{
                                 form.processing

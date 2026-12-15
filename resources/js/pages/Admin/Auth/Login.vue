@@ -45,16 +45,16 @@ const submit = () => {
     <Head title="Admin Portal Access" />
 
     <div
-        class="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-pink-50 to-rose-100"
+        class="relative flex min-h-screen items-center justify-center overflow-hidden bg-brand-50"
     >
         <div
             class="pointer-events-none absolute top-0 left-0 z-0 h-full w-full overflow-hidden"
         >
             <div
-                class="animate-pulse-slow absolute -top-[20%] -left-[10%] h-[50%] w-[50%] rounded-full bg-pink-300/20 blur-3xl"
+                class="animate-pulse-slow absolute -top-[20%] -left-[10%] h-[50%] w-[50%] rounded-full bg-brand-600/10 blur-3xl"
             ></div>
             <div
-                class="animate-pulse-slow absolute top-[40%] -right-[10%] h-[40%] w-[40%] rounded-full bg-rose-400/20 blur-3xl"
+                class="animate-pulse-slow absolute top-[40%] -right-[10%] h-[40%] w-[40%] rounded-full bg-brand-600/20 blur-3xl"
                 style="animation-delay: 1s"
             ></div>
         </div>
@@ -64,7 +64,7 @@ const submit = () => {
                 class="group animate-fade-in-down mb-10 cursor-default text-center"
             >
                 <h1
-                    class="transform bg-gradient-to-r from-pink-600 to-rose-800 bg-clip-text text-3xl leading-tight font-extrabold tracking-tighter text-transparent uppercase drop-shadow-sm transition-all duration-500 group-hover:scale-105 md:text-4xl"
+                    class="transform text-3xl leading-tight font-extrabold tracking-tighter text-brand-700 uppercase transition-all duration-500 group-hover:scale-105 md:text-4xl"
                 >
                     SKIN LAB BEAUTY
                 </h1>
@@ -77,7 +77,7 @@ const submit = () => {
                     ></div>
 
                     <span
-                        class="relative z-0 inline-block bg-gradient-to-r from-pink-600 to-rose-600 px-5 py-1.5 text-[10px] font-bold tracking-[0.3em] text-white uppercase"
+                        class="relative z-0 inline-block bg-brand-600 px-5 py-1.5 text-[10px] font-bold tracking-[0.3em] text-white uppercase"
                     >
                         Center
                     </span>
@@ -110,7 +110,7 @@ const submit = () => {
                             :class="[
                                 form.errors.email || clientErrors.email
                                     ? 'border-red-500 focus:border-red-500 focus:ring-4 focus:ring-red-500/10'
-                                    : 'border-pink-100 hover:border-pink-300 focus:border-pink-500 focus:ring-4 focus:ring-pink-500/10',
+                                    : 'border-brand-100 hover:border-brand-600 focus:border-brand-600 focus:ring-4 focus:ring-brand-600/10',
                             ]"
                         />
                         <p
@@ -139,13 +139,13 @@ const submit = () => {
                                     form.errors.password ||
                                     clientErrors.password
                                         ? 'border-red-500 focus:border-red-500 focus:ring-4 focus:ring-red-500/10'
-                                        : 'border-pink-100 hover:border-pink-300 focus:border-pink-500 focus:ring-4 focus:ring-pink-500/10',
+                                        : 'border-brand-100 hover:border-brand-600 focus:border-brand-600 focus:ring-4 focus:ring-brand-600/10',
                                 ]"
                             />
                             <button
                                 type="button"
                                 @click="showPassword = !showPassword"
-                                class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 transition-colors hover:text-pink-600 focus:outline-none"
+                                class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 transition-colors hover:text-brand-700 focus:outline-none"
                             >
                                 <svg
                                     v-if="showPassword"
@@ -194,10 +194,10 @@ const submit = () => {
                     <button
                         type="submit"
                         :disabled="form.processing"
-                        class="group relative mt-2 w-full overflow-hidden rounded-xl p-[1px] focus:ring-2 focus:ring-pink-500 focus:ring-offset-2 focus:outline-none"
+                        class="group relative mt-2 w-full overflow-hidden rounded-xl p-[1px] focus:ring-2 focus:ring-brand-600 focus:ring-offset-2 focus:outline-none"
                     >
                         <span
-                            class="absolute inset-0 bg-gradient-to-r from-pink-600 to-rose-600 transition-all duration-300 group-hover:from-pink-500 group-hover:to-rose-500"
+                            class="absolute inset-0 bg-brand-600 transition-all duration-300"
                         ></span>
                         <div
                             class="relative flex h-full w-full items-center justify-center bg-transparent px-4 py-3.5"

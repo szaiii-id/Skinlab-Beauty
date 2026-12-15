@@ -311,7 +311,7 @@ const openGiftModal = () => {
         >
             <div>
                 <h1
-                    class="bg-gradient-to-r from-pink-600 to-rose-600 bg-clip-text text-3xl font-extrabold tracking-tight text-transparent"
+                    class="bg-brand-600 bg-clip-text text-3xl font-extrabold tracking-tight text-transparent"
                 >
                     Customer Management
                 </h1>
@@ -356,13 +356,13 @@ const openGiftModal = () => {
             >
                 <div
                     v-if="selectedUsers.size > 0"
-                    class="flex w-full animate-in flex-wrap items-center gap-2 rounded-xl border border-rose-100 bg-white p-1.5 shadow-lg shadow-rose-50/50 fade-in slide-in-from-bottom-2 sm:w-auto"
+                    class="flex w-full animate-in flex-wrap items-center gap-2 rounded-xl border border-brand-100 bg-white p-1.5 shadow-lg shadow-brand-100 fade-in slide-in-from-bottom-2 sm:w-auto"
                 >
                     <span
-                        class="px-3 text-xs font-bold whitespace-nowrap text-rose-700"
+                        class="px-3 text-xs font-bold whitespace-nowrap text-brand-700"
                         >{{ selectedUsers.size }} Selected</span
                     >
-                    <div class="mx-1 h-5 w-px bg-rose-200"></div>
+                    <div class="mx-1 h-5 w-px bg-brand-100"></div>
 
                     <button
                         v-if="isSuperAdmin && filter === 'banned'"
@@ -385,7 +385,7 @@ const openGiftModal = () => {
 
                     <button
                         @click="openGiftModal"
-                        class="flex h-9 items-center gap-1.5 rounded-lg bg-gradient-to-r from-rose-500 to-pink-600 px-4 text-xs font-bold text-white shadow-sm transition-all hover:scale-105 hover:shadow-md"
+                        class="flex h-9 items-center gap-1.5 rounded-lg bg-brand-600 px-4 text-xs font-bold text-white shadow-sm transition-all hover:scale-105 hover:shadow-md"
                     >
                         <Gift class="h-3.5 w-3.5" /> Send Gift
                     </button>
@@ -404,7 +404,7 @@ const openGiftModal = () => {
 
                         <select
                             v-model="filter"
-                            class="h-11 w-full cursor-pointer appearance-none rounded-xl border border-gray-200 bg-white pr-8 pl-10 text-sm font-semibold text-gray-700 shadow-sm transition-all hover:border-gray-300 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 sm:w-48"
+                            class="h-11 w-full cursor-pointer appearance-none rounded-xl border border-gray-200 bg-white pr-8 pl-10 text-sm font-semibold text-gray-700 shadow-sm transition-all hover:border-gray-300 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 sm:w-48"
                         >
                             <option value="all">Filter: All Users</option>
                             <option value="sleeping_beauty">
@@ -434,7 +434,7 @@ const openGiftModal = () => {
                             v-model="search"
                             type="text"
                             placeholder="Search name/email..."
-                            class="h-11 w-full rounded-xl border border-gray-200 pr-4 pl-10 text-sm font-medium text-gray-900 placeholder-gray-400 shadow-sm transition-all focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 sm:w-64"
+                            class="h-11 w-full rounded-xl border border-gray-200 pr-4 pl-10 text-sm font-medium text-gray-900 placeholder-gray-400 shadow-sm transition-all focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 sm:w-64"
                         />
                     </div>
                 </div>
@@ -452,7 +452,7 @@ const openGiftModal = () => {
                                 type="checkbox"
                                 :checked="isSelectAllPage"
                                 @change="toggleSelectAllPage"
-                                class="h-4 w-4 cursor-pointer rounded border-gray-300 text-rose-600 focus:ring-rose-500"
+                                class="h-4 w-4 cursor-pointer rounded border-gray-300 text-brand-700 focus:ring-brand-600"
                                 :disabled="filter === 'banned'"
                             />
                         </th>
@@ -486,7 +486,7 @@ const openGiftModal = () => {
                         :class="
                             user.is_banned
                                 ? 'bg-red-50/30 hover:bg-red-100/30'
-                                : 'hover:bg-rose-50/40'
+                                : 'hover:bg-brand-50/40'
                         "
                     >
                         <td class="px-6 py-4">
@@ -494,7 +494,7 @@ const openGiftModal = () => {
                                 type="checkbox"
                                 :checked="selectedUsers.has(user.id)"
                                 @change="toggleSelectUser(user.id)"
-                                class="h-4 w-4 cursor-pointer rounded border-gray-300 text-rose-600 focus:ring-rose-500"
+                                class="h-4 w-4 cursor-pointer rounded border-gray-300 text-brand-700 focus:ring-brand-600"
                                 :disabled="
                                     user.is_banned && filter !== 'banned'
                                 "
@@ -508,7 +508,7 @@ const openGiftModal = () => {
                                     :class="
                                         user.is_banned
                                             ? 'border-red-200 bg-red-100 text-red-600'
-                                            : 'border-rose-200 bg-gradient-to-br from-rose-100 to-pink-100 text-rose-600'
+                                            : 'border-brand-100 bg-brand-50 text-brand-700'
                                     "
                                 >
                                     {{
@@ -614,7 +614,7 @@ const openGiftModal = () => {
                                             1000000 &&
                                         (user.orders_sum_total_amount || 0) <
                                             2000000,
-                                    'border-rose-100 bg-rose-50 text-rose-700':
+                                    'border-brand-100 bg-brand-50 text-brand-700':
                                         (user.orders_sum_total_amount || 0) >=
                                         2000000,
                                     'opacity-60': user.is_banned,
@@ -699,7 +699,7 @@ const openGiftModal = () => {
                         <PaginationLinks
                             :links="users.links"
                             item-class="inline-flex min-h-11 items-center rounded-lg px-3 py-1.5 text-sm font-medium transition-all"
-                            active-class="bg-rose-500 text-white shadow-sm"
+                            active-class="bg-brand-600 text-white shadow-sm"
                             inactive-class="text-gray-700 hover:bg-gray-100"
                             disabled-class="cursor-not-allowed text-gray-400"
                         />

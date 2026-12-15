@@ -49,15 +49,15 @@ const tabs = [
         id: 'customers',
         label: 'Skin Insights',
         icon: Users,
-        color: 'text-rose-600',
-        bg: 'bg-rose-50',
+        color: 'text-brand-700',
+        bg: 'bg-brand-50',
     },
     {
         id: 'loyalty',
         label: 'Loyalty Brand',
         icon: Heart,
-        color: 'text-pink-600',
-        bg: 'bg-pink-50',
+        color: 'text-brand-700',
+        bg: 'bg-brand-50',
     },
     {
         id: 'operations',
@@ -122,7 +122,7 @@ const applyFilter = () => {
                         />
                         <button
                             @click="applyFilter"
-                            class="ml-2 text-xs font-bold text-rose-500 hover:text-rose-600"
+                            class="ml-2 text-xs font-bold text-brand-600 hover:text-brand-700"
                         >
                             APPLY
                         </button>
@@ -152,7 +152,7 @@ const applyFilter = () => {
                     class="flex flex-col items-center justify-center gap-2 rounded-2xl border p-4 transition-all duration-300"
                     :class="
                         props.tab === t.id
-                            ? 'scale-[1.02] border-rose-200 bg-white shadow-md'
+                            ? 'scale-[1.02] border-brand-100 bg-white shadow-md'
                             : 'border-transparent bg-white text-slate-400 hover:bg-slate-50'
                     "
                 >
