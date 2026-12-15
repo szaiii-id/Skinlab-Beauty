@@ -10,10 +10,10 @@ import {
 import Swal from 'sweetalert2';
 import { ref, watch } from 'vue';
 
-const props = defineProps({
-    show: Boolean,
-    order: Object,
-});
+const props = defineProps<{
+    show?: boolean;
+    order: { id: number; order_number?: string; order_status: string };
+}>();
 
 const emit = defineEmits(['close', 'success']);
 

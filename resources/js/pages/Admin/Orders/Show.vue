@@ -9,14 +9,15 @@ import { useAdminOrderDetailActions } from '@/composables/useAdminOrderDetailAct
 import AdminLayout from '@/layouts/AdminLayout.vue';
 import { formatDateTime } from '@/lib/format';
 import { orderStatusClass } from '@/lib/order-status';
+import type { AdminOrderDetailFull } from '@/lib/order-types';
 import { Head, Link } from '@inertiajs/vue3';
 import { Calendar, Home, Loader2, Package, Printer } from 'lucide-vue-next';
 
 defineOptions({ layout: AdminLayout });
 
-const props = defineProps({
-    order: Object,
-});
+const props = defineProps<{
+    order: AdminOrderDetailFull;
+}>();
 
 // State, permissions, and actions live in the composable (unit-tested).
 const {

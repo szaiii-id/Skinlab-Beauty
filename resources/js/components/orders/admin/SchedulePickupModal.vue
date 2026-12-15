@@ -15,7 +15,7 @@ withDefaults(
         heading?: string;
         submitLabel?: string;
         orderNumber?: string;
-        awb?: string;
+        awb?: string | null;
     }>(),
     {
         heading: 'Schedule Physical Pickup',

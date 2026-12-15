@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { formatIDR } from '@/lib/format';
+import type { CheckoutCartItem, CheckoutVoucher } from '@/lib/order-types';
 import {
     AlertCircle,
     Check,
@@ -10,26 +11,37 @@ import {
 } from 'lucide-vue-next';
 import { computed, onMounted, onUnmounted, ref } from 'vue';
 
-const props = defineProps({
-    items: { type: Array, default: () => [] },
-    subtotal: { type: Number, default: 0 },
-    shippingCost: { type: Number, default: 0 },
-    availableVouchers: { type: Array, default: () => [] },
-    selectedVoucher: { type: Object, default: null },
-    isProcessing: { type: Boolean, default: false },
-    canSubmit: { type: Boolean, default: false },
-});
+const props = withDefaults(
+    defineProps<{
+        items?: CheckoutCartItem[];
+        subtotal?: number;
+        shippingCost?: number;
+        availableVouchers?: CheckoutVoucher[];
+        selectedVoucher?: CheckoutVoucher | null;
+        isProcessing?: boolean;
+        canSubmit?: boolean;
+    }>(),
+    {
+        items: () => [],
+        subtotal: 0,
+        shippingCost: 0,
+        availableVouchers: () => [],
+        selectedVoucher: null,
+        isProcessing: false,
+        canSubmit: false,
+    },
+);
 
 const emit = defineEmits(['apply-voucher', 'remove-voucher', 'submit-order']);
 
 // State untuk Custom Dropdown
 const isDropdownOpen = ref(false);
-const dropdownRef = ref(null);
+const dropdownRef = ref<HTMLElement | null>(null);
 
 // Helper Currency
 
 // Cek Kelayakan Voucher
-const isVoucherEligible = (voucher) => {
+const isVoucherEligible = (voucher: CheckoutVoucher) => {
     const minSpend = Number(voucher.reward.min_spend) || 0;
     return props.subtotal >= minSpend;
 };
@@ -65,7 +77,7 @@ const toggleDropdown = () => {
     }
 };
 
-const selectVoucher = (voucher) => {
+const selectVoucher = (voucher: CheckoutVoucher) => {
     if (isVoucherEligible(voucher)) {
         emit('apply-voucher', voucher);
         isDropdownOpen.value = false;
@@ -73,8 +85,12 @@ const selectVoucher = (voucher) => {
 };
 
 // Klik di luar dropdown untuk menutup
-const handleClickOutside = (event) => {
-    if (dropdownRef.value && !dropdownRef.value.contains(event.target)) {
+const handleClickOutside = (event: MouseEvent) => {
+    if (
+        dropdownRef.value &&
+        event.target instanceof Node &&
+        !dropdownRef.value.contains(event.target)
+    ) {
         isDropdownOpen.value = false;
     }
 };
@@ -129,13 +145,17 @@ onUnmounted(() => document.removeEventListener('click', handleClickOutside));
 
                 <div class="flex flex-col items-end justify-center">
                     <p class="text-sm font-bold text-gray-900">
-                        {{ formatIDR(item.price * item.quantity) }}
+                        {{ formatIDR(Number(item.price) * item.quantity) }}
                     </p>
                     <p
                         v-if="item.has_discount"
                         class="mt-0.5 text-xs text-gray-400 line-through"
                     >
-                        {{ formatIDR(item.original_price * item.quantity) }}
+                        {{
+                            formatIDR(
+                                Number(item.original_price) * item.quantity,
+                            )
+                        }}
                     </p>
                 </div>
             </div>
@@ -145,7 +165,7 @@ onUnmounted(() => document.removeEventListener('click', handleClickOutside));
             <h3
                 class="mb-2 flex items-center gap-1 text-sm font-semibold text-gray-800"
             >
-                <Ticket class="h-4 w-4 text-rose-500" /> Vouchers
+                <Ticket class="h-4 w-4 text-brand-600" /> Vouchers
             </h3>
 
             <div
@@ -211,13 +231,13 @@ onUnmounted(() => document.removeEventListener('click', handleClickOutside));
                         class="ring-opacity-5 custom-scrollbar absolute z-50 mt-1 max-h-60 w-full overflow-auto rounded-lg bg-white py-1 text-base shadow-xl ring-1 ring-black focus:outline-none sm:text-sm"
                     >
                         <div
-                            v-for="(v, index) in availableVouchers"
+                            v-for="v in availableVouchers"
                             :key="v.id"
-                            @click="selectVoucher(v, index)"
+                            @click="selectVoucher(v)"
                             class="relative cursor-pointer border-b border-gray-50 py-3 pr-4 pl-4 transition-colors select-none last:border-0"
                             :class="[
                                 isVoucherEligible(v)
-                                    ? 'hover:bg-rose-50'
+                                    ? 'hover:bg-brand-50'
                                     : 'cursor-not-allowed bg-gray-50 opacity-70',
                             ]"
                         >
@@ -236,7 +256,7 @@ onUnmounted(() => document.removeEventListener('click', handleClickOutside));
 
                                     <span
                                         v-if="!isVoucherEligible(v)"
-                                        class="mt-0.5 flex items-center gap-1 text-xs font-medium text-rose-500"
+                                        class="mt-0.5 flex items-center gap-1 text-xs font-medium text-brand-600"
                                     >
                                         <AlertCircle class="h-3 w-3" />
                                         Min. spend
@@ -249,7 +269,7 @@ onUnmounted(() => document.removeEventListener('click', handleClickOutside));
 
                                 <Check
                                     v-if="isVoucherEligible(v)"
-                                    class="hidden h-4 w-4 text-rose-500 group-hover:block"
+                                    class="hidden h-4 w-4 text-brand-600 group-hover:block"
                                 />
                             </div>
                         </div>

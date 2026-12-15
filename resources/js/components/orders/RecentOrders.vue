@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { formatDate, formatIDR } from '@/lib/format';
 import { orderStatusClass, orderStatusLabel } from '@/lib/order-status';
+import type { RecentOrderRow } from '@/lib/order-types';
 import { Link } from '@inertiajs/vue3';
 import {
     Calendar,
@@ -10,9 +11,9 @@ import {
     Truck,
 } from 'lucide-vue-next';
 
-defineProps({
-    orders: Array,
-});
+defineProps<{
+    orders: RecentOrderRow[];
+}>();
 
 defineEmits(['track', 'pay']);
 

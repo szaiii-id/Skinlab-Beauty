@@ -7,6 +7,10 @@ import AdminOrderTable from '@/components/orders/admin/AdminOrderTable.vue';
 import SchedulePickupModal from '@/components/orders/admin/SchedulePickupModal.vue';
 import { useAdminOrderSelection } from '@/composables/useAdminOrderSelection';
 import AdminLayout from '@/layouts/AdminLayout.vue';
+import type {
+    AdminOrderPaginator,
+    AdminOrderTableRow,
+} from '@/lib/order-types';
 import { Head, router } from '@inertiajs/vue3';
 import {
     AlertCircle,
@@ -24,16 +28,20 @@ import { ref, watch } from 'vue';
 
 defineOptions({ layout: AdminLayout });
 
-const props = defineProps({
-    orders: Object,
-    filters: Object,
-    counts: Object,
-});
+const props = defineProps<{
+    orders: AdminOrderPaginator;
+    filters: {
+        search?: string | null;
+        status?: string | null;
+        date?: string | null;
+    };
+    counts: Record<string, number>;
+}>();
 
 // State
 const search = ref(props.filters.search || '');
 const statusFilter = ref(props.filters.status || 'all');
-const searchDebounce = ref(null);
+const searchDebounce = ref<number | undefined>(undefined);
 
 // State & logic bulk action (see composables/useAdminOrderSelection)
 const {
@@ -70,20 +78,25 @@ const showCancelModal = ref(false);
 const showScheduleModal = ref(false);
 
 const showReviewModal = ref(false);
-const reviewOrder = ref(null);
+const reviewOrder = ref<AdminOrderTableRow | null>(null);
 
-const openReviewModal = (order) => {
+const openReviewModal = (order: AdminOrderTableRow) => {
     reviewOrder.value = order;
     showReviewModal.value = true;
 };
 
 // Form Data
-const cancelForm = ref({
+const cancelForm = ref<{ reason: string; order_ids: number[] }>({
     reason: '',
     order_ids: [],
 });
 
-const scheduleForm = ref({
+const scheduleForm = ref<{
+    order_ids: number[];
+    pickup_date: string;
+    pickup_time: string;
+    pickup_vehicle: string;
+}>({
     order_ids: [],
     pickup_date: new Date().toISOString().split('T')[0],
     pickup_time: '16:00',

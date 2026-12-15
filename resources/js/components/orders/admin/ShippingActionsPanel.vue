@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { AdminOrderDetailFull } from '@/lib/order-types';
 import {
     AlertTriangle,
     Calendar,
@@ -11,7 +12,7 @@ import {
 } from 'lucide-vue-next';
 
 defineProps<{
-    order: Record<string, any>;
+    order: AdminOrderDetailFull;
     normalizedStatus: string;
     isPickupScheduled: boolean;
     isBooking: boolean;
