@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import PaginationLinks from '@/components/Admin/PaginationLinks.vue';
 import AdminLayout from '@/layouts/AdminLayout.vue';
 import { Head, Link, router } from '@inertiajs/vue3';
 import debounce from 'lodash/debounce';
@@ -265,20 +266,13 @@ const deleteProduct = (id: number) => {
                     Showing {{ products.from }} - {{ products.to }}
                 </span>
                 <div class="flex gap-1">
-                    <Link
-                        v-for="(link, k) in products.links"
-                        :key="k"
-                        :href="link.url || '#'"
-                        class="rounded-lg px-3 py-1.5 text-xs font-medium transition-all"
-                        :class="[
-                            link.active
-                                ? 'bg-pink-600 text-white shadow-md'
-                                : 'text-gray-500 hover:bg-white hover:text-pink-600',
-                            !link.url ? 'opacity-50' : '',
-                        ]"
-                    >
-                        <span v-html="link.label" />
-                    </Link>
+                    <PaginationLinks
+                        :links="products.links"
+                        item-class="inline-flex min-h-11 items-center rounded-lg px-3 py-1.5 text-xs font-medium transition-all"
+                        active-class="bg-pink-600 text-white shadow-md"
+                        inactive-class="text-gray-500 hover:bg-white hover:text-pink-600"
+                        disabled-class="opacity-50"
+                    />
                 </div>
             </div>
         </div>

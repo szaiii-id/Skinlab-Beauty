@@ -231,7 +231,7 @@ class OrderService
 
                 $this->fcmService->sendToUser(
                     $user->id,
-                    'Cancellation Requested ⏳',
+                    'Cancellation Requested',
                     'Request submitted. Waiting for admin approval.',
                     '/orders'
                 );

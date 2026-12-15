@@ -1,6 +1,7 @@
 <script setup lang="ts">
+import PaginationLinks from '@/components/Admin/PaginationLinks.vue';
 import AdminLayout from '@/layouts/AdminLayout.vue';
-import { Head, Link, router, useForm } from '@inertiajs/vue3';
+import { Head, router, useForm } from '@inertiajs/vue3';
 import {
     Eye,
     EyeOff,
@@ -402,19 +403,12 @@ const formatDate = (date) =>
             <div
                 class="flex flex-wrap gap-1 rounded-2xl border border-gray-100 bg-white p-1.5 shadow-sm"
             >
-                <Link
-                    v-for="(link, k) in reviews.links"
-                    :key="k"
-                    :href="link.url || '#'"
-                    class="rounded-xl px-4 py-2 text-sm font-bold transition-all"
-                    :class="
-                        link.active
-                            ? 'bg-pink-600 text-white shadow-md shadow-pink-200'
-                            : 'text-gray-500 hover:bg-gray-50 hover:text-gray-900'
-                    "
-                >
-                    <span v-html="link.label" />
-                </Link>
+                <PaginationLinks
+                    :links="reviews.links"
+                    item-class="inline-flex min-h-11 items-center rounded-xl px-4 py-2 text-sm font-bold transition-all"
+                    active-class="bg-pink-600 text-white shadow-md shadow-pink-200"
+                    inactive-class="text-gray-500 hover:bg-gray-50 hover:text-gray-900"
+                />
             </div>
         </div>
 

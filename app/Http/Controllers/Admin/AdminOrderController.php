@@ -9,6 +9,7 @@ use App\Models\ProductVariant;
 use App\Notifications\CancellationRejected;
 use App\Notifications\OrderCancelled;
 use App\Notifications\OrderStatusUpdated;
+use App\Services\AdminOrderService;
 use App\Services\ShippingService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -18,75 +19,24 @@ use Inertia\Inertia;
 
 class AdminOrderController extends Controller
 {
-    protected ShippingService $shippingService;
-
-    public function __construct(ShippingService $shippingService)
-    {
-        $this->shippingService = $shippingService;
-    }
+    public function __construct(
+        protected ShippingService $shippingService,
+        protected AdminOrderService $adminOrderService
+    ) {}
 
     /**
      * Display listing of orders (Index).
      */
     public function index(Request $request)
     {
-        $search = $request->input('search');
-        $status = $request->input('status', 'all');
-        $date = $request->input('date');
-
-        $query = Order::with(['user', 'items'])
-            ->latest();
-
-        // 1. Filter Search (Order ID / Nama User / Email)
-        if ($search) {
-            $query->where(function ($q) use ($search) {
-                $q->where('order_number', 'like', "%{$search}%")
-                    ->orWhere('shipping_tracking_number', 'like', "%{$search}%")
-                    ->orWhere('resi_number', 'like', "%{$search}%")
-                    ->orWhereHas('user', function ($u) use ($search) {
-                        $u->where('name', 'like', "%{$search}%")
-                            ->orWhere('email', 'like', "%{$search}%");
-                    });
-            });
-        }
-
-        // 2. Filter Status - Handle semua variasi pickup_scheduled
-        if ($status !== 'all') {
-            if ($status === 'schedule_pickup') {
-                $query->where(function ($q) {
-                    $q->where('order_status', 'schedule_pickup')
-                        ->orWhere('order_status', 'PICKUP_SCHEDULED')
-                        ->orWhere('order_status', 'pickup_scheduled')
-                        ->orWhere('order_status', 'like', '%pickup%')
-                        ->orWhere('order_status', 'like', '%PICKUP%');
-                });
-            } else {
-                $query->where('order_status', $status);
-            }
-        }
-
-        // 3. Filter Tanggal
-        if ($date) {
-            $query->whereDate('created_at', $date);
-        }
-
-        $counts = [
-            'pending' => Order::where('order_status', 'pending')->count(),
-            'processing' => Order::where('order_status', 'processing')->count(),
-            // Menghitung semua variasi status pickup
-            'schedule_pickup' => Order::where(function ($q) {
-                $q->where('order_status', 'schedule_pickup')
-                    ->orWhere('order_status', 'pickup_scheduled')
-                    ->orWhere('order_status', 'PICKUP_SCHEDULED');
-            })->count(),
-            'shipped' => Order::where('order_status', 'shipped')->count(),
-            'cancellation_requested' => Order::where('order_status', 'cancellation_requested')->count(),
-        ];
-
         return Inertia::render('Admin/Orders/Index', [
-            'orders' => $query->paginate(10)->withQueryString(),
+            'orders' => $this->adminOrderService->search(
+                $request->input('search'),
+                $request->input('status', 'all'),
+                $request->input('date'),
+            ),
             'filters' => $request->only(['search', 'status', 'date']),
-            'counts' => $counts,
+            'counts' => $this->adminOrderService->counts(),
         ]);
     }
 
@@ -387,29 +337,12 @@ class AdminOrderController extends Controller
 
             // 1. Validasi: Order harus punya order_no Komerce
             if (! $order->shipping_tracking_number) {
-                return response("
-                    <!DOCTYPE html>
-                    <html>
-                    <head>
-                        <title>Error - No Order Number</title>
-                        <style>
-                            body { font-family: Arial, sans-serif; padding: 40px; text-align: center; }
-                            .error-box { background: #fef2f2; border: 1px solid #fecaca; border-radius: 12px; padding: 30px; max-width: 500px; margin: 0 auto; }
-                            h2 { color: #dc2626; margin-top: 0; }
-                            .btn { display: inline-block; background: #3b82f6; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; margin: 10px; border: none; cursor: pointer; }
-                            .btn:hover { background: #2563eb; }
-                        </style>
-                    </head>
-                    <body>
-                        <div class='error-box'>
-                            <h2>Cannot Print Label</h2>
-                            <p>Order #{$order->order_number} has no Komerce order number.</p>
-                            <p><strong>Please book shipment first to get order number.</strong></p>
-                            <button onclick='window.history.back()' class='btn'>← Back to Order</button>
-                        </div>
-                    </body>
-                    </html>
-                ", 400);
+                return response()->view('admin.orders.label-error', [
+                    'title' => 'Error - No Order Number',
+                    'heading' => 'Cannot Print Label',
+                    'message' => "Order #{$order->order_number} has no Komerce order number. Please book shipment first to get order number.",
+                    'orderNumber' => $order->order_number,
+                ], 400);
             }
 
             $orderNo = $order->shipping_tracking_number;
@@ -436,31 +369,13 @@ class AdminOrderController extends Controller
         } catch (\Throwable $e) {
             Log::error('Label printing failed', ['exception' => $e]);
 
-            $orderNumber = $order->order_number ?? '-';
-            $orderNo = $order->shipping_tracking_number ?? '-';
-            $message = __('errors.admin_label');
-
-            return response(
-                '<!DOCTYPE html><html lang="id"><head><meta charset="utf-8">'
-                .'<title>Label gagal dibuat</title>'
-                .'<style>body{font-family:system-ui,sans-serif;padding:40px;background:#f8fafc;color:#0f172a}'
-                .'main{max-width:560px;margin:0 auto;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:32px}'
-                .'h1{font-size:20px;margin:0 0 12px}p{line-height:1.6;margin:8px 0}'
-                .'dl{background:#f8fafc;border-radius:8px;padding:16px;margin:20px 0}dt{font-size:12px;color:#475569}'
-                .'dd{margin:2px 0 12px;font-family:ui-monospace,monospace}'
-                .'a,button{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:8px;'
-                .'font-size:14px;text-decoration:none;border:1px solid #cbd5e1;background:#fff;color:#0f172a;cursor:pointer}'
-                .'</style></head><body><main>'
-                .'<h1>Label pengiriman gagal dibuat</h1>'
-                .'<p>'.htmlspecialchars($message, ENT_QUOTES, 'UTF-8').'</p>'
-                .'<dl><dt>Nomor pesanan</dt><dd>'.htmlspecialchars((string) $orderNumber, ENT_QUOTES, 'UTF-8').'</dd>'
-                .'<dt>Nomor Komerce</dt><dd>'.htmlspecialchars((string) $orderNo, ENT_QUOTES, 'UTF-8').'</dd></dl>'
-                .'<p><a href="javascript:window.history.back()">Kembali ke pesanan</a> '
-                .'<button type="button" onclick="window.location.reload()">Coba lagi</button></p>'
-                .'</main></body></html>',
-                500,
-                ['Content-Type' => 'text/html; charset=utf-8'],
-            );
+            return response()->view('admin.orders.label-error', [
+                'title' => 'Label gagal dibuat',
+                'heading' => 'Label pengiriman gagal dibuat',
+                'message' => __('errors.admin_label'),
+                'orderNumber' => $order->order_number ?? '-',
+                'orderNo' => $order->shipping_tracking_number ?? '-',
+            ], 500);
         }
     }
 

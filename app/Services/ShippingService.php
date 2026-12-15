@@ -25,8 +25,10 @@ class ShippingService
     public function __construct()
     {
         // Initialize Configuration
-        $this->apiKey = config('rajaongkir.api_key');
-        $this->deliveryKey = config('rajaongkir.delivery_key');
+        // Keys may be unset in fresh/test environments; the service must
+        // still be constructible and fail at the HTTP layer, not on boot.
+        $this->apiKey = (string) (config('rajaongkir.api_key') ?? '');
+        $this->deliveryKey = (string) (config('rajaongkir.delivery_key') ?? '');
 
         $this->baseUrlCheckRates = config('rajaongkir.base_url').'/calculate/domestic-cost';
         // Sandbox Base URL for Komerce (Booking/Tracking/Pickup)

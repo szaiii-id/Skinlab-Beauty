@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import PaginationLinks from '@/components/Admin/PaginationLinks.vue';
 import AdminLayout from '@/layouts/AdminLayout.vue';
 import { formatIDR } from '@/lib/format';
 import { Head, router } from '@inertiajs/vue3';
@@ -695,20 +696,13 @@ const openGiftModal = () => {
                         {{ users.total }} results
                     </div>
                     <div class="flex gap-1">
-                        <a
-                            v-for="(link, index) in users.links"
-                            :key="index"
-                            :href="link.url"
-                            @click.prevent="link.url && router.visit(link.url)"
-                            class="rounded-lg px-3 py-1.5 text-sm font-medium transition-all"
-                            :class="{
-                                'bg-rose-500 text-white shadow-sm': link.active,
-                                'text-gray-700 hover:bg-gray-100':
-                                    !link.active && link.url,
-                                'cursor-not-allowed text-gray-400': !link.url,
-                            }"
-                            v-html="link.label"
-                        ></a>
+                        <PaginationLinks
+                            :links="users.links"
+                            item-class="inline-flex min-h-11 items-center rounded-lg px-3 py-1.5 text-sm font-medium transition-all"
+                            active-class="bg-rose-500 text-white shadow-sm"
+                            inactive-class="text-gray-700 hover:bg-gray-100"
+                            disabled-class="cursor-not-allowed text-gray-400"
+                        />
                     </div>
                 </div>
             </div>

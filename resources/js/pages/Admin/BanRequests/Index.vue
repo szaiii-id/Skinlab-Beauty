@@ -1,6 +1,7 @@
 <script setup lang="ts">
+import PaginationLinks from '@/components/Admin/PaginationLinks.vue';
 import AdminLayout from '@/layouts/AdminLayout.vue';
-import { Head, Link, router } from '@inertiajs/vue3';
+import { Head, router } from '@inertiajs/vue3';
 import axios from 'axios';
 import {
     CheckCircle2,
@@ -340,19 +341,12 @@ const submitReject = async () => {
                 class="border-t border-gray-100 bg-gray-50/50 px-6 py-4"
             >
                 <div class="flex justify-end gap-1">
-                    <Link
-                        v-for="(link, k) in requests.links"
-                        :key="k"
-                        :href="link.url || '#'"
-                        class="rounded px-3 py-1 text-sm"
-                        :class="
-                            link.active
-                                ? 'bg-rose-600 font-bold text-white'
-                                : 'text-gray-500 hover:bg-white'
-                        "
-                    >
-                        <span v-html="link.label" />
-                    </Link>
+                    <PaginationLinks
+                        :links="requests.links"
+                        item-class="inline-flex min-h-11 items-center rounded px-3 py-1 text-sm"
+                        active-class="bg-rose-600 font-bold text-white"
+                        inactive-class="text-gray-500 hover:bg-white"
+                    />
                 </div>
             </div>
         </div>
