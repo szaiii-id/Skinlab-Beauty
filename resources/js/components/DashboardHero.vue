@@ -1,11 +1,15 @@
 <script setup lang="ts">
+import type { OrderUser } from '@/lib/order-types';
 import { Link } from '@inertiajs/vue3';
 import { Star } from 'lucide-vue-next';
 
-defineProps({
-    user: Object,
-    points: Number,
-});
+withDefaults(
+    defineProps<{
+        user?: OrderUser | null;
+        points?: number;
+    }>(),
+    { user: null, points: 0 },
+);
 </script>
 
 <template>
@@ -22,7 +26,7 @@ defineProps({
                 <h1
                     class="text-2xl leading-tight font-bold tracking-tight sm:text-3xl md:text-4xl"
                 >
-                    {{ user.name }}! 👋
+                    {{ user?.name }}! 👋
                 </h1>
                 <p
                     class="mt-2 max-w-md text-xs leading-relaxed font-light text-rose-100 opacity-95 sm:text-sm"

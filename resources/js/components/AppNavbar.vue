@@ -2,6 +2,8 @@
 import NotificationDropdown from '@/components/NotificationDropdown.vue';
 import Searchbar from '@/components/catalog/Searchbar.vue';
 import { requestPermission } from '@/firebase';
+import type { CatalogBrandRef, CatalogCategoryRef } from '@/lib/catalog-types';
+import type { OrderUser } from '@/lib/order-types';
 import { Link, usePage } from '@inertiajs/vue3';
 import { computed, onMounted, ref, watch } from 'vue';
 
@@ -27,17 +29,31 @@ import {
 } from '@/components/ui/dropdown-menu';
 
 const page = usePage();
-const categories = computed(() => page.props.categories || []);
-const brands = computed(() => page.props.brands || []);
-const cartCount = computed(() => page.props.cartCount || 0);
-const user = computed(() => page.props.auth.user);
-const pendingOrdersCount = computed(() => page.props.pendingOrdersCount || 0);
+const categories = computed<CatalogCategoryRef[]>(
+    () => (page.props.categories as CatalogCategoryRef[] | undefined) || [],
+);
+const brands = computed<CatalogBrandRef[]>(
+    () => (page.props.brands as CatalogBrandRef[] | undefined) || [],
+);
+const cartCount = computed(
+    () => (page.props.cartCount as number | undefined) || 0,
+);
+const user = computed(
+    () =>
+        (page.props.auth as { user?: OrderUser | null } | undefined)?.user ??
+        null,
+);
+const pendingOrdersCount = computed(
+    () => (page.props.pendingOrdersCount as number | undefined) || 0,
+);
 
-const wishlistCount = ref(page.props.wishlistCount || 0);
+const wishlistCount = ref(
+    (page.props.wishlistCount as number | undefined) || 0,
+);
 watch(
     () => page.props.wishlistCount,
     (newCount) => {
-        wishlistCount.value = newCount || 0;
+        wishlistCount.value = (newCount as number | undefined) || 0;
     },
 );
 
@@ -46,7 +62,7 @@ onMounted(() => {
 });
 
 // Helper Active State
-const isActive = (url) => page.url === url || page.url.startsWith(url);
+const isActive = (url: string) => page.url === url || page.url.startsWith(url);
 
 const accountHref = computed(() => (user.value ? '/dashboard' : '/login'));
 

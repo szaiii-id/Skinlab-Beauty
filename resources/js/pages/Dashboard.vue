@@ -1,5 +1,8 @@
 <script setup lang="ts">
+import type { TrackingData } from '@/components/orders/TrackingModal.vue';
 import DashboardLayout from '@/layouts/DashboardLayout.vue';
+import type { CustomerDashboardStats } from '@/lib/admin-types';
+import type { OrderUser, RecentOrderRow } from '@/lib/order-types';
 import { Head, router } from '@inertiajs/vue3';
 import axios from 'axios';
 import { onMounted, ref } from 'vue';
@@ -12,19 +15,33 @@ import TrackingModal from '@/components/orders/TrackingModal.vue';
 
 defineOptions({ layout: DashboardLayout });
 
-const props = defineProps({
-    auth: Object,
-    recentOrders: Array,
-    stats: Object,
-    midtrans_client_key: String,
-});
+const props = withDefaults(
+    defineProps<{
+        auth?: { user?: OrderUser | null };
+        recentOrders?: RecentOrderRow[];
+        stats?: CustomerDashboardStats;
+        midtrans_client_key?: string;
+    }>(),
+    {
+        auth: () => ({ user: null }),
+        recentOrders: () => [],
+        stats: () => ({
+            points: 0,
+            voucher_count: 0,
+            skin_type: null,
+            routine_progress: 0,
+            routine_count: '0/0',
+        }),
+        midtrans_client_key: '',
+    },
+);
 
 // --- TRACKING LOGIC ---
 const isTrackingModalOpen = ref(false);
-const trackingData = ref(null);
+const trackingData = ref<TrackingData | { error: string } | null>(null);
 const isLoadingTrack = ref(false);
 
-const handleTrackPackage = async (order) => {
+const handleTrackPackage = async (order: RecentOrderRow) => {
     if (!order.shipping_tracking_number) return;
 
     isTrackingModalOpen.value = true;
@@ -32,7 +49,9 @@ const handleTrackPackage = async (order) => {
     trackingData.value = null;
 
     try {
-        const response = await axios.get(`/api/orders/${order.id}/track`);
+        const response = await axios.get<{ data: TrackingData }>(
+            `/api/orders/${order.id}/track`,
+        );
         trackingData.value = response.data.data;
     } catch {
         trackingData.value = {
@@ -44,7 +63,7 @@ const handleTrackPackage = async (order) => {
 };
 
 // --- PAYMENT LOGIC ---
-const handlePayNow = (snapToken) => {
+const handlePayNow = (snapToken?: string | null) => {
     if (window.snap && snapToken) {
         window.snap.pay(snapToken, {
             onSuccess: () => router.reload(),
@@ -57,7 +76,7 @@ const handlePayNow = (snapToken) => {
 onMounted(() => {
     const script = document.createElement('script');
     script.src = 'https://app.sandbox.midtrans.com/snap/snap.js';
-    script.setAttribute('data-client-key', props.midtrans_client_key);
+    script.setAttribute('data-client-key', props.midtrans_client_key ?? '');
     document.head.appendChild(script);
 });
 </script>

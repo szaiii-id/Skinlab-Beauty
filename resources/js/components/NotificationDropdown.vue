@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { listenForMessages } from '@/firebase';
+import type { AppNotification } from '@/lib/admin-types';
 import { Link, router } from '@inertiajs/vue3';
 import axios from 'axios';
 import {
@@ -14,19 +15,22 @@ import {
 import Swal from 'sweetalert2';
 import { onMounted, ref } from 'vue';
 
-const notifications = ref([]);
+const notifications = ref<AppNotification[]>([]);
 const unreadCount = ref(0);
 const isOpen = ref(false);
 
 // State Toast
 const showToast = ref(false);
 const toastData = ref({ title: '', body: '' });
-let toastTimeout = null;
+let toastTimeout: ReturnType<typeof setTimeout> | undefined;
 
 // --- API ---
 const fetchNotifications = async () => {
     try {
-        const res = await axios.get(route('notifications.index'));
+        const res = await axios.get<{
+            notifications: AppNotification[];
+            unread_count: number;
+        }>(route('notifications.index'));
         notifications.value = res.data.notifications;
         unreadCount.value = res.data.unread_count;
     } catch (error) {
@@ -34,7 +38,7 @@ const fetchNotifications = async () => {
     }
 };
 
-const markRead = async (notif) => {
+const markRead = async (notif: AppNotification) => {
     if (!notif.read_at) {
         await axios.post(route('notifications.read', notif.id));
         unreadCount.value = Math.max(0, unreadCount.value - 1);
@@ -55,7 +59,9 @@ const markAllRead = () => {
             preserveScroll: true,
             onSuccess: () => {
                 unreadCount.value = 0;
-                notifications.value.forEach((n) => (n.read_at = new Date()));
+                notifications.value.forEach(
+                    (n) => (n.read_at = new Date().toISOString()),
+                );
             },
         },
     );
@@ -97,7 +103,7 @@ const playSound = () => {
 
 onMounted(() => {
     fetchNotifications();
-    listenForMessages((payload) => {
+    listenForMessages((payload: { title: string; body: string }) => {
         toastData.value = { title: payload.title, body: payload.body };
         showToast.value = true;
         playSound();

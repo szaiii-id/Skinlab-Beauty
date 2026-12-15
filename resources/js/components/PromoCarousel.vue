@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { PromoBannerSlide } from '@/lib/admin-types';
 import { Link, usePage } from '@inertiajs/vue3';
 import { Autoplay, Navigation, Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/vue';
@@ -11,9 +12,12 @@ import 'swiper/css/pagination';
 
 const page = usePage();
 
-const slides = computed(() => {
-    const banners = page.props.promoBanners;
-    if (banners && banners.data) return banners.data;
+const slides = computed<PromoBannerSlide[]>(() => {
+    const banners = page.props.promoBanners as
+        | PromoBannerSlide[]
+        | { data?: PromoBannerSlide[] }
+        | undefined;
+    if (banners && !Array.isArray(banners) && banners.data) return banners.data;
     if (Array.isArray(banners)) return banners;
     return [];
 });
@@ -57,8 +61,8 @@ onMounted(() => {
                         class="relative flex min-h-[220px] w-full items-center justify-center overflow-hidden bg-gray-100 sm:min-h-[300px] md:min-h-[400px]"
                     >
                         <img
-                            :src="slide.image"
-                            :alt="slide.title"
+                            :src="slide.image ?? undefined"
+                            :alt="slide.title ?? undefined"
                             class="absolute top-0 left-0 h-full w-full object-cover transition-transform duration-1000 group-hover:scale-105"
                         />
 

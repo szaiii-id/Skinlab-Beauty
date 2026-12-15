@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { SidebarBadges } from '@/lib/admin-types';
 import { Link, usePage } from '@inertiajs/vue3';
 import {
     Calendar,
@@ -17,7 +18,17 @@ import { computed, ref } from 'vue';
 
 const page = usePage();
 const currentPath = computed(() => page.url);
-const badges = computed(() => page.props.sidebar_badges || {});
+const badges = computed<SidebarBadges>(
+    () =>
+        (page.props.sidebar_badges as SidebarBadges | undefined) || {
+            cart_count: 0,
+            wishlist_count: 0,
+            order_status: null,
+            has_rewards: false,
+            has_routine: false,
+            has_skin_analysis: false,
+        },
+);
 
 const isMenuOpen = ref(false);
 
@@ -187,7 +198,9 @@ const secondaryMenus = [
                         />
 
                         <div
-                            v-if="item.badge && item.badge > 0"
+                            v-if="
+                                typeof item.badge === 'number' && item.badge > 0
+                            "
                             class="bg-brand-500 absolute -top-1 -right-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full border-2 border-white text-[9px] font-black text-white shadow-sm"
                         >
                             {{ item.badge }}

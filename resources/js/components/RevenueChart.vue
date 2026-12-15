@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import type { RevenueChartData } from '@/lib/admin-types';
 import { formatIDR } from '@/lib/format';
 import { router } from '@inertiajs/vue3';
+import type { ChartOptions, ScriptableContext, TooltipItem } from 'chart.js';
 import {
     CategoryScale,
     Chart as ChartJS,
@@ -27,12 +29,15 @@ ChartJS.register(
     Filler,
 );
 
-const props = defineProps({
-    chartData: Object, // { labels: [], data: [], range: '1w' }
-});
+const props = withDefaults(
+    defineProps<{
+        chartData?: RevenueChartData;
+    }>(),
+    { chartData: () => ({ labels: [], data: [], range: '1w' }) },
+);
 
 // Fungsi Ganti Filter (Tanpa Refresh Halaman Penuh)
-const updateRange = (range) => {
+const updateRange = (range: string) => {
     router.visit(route('admin.dashboard'), {
         method: 'get',
         data: { range: range },
@@ -48,9 +53,9 @@ const computedChartData = computed(() => ({
     datasets: [
         {
             label: 'Revenue',
-            data: props.chartData.data,
+            data: props.chartData.data.map((v) => Number(v)),
             borderColor: '#3b82f6', // Biru Utama
-            backgroundColor: (context) => {
+            backgroundColor: (context: ScriptableContext<'line'>) => {
                 const ctx = context.chart.ctx;
                 const gradient = ctx.createLinearGradient(0, 0, 0, 300);
                 gradient.addColorStop(0, 'rgba(59, 130, 246, 0.4)'); // Biru pekat di atas
@@ -67,7 +72,7 @@ const computedChartData = computed(() => ({
 }));
 
 // Opsi Tampilan Grafik (Hilangkan Grid Kasar)
-const chartOptions = {
+const chartOptions: ChartOptions<'line'> = {
     responsive: true,
     maintainAspectRatio: false,
     plugins: {
@@ -83,7 +88,8 @@ const chartOptions = {
             padding: 12,
             displayColors: false,
             callbacks: {
-                label: (context) => formatIDR(context.raw),
+                label: (context: TooltipItem<'line'>) =>
+                    formatIDR(context.raw as number),
             },
         },
     },
@@ -98,7 +104,8 @@ const chartOptions = {
             ticks: {
                 color: '#94a3b8',
                 font: { size: 10 },
-                callback: (v) => (v >= 1000 ? v / 1000 + 'k' : v),
+                callback: (v: string | number) =>
+                    Number(v) >= 1000 ? `${Number(v) / 1000}k` : v,
             },
         },
     },
