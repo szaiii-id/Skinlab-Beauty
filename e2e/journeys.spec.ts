@@ -181,7 +181,15 @@ test('admin stock edit becomes visible on the storefront; warehouse is denied ma
     const stockInput = page.locator('tbody input[type="number"]').nth(1);
     await stockInput.fill('42');
     await page.getByRole('button', { name: /Save Product/ }).click();
-    await page.waitForURL(/\/skinlab-center\/products/, { timeout: 15000 });
+    // Anchor to the products index pathname exactly: a substring
+    // regex like /\/skinlab-center\/products/ also matches the edit
+    // URL we are currently on, which would let the test navigate
+    // away (customer login below) while the save POST is still in
+    // flight — aborting it before the stock change is persisted.
+    await page.waitForURL(
+        (url) => url.pathname === '/skinlab-center/products',
+        { timeout: 15000 },
+    );
 
     await page.context().clearCookies();
     await login(page, '/login', 'e2e-customer@example.test');
@@ -193,7 +201,9 @@ test('admin stock edit becomes visible on the storefront; warehouse is denied ma
         .locator('a[href*="/products/"]', { hasText: 'E2E Test Product' })
         .first()
         .click();
-    await expect(page.locator('body')).toContainText('42');
+    // Assert the stock indicator specifically, not any '42'
+    // substring elsewhere on the page.
+    await expect(page.locator('body')).toContainText(/STOCK AVAILABLE\s*42/);
 });
 
 test('warehouse admin is denied the marketing (banners) area', async ({
