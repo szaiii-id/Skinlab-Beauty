@@ -34,28 +34,28 @@ defineProps({
             </div>
             <div
                 v-if="order.discount_amount > 0"
-                class="flex justify-between font-semibold text-rose-700"
+                class="flex justify-between font-semibold text-brand-700"
             >
                 <span>Discount ({{ order.voucher_code }})</span>
                 <span>- {{ formatIDR(order.discount_amount) }}</span>
             </div>
             <div
-                class="flex items-center justify-between border-t-2 border-dashed border-pink-300 pt-4"
+                class="flex items-center justify-between border-t-2 border-dashed border-brand-600 pt-4"
             >
                 <span class="text-lg font-extrabold text-gray-900"
                     >Grand Total</span
                 >
-                <span class="text-xl font-extrabold text-pink-700">{{
+                <span class="text-xl font-extrabold text-brand-700">{{
                     formatIDR(order.total_amount)
                 }}</span>
             </div>
         </div>
         <div
-            class="mt-7 flex items-center justify-between rounded-xl border border-pink-200 bg-gradient-to-r from-pink-50 to-rose-50 p-4"
+            class="mt-7 flex items-center justify-between rounded-xl border border-brand-100 bg-brand-50 p-4"
         >
             <div>
                 <p
-                    class="text-xs font-bold tracking-wider text-pink-700 uppercase"
+                    class="text-xs font-bold tracking-wider text-brand-700 uppercase"
                 >
                     Payment Method
                 </p>
@@ -78,7 +78,7 @@ defineProps({
                 </span>
                 <span
                     v-else
-                    class="flex items-center gap-1.5 rounded-full border border-rose-300 bg-rose-100 px-4 py-1.5 text-sm font-bold text-rose-800 shadow-sm"
+                    class="flex items-center gap-1.5 rounded-full border border-brand-600 bg-brand-100 px-4 py-1.5 text-sm font-bold text-brand-700 shadow-sm"
                 >
                     <XCircle class="h-4 w-4" />
                     {{ order.payment_status.toUpperCase() }}

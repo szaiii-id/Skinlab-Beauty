@@ -46,7 +46,7 @@ const {
             <div class="mb-4 flex items-center gap-2 text-sm text-gray-600">
                 <Link
                     :href="route('admin.dashboard')"
-                    class="flex items-center gap-1 font-medium text-pink-700 transition-colors hover:text-pink-800"
+                    class="flex items-center gap-1 font-medium text-brand-700 transition-colors hover:text-brand-700"
                 >
                     <Home class="h-4 w-4" />
                     Dashboard
@@ -54,7 +54,7 @@ const {
                 <span class="text-gray-400">/</span>
                 <Link
                     :href="route('admin.orders.index')"
-                    class="flex items-center gap-1 font-medium text-pink-700 transition-colors hover:text-pink-800"
+                    class="flex items-center gap-1 font-medium text-brand-700 transition-colors hover:text-brand-700"
                 >
                     Orders
                 </Link>
@@ -65,7 +65,7 @@ const {
             </div>
 
             <div
-                class="rounded-2xl border border-pink-200 bg-gradient-to-r from-pink-50 to-rose-50 p-6 shadow-md"
+                class="rounded-2xl border border-brand-100 bg-brand-50 p-6 shadow-md"
             >
                 <div
                     class="flex flex-col justify-between gap-4 md:flex-row md:items-center"
@@ -73,7 +73,7 @@ const {
                     <div class="flex-1">
                         <div class="flex items-center gap-4">
                             <div
-                                class="flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br from-pink-600 to-rose-600 shadow-lg"
+                                class="flex h-14 w-14 items-center justify-center rounded-xl bg-brand-600 shadow-lg"
                             >
                                 <Package class="h-7 w-7 text-white" />
                             </div>
@@ -120,7 +120,7 @@ const {
                             v-if="canPrintLabel"
                             @click="printLabel"
                             :disabled="isPrinting"
-                            class="flex items-center gap-2 rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 px-5 py-2.5 font-bold text-white shadow-md transition-all duration-300 hover:from-pink-700 hover:to-rose-700 hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-60"
+                            class="flex items-center gap-2 rounded-xl bg-brand-600 px-5 py-2.5 font-bold text-white shadow-md transition-all duration-300 hover:bg-brand-700 hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-60"
                             :title="'AWB: ' + order.shipping_tracking_number"
                         >
                             <Loader2
@@ -134,7 +134,7 @@ const {
                         <!-- Back to Orders Button -->
                         <Link
                             :href="route('admin.orders.index')"
-                            class="flex items-center gap-2 rounded-xl border-2 border-pink-300 bg-white px-5 py-2.5 font-bold text-pink-700 shadow-sm transition-all duration-300 hover:border-pink-400 hover:bg-pink-50"
+                            class="flex items-center gap-2 rounded-xl border-2 border-brand-600 bg-white px-5 py-2.5 font-bold text-brand-700 shadow-sm transition-all duration-300 hover:border-brand-600 hover:bg-brand-50"
                         >
                             Back to Orders
                         </Link>

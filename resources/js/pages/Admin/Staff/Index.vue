@@ -94,7 +94,7 @@ const toggleStatus = (staff) => {
 
                 <Link
                     :href="route('admin.staff.create')"
-                    class="group relative transform rounded-full bg-gradient-to-r from-rose-400 to-pink-500 px-8 py-3 font-bold text-white shadow-lg shadow-rose-200 transition-all hover:-translate-y-1 hover:shadow-rose-300"
+                    class="group relative transform rounded-full bg-brand-600 px-8 py-3 font-bold text-white shadow-lg shadow-brand-100 transition-all hover:-translate-y-1 hover:shadow-brand-100"
                 >
                     <span class="flex items-center gap-2">
                         <svg
@@ -121,7 +121,7 @@ const toggleStatus = (staff) => {
                     @keyup.enter="handleSearch"
                     type="text"
                     placeholder="Search by name or email..."
-                    class="w-full rounded-2xl border border-slate-100 bg-white py-3 pr-4 pl-12 font-medium text-slate-800 placeholder-slate-400 shadow-sm transition-all focus:border-rose-300 focus:ring-2 focus:ring-rose-200"
+                    class="w-full rounded-2xl border border-slate-100 bg-white py-3 pr-4 pl-12 font-medium text-slate-800 placeholder-slate-400 shadow-sm transition-all focus:border-brand-600 focus:ring-2 focus:ring-brand-100"
                 />
                 <span
                     class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400"
@@ -146,7 +146,7 @@ const toggleStatus = (staff) => {
                 <div
                     v-for="staff in staffs"
                     :key="staff.id"
-                    class="group relative rounded-3xl border border-slate-50 bg-white p-6 shadow-sm transition-all duration-300 hover:shadow-lg hover:shadow-rose-50/50"
+                    class="group relative rounded-3xl border border-slate-50 bg-white p-6 shadow-sm transition-all duration-300 hover:shadow-lg hover:shadow-brand-100"
                     :class="{ 'opacity-75 grayscale': !staff.is_active }"
                 >
                     <div class="absolute top-6 right-6 flex items-center gap-2">
@@ -182,7 +182,7 @@ const toggleStatus = (staff) => {
                         <span
                             class="rounded-full border px-4 py-1.5 text-xs font-bold tracking-wide uppercase"
                             :class="{
-                                'border-rose-100 bg-rose-50 text-rose-600':
+                                'border-brand-100 bg-brand-50 text-brand-700':
                                     staff.role === 'super_admin',
                                 'border-amber-100 bg-amber-50 text-amber-600':
                                     staff.role === 'warehouse',
@@ -266,7 +266,7 @@ const toggleStatus = (staff) => {
 
                             <Link
                                 :href="route('admin.staff.edit', staff.id)"
-                                class="rounded-xl p-2 text-slate-400 transition hover:bg-rose-50 hover:text-rose-500"
+                                class="rounded-xl p-2 text-slate-400 transition hover:bg-brand-50 hover:text-brand-600"
                             >
                                 <svg
                                     class="h-5 w-5"
@@ -286,7 +286,7 @@ const toggleStatus = (staff) => {
                             <button
                                 v-if="staff.id !== $page.props.auth.user.id"
                                 @click="deleteStaff(staff.id, staff.name)"
-                                class="rounded-xl p-2 text-slate-400 transition hover:bg-rose-50 hover:text-rose-500"
+                                class="rounded-xl p-2 text-slate-400 transition hover:bg-brand-50 hover:text-brand-600"
                             >
                                 <svg
                                     class="h-5 w-5"

@@ -69,7 +69,7 @@ const submit = () => {
                     text: 'Category has been updated successfully.',
                     timer: 1500,
                     showConfirmButton: false,
-                    confirmButtonColor: '#db2777', // Pink-600
+                    confirmButtonColor: '#4c7a5b', // Pink-600
                 });
             },
         });
@@ -83,7 +83,7 @@ const submit = () => {
                     text: 'New category added successfully.',
                     timer: 1500,
                     showConfirmButton: false,
-                    confirmButtonColor: '#db2777',
+                    confirmButtonColor: '#4c7a5b',
                 });
             },
         });
@@ -97,7 +97,7 @@ const deleteCategory = (id: number) => {
         text: "You won't be able to revert this!",
         icon: 'warning',
         showCancelButton: true,
-        confirmButtonColor: '#db2777', // Pink-600
+        confirmButtonColor: '#4c7a5b', // Pink-600
         cancelButtonColor: '#9ca3af', // Gray-400
         confirmButtonText: 'Yes, delete it!',
         cancelButtonText: 'Cancel',
@@ -106,7 +106,7 @@ const deleteCategory = (id: number) => {
         customClass: {
             popup: 'rounded-2xl font-sans', // Style rounded modern
             confirmButton:
-                'px-5 py-2.5 rounded-xl font-bold shadow-lg shadow-pink-200',
+                'px-5 py-2.5 rounded-xl font-bold shadow-lg shadow-brand-100',
             cancelButton: 'px-5 py-2.5 rounded-xl font-bold hover:bg-gray-100',
         },
     }).then((result) => {
@@ -117,7 +117,7 @@ const deleteCategory = (id: number) => {
                         title: 'Deleted!',
                         text: 'Category has been removed.',
                         icon: 'success',
-                        confirmButtonColor: '#db2777',
+                        confirmButtonColor: '#4c7a5b',
                         customClass: { popup: 'rounded-2xl font-sans' },
                     });
                 },
@@ -149,7 +149,7 @@ const deleteCategory = (id: number) => {
 
             <button
                 @click="openCreateModal"
-                class="flex items-center gap-2 rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 px-5 py-2.5 font-bold text-white shadow-lg shadow-pink-200 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-pink-300"
+                class="flex items-center gap-2 rounded-xl bg-brand-600 px-5 py-2.5 font-bold text-white shadow-lg shadow-brand-100 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-brand-100"
             >
                 <svg
                     class="h-5 w-5"
@@ -196,7 +196,7 @@ const deleteCategory = (id: number) => {
                     <input
                         v-model="search"
                         type="text"
-                        class="w-full rounded-xl border border-gray-200 bg-white py-2.5 pr-4 pl-10 text-sm font-medium text-gray-900 shadow-sm transition-all placeholder:text-gray-400 focus:border-transparent focus:ring-2 focus:ring-pink-500 focus:outline-none"
+                        class="w-full rounded-xl border border-gray-200 bg-white py-2.5 pr-4 pl-10 text-sm font-medium text-gray-900 shadow-sm transition-all placeholder:text-gray-400 focus:border-transparent focus:ring-2 focus:ring-brand-600 focus:outline-none"
                         placeholder="Search categories..."
                     />
                 </div>
@@ -208,7 +208,7 @@ const deleteCategory = (id: number) => {
                     <thead>
                         <!-- Header Table lebih kontras -->
                         <tr
-                            class="bg-pink-50/30 text-xs font-extrabold tracking-wider text-gray-700 uppercase"
+                            class="bg-brand-50/30 text-xs font-extrabold tracking-wider text-gray-700 uppercase"
                         >
                             <th class="rounded-tl-2xl px-6 py-4">
                                 Category Name
@@ -224,12 +224,12 @@ const deleteCategory = (id: number) => {
                         <tr
                             v-for="category in categories.data"
                             :key="category.id"
-                            class="group transition-colors duration-150 hover:bg-pink-50/20"
+                            class="group transition-colors duration-150 hover:bg-brand-50/20"
                         >
                             <!-- Name: Hitam Pekat -->
                             <td class="px-6 py-4">
                                 <span
-                                    class="text-sm font-bold text-gray-900 transition-colors group-hover:text-pink-700"
+                                    class="text-sm font-bold text-gray-900 transition-colors group-hover:text-brand-700"
                                 >
                                     {{ category.name }}
                                 </span>
@@ -260,7 +260,7 @@ const deleteCategory = (id: number) => {
                                 >
                                     <button
                                         @click="openEditModal(category)"
-                                        class="rounded-lg p-2 text-gray-400 transition-all hover:bg-pink-50 hover:text-pink-600"
+                                        class="rounded-lg p-2 text-gray-400 transition-all hover:bg-brand-50 hover:text-brand-700"
                                         title="Edit"
                                     >
                                         <svg
@@ -349,8 +349,8 @@ const deleteCategory = (id: number) => {
                     <PaginationLinks
                         :links="categories.links"
                         item-class="inline-flex min-h-11 items-center rounded-lg px-3 py-1.5 text-xs font-medium transition-all"
-                        active-class="bg-pink-600 text-white shadow-md shadow-pink-200"
-                        inactive-class="text-gray-500 hover:bg-white hover:text-pink-600 hover:shadow-sm"
+                        active-class="bg-brand-600 text-white shadow-md shadow-brand-100"
+                        inactive-class="text-gray-500 hover:bg-white hover:text-brand-700 hover:shadow-sm"
                         disabled-class="cursor-not-allowed opacity-50"
                     />
                 </div>
@@ -408,7 +408,7 @@ const deleteCategory = (id: number) => {
                         <input
                             v-model="form.name"
                             type="text"
-                            class="w-full rounded-xl border bg-white px-4 py-3 font-sans text-sm font-bold text-gray-900 transition-all placeholder:text-gray-400 focus:border-pink-500 focus:ring-2 focus:ring-pink-500/20 focus:outline-none"
+                            class="w-full rounded-xl border bg-white px-4 py-3 font-sans text-sm font-bold text-gray-900 transition-all placeholder:text-gray-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 focus:outline-none"
                             :class="
                                 form.errors.name
                                     ? 'border-red-500'
@@ -436,7 +436,7 @@ const deleteCategory = (id: number) => {
                         <button
                             type="submit"
                             :disabled="form.processing"
-                            class="flex flex-1 items-center justify-center rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 px-4 py-3 text-sm font-bold text-white shadow-lg shadow-pink-200 transition-all hover:-translate-y-0.5 hover:shadow-pink-300"
+                            class="flex flex-1 items-center justify-center rounded-xl bg-brand-600 px-4 py-3 text-sm font-bold text-white shadow-lg shadow-brand-100 transition-all hover:-translate-y-0.5 hover:shadow-brand-100"
                         >
                             <span v-if="form.processing">Saving...</span>
                             <span v-else>{{

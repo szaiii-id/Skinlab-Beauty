@@ -101,10 +101,10 @@ const formatDate = (date) =>
     <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <Link
             :href="route('admin.skin-analysis.index')"
-            class="group mb-8 inline-flex items-center gap-2 font-semibold text-slate-500 transition-colors hover:text-rose-600"
+            class="group mb-8 inline-flex items-center gap-2 font-semibold text-slate-500 transition-colors hover:text-brand-700"
         >
             <div
-                class="rounded-full p-1.5 transition-colors group-hover:bg-rose-50"
+                class="rounded-full p-1.5 transition-colors group-hover:bg-brand-50"
             >
                 <ChevronLeft class="h-5 w-5" />
             </div>
@@ -120,7 +120,7 @@ const formatDate = (date) =>
                         class="flex items-center gap-5 border-b border-slate-100 bg-gradient-to-r from-slate-50 to-white px-8 py-6"
                     >
                         <div
-                            class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 border-rose-50 bg-white text-2xl font-bold text-rose-500 shadow-md"
+                            class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 border-brand-50 bg-white text-2xl font-bold text-brand-600 shadow-md"
                         >
                             {{ profile.user.name.charAt(0).toUpperCase() }}
                         </div>
@@ -150,7 +150,7 @@ const formatDate = (date) =>
                     <div class="p-8">
                         <div class="mb-4 flex items-center gap-3">
                             <div
-                                class="rounded-lg bg-rose-100 p-2 text-rose-600"
+                                class="rounded-lg bg-brand-100 p-2 text-brand-700"
                             >
                                 <Activity class="h-5 w-5" />
                             </div>
@@ -161,19 +161,19 @@ const formatDate = (date) =>
 
                         <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
                             <div
-                                class="flex flex-col justify-center rounded-2xl border border-rose-100 bg-rose-50/50 p-6"
+                                class="flex flex-col justify-center rounded-2xl border border-brand-100 bg-brand-50/50 p-6"
                             >
                                 <span
-                                    class="mb-2 text-xs font-bold tracking-wider text-rose-400 uppercase"
+                                    class="mb-2 text-xs font-bold tracking-wider text-brand-600 uppercase"
                                     >Primary Skin Type</span
                                 >
                                 <p
-                                    class="text-3xl font-black tracking-tight text-rose-600"
+                                    class="text-3xl font-black tracking-tight text-brand-700"
                                 >
                                     {{ profile.skin_type }}
                                 </p>
                                 <p
-                                    class="mt-2 text-sm font-medium text-rose-700/70"
+                                    class="mt-2 text-sm font-medium text-brand-700/70"
                                 >
                                     Based on quiz analysis
                                 </p>
@@ -275,11 +275,11 @@ const formatDate = (date) =>
 
             <div class="space-y-6 xl:col-span-1">
                 <div
-                    class="rounded-2xl border border-rose-100 bg-gradient-to-br from-white to-rose-50/50 p-6 shadow-sm"
+                    class="rounded-2xl border border-brand-100 bg-gradient-to-br from-white to-brand-50/50 p-6 shadow-sm"
                 >
                     <div class="mb-4 flex items-center gap-3">
                         <div
-                            class="flex h-10 w-10 items-center justify-center rounded-xl border border-rose-100 bg-white text-rose-500 shadow-sm"
+                            class="flex h-10 w-10 items-center justify-center rounded-xl border border-brand-100 bg-white text-brand-600 shadow-sm"
                         >
                             <Gift class="h-5 w-5" />
                         </div>
@@ -298,20 +298,20 @@ const formatDate = (date) =>
                     </p>
                     <button
                         @click="showGiftModal = true"
-                        class="flex w-full items-center justify-center gap-2 rounded-xl border border-rose-200 bg-white py-3 font-bold text-rose-600 shadow-sm transition-all hover:border-rose-300 hover:bg-rose-50"
+                        class="flex w-full items-center justify-center gap-2 rounded-xl border border-brand-100 bg-white py-3 font-bold text-brand-700 shadow-sm transition-all hover:border-brand-600 hover:bg-brand-50"
                     >
                         <Gift class="h-4 w-4" /> Send Gift Voucher
                     </button>
                 </div>
 
                 <div
-                    class="sticky top-6 rounded-2xl border border-rose-100 bg-white p-6 shadow-lg"
+                    class="sticky top-6 rounded-2xl border border-brand-100 bg-white p-6 shadow-lg"
                 >
                     <div
                         class="mb-6 flex items-center gap-3 border-b border-slate-100 pb-6"
                     >
                         <div
-                            class="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-rose-500 to-pink-600 text-white shadow-lg shadow-rose-200"
+                            class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-600 text-white shadow-lg shadow-brand-100"
                         >
                             <Package class="h-6 w-6" />
                         </div>
@@ -335,7 +335,7 @@ const formatDate = (date) =>
                             <button
                                 @click="isDropdownOpen = !isDropdownOpen"
                                 type="button"
-                                class="group flex w-full items-center justify-between rounded-xl border border-slate-300 bg-white px-4 py-3.5 text-left shadow-sm transition-all hover:border-rose-300 focus:border-rose-500 focus:ring-2 focus:ring-rose-500"
+                                class="group flex w-full items-center justify-between rounded-xl border border-slate-300 bg-white px-4 py-3.5 text-left shadow-sm transition-all hover:border-brand-600 focus:border-brand-600 focus:ring-2 focus:ring-brand-600"
                             >
                                 <span
                                     v-if="selectedProductDisplay"
@@ -357,7 +357,7 @@ const formatDate = (date) =>
                                             }}</span
                                         >
                                         <span
-                                            class="block text-xs font-bold text-rose-600"
+                                            class="block text-xs font-bold text-brand-700"
                                             >{{
                                                 formatIDR(
                                                     selectedProductDisplay.price,
@@ -373,7 +373,7 @@ const formatDate = (date) =>
                                     <Search class="h-4 w-4" /> Search product...
                                 </span>
                                 <ChevronDown
-                                    class="h-4 w-4 text-slate-400 transition-colors group-hover:text-rose-500"
+                                    class="h-4 w-4 text-slate-400 transition-colors group-hover:text-brand-600"
                                 />
                             </button>
 
@@ -392,7 +392,7 @@ const formatDate = (date) =>
                                             v-model="productSearch"
                                             type="text"
                                             placeholder="Type product name..."
-                                            class="w-full rounded-lg border border-slate-300 py-2.5 pr-4 pl-9 text-sm placeholder-slate-400 focus:border-rose-500 focus:ring-rose-500"
+                                            class="w-full rounded-lg border border-slate-300 py-2.5 pr-4 pl-9 text-sm placeholder-slate-400 focus:border-brand-600 focus:ring-brand-600"
                                             autofocus
                                         />
                                     </div>
@@ -406,7 +406,7 @@ const formatDate = (date) =>
                                     >
                                         <button
                                             @click="selectProduct(prod)"
-                                            class="group flex w-full items-center gap-3 border-b border-slate-50 px-4 py-3 text-left transition-colors last:border-0 hover:bg-rose-50"
+                                            class="group flex w-full items-center gap-3 border-b border-slate-50 px-4 py-3 text-left transition-colors last:border-0 hover:bg-brand-50"
                                         >
                                             <img
                                                 :src="
@@ -417,7 +417,7 @@ const formatDate = (date) =>
                                             />
                                             <div class="min-w-0 flex-1">
                                                 <p
-                                                    class="truncate text-sm font-bold text-slate-800 group-hover:text-rose-700"
+                                                    class="truncate text-sm font-bold text-slate-800 group-hover:text-brand-700"
                                                 >
                                                     {{ prod.name }}
                                                 </p>
@@ -444,7 +444,7 @@ const formatDate = (date) =>
                                                 v-if="
                                                     form.product_id === prod.id
                                                 "
-                                                class="h-5 w-5 text-rose-600"
+                                                class="h-5 w-5 text-brand-700"
                                             />
                                         </button>
                                     </li>
@@ -476,7 +476,7 @@ const formatDate = (date) =>
                                 <textarea
                                     v-model="form.message"
                                     rows="6"
-                                    class="w-full resize-none rounded-xl border border-slate-300 bg-white p-4 text-sm font-medium text-slate-700 placeholder-slate-400 shadow-sm transition-all focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20"
+                                    class="w-full resize-none rounded-xl border border-slate-300 bg-white p-4 text-sm font-medium text-slate-700 placeholder-slate-400 shadow-sm transition-all focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20"
                                     placeholder="Write your personal message here...&#10;Ex: 'Hi, based on your oily skin profile, I recommend this toner for night routine...'"
                                 ></textarea>
                                 <div
@@ -496,7 +496,7 @@ const formatDate = (date) =>
                         <button
                             @click="submitRecommendation"
                             :disabled="form.processing"
-                            class="flex w-full transform items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 py-4 font-bold text-white shadow-lg transition-all hover:from-rose-600 hover:to-pink-700 hover:shadow-rose-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70"
+                            class="flex w-full transform items-center justify-center gap-2 rounded-xl bg-brand-600 py-4 font-bold text-white shadow-lg transition-all hover:bg-brand-700 hover:shadow-brand-100 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70"
                         >
                             <Send class="h-4 w-4" />
                             {{

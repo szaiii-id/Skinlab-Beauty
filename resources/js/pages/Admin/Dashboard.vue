@@ -90,7 +90,7 @@ defineProps({
                     <Link
                         v-if="actions.pending_bans > 0"
                         :href="route('admin.ban-requests.index')"
-                        class="flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2 text-xs font-bold text-rose-700 transition hover:bg-rose-100"
+                        class="flex items-center gap-2 rounded-xl border border-brand-100 bg-brand-50 px-4 py-2 text-xs font-bold text-brand-700 transition hover:bg-brand-100"
                     >
                         <ShieldAlert class="h-4 w-4" />
                         {{ actions.pending_bans }} Bans
@@ -186,9 +186,7 @@ defineProps({
                 <div
                     class="relative overflow-hidden rounded-[2rem] p-6 text-white shadow-sm transition-all duration-300 hover:scale-[1.02] hover:shadow-md"
                     :class="
-                        actions.low_stock > 0
-                            ? 'bg-gradient-to-br from-rose-500 to-rose-600'
-                            : 'bg-slate-800'
+                        actions.low_stock > 0 ? 'bg-brand-600' : 'bg-slate-800'
                     "
                 >
                     <div>
@@ -316,7 +314,7 @@ defineProps({
                                         skin.skin_type
                                     }}</span>
                                     <span
-                                        class="text-xs font-bold text-slate-400 transition group-hover:text-rose-500"
+                                        class="text-xs font-bold text-slate-400 transition group-hover:text-brand-600"
                                         >{{ skin.total }} Users</span
                                     >
                                 </div>
@@ -324,7 +322,7 @@ defineProps({
                                     class="h-2.5 w-full overflow-hidden rounded-full bg-slate-50"
                                 >
                                     <div
-                                        class="h-full rounded-full bg-rose-400 transition-all duration-500 group-hover:bg-rose-500"
+                                        class="h-full rounded-full bg-brand-600 transition-all duration-500 group-hover:bg-brand-600"
                                         :style="{
                                             width: `${(skin.total / (skinStats[0]?.total || 1)) * 100}%`,
                                         }"
@@ -373,7 +371,7 @@ defineProps({
                                     :class="{
                                         'border-emerald-100 text-emerald-600':
                                             log.type === 'IN',
-                                        'border-rose-100 text-rose-600':
+                                        'border-brand-100 text-brand-700':
                                             log.type === 'OUT',
                                         'border-blue-100 text-blue-600':
                                             log.type === 'MATCH',
@@ -404,7 +402,8 @@ defineProps({
                                         :class="{
                                             'text-emerald-600':
                                                 log.type === 'IN',
-                                            'text-rose-600': log.type === 'OUT',
+                                            'text-brand-700':
+                                                log.type === 'OUT',
                                             'text-blue-600':
                                                 log.type === 'MATCH',
                                         }"

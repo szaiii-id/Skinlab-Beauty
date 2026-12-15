@@ -12,18 +12,18 @@ defineProps({
         class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm"
     >
         <div
-            class="flex items-center justify-between border-b border-gray-100 bg-gradient-to-r from-pink-50 to-transparent px-6 py-4"
+            class="flex items-center justify-between border-b border-gray-100 bg-gradient-to-r from-brand-50 to-transparent px-6 py-4"
         >
             <h3 class="flex items-center gap-3 text-lg font-bold text-gray-900">
                 <div
-                    class="flex h-9 w-9 items-center justify-center rounded-lg border border-pink-200 bg-pink-100"
+                    class="flex h-9 w-9 items-center justify-center rounded-lg border border-brand-100 bg-brand-100"
                 >
-                    <Package class="h-5 w-5 text-pink-600" />
+                    <Package class="h-5 w-5 text-brand-700" />
                 </div>
                 Order Items
             </h3>
             <span
-                class="rounded-full border border-pink-200 bg-pink-100 px-3 py-1 text-xs font-bold text-pink-700"
+                class="rounded-full border border-brand-100 bg-brand-100 px-3 py-1 text-xs font-bold text-brand-700"
                 >{{ order.items.length }} Items</span
             >
         </div>
@@ -31,10 +31,10 @@ defineProps({
             <div
                 v-for="item in order.items"
                 :key="item.id"
-                class="flex gap-4 p-5 transition-colors hover:bg-pink-50/40"
+                class="flex gap-4 p-5 transition-colors hover:bg-brand-50/40"
             >
                 <div
-                    class="h-18 w-18 shrink-0 overflow-hidden rounded-lg border border-pink-200 bg-pink-100"
+                    class="h-18 w-18 shrink-0 overflow-hidden rounded-lg border border-brand-100 bg-brand-100"
                 >
                     <img
                         :src="
@@ -58,7 +58,7 @@ defineProps({
                         }}</span>
                         <span class="text-gray-400">×</span>
                         <span
-                            class="rounded-md border border-pink-200 bg-pink-100 px-2.5 py-0.5 text-sm font-bold text-pink-700"
+                            class="rounded-md border border-brand-100 bg-brand-100 px-2.5 py-0.5 text-sm font-bold text-brand-700"
                             >{{ item.quantity }}</span
                         >
                     </div>

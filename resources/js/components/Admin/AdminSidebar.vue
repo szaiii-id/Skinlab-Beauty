@@ -52,7 +52,7 @@ const isActive = (routeName: string) => {
         >
             <div class="group cursor-default text-center">
                 <h1
-                    class="bg-gradient-to-r from-pink-600 to-rose-700 bg-clip-text text-xl leading-tight font-extrabold tracking-tighter text-transparent uppercase transition-transform duration-300 group-hover:scale-105"
+                    class="text-xl leading-tight font-extrabold tracking-tighter text-brand-700 uppercase transition-transform duration-300 group-hover:scale-105"
                 >
                     SKIN LAB BEAUTY
                 </h1>
@@ -71,7 +71,7 @@ const isActive = (routeName: string) => {
         <nav
             ref="sidebarNav"
             @scroll="handleScroll"
-            class="flex-1 scrollbar-thin scrollbar-thumb-pink-100 scrollbar-track-transparent space-y-8 overflow-y-auto px-4 py-6 hover:scrollbar-thumb-pink-200"
+            class="flex-1 scrollbar-thin scrollbar-thumb-brand-100 scrollbar-track-transparent space-y-8 overflow-y-auto px-4 py-6 hover:scrollbar-thumb-brand-100"
         >
             <div>
                 <p
@@ -85,8 +85,8 @@ const isActive = (routeName: string) => {
                     class="group relative flex items-center overflow-hidden rounded-xl px-4 py-3 text-sm font-medium transition-all duration-200"
                     :class="
                         isActive('admin.dashboard')
-                            ? 'bg-gradient-to-r from-pink-500 to-rose-600 text-white shadow-lg shadow-pink-200'
-                            : 'text-gray-600 hover:bg-pink-50 hover:text-pink-700'
+                            ? 'bg-brand-600 text-white shadow-lg shadow-brand-100'
+                            : 'text-gray-600 hover:bg-brand-50 hover:text-brand-700'
                     "
                 >
                     <svg
@@ -94,7 +94,7 @@ const isActive = (routeName: string) => {
                         :class="
                             isActive('admin.dashboard')
                                 ? 'text-white'
-                                : 'text-gray-400 group-hover:text-pink-600'
+                                : 'text-gray-400 group-hover:text-brand-700'
                         "
                         fill="none"
                         stroke="currentColor"
@@ -123,8 +123,8 @@ const isActive = (routeName: string) => {
                         class="group relative flex items-center overflow-hidden rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200"
                         :class="
                             isActive('admin.categories')
-                                ? 'bg-gradient-to-r from-pink-500 to-rose-600 text-white shadow-lg shadow-pink-200'
-                                : 'text-gray-600 hover:bg-pink-50 hover:text-pink-700'
+                                ? 'bg-brand-600 text-white shadow-lg shadow-brand-100'
+                                : 'text-gray-600 hover:bg-brand-50 hover:text-brand-700'
                         "
                     >
                         <svg
@@ -132,7 +132,7 @@ const isActive = (routeName: string) => {
                             :class="
                                 isActive('admin.categories')
                                     ? 'text-white'
-                                    : 'text-gray-400 group-hover:text-pink-600'
+                                    : 'text-gray-400 group-hover:text-brand-700'
                             "
                             fill="none"
                             stroke="currentColor"
@@ -153,8 +153,8 @@ const isActive = (routeName: string) => {
                         class="group relative flex items-center overflow-hidden rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200"
                         :class="
                             isActive('admin.brands')
-                                ? 'bg-gradient-to-r from-pink-500 to-rose-600 text-white shadow-lg shadow-pink-200'
-                                : 'text-gray-600 hover:bg-pink-50 hover:text-pink-700'
+                                ? 'bg-brand-600 text-white shadow-lg shadow-brand-100'
+                                : 'text-gray-600 hover:bg-brand-50 hover:text-brand-700'
                         "
                     >
                         <svg
@@ -162,7 +162,7 @@ const isActive = (routeName: string) => {
                             :class="
                                 isActive('admin.brands')
                                     ? 'text-white'
-                                    : 'text-gray-400 group-hover:text-pink-600'
+                                    : 'text-gray-400 group-hover:text-brand-700'
                             "
                             fill="none"
                             stroke="currentColor"
@@ -183,8 +183,8 @@ const isActive = (routeName: string) => {
                         class="group relative flex items-center overflow-hidden rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200"
                         :class="
                             isActive('admin.products')
-                                ? 'bg-gradient-to-r from-pink-500 to-rose-600 text-white shadow-lg shadow-pink-200'
-                                : 'text-gray-600 hover:bg-pink-50 hover:text-pink-700'
+                                ? 'bg-brand-600 text-white shadow-lg shadow-brand-100'
+                                : 'text-gray-600 hover:bg-brand-50 hover:text-brand-700'
                         "
                     >
                         <svg
@@ -192,7 +192,7 @@ const isActive = (routeName: string) => {
                             :class="
                                 isActive('admin.products')
                                     ? 'text-white'
-                                    : 'text-gray-400 group-hover:text-pink-600'
+                                    : 'text-gray-400 group-hover:text-brand-700'
                             "
                             fill="none"
                             stroke="currentColor"
@@ -213,8 +213,8 @@ const isActive = (routeName: string) => {
                         class="group relative flex items-center overflow-hidden rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200"
                         :class="
                             route().current('admin.stock-opname.*')
-                                ? 'bg-gradient-to-r from-pink-500 to-rose-600 text-white shadow-lg shadow-pink-200'
-                                : 'text-gray-600 hover:bg-pink-50 hover:text-pink-700'
+                                ? 'bg-brand-600 text-white shadow-lg shadow-brand-100'
+                                : 'text-gray-600 hover:bg-brand-50 hover:text-brand-700'
                         "
                     >
                         <svg
@@ -222,7 +222,7 @@ const isActive = (routeName: string) => {
                             :class="
                                 route().current('admin.stock-opname.*')
                                     ? 'text-white'
-                                    : 'text-gray-400 group-hover:text-pink-600'
+                                    : 'text-gray-400 group-hover:text-brand-700'
                             "
                             xmlns="http://www.w3.org/2000/svg"
                             fill="none"
@@ -254,8 +254,8 @@ const isActive = (routeName: string) => {
                         class="group relative flex items-center overflow-hidden rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200"
                         :class="
                             isActive('admin.orders')
-                                ? 'bg-gradient-to-r from-pink-500 to-rose-600 text-white shadow-lg shadow-pink-200'
-                                : 'text-gray-600 hover:bg-pink-50 hover:text-pink-700'
+                                ? 'bg-brand-600 text-white shadow-lg shadow-brand-100'
+                                : 'text-gray-600 hover:bg-brand-50 hover:text-brand-700'
                         "
                     >
                         <svg
@@ -263,7 +263,7 @@ const isActive = (routeName: string) => {
                             :class="
                                 isActive('admin.orders')
                                     ? 'text-white'
-                                    : 'text-gray-400 group-hover:text-pink-600'
+                                    : 'text-gray-400 group-hover:text-brand-700'
                             "
                             fill="none"
                             stroke="currentColor"
@@ -279,7 +279,7 @@ const isActive = (routeName: string) => {
                         <span class="flex-1">Orders</span>
                         <span
                             v-if="page.props.counts?.open_orders > 0"
-                            class="ml-auto rounded-full bg-rose-600 px-2 py-0.5 text-[10px] font-bold text-white shadow-sm"
+                            class="ml-auto rounded-full bg-brand-600 px-2 py-0.5 text-[10px] font-bold text-white shadow-sm"
                         >
                             {{ page.props.counts.open_orders }}
                         </span>
@@ -289,8 +289,8 @@ const isActive = (routeName: string) => {
                         class="group relative flex items-center overflow-hidden rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200"
                         :class="
                             isActive('admin.returns')
-                                ? 'bg-gradient-to-r from-pink-500 to-rose-600 text-white shadow-lg shadow-pink-200'
-                                : 'text-gray-600 hover:bg-pink-50 hover:text-pink-700'
+                                ? 'bg-brand-600 text-white shadow-lg shadow-brand-100'
+                                : 'text-gray-600 hover:bg-brand-50 hover:text-brand-700'
                         "
                     >
                         <svg
@@ -298,7 +298,7 @@ const isActive = (routeName: string) => {
                             :class="
                                 isActive('admin.returns')
                                     ? 'text-white'
-                                    : 'text-gray-400 group-hover:text-pink-600'
+                                    : 'text-gray-400 group-hover:text-brand-700'
                             "
                             fill="none"
                             stroke="currentColor"
@@ -314,7 +314,7 @@ const isActive = (routeName: string) => {
                         <span class="flex-1">Returns</span>
                         <span
                             v-if="page.props.counts?.pending_returns > 0"
-                            class="ml-auto rounded-full bg-rose-600 px-2 py-0.5 text-[10px] font-bold text-white shadow-sm"
+                            class="ml-auto rounded-full bg-brand-600 px-2 py-0.5 text-[10px] font-bold text-white shadow-sm"
                         >
                             {{ page.props.counts.pending_returns }}
                         </span>
@@ -334,8 +334,8 @@ const isActive = (routeName: string) => {
                         class="group relative flex items-center overflow-hidden rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200"
                         :class="
                             isActive('admin.banners')
-                                ? 'bg-gradient-to-r from-pink-500 to-rose-600 text-white shadow-lg shadow-pink-200'
-                                : 'text-gray-600 hover:bg-pink-50 hover:text-pink-700'
+                                ? 'bg-brand-600 text-white shadow-lg shadow-brand-100'
+                                : 'text-gray-600 hover:bg-brand-50 hover:text-brand-700'
                         "
                     >
                         <svg
@@ -343,7 +343,7 @@ const isActive = (routeName: string) => {
                             :class="
                                 isActive('admin.banners')
                                     ? 'text-white'
-                                    : 'text-gray-400 group-hover:text-pink-600'
+                                    : 'text-gray-400 group-hover:text-brand-700'
                             "
                             fill="none"
                             stroke="currentColor"
@@ -364,8 +364,8 @@ const isActive = (routeName: string) => {
                         class="group relative flex items-center overflow-hidden rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200"
                         :class="
                             isActive('admin.rewards')
-                                ? 'bg-gradient-to-r from-pink-500 to-rose-600 text-white shadow-lg shadow-pink-200'
-                                : 'text-gray-600 hover:bg-pink-50 hover:text-pink-700'
+                                ? 'bg-brand-600 text-white shadow-lg shadow-brand-100'
+                                : 'text-gray-600 hover:bg-brand-50 hover:text-brand-700'
                         "
                     >
                         <svg
@@ -373,7 +373,7 @@ const isActive = (routeName: string) => {
                             :class="
                                 isActive('admin.rewards')
                                     ? 'text-white'
-                                    : 'text-gray-400 group-hover:text-pink-600'
+                                    : 'text-gray-400 group-hover:text-brand-700'
                             "
                             fill="none"
                             stroke="currentColor"
@@ -394,8 +394,8 @@ const isActive = (routeName: string) => {
                         class="group relative flex items-center overflow-hidden rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200"
                         :class="
                             isActive('admin.reviews')
-                                ? 'bg-gradient-to-r from-pink-500 to-rose-600 text-white shadow-lg shadow-pink-200'
-                                : 'text-gray-600 hover:bg-pink-50 hover:text-pink-700'
+                                ? 'bg-brand-600 text-white shadow-lg shadow-brand-100'
+                                : 'text-gray-600 hover:bg-brand-50 hover:text-brand-700'
                         "
                     >
                         <svg
@@ -403,7 +403,7 @@ const isActive = (routeName: string) => {
                             :class="
                                 isActive('admin.reviews')
                                     ? 'text-white'
-                                    : 'text-gray-400 group-hover:text-pink-600'
+                                    : 'text-gray-400 group-hover:text-brand-700'
                             "
                             fill="none"
                             stroke="currentColor"
@@ -419,7 +419,7 @@ const isActive = (routeName: string) => {
                         <span class="flex-1">Customer Reviews</span>
                         <span
                             v-if="page.props.counts?.pending_reviews > 0"
-                            class="ml-auto rounded-full bg-rose-600 px-2 py-0.5 text-[10px] font-bold text-white shadow-sm"
+                            class="ml-auto rounded-full bg-brand-600 px-2 py-0.5 text-[10px] font-bold text-white shadow-sm"
                         >
                             {{ page.props.counts.pending_reviews }}
                         </span>
@@ -430,8 +430,8 @@ const isActive = (routeName: string) => {
                         class="group mb-1 flex items-center gap-3 rounded-xl px-3 py-2.5 transition-all duration-200"
                         :class="
                             route().current('admin.skin-analysis.*')
-                                ? 'bg-rose-600 text-white shadow-lg shadow-rose-200'
-                                : 'text-gray-600 hover:bg-rose-50 hover:text-rose-700'
+                                ? 'bg-brand-600 text-white shadow-lg shadow-brand-100'
+                                : 'text-gray-600 hover:bg-brand-50 hover:text-brand-700'
                         "
                     >
                         <svg
@@ -446,7 +446,7 @@ const isActive = (routeName: string) => {
                             :class="
                                 route().current('admin.skin-analysis.*')
                                     ? 'text-white'
-                                    : 'text-gray-400 group-hover:text-rose-600'
+                                    : 'text-gray-400 group-hover:text-brand-700'
                             "
                         >
                             <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
@@ -469,8 +469,8 @@ const isActive = (routeName: string) => {
                         class="group relative flex items-center overflow-hidden rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200"
                         :class="
                             isActive('admin.reports')
-                                ? 'bg-gradient-to-r from-pink-500 to-rose-600 text-white shadow-lg shadow-pink-200'
-                                : 'text-gray-600 hover:bg-pink-50 hover:text-pink-700'
+                                ? 'bg-brand-600 text-white shadow-lg shadow-brand-100'
+                                : 'text-gray-600 hover:bg-brand-50 hover:text-brand-700'
                         "
                     >
                         <svg
@@ -478,7 +478,7 @@ const isActive = (routeName: string) => {
                             :class="
                                 isActive('admin.reports')
                                     ? 'text-white'
-                                    : 'text-gray-400 group-hover:text-pink-600'
+                                    : 'text-gray-400 group-hover:text-brand-700'
                             "
                             fill="none"
                             stroke="currentColor"
@@ -509,8 +509,8 @@ const isActive = (routeName: string) => {
                         class="group relative flex items-center overflow-hidden rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200"
                         :class="
                             isActive('admin.customers')
-                                ? 'bg-gradient-to-r from-pink-500 to-rose-600 text-white shadow-lg shadow-pink-200'
-                                : 'text-gray-600 hover:bg-pink-50 hover:text-pink-700'
+                                ? 'bg-brand-600 text-white shadow-lg shadow-brand-100'
+                                : 'text-gray-600 hover:bg-brand-50 hover:text-brand-700'
                         "
                     >
                         <svg
@@ -518,7 +518,7 @@ const isActive = (routeName: string) => {
                             :class="
                                 isActive('admin.customers')
                                     ? 'text-white'
-                                    : 'text-gray-400 group-hover:text-pink-600'
+                                    : 'text-gray-400 group-hover:text-brand-700'
                             "
                             fill="none"
                             stroke="currentColor"
@@ -540,8 +540,8 @@ const isActive = (routeName: string) => {
                         class="group relative flex items-center overflow-hidden rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200"
                         :class="
                             isActive('admin.ban-requests')
-                                ? 'bg-gradient-to-r from-pink-500 to-rose-600 text-white shadow-lg shadow-pink-200'
-                                : 'text-gray-600 hover:bg-pink-50 hover:text-pink-700'
+                                ? 'bg-brand-600 text-white shadow-lg shadow-brand-100'
+                                : 'text-gray-600 hover:bg-brand-50 hover:text-brand-700'
                         "
                     >
                         <svg
@@ -549,7 +549,7 @@ const isActive = (routeName: string) => {
                             :class="
                                 isActive('admin.ban-requests')
                                     ? 'text-white'
-                                    : 'text-gray-400 group-hover:text-pink-600'
+                                    : 'text-gray-400 group-hover:text-brand-700'
                             "
                             fill="none"
                             stroke="currentColor"
@@ -565,7 +565,7 @@ const isActive = (routeName: string) => {
                         <span class="flex-1">Ban Requests</span>
                         <span
                             v-if="page.props.counts?.pending_bans > 0"
-                            class="ml-auto rounded-full bg-rose-600 px-2 py-0.5 text-[10px] font-bold text-white shadow-sm"
+                            class="ml-auto rounded-full bg-brand-600 px-2 py-0.5 text-[10px] font-bold text-white shadow-sm"
                         >
                             {{ page.props.counts.pending_bans }}
                         </span>
@@ -577,8 +577,8 @@ const isActive = (routeName: string) => {
                         class="group relative mb-1 flex items-center overflow-hidden rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200"
                         :class="
                             route().current('admin.staff.*')
-                                ? 'bg-gradient-to-r from-pink-500 to-rose-600 text-white shadow-lg shadow-pink-200'
-                                : 'text-slate-600 hover:bg-pink-50 hover:text-pink-700'
+                                ? 'bg-brand-600 text-white shadow-lg shadow-brand-100'
+                                : 'text-slate-600 hover:bg-brand-50 hover:text-brand-700'
                         "
                     >
                         <svg
@@ -586,7 +586,7 @@ const isActive = (routeName: string) => {
                             :class="
                                 route().current('admin.staff.*')
                                     ? 'text-white'
-                                    : 'text-slate-400 group-hover:text-pink-600'
+                                    : 'text-slate-400 group-hover:text-brand-700'
                             "
                             xmlns="http://www.w3.org/2000/svg"
                             fill="none"

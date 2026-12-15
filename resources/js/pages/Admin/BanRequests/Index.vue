@@ -161,7 +161,7 @@ const submitReject = async () => {
             <h1
                 class="flex items-center gap-3 text-3xl font-extrabold tracking-tight text-gray-900"
             >
-                <ShieldAlert class="h-8 w-8 text-rose-600" />
+                <ShieldAlert class="h-8 w-8 text-brand-700" />
                 Ban Requests Management
             </h1>
             <p class="mt-2 text-gray-500">
@@ -177,7 +177,7 @@ const submitReject = async () => {
                 class="relative top-px flex items-center gap-2 rounded-t-lg px-4 py-2.5 text-sm font-medium transition-all"
                 :class="
                     activeTab === tab.id
-                        ? 'z-10 border-x border-t border-gray-100 border-b-white bg-white text-rose-600 shadow-sm'
+                        ? 'z-10 border-x border-t border-gray-100 border-b-white bg-white text-brand-700 shadow-sm'
                         : 'border-transparent text-gray-500 hover:bg-gray-50 hover:text-gray-700'
                 "
             >
@@ -223,18 +223,18 @@ const submitReject = async () => {
                     <tr
                         v-for="req in requests.data"
                         :key="req.id"
-                        class="group transition-colors hover:bg-rose-50/30"
+                        class="group transition-colors hover:bg-brand-50/30"
                     >
                         <td class="px-6 py-4">
                             <div class="flex items-center gap-3">
                                 <div
-                                    class="flex h-10 w-10 items-center justify-center rounded-full border border-rose-200 bg-rose-100 font-bold text-rose-600"
+                                    class="flex h-10 w-10 items-center justify-center rounded-full border border-brand-100 bg-brand-100 font-bold text-brand-700"
                                 >
                                     {{ req.user?.name?.charAt(0) || '?' }}
                                 </div>
                                 <div>
                                     <div
-                                        class="font-bold text-gray-900 transition-colors group-hover:text-rose-700"
+                                        class="font-bold text-gray-900 transition-colors group-hover:text-brand-700"
                                     >
                                         {{ req.user?.name || 'Unknown User' }}
                                     </div>
@@ -309,11 +309,11 @@ const submitReject = async () => {
                         <td class="px-6 py-4 text-right">
                             <button
                                 @click="openDetail(req)"
-                                class="group/btn inline-flex items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-xs font-bold text-gray-700 shadow-sm transition-all hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600"
+                                class="group/btn inline-flex items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-xs font-bold text-gray-700 shadow-sm transition-all hover:border-brand-100 hover:bg-brand-50 hover:text-brand-700"
                                 title="Review Request"
                             >
                                 <FileText
-                                    class="h-3.5 w-3.5 text-gray-500 transition-colors group-hover/btn:text-rose-600"
+                                    class="h-3.5 w-3.5 text-gray-500 transition-colors group-hover/btn:text-brand-700"
                                 />
                                 Review
                             </button>
@@ -344,7 +344,7 @@ const submitReject = async () => {
                     <PaginationLinks
                         :links="requests.links"
                         item-class="inline-flex min-h-11 items-center rounded px-3 py-1 text-sm"
-                        active-class="bg-rose-600 font-bold text-white"
+                        active-class="bg-brand-600 font-bold text-white"
                         inactive-class="text-gray-500 hover:bg-white"
                     />
                 </div>
@@ -434,7 +434,7 @@ const submitReject = async () => {
                                 class="mt-1 flex items-center gap-3 rounded-lg border border-gray-100 bg-gray-50 p-3"
                             >
                                 <div
-                                    class="flex h-10 w-10 items-center justify-center rounded-full border border-rose-200 bg-rose-100 text-sm font-bold text-rose-600"
+                                    class="flex h-10 w-10 items-center justify-center rounded-full border border-brand-100 bg-brand-100 text-sm font-bold text-brand-700"
                                 >
                                     {{ selectedRequest.user?.name?.charAt(0) }}
                                 </div>
@@ -527,7 +527,7 @@ const submitReject = async () => {
                 </button>
                 <button
                     @click="approveRequest(selectedRequest)"
-                    class="flex items-center gap-2 rounded-lg bg-gradient-to-r from-rose-600 to-pink-600 px-4 py-2 text-sm font-bold text-white shadow-md transition-all hover:scale-105 hover:shadow-lg"
+                    class="flex items-center gap-2 rounded-lg bg-brand-600 px-4 py-2 text-sm font-bold text-white shadow-md transition-all hover:scale-105 hover:shadow-lg"
                 >
                     <span v-if="isProcessing" class="flex items-center gap-2">
                         <Loader2 class="h-4 w-4 animate-spin" /> Processing...
@@ -569,7 +569,7 @@ const submitReject = async () => {
                 <textarea
                     v-model="rejectReason"
                     rows="3"
-                    class="w-full rounded-lg border-gray-300 bg-white text-sm text-gray-900 placeholder-gray-400 focus:border-rose-500 focus:ring-rose-500"
+                    class="w-full rounded-lg border-gray-300 bg-white text-sm text-gray-900 placeholder-gray-400 focus:border-brand-600 focus:ring-brand-600"
                     placeholder="E.g. Insufficient evidence..."
                 ></textarea>
 

@@ -48,7 +48,7 @@ defineEmits<{
         class="flex animate-in flex-wrap items-center gap-2 fade-in slide-in-from-bottom-2"
     >
         <div
-            class="rounded-lg border border-pink-200 bg-pink-50 px-3 py-1.5 text-sm font-medium text-pink-700"
+            class="rounded-lg border border-brand-100 bg-brand-50 px-3 py-1.5 text-sm font-medium text-brand-700"
         >
             {{ count }} selected
         </div>
@@ -71,7 +71,7 @@ defineEmits<{
             v-if="canSchedulePickup"
             @click="$emit('schedulePickup')"
             :disabled="isSchedulingPickup"
-            class="flex h-11 items-center gap-2 rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 px-4 font-bold text-white shadow-sm transition-all hover:from-pink-700 hover:to-rose-700 disabled:cursor-not-allowed disabled:opacity-50"
+            class="flex h-11 items-center gap-2 rounded-xl bg-brand-600 px-4 font-bold text-white shadow-sm transition-all hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-50"
             :title="`Schedule pickup untuk ${scheduleCount} order`"
         >
             <Loader2 v-if="isSchedulingPickup" class="h-4 w-4 animate-spin" />

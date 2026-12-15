@@ -222,7 +222,7 @@ const submit = () => {
             icon: 'error',
             title: 'Validation Error',
             text: 'Please fill in all required fields.',
-            confirmButtonColor: '#db2777',
+            confirmButtonColor: '#4c7a5b',
         });
         return;
     }
@@ -238,7 +238,7 @@ const submit = () => {
                 title: 'Success',
                 text: 'Campaign saved!',
                 icon: 'success',
-                confirmButtonColor: '#db2777',
+                confirmButtonColor: '#4c7a5b',
             });
         },
         onError: (err) => {
@@ -253,7 +253,7 @@ const deleteBanner = (id: number) => {
         title: 'Delete?',
         icon: 'warning',
         showCancelButton: true,
-        confirmButtonColor: '#db2777',
+        confirmButtonColor: '#4c7a5b',
         confirmButtonText: 'Yes',
     }).then((r) => {
         if (r.isConfirmed) router.delete(route('admin.banners.destroy', id));
@@ -287,7 +287,7 @@ const toggleActive = (id: number) => {
             </div>
             <button
                 @click="openModal()"
-                class="flex items-center gap-2 rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-all hover:shadow-md"
+                class="flex items-center gap-2 rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-all hover:shadow-md"
             >
                 + New Campaign
             </button>
@@ -320,7 +320,7 @@ const toggleActive = (id: number) => {
                         >
                         <span
                             v-else-if="banner.status_label === 'EXPIRED'"
-                            class="rounded-lg bg-rose-600/90 px-2.5 py-1 text-[10px] font-extrabold text-white uppercase shadow-sm backdrop-blur-md"
+                            class="rounded-lg bg-brand-600/90 px-2.5 py-1 text-[10px] font-extrabold text-white uppercase shadow-sm backdrop-blur-md"
                             >Expired</span
                         >
                         <span
@@ -336,7 +336,7 @@ const toggleActive = (id: number) => {
                     >
                         <button
                             @click="openModal(banner)"
-                            class="rounded-full bg-white p-2.5 text-gray-800 shadow-lg transition-all hover:scale-110 hover:text-pink-600"
+                            class="rounded-full bg-white p-2.5 text-gray-800 shadow-lg transition-all hover:scale-110 hover:text-brand-700"
                             title="Edit"
                         >
                             <svg
@@ -355,7 +355,7 @@ const toggleActive = (id: number) => {
                         </button>
                         <button
                             @click="deleteBanner(banner.id)"
-                            class="rounded-full bg-white p-2.5 text-gray-800 shadow-lg transition-all hover:scale-110 hover:text-rose-600"
+                            class="rounded-full bg-white p-2.5 text-gray-800 shadow-lg transition-all hover:scale-110 hover:text-brand-700"
                             title="Delete"
                         >
                             <svg
@@ -392,7 +392,9 @@ const toggleActive = (id: number) => {
                         <button
                             @click="toggleActive(banner.id)"
                             :class="
-                                banner.is_active ? 'bg-pink-600' : 'bg-gray-300'
+                                banner.is_active
+                                    ? 'bg-brand-600'
+                                    : 'bg-gray-300'
                             "
                             class="relative h-6 w-11 shrink-0 cursor-pointer rounded-full transition-colors duration-300 focus:outline-none"
                         >
@@ -414,7 +416,7 @@ const toggleActive = (id: number) => {
                             class="flex items-center gap-1.5 font-bold text-gray-500"
                         >
                             <svg
-                                class="h-3.5 w-3.5 text-pink-500"
+                                class="h-3.5 w-3.5 text-brand-600"
                                 fill="none"
                                 stroke="currentColor"
                                 viewBox="0 0 24 24"
@@ -438,7 +440,7 @@ const toggleActive = (id: number) => {
                         </div>
 
                         <div
-                            class="flex items-center gap-1.5 rounded-md border border-pink-100 bg-pink-50 px-2.5 py-1 font-extrabold text-pink-700"
+                            class="flex items-center gap-1.5 rounded-md border border-brand-100 bg-brand-50 px-2.5 py-1 font-extrabold text-brand-700"
                         >
                             <svg
                                 class="h-3.5 w-3.5"
@@ -507,7 +509,7 @@ const toggleActive = (id: number) => {
                 >
                     <!-- Image Upload -->
                     <div
-                        class="group relative flex aspect-[21/9] cursor-pointer flex-col items-center justify-center overflow-hidden rounded-xl border-2 border-dashed border-gray-300 bg-gray-50 transition-all hover:border-pink-500 hover:bg-pink-50/10"
+                        class="group relative flex aspect-[21/9] cursor-pointer flex-col items-center justify-center overflow-hidden rounded-xl border-2 border-dashed border-gray-300 bg-gray-50 transition-all hover:border-brand-600 hover:bg-brand-50/10"
                     >
                         <img
                             v-if="previewUrl"
@@ -516,7 +518,7 @@ const toggleActive = (id: number) => {
                         />
                         <div v-else class="p-4 text-center">
                             <svg
-                                class="mx-auto mb-2 h-10 w-10 text-gray-300 transition-colors group-hover:text-pink-500"
+                                class="mx-auto mb-2 h-10 w-10 text-gray-300 transition-colors group-hover:text-brand-600"
                                 fill="none"
                                 stroke="currentColor"
                                 viewBox="0 0 24 24"
@@ -529,7 +531,7 @@ const toggleActive = (id: number) => {
                                 ></path>
                             </svg>
                             <span
-                                class="text-xs font-bold text-gray-500 uppercase group-hover:text-pink-600"
+                                class="text-xs font-bold text-gray-500 uppercase group-hover:text-brand-700"
                                 >Click to Upload Cover
                                 <span class="text-red-500">*</span></span
                             >
@@ -558,7 +560,7 @@ const toggleActive = (id: number) => {
                             >
                             <input
                                 v-model="form.title"
-                                class="w-full rounded-xl border border-gray-300 px-4 py-2.5 text-sm font-medium text-gray-900 transition-all placeholder:text-gray-400 focus:border-pink-500 focus:ring-2 focus:ring-pink-500"
+                                class="w-full rounded-xl border border-gray-300 px-4 py-2.5 text-sm font-medium text-gray-900 transition-all placeholder:text-gray-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-600"
                                 placeholder="e.g. 12.12 Sale"
                             />
                             <p
@@ -576,7 +578,7 @@ const toggleActive = (id: number) => {
                             >
                             <input
                                 v-model="form.subtitle"
-                                class="w-full rounded-xl border border-gray-300 px-4 py-2.5 text-sm font-medium text-gray-900 transition-all placeholder:text-gray-400 focus:border-pink-500 focus:ring-2 focus:ring-pink-500"
+                                class="w-full rounded-xl border border-gray-300 px-4 py-2.5 text-sm font-medium text-gray-900 transition-all placeholder:text-gray-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-600"
                                 placeholder="e.g. Up to 50% Off"
                             />
                             <p
@@ -590,18 +592,18 @@ const toggleActive = (id: number) => {
 
                     <!-- Date -->
                     <div
-                        class="grid grid-cols-2 gap-4 rounded-xl border border-pink-100 bg-pink-50 p-4"
+                        class="grid grid-cols-2 gap-4 rounded-xl border border-brand-100 bg-brand-50 p-4"
                     >
                         <div>
                             <label
-                                class="mb-1.5 block text-xs font-extrabold text-pink-800"
+                                class="mb-1.5 block text-xs font-extrabold text-brand-700"
                                 >Start Date (Live)
                                 <span class="text-red-500">*</span></label
                             >
                             <input
                                 type="datetime-local"
                                 v-model="form.start_date"
-                                class="w-full rounded-lg border border-pink-200 bg-white px-3 py-2 text-xs font-bold text-gray-900 transition-all focus:border-pink-500 focus:ring-2 focus:ring-pink-500/20"
+                                class="w-full rounded-lg border border-brand-100 bg-white px-3 py-2 text-xs font-bold text-gray-900 transition-all focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20"
                             />
                             <p
                                 v-if="
@@ -618,14 +620,14 @@ const toggleActive = (id: number) => {
                         </div>
                         <div>
                             <label
-                                class="mb-1.5 block text-xs font-extrabold text-pink-800"
+                                class="mb-1.5 block text-xs font-extrabold text-brand-700"
                                 >End Date (Expire)
                                 <span class="text-red-500">*</span></label
                             >
                             <input
                                 type="datetime-local"
                                 v-model="form.end_date"
-                                class="w-full rounded-lg border border-pink-200 bg-white px-3 py-2 text-xs font-bold text-gray-900 transition-all focus:border-pink-500 focus:ring-2 focus:ring-pink-500/20"
+                                class="w-full rounded-lg border border-brand-100 bg-white px-3 py-2 text-xs font-bold text-gray-900 transition-all focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20"
                             />
                             <p
                                 v-if="
@@ -656,7 +658,7 @@ const toggleActive = (id: number) => {
                             <input
                                 v-model="search"
                                 placeholder="Search variant..."
-                                class="w-40 rounded-lg border border-gray-300 py-1.5 pl-3 text-xs font-medium text-gray-900 focus:ring-pink-500"
+                                class="w-40 rounded-lg border border-gray-300 py-1.5 pl-3 text-xs font-medium text-gray-900 focus:ring-brand-600"
                             />
                         </div>
 
@@ -670,7 +672,7 @@ const toggleActive = (id: number) => {
                                     class="flex items-center gap-3 rounded-lg border p-2 transition-all"
                                     :class="
                                         isSelected(v.id)
-                                            ? 'border-pink-200 bg-pink-50'
+                                            ? 'border-brand-100 bg-brand-50'
                                             : 'border-transparent bg-white hover:bg-gray-50'
                                     "
                                 >
@@ -679,7 +681,7 @@ const toggleActive = (id: number) => {
                                         type="checkbox"
                                         :checked="isSelected(v.id)"
                                         @change="toggleVariant(v.id)"
-                                        class="h-4 w-4 cursor-pointer rounded border-gray-300 text-pink-600 focus:ring-pink-500"
+                                        class="h-4 w-4 cursor-pointer rounded border-gray-300 text-brand-700 focus:ring-brand-600"
                                     />
 
                                     <!-- Thumb -->
@@ -719,7 +721,7 @@ const toggleActive = (id: number) => {
                                                 getVariantForm(v.id)
                                                     .discount_type
                                             "
-                                            class="h-7 cursor-pointer rounded-md border-gray-300 bg-white py-1 pr-5 pl-1 text-[10px] font-bold text-gray-800 focus:ring-pink-500"
+                                            class="h-7 cursor-pointer rounded-md border-gray-300 bg-white py-1 pr-5 pl-1 text-[10px] font-bold text-gray-800 focus:ring-brand-600"
                                         >
                                             <option value="percent">%</option>
                                             <option value="fixed">Rp</option>
@@ -730,7 +732,7 @@ const toggleActive = (id: number) => {
                                                 getVariantForm(v.id)
                                                     .discount_value
                                             "
-                                            class="h-7 w-16 rounded-md border-gray-300 px-2 py-1 text-center text-[10px] font-bold text-pink-600 focus:ring-pink-500"
+                                            class="h-7 w-16 rounded-md border-gray-300 px-2 py-1 text-center text-[10px] font-bold text-brand-700 focus:ring-brand-600"
                                             placeholder="0"
                                         />
                                     </div>
@@ -764,7 +766,7 @@ const toggleActive = (id: number) => {
                     <button
                         type="submit"
                         :disabled="form.processing"
-                        class="flex items-center gap-2 rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 px-6 py-2.5 text-sm font-bold text-white shadow-md transition-all hover:from-pink-700 hover:to-rose-700 hover:shadow-lg"
+                        class="flex items-center gap-2 rounded-xl bg-brand-600 px-6 py-2.5 text-sm font-bold text-white shadow-md transition-all hover:bg-brand-700 hover:shadow-lg"
                     >
                         <svg
                             v-if="form.processing"

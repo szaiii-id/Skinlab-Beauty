@@ -15,10 +15,10 @@ export interface AdminOrderDetail {
     [key: string]: unknown;
 }
 
-const CONFIRM_COLOR = '#db2777';
+const CONFIRM_COLOR = '#4c7a5b';
 const SWAL_CHROME = {
-    background: '#fdf2f8',
-    color: '#831843',
+    background: '#f2f7f2',
+    color: '#3e6449',
 } as const;
 
 /**

@@ -81,7 +81,7 @@ const formatDate = (dateString) => {
 
                 <button
                     @click="startNewSession"
-                    class="group relative transform rounded-full bg-gradient-to-r from-rose-400 to-rose-500 px-8 py-3 font-bold text-white shadow-lg shadow-rose-200 transition-all hover:-translate-y-1 hover:shadow-rose-300"
+                    class="group relative transform rounded-full bg-brand-600 px-8 py-3 font-bold text-white shadow-lg shadow-brand-100 transition-all hover:-translate-y-1 hover:shadow-brand-100"
                 >
                     <span class="flex items-center gap-2">
                         <svg
@@ -110,7 +110,7 @@ const formatDate = (dateString) => {
                 >
                     <div class="flex w-full items-center gap-5 md:w-auto">
                         <div
-                            class="flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-2xl bg-rose-50 text-rose-500"
+                            class="flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-600"
                         >
                             <svg
                                 class="h-8 w-8"
@@ -174,7 +174,7 @@ const formatDate = (dateString) => {
                         <button
                             v-if="opname.status !== 'completed'"
                             @click="deleteOpname(opname.id)"
-                            class="flex h-10 w-10 items-center justify-center rounded-full border border-rose-100 text-rose-400 transition hover:bg-rose-50 hover:text-rose-600"
+                            class="flex h-10 w-10 items-center justify-center rounded-full border border-brand-100 text-brand-600 transition hover:bg-brand-50 hover:text-brand-700"
                             title="Delete Session"
                         >
                             <svg
@@ -199,7 +199,7 @@ const formatDate = (dateString) => {
                             :class="
                                 opname.status === 'completed'
                                     ? 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-800'
-                                    : 'border-rose-100 bg-rose-50 text-rose-600 hover:bg-rose-100 hover:shadow-md'
+                                    : 'border-brand-100 bg-brand-50 text-brand-700 hover:bg-brand-100 hover:shadow-md'
                             "
                         >
                             {{

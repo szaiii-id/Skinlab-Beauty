@@ -7,7 +7,7 @@
         >
             <div class="text-xs font-medium text-gray-400">
                 &copy; {{ new Date().getFullYear() }}
-                <span class="font-bold text-pink-600">Skin Lab Beauty</span>.
+                <span class="font-bold text-brand-700">Skin Lab Beauty</span>.
                 <span class="hidden sm:inline">All rights reserved.</span>
             </div>
         </div>

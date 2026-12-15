@@ -141,7 +141,7 @@ const bulkGetResi = () => {
             html: `Order harus dalam status <strong>"Processing"</strong> dan belum memiliki order number Komerce.`,
             confirmButtonText: 'OK',
             confirmButtonColor: '#ec4899',
-            background: '#fdf2f8',
+            background: '#f2f7f2',
         });
         return;
     }
@@ -157,7 +157,7 @@ const bulkGetResi = () => {
         confirmButtonText: 'Ya, Get Order Number',
         confirmButtonColor: '#2563eb',
         cancelButtonColor: '#6b7280',
-        background: '#fdf2f8',
+        background: '#f2f7f2',
     }).then((result) => {
         if (result.isConfirmed) {
             isGettingResi.value = true;
@@ -174,7 +174,7 @@ const bulkGetResi = () => {
                             text: `${orderIds.length} order mendapatkan order number Komerce.`,
                             icon: 'success',
                             confirmButtonColor: '#ec4899',
-                            background: '#fdf2f8',
+                            background: '#f2f7f2',
                         });
                         router.reload({ only: ['orders'] });
                     },
@@ -184,7 +184,7 @@ const bulkGetResi = () => {
                             text: 'Gagal mendapatkan order number.',
                             icon: 'error',
                             confirmButtonColor: '#ec4899',
-                            background: '#fdf2f8',
+                            background: '#f2f7f2',
                         });
                     },
                     onFinish: () => (isGettingResi.value = false),
@@ -204,7 +204,7 @@ const bulkSchedulePickup = () => {
                    • Sudah memiliki order number Komerce`,
             confirmButtonText: 'OK',
             confirmButtonColor: '#ec4899',
-            background: '#fdf2f8',
+            background: '#f2f7f2',
         });
         return;
     }
@@ -229,7 +229,7 @@ const submitSchedulePickup = () => {
                 text: `Pickup berhasil dijadwalkan untuk ${scheduleForm.value.order_ids.length} order.`,
                 icon: 'success',
                 confirmButtonColor: '#ec4899',
-                background: '#fdf2f8',
+                background: '#f2f7f2',
             });
             router.reload({ only: ['orders'] });
         },
@@ -239,7 +239,7 @@ const submitSchedulePickup = () => {
                 text: errors.message || 'Gagal menjadwalkan pickup.',
                 icon: 'error',
                 confirmButtonColor: '#ec4899',
-                background: '#fdf2f8',
+                background: '#f2f7f2',
             });
         },
         onFinish: () => {
@@ -257,7 +257,7 @@ const bulkPrintLabels = async () => {
             html: `Orders must:<br>• Be in <strong>"Pickup Scheduled"</strong> status<br>• Have a Komerce order number`,
             confirmButtonText: 'OK',
             confirmButtonColor: '#ec4899',
-            background: '#fdf2f8',
+            background: '#f2f7f2',
         });
         return;
     }
@@ -273,7 +273,7 @@ const bulkPrintLabels = async () => {
         confirmButtonText: 'Yes, Print Labels',
         confirmButtonColor: '#7c3aed',
         cancelButtonColor: '#6b7280',
-        background: '#fdf2f8',
+        background: '#f2f7f2',
     });
 
     if (result.isConfirmed) {
@@ -306,7 +306,7 @@ const bulkPrintLabels = async () => {
                 text: 'Label tabs have been opened successfully.',
                 icon: 'success',
                 confirmButtonColor: '#ec4899',
-                background: '#fdf2f8',
+                background: '#f2f7f2',
                 timer: 2000,
                 showConfirmButton: false,
             });
@@ -322,7 +322,7 @@ const bulkMarkShipped = () => {
             html: `Order harus dalam status <strong>"Pickup Scheduled"</strong>.`,
             confirmButtonText: 'OK',
             confirmButtonColor: '#ec4899',
-            background: '#fdf2f8',
+            background: '#f2f7f2',
         });
         return;
     }
@@ -338,7 +338,7 @@ const bulkMarkShipped = () => {
         confirmButtonText: 'Ya, Mark as Shipped',
         confirmButtonColor: '#7c3aed',
         cancelButtonColor: '#6b7280',
-        background: '#fdf2f8',
+        background: '#f2f7f2',
     }).then((result) => {
         if (result.isConfirmed) {
             isMarkingShipped.value = true;
@@ -360,7 +360,7 @@ const bulkMarkShipped = () => {
                         text: `${eligibleOrders.length} order ditandai sebagai shipped.`,
                         icon: 'success',
                         confirmButtonColor: '#ec4899',
-                        background: '#fdf2f8',
+                        background: '#f2f7f2',
                     });
                     router.reload({ only: ['orders'] });
                 })
@@ -371,7 +371,7 @@ const bulkMarkShipped = () => {
                             error.message || 'Gagal mengupdate beberapa order.',
                         icon: 'error',
                         confirmButtonColor: '#ec4899',
-                        background: '#fdf2f8',
+                        background: '#f2f7f2',
                     });
                 })
                 .finally(() => {
@@ -390,7 +390,7 @@ const bulkMarkCompleted = () => {
             html: `Order harus dalam status <strong>"Shipped"</strong>.`,
             confirmButtonText: 'OK',
             confirmButtonColor: '#ec4899',
-            background: '#fdf2f8',
+            background: '#f2f7f2',
         });
         return;
     }
@@ -406,7 +406,7 @@ const bulkMarkCompleted = () => {
         confirmButtonText: 'Ya, Mark as Completed',
         confirmButtonColor: '#10b981',
         cancelButtonColor: '#6b7280',
-        background: '#fdf2f8',
+        background: '#f2f7f2',
     }).then((result) => {
         if (result.isConfirmed) {
             isMarkingCompleted.value = true;
@@ -427,7 +427,7 @@ const bulkMarkCompleted = () => {
                         text: `${eligibleOrders.length} order ditandai sebagai completed.`,
                         icon: 'success',
                         confirmButtonColor: '#ec4899',
-                        background: '#fdf2f8',
+                        background: '#f2f7f2',
                     });
                     router.reload({ only: ['orders'] });
                 })
@@ -438,7 +438,7 @@ const bulkMarkCompleted = () => {
                             error.message || 'Gagal mengupdate beberapa order.',
                         icon: 'error',
                         confirmButtonColor: '#ec4899',
-                        background: '#fdf2f8',
+                        background: '#f2f7f2',
                     });
                 })
                 .finally(() => {
@@ -456,7 +456,7 @@ const bulkCancel = () => {
             html: `Order tidak boleh dalam status <strong>"Completed"</strong> atau <strong>"Cancelled"</strong>.`,
             confirmButtonText: 'OK',
             confirmButtonColor: '#ec4899',
-            background: '#fdf2f8',
+            background: '#f2f7f2',
         });
         return;
     }
@@ -473,7 +473,7 @@ const submitCancel = () => {
             title: 'Alasan Diperlukan',
             text: 'Mohon berikan alasan pembatalan (minimal 5 karakter).',
             confirmButtonColor: '#ec4899',
-            background: '#fdf2f8',
+            background: '#f2f7f2',
         });
         return;
     }
@@ -491,7 +491,7 @@ const submitCancel = () => {
                 text: `${cancelForm.value.order_ids.length} order dibatalkan.`,
                 icon: 'success',
                 confirmButtonColor: '#ec4899',
-                background: '#fdf2f8',
+                background: '#f2f7f2',
             });
             router.reload({ only: ['orders'] });
         },
@@ -501,7 +501,7 @@ const submitCancel = () => {
                 text: errors.message || 'Gagal membatalkan order.',
                 icon: 'error',
                 confirmButtonColor: '#ec4899',
-                background: '#fdf2f8',
+                background: '#f2f7f2',
             });
         },
         onFinish: () => (isCancelling.value = false),
@@ -519,7 +519,7 @@ const submitCancel = () => {
         >
             <div>
                 <h1
-                    class="bg-gradient-to-r from-pink-600 to-rose-600 bg-clip-text text-3xl font-extrabold text-transparent"
+                    class="bg-brand-600 bg-clip-text text-3xl font-extrabold text-transparent"
                 >
                     Order Management
                 </h1>
@@ -531,7 +531,7 @@ const submitCancel = () => {
                     </span>
                     <span
                         v-if="statusFilter !== 'all'"
-                        class="rounded-full bg-pink-100 px-2 py-0.5 text-xs font-bold text-pink-700"
+                        class="rounded-full bg-brand-100 px-2 py-0.5 text-xs font-bold text-brand-700"
                     >
                         {{
                             tabs.find((t) => t.id === statusFilter)?.label ||
@@ -581,7 +581,7 @@ const submitCancel = () => {
                         v-model="search"
                         type="text"
                         placeholder="Search Order ID..."
-                        class="h-11 w-full rounded-xl border-2 border-pink-300 bg-white pr-4 pl-10 text-sm font-medium text-gray-900 shadow-sm transition-all focus:border-pink-500 focus:ring-2 focus:ring-pink-500"
+                        class="h-11 w-full rounded-xl border-2 border-brand-600 bg-white pr-4 pl-10 text-sm font-medium text-gray-900 shadow-sm transition-all focus:border-brand-600 focus:ring-2 focus:ring-brand-600"
                     />
                 </div>
             </div>

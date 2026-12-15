@@ -47,7 +47,7 @@ defineEmits<{
                             type="checkbox"
                             :checked="isSelectAllPage"
                             @change="$emit('toggleAll')"
-                            class="h-4 w-4 cursor-pointer rounded border-2 border-gray-300 text-pink-600 focus:ring-pink-500"
+                            class="h-4 w-4 cursor-pointer rounded border-2 border-gray-300 text-brand-700 focus:ring-brand-600"
                             :disabled="
                                 orders.data.length === 0 ||
                                 orders.data.every((o) => !canSelectOrder(o))
@@ -90,7 +90,7 @@ defineEmits<{
                 <tr
                     v-for="order in orders.data"
                     :key="order.id"
-                    class="group transition-colors hover:bg-pink-50/30"
+                    class="group transition-colors hover:bg-brand-50/30"
                 >
                     <td class="px-6 py-4">
                         <input
@@ -98,7 +98,7 @@ defineEmits<{
                             :checked="selectedOrders.has(order.id)"
                             @change="$emit('toggle', order.id)"
                             :disabled="!canSelectOrder(order)"
-                            class="h-4 w-4 cursor-pointer rounded border-2 border-gray-300 text-pink-600 focus:ring-pink-500 disabled:cursor-not-allowed disabled:opacity-50"
+                            class="h-4 w-4 cursor-pointer rounded border-2 border-gray-300 text-brand-700 focus:ring-brand-600 disabled:cursor-not-allowed disabled:opacity-50"
                             :title="
                                 !canSelectOrder(order)
                                     ? `Cannot select ${order.order_status} orders`
@@ -172,7 +172,7 @@ defineEmits<{
                                     normalizeOrderStatus(order.order_status) ===
                                     'pickup_scheduled'
                                 "
-                                class="mt-2 rounded border border-pink-200 bg-pink-50 px-2 py-0.5 text-[10px] text-pink-600"
+                                class="mt-2 rounded border border-brand-100 bg-brand-50 px-2 py-0.5 text-[10px] text-brand-700"
                             >
                                 📅 Ready for Print Label
                             </div>
@@ -188,7 +188,7 @@ defineEmits<{
                     <td class="px-6 py-4">
                         <div class="flex items-center gap-3">
                             <div
-                                class="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-pink-400 to-rose-500 text-xs font-bold text-white"
+                                class="flex h-8 w-8 items-center justify-center rounded-full bg-brand-600 text-xs font-bold text-white"
                             >
                                 {{ order.user?.name?.charAt(0) || 'U' }}
                             </div>
@@ -239,7 +239,7 @@ defineEmits<{
                                         order.order_status === 'pending',
                                     'bg-blue-500':
                                         order.order_status === 'processing',
-                                    'bg-pink-500':
+                                    'bg-brand-600':
                                         normalizeOrderStatus(
                                             order.order_status,
                                         ) === 'pickup_scheduled',
@@ -270,7 +270,7 @@ defineEmits<{
                             </button>
                             <Link
                                 :href="route('admin.orders.show', order.id)"
-                                class="group flex items-center gap-1 rounded-lg bg-gradient-to-r from-pink-600 to-rose-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm transition-all hover:from-pink-700 hover:to-rose-700"
+                                class="group flex items-center gap-1 rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm transition-all hover:bg-brand-700"
                             >
                                 Detail
                                 <ChevronRight
@@ -285,9 +285,9 @@ defineEmits<{
                 <tr v-if="orders.data.length === 0">
                     <td colspan="6" class="px-6 py-16 text-center">
                         <div
-                            class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full border-2 border-pink-100 bg-gradient-to-br from-pink-50 to-rose-50"
+                            class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full border-2 border-brand-100 bg-brand-50"
                         >
-                            <ShoppingBag class="h-8 w-8 text-pink-300" />
+                            <ShoppingBag class="h-8 w-8 text-brand-600" />
                         </div>
                         <h3 class="text-lg font-bold text-gray-900">
                             No orders found
@@ -297,7 +297,7 @@ defineEmits<{
                         </p>
                         <button
                             @click="$emit('resetFilters')"
-                            class="mt-3 rounded-lg border-2 border-pink-200 bg-gradient-to-r from-pink-50 to-rose-50 px-4 py-2 text-sm font-bold text-pink-700 transition-all hover:border-pink-300"
+                            class="mt-3 rounded-lg border-2 border-brand-100 bg-brand-50 px-4 py-2 text-sm font-bold text-brand-700 transition-all hover:border-brand-600"
                         >
                             Reset Filters
                         </button>
@@ -315,8 +315,8 @@ defineEmits<{
                 <PaginationLinks
                     :links="orders.links"
                     item-class="inline-flex min-h-11 items-center rounded-lg border-2 px-3 py-1.5 text-xs font-medium transition-all"
-                    active-class="border-pink-600 bg-pink-600 text-white shadow-sm"
-                    inactive-class="border-transparent text-gray-600 hover:border-pink-200 hover:bg-white"
+                    active-class="border-brand-600 bg-brand-600 text-white shadow-sm"
+                    inactive-class="border-transparent text-gray-600 hover:border-brand-100 hover:bg-white"
                 />
             </div>
         </div>
