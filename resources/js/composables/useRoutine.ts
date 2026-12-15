@@ -1,14 +1,14 @@
+import type { RoutineEntry, RoutineGroup, RoutineSlot } from '@/lib/skin-types';
 import { router } from '@inertiajs/vue3';
 import { computed } from 'vue';
 
-export function useRoutine(props) {
-    const groupedRoutines = computed(() => {
+export function useRoutine(props: { routines?: RoutineEntry[] }) {
+    const groupedRoutines = computed<RoutineGroup[]>(() => {
         if (!props.routines || !Array.isArray(props.routines)) return [];
 
-        const groups = {};
+        const groups: Record<string, RoutineGroup> = {};
 
         props.routines.forEach((routine) => {
-            // Key Grouping
             const safeCustomName =
                 routine.custom_product_name || 'Unknown Product';
             const key = routine.product_id
@@ -17,15 +17,11 @@ export function useRoutine(props) {
 
             if (!groups[key]) {
                 groups[key] = {
-                    // Data Utama (Langsung dari Controller yang sudah di format)
                     name: routine.name,
                     image_url: routine.image_url,
-
-                    // Data Tambahan (Pastikan nama key sama dengan controller)
                     brand_name: routine.brand_name,
                     category_name: routine.category_name,
                     tags: routine.tags || [],
-
                     repeat_frequency: routine.repeat_frequency,
                     note: routine.note,
                     is_manual: !routine.product_id,
@@ -42,9 +38,8 @@ export function useRoutine(props) {
             });
         });
 
-        // Sort Waktu
         return Object.values(groups).map((group) => {
-            group.slots.sort((a, b) => {
+            group.slots.sort((a: RoutineSlot, b: RoutineSlot) => {
                 if (!a.reminder_time) return 1;
                 if (!b.reminder_time) return -1;
                 return a.reminder_time.localeCompare(b.reminder_time);
@@ -61,15 +56,15 @@ export function useRoutine(props) {
         return Math.round((completed / props.routines.length) * 100);
     });
 
-    const toggleCheck = (id) => {
+    const toggleCheck = (id: number) => {
         router.post(`/routine/${id}/toggle`, {}, { preserveScroll: true });
     };
 
-    const deleteSingle = (id, onSuccess) => {
+    const deleteSingle = (id: number, onSuccess?: () => void) => {
         router.delete(`/routine/${id}`, { preserveScroll: true, onSuccess });
     };
 
-    const deleteAll = (id, onSuccess) => {
+    const deleteAll = (id: number, onSuccess?: () => void) => {
         router.delete(`/routine/${id}?scope=all`, {
             preserveScroll: true,
             onSuccess,

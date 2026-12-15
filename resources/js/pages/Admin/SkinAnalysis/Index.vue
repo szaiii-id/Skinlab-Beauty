@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import PaginationLinks from '@/components/Admin/PaginationLinks.vue';
 import AdminLayout from '@/layouts/AdminLayout.vue';
+import type { Paginator } from '@/lib/catalog-types';
+import type { RewardRow } from '@/lib/reward-types';
+import type { SkinProfileRow } from '@/lib/skin-types';
 import { Head, Link, router } from '@inertiajs/vue3';
 import {
     Activity,
@@ -22,20 +25,20 @@ import GiftVoucherModal from '@/components/rewards/GiftVoucherModal.vue';
 
 defineOptions({ layout: AdminLayout });
 
-const props = defineProps({
-    profiles: Object,
-    filters: Object,
-    counts: Object,
-    giftRewards: Array, // Data from Controller
-});
+const props = defineProps<{
+    profiles: Paginator<SkinProfileRow>;
+    filters: { search?: string | null; type?: string | null };
+    counts: Record<string, number>;
+    giftRewards: RewardRow[];
+}>();
 
 // State
 const search = ref(props.filters.search || '');
 const typeFilter = ref(props.filters.type || 'all');
-const searchDebounce = ref(null);
+const searchDebounce = ref<number | undefined>(undefined);
 
 // Bulk Action State
-const selectedIds = ref(new Set()); // We use Set for efficient toggling
+const selectedIds = ref<Set<number>>(new Set()); // We use Set for efficient toggling
 const isProcessingBulk = ref(false);
 const showGiftModal = ref(false);
 
@@ -67,7 +70,7 @@ const toggleSelectAll = () => {
     }
 };
 
-const toggleSelect = (id) => {
+const toggleSelect = (id: number) => {
     if (selectedIds.value.has(id)) selectedIds.value.delete(id);
     else selectedIds.value.add(id);
 };
@@ -113,7 +116,7 @@ const submitBulkRecommend = () => {
 };
 
 // Helper: Skin Type Colors
-const getSkinTypeClass = (type) => {
+const getSkinTypeClass = (type?: string | null) => {
     switch (type) {
         case 'Oily Skin':
             return 'bg-amber-50 text-amber-700 border-amber-100 ring-1 ring-amber-500/10';
@@ -128,7 +131,7 @@ const getSkinTypeClass = (type) => {
     }
 };
 
-const formatDate = (date) =>
+const formatDate = (date: string) =>
     new Date(date).toLocaleDateString('en-GB', {
         day: 'numeric',
         month: 'short',
@@ -401,7 +404,7 @@ const formatDate = (date) =>
                                         class="flex h-10 w-10 items-center justify-center rounded-full border border-white bg-gradient-to-br from-slate-100 to-slate-200 text-sm font-bold text-slate-600 shadow-inner"
                                     >
                                         {{
-                                            profile.user.name
+                                            profile.user?.name
                                                 .charAt(0)
                                                 .toUpperCase()
                                         }}
@@ -410,12 +413,12 @@ const formatDate = (date) =>
                                         <p
                                             class="text-sm font-bold text-slate-800 transition-colors group-hover:text-brand-700"
                                         >
-                                            {{ profile.user.name }}
+                                            {{ profile.user?.name }}
                                         </p>
                                         <p
                                             class="text-xs font-medium text-slate-500"
                                         >
-                                            {{ profile.user.email }}
+                                            {{ profile.user?.email }}
                                         </p>
                                     </div>
                                 </div>
@@ -511,7 +514,7 @@ const formatDate = (date) =>
 
     <GiftVoucherModal
         :show="showGiftModal"
-        :users="Array.from(selectedIds)"
+        :users="selectedIds"
         :rewards="giftRewards"
         :submit-url="route('admin.customers.send-gift')"
         @close="showGiftModal = false"

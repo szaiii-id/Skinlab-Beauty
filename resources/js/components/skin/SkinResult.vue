@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import ProductCard from '@/components/catalog/ProductCard.vue';
+import type { CatalogProduct } from '@/lib/catalog-types';
+import type { SkinProfileRow } from '@/lib/skin-types';
 import { RefreshCw, ScanFace, ShoppingBag, Sparkles } from 'lucide-vue-next';
 
-defineProps({
-    profile: Object,
-    products: Array,
-});
+defineProps<{
+    profile?: SkinProfileRow | null;
+    products?: CatalogProduct[];
+}>();
 
 defineEmits(['retake']);
 </script>
