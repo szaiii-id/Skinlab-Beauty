@@ -6,7 +6,7 @@ use App\Models\Admin;
 use App\Models\Order;
 use App\Models\OrderCancellation;
 use App\Models\User;
-use App\Services\ShippingService;
+use App\Services\Orders\ShippingLabelService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Mockery\MockInterface;
 use Tests\TestCase;
@@ -40,8 +40,8 @@ class AdminOrderRemainingActionsTest extends TestCase
         $booked = Order::factory()->for($user)->create(['shipping_tracking_number' => 'KMR-1']);
         $unbooked = Order::factory()->for($user)->create(['shipping_tracking_number' => null]);
 
-        $this->mock(ShippingService::class, function (MockInterface $mock) {
-            $mock->shouldReceive('generateLabel')->once()->andReturn('/labels/shipping_label_KMR-1.pdf');
+        $this->mock(ShippingLabelService::class, function (MockInterface $mock) {
+            $mock->shouldReceive('generate')->once()->andReturn('/labels/shipping_label_KMR-1.pdf');
         });
 
         $this->actingAs($this->admin, 'admin')
