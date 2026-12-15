@@ -82,7 +82,7 @@ class FcmService
         return is_string($path) && $path !== '' ? $path : null;
     }
 
-    private function getAccessToken()
+    protected function getAccessToken()
     {
         $credentialsPath = $this->credentialsPath();
         if (! $credentialsPath || ! file_exists($credentialsPath)) {
@@ -102,7 +102,7 @@ class FcmService
         }
     }
 
-    private function getProjectId()
+    protected function getProjectId()
     {
         $credentialsPath = $this->credentialsPath();
         if (! $credentialsPath || ! file_exists($credentialsPath)) {
