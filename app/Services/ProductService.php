@@ -52,7 +52,7 @@ class ProductService
         );
     }
 
-    public function getProductById(int $id): ?\App\Models\Product
+    public function getProductById(int $id): ?Product
     {
         // Cache Key contoh: "product:detail:105"
         $cacheKey = "product:detail:{$id}";
@@ -138,7 +138,7 @@ class ProductService
             }
 
             // Query berat dipindah kesini
-            $query = \App\Models\Product::with(['variants', 'category', 'brand'])
+            $query = Product::with(['variants', 'category', 'brand'])
                 ->whereJsonContains('suitability_tags', $profile->skin_type);
 
             if (! empty($profile->skin_concerns)) {

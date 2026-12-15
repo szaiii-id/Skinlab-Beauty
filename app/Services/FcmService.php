@@ -75,10 +75,17 @@ class FcmService
         }
     }
 
+    private function credentialsPath(): ?string
+    {
+        $path = config('services.firebase.credentials');
+
+        return is_string($path) && $path !== '' ? $path : null;
+    }
+
     private function getAccessToken()
     {
-        $credentialsPath = storage_path('app/firebase_credentials.json');
-        if (! file_exists($credentialsPath)) {
+        $credentialsPath = $this->credentialsPath();
+        if (! $credentialsPath || ! file_exists($credentialsPath)) {
             return null;
         }
 
@@ -97,8 +104,8 @@ class FcmService
 
     private function getProjectId()
     {
-        $credentialsPath = storage_path('app/firebase_credentials.json');
-        if (! file_exists($credentialsPath)) {
+        $credentialsPath = $this->credentialsPath();
+        if (! $credentialsPath || ! file_exists($credentialsPath)) {
             return null;
         }
 

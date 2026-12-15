@@ -6,8 +6,10 @@ use App\Http\Controllers\Controller;
 use App\Models\Product;
 use App\Models\Reward;
 use App\Models\UserSkinProfile; // <--- WAJIB IMPORT MODEL INI
+use App\Notifications\SkinCareRecommendation;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Inertia\Inertia;
 
 class AdminSkinAnalysisController extends Controller
@@ -111,7 +113,7 @@ class AdminSkinAnalysisController extends Controller
 
         try {
             // 1. Ambil Profile & User
-            $profile = \App\Models\UserSkinProfile::with('user')->findOrFail($id);
+            $profile = UserSkinProfile::with('user')->findOrFail($id);
 
             // Cek apakah User-nya masih ada?
             if (! $profile->user) {
@@ -120,15 +122,15 @@ class AdminSkinAnalysisController extends Controller
 
             // 2. Ambil Produk (Termasuk yang Soft Delete agar tidak error 404 jika admin memilih produk lama)
             // Hapus check 'is_active' jika kolom itu memang tidak ada di DB
-            $product = \App\Models\Product::withTrashed()->findOrFail($request->product_id);
+            $product = Product::withTrashed()->findOrFail($request->product_id);
 
             // 3. Kirim Notifikasi (Langsung / Realtime)
-            $profile->user->notify(new \App\Notifications\SkinCareRecommendation($product, $request->message));
+            $profile->user->notify(new SkinCareRecommendation($product, $request->message));
 
             return back()->with('success', "Recommendation for '{$product->name}' sent to {$profile->user->name} successfully!");
 
         } catch (\Throwable $e) {
-            \Illuminate\Support\Facades\Log::error('Manual recommendation failed', ['exception' => $e]);
+            Log::error('Manual recommendation failed', ['exception' => $e]);
 
             return back()->with('error', __('errors.admin_action'));
         }
@@ -147,7 +149,7 @@ class AdminSkinAnalysisController extends Controller
         DB::beginTransaction();
         try {
             // Ambil data profil user
-            $profiles = \App\Models\UserSkinProfile::with('user')->whereIn('id', $request->ids)->get();
+            $profiles = UserSkinProfile::with('user')->whereIn('id', $request->ids)->get();
 
             foreach ($profiles as $profile) {
                 if (! $profile->user) {
@@ -174,10 +176,10 @@ class AdminSkinAnalysisController extends Controller
                 $keywords = array_unique($keywords);
 
                 // Log Keyword (Opsional, boleh dihapus nanti)
-                \Illuminate\Support\Facades\Log::info("Mencari untuk {$profile->user->name}: ".implode(', ', $keywords));
+                Log::info("Mencari untuk {$profile->user->name}: ".implode(', ', $keywords));
 
                 // 2. QUERY PENCARIAN (VERSI FIX: TANPA IS_ACTIVE)
-                $bestProduct = \App\Models\Product::query() // Hapus where is_active
+                $bestProduct = Product::query() // Hapus where is_active
                     ->whereHas('variants', function ($q) {
                         // Pastikan stok ada (paksa baca walau soft delete)
                         $q->where('stock', '>', 0)->withTrashed();
@@ -196,7 +198,7 @@ class AdminSkinAnalysisController extends Controller
                     $autoMessage = "Hi {$profile->user->name}! Based on your skin profile, we recommend: {$bestProduct->name}.";
 
                     // Kirim Notifikasi
-                    $profile->user->notify(new \App\Notifications\SkinCareRecommendation($bestProduct, $autoMessage));
+                    $profile->user->notify(new SkinCareRecommendation($bestProduct, $autoMessage));
 
                     $successCount++;
                 } else {
@@ -214,7 +216,7 @@ class AdminSkinAnalysisController extends Controller
 
         } catch (\Throwable $e) {
             DB::rollBack();
-            \Illuminate\Support\Facades\Log::error('Bulk recommendation failed', ['exception' => $e]);
+            Log::error('Bulk recommendation failed', ['exception' => $e]);
 
             return back()->with('error', __('errors.admin_action'));
         }

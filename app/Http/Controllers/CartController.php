@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Services\CartService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -43,7 +44,7 @@ class CartController extends Controller
 
             return back()->with('toast_success', 'Berhasil ditambahkan ke keranjang.');
 
-        } catch (\Illuminate\Validation\ValidationException $e) {
+        } catch (ValidationException $e) {
             $first = collect($e->errors())->flatten()->first();
 
             return back()
@@ -63,7 +64,7 @@ class CartController extends Controller
 
             return back()->with('toast_success', 'Keranjang diperbarui.');
 
-        } catch (\Illuminate\Validation\ValidationException $e) {
+        } catch (ValidationException $e) {
             return back()->with('toast_error', 'Stok tidak mencukupi.');
         }
     }

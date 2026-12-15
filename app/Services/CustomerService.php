@@ -2,7 +2,9 @@
 
 namespace App\Services;
 
+use App\Exceptions\DomainException;
 use App\Models\User;
+use App\Notifications\GiftReceivedNotification;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
@@ -214,7 +216,7 @@ class CustomerService
                 $voucher = $this->rewardService->claimReward($user, $rewardId);
 
                 // 4. Kirim Notifikasi
-                $user->notify(new \App\Notifications\GiftReceivedNotification(
+                $user->notify(new GiftReceivedNotification(
                     $voucher->reward->name,
                     $voucher->code
                 ));
@@ -241,7 +243,7 @@ class CustomerService
 
                 // Only a business-rule message is safe to show; anything else
                 // stays in the log.
-                $failedUsers[] = $e instanceof \App\Exceptions\DomainException
+                $failedUsers[] = $e instanceof DomainException
                     ? "Pengguna #{$userId}: {$e->getMessage()}"
                     : "Pengguna #{$userId}: gagal memproses hadiah.";
             }

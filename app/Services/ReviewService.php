@@ -6,6 +6,7 @@ use App\Exceptions\DomainException;
 use App\Models\Order;
 use App\Models\Review;
 use App\Models\User;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
@@ -33,7 +34,7 @@ class ReviewService
         DB::transaction(function () use ($user, $data) {
 
             $imagePath = null;
-            if (isset($data['image']) && $data['image'] instanceof \Illuminate\Http\UploadedFile) {
+            if (isset($data['image']) && $data['image'] instanceof UploadedFile) {
                 $imagePath = $data['image']->store('reviews', 'public');
             }
             // A. Create Review Record

@@ -30,11 +30,11 @@ class PointService
     public function redeemReward(User $user, Reward $reward)
     {
         if ($user->current_points < $reward->points_required) {
-            throw new \Exception('Poin tidak cukup.');
+            throw new Exception('Poin tidak cukup.');
         }
 
         if ($reward->stock <= 0) {
-            throw new \Exception('Stok hadiah habis.');
+            throw new Exception('Stok hadiah habis.');
         }
 
         return DB::transaction(function () use ($user, $reward) {

@@ -6,8 +6,11 @@ use App\Http\Controllers\Controller;
 use App\Models\Order;
 use App\Models\OrderReturn;
 use App\Models\ProductVariant;
+use App\Notifications\ReturnRequestApproved;
+use App\Notifications\ReturnRequestRejected;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Inertia\Inertia;
 
 class AdminReturnController extends Controller
@@ -107,7 +110,7 @@ class AdminReturnController extends Controller
                 }
 
                 if ($order->user) {
-                    $order->user->notify(new \App\Notifications\ReturnRequestApproved($returnRequest));
+                    $order->user->notify(new ReturnRequestApproved($returnRequest));
                 }
 
             } else {
@@ -126,7 +129,7 @@ class AdminReturnController extends Controller
                 $message = 'Return request rejected. Order reverted to completed.';
 
                 if ($order->user) {
-                    $order->user->notify(new \App\Notifications\ReturnRequestRejected($returnRequest));
+                    $order->user->notify(new ReturnRequestRejected($returnRequest));
                 }
             }
 
@@ -136,7 +139,7 @@ class AdminReturnController extends Controller
 
         } catch (\Throwable $e) {
             DB::rollBack();
-            \Illuminate\Support\Facades\Log::error('Return processing failed', ['exception' => $e]);
+            Log::error('Return processing failed', ['exception' => $e]);
 
             return back()->with('error', __('errors.return'));
         }
