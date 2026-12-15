@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import AdminLayout from '@/layouts/AdminLayout.vue';
+import type { ReturnRequestRow } from '@/lib/admin-types';
+import type { Paginator } from '@/lib/catalog-types';
 import { Head, Link, router } from '@inertiajs/vue3';
 import {
     AlertCircle,
@@ -13,16 +15,16 @@ import { ref, watch } from 'vue';
 
 defineOptions({ layout: AdminLayout });
 
-const props = defineProps({
-    returns: Object,
-    filters: Object,
-});
+const props = defineProps<{
+    returns: Paginator<ReturnRequestRow>;
+    filters: { status?: string | null; search?: string | null };
+}>();
 
 const search = ref(props.filters.search || '');
 const statusFilter = ref(props.filters.status || 'pending');
 
 // Debounce Search
-let timeout = null;
+let timeout: ReturnType<typeof setTimeout> | undefined;
 watch(search, (newVal) => {
     clearTimeout(timeout);
     timeout = setTimeout(() => {
@@ -49,7 +51,7 @@ watch(statusFilter, (newVal) => {
     );
 });
 
-const getStatusColor = (status) => {
+const getStatusColor = (status: string) => {
     switch (status) {
         case 'pending':
             return 'bg-amber-100 text-amber-800 border-amber-200';
@@ -62,7 +64,7 @@ const getStatusColor = (status) => {
     }
 };
 
-const formatDate = (date) =>
+const formatDate = (date: string) =>
     new Date(date).toLocaleDateString('en-GB', {
         day: 'numeric',
         month: 'short',
