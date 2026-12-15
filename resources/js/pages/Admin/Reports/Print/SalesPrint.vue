@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { formatIDR } from '@/lib/format';
 import { router } from '@inertiajs/vue3';
 import {
     AlertTriangle,
@@ -59,12 +60,6 @@ const reportSubtitle = computed(() => {
     }
 });
 
-const formatIDR = (val) =>
-    new Intl.NumberFormat('id-ID', {
-        style: 'currency',
-        currency: 'IDR',
-        minimumFractionDigits: 0,
-    }).format(val);
 const formatDate = (dateString) =>
     dateString
         ? new Date(dateString).toLocaleDateString('id-ID', {

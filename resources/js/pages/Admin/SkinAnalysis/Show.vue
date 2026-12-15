@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import AdminLayout from '@/layouts/AdminLayout.vue';
+import { formatIDR } from '@/lib/format';
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import {
     Activity,
@@ -92,12 +93,6 @@ const formatDate = (date) =>
         month: 'long',
         year: 'numeric',
     });
-const formatCurrency = (val) =>
-    new Intl.NumberFormat('id-ID', {
-        style: 'currency',
-        currency: 'IDR',
-        minimumFractionDigits: 0,
-    }).format(val);
 </script>
 
 <template>
@@ -364,7 +359,7 @@ const formatCurrency = (val) =>
                                         <span
                                             class="block text-xs font-bold text-rose-600"
                                             >{{
-                                                formatCurrency(
+                                                formatIDR(
                                                     selectedProductDisplay.price,
                                                 )
                                             }}</span
@@ -433,7 +428,7 @@ const formatCurrency = (val) =>
                                                         class="text-xs font-bold text-slate-600"
                                                     >
                                                         {{
-                                                            formatCurrency(
+                                                            formatIDR(
                                                                 prod.price,
                                                             )
                                                         }}

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { formatIDR } from '@/lib/format';
 import {
     AlertCircle,
     Check,
@@ -26,12 +27,6 @@ const isDropdownOpen = ref(false);
 const dropdownRef = ref(null);
 
 // Helper Currency
-const formatCurrency = (val) =>
-    new Intl.NumberFormat('id-ID', {
-        style: 'currency',
-        currency: 'IDR',
-        minimumFractionDigits: 0,
-    }).format(val);
 
 // Cek Kelayakan Voucher
 const isVoucherEligible = (voucher) => {
@@ -134,15 +129,13 @@ onUnmounted(() => document.removeEventListener('click', handleClickOutside));
 
                 <div class="flex flex-col items-end justify-center">
                     <p class="text-sm font-bold text-gray-900">
-                        {{ formatCurrency(item.price * item.quantity) }}
+                        {{ formatIDR(item.price * item.quantity) }}
                     </p>
                     <p
                         v-if="item.has_discount"
                         class="mt-0.5 text-xs text-gray-400 line-through"
                     >
-                        {{
-                            formatCurrency(item.original_price * item.quantity)
-                        }}
+                        {{ formatIDR(item.original_price * item.quantity) }}
                     </p>
                 </div>
             </div>
@@ -164,7 +157,7 @@ onUnmounted(() => document.removeEventListener('click', handleClickOutside));
                         {{ selectedVoucher.reward.name }}
                     </p>
                     <p class="text-xs text-emerald-600">
-                        Applied: -{{ formatCurrency(voucherDiscount) }}
+                        Applied: -{{ formatIDR(voucherDiscount) }}
                     </p>
                 </div>
                 <div v-else class="flex items-center gap-2">
@@ -247,7 +240,7 @@ onUnmounted(() => document.removeEventListener('click', handleClickOutside));
                                     >
                                         <AlertCircle class="h-3 w-3" />
                                         Min. spend
-                                        {{ formatCurrency(v.reward.min_spend) }}
+                                        {{ formatIDR(v.reward.min_spend) }}
                                     </span>
                                     <span v-else class="text-xs text-gray-500">
                                         Click to apply
@@ -269,14 +262,14 @@ onUnmounted(() => document.removeEventListener('click', handleClickOutside));
             <div class="flex justify-between text-sm">
                 <span class="text-gray-600">Subtotal</span>
                 <span class="font-bold text-gray-900">{{
-                    formatCurrency(subtotal)
+                    formatIDR(subtotal)
                 }}</span>
             </div>
 
             <div class="flex justify-between text-sm">
                 <span class="text-gray-600">Shipping Fee</span>
                 <span class="font-bold text-gray-900">{{
-                    shippingCost ? formatCurrency(shippingCost) : '-'
+                    shippingCost ? formatIDR(shippingCost) : '-'
                 }}</span>
             </div>
 
@@ -285,9 +278,7 @@ onUnmounted(() => document.removeEventListener('click', handleClickOutside));
                 class="flex animate-pulse justify-between text-sm text-emerald-600"
             >
                 <span class="font-bold">Discount</span>
-                <span class="font-bold"
-                    >-{{ formatCurrency(voucherDiscount) }}</span
-                >
+                <span class="font-bold">-{{ formatIDR(voucherDiscount) }}</span>
             </div>
 
             <div
@@ -298,7 +289,7 @@ onUnmounted(() => document.removeEventListener('click', handleClickOutside));
                 >
                 <span
                     class="text-2xl font-black tracking-tight text-rose-600"
-                    >{{ formatCurrency(finalTotal) }}</span
+                    >{{ formatIDR(finalTotal) }}</span
                 >
             </div>
         </div>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { formatIDR } from '@/lib/format';
 import { router } from '@inertiajs/vue3';
 import {
     CategoryScale,
@@ -82,8 +83,7 @@ const chartOptions = {
             padding: 12,
             displayColors: false,
             callbacks: {
-                label: (context) =>
-                    `Rp ${new Intl.NumberFormat('id-ID').format(context.raw)}`,
+                label: (context) => formatIDR(context.raw),
             },
         },
     },

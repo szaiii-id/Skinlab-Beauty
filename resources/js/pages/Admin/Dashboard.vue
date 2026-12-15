@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import RevenueChart from '@/components/RevenueChart.vue'; // Import Chart Baru
 import AdminLayout from '@/layouts/AdminLayout.vue';
+import { formatIDR } from '@/lib/format';
 import { Link } from '@inertiajs/vue3';
 import {
     Activity,
@@ -49,13 +50,6 @@ defineProps({
         default: () => ({ processing: 0, pickup: 0, shipped: 0 }),
     },
 });
-
-const formatIDR = (value) =>
-    new Intl.NumberFormat('id-ID', {
-        style: 'currency',
-        currency: 'IDR',
-        minimumFractionDigits: 0,
-    }).format(value);
 </script>
 
 <template>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { formatIDR } from '@/lib/format';
 import { Check, ChevronDown, Truck } from 'lucide-vue-next';
 import { computed, ref, watch } from 'vue';
 
@@ -17,12 +18,6 @@ const isOpen = ref(false);
 const activeTab = ref('ALL'); // Default tab
 
 // Helper Format
-const formatCurrency = (val) =>
-    new Intl.NumberFormat('id-ID', {
-        style: 'currency',
-        currency: 'IDR',
-        minimumFractionDigits: 0,
-    }).format(val);
 
 // 1. Get Unique Courier Names for Tabs
 const availableCouriers = computed(() => {
@@ -153,7 +148,7 @@ const setActiveTab = (courierName) => {
                         v-if="selectedService"
                         class="text-sm font-bold text-rose-600"
                     >
-                        {{ formatCurrency(selectedService.price) }}
+                        {{ formatIDR(selectedService.price) }}
                     </span>
                     <ChevronDown
                         class="h-5 w-5 text-gray-400 transition-transform duration-200"
@@ -234,7 +229,7 @@ const setActiveTab = (courierName) => {
                                         selectedService?.id === service.id,
                                 }"
                             >
-                                {{ formatCurrency(service.price) }}
+                                {{ formatIDR(service.price) }}
                             </p>
                             <span
                                 v-if="selectedService?.id === service.id"

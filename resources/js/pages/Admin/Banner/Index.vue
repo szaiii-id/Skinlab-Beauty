@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import AdminLayout from '@/layouts/AdminLayout.vue';
+import { formatIDR } from '@/lib/format';
 import { Head, router, useForm } from '@inertiajs/vue3';
 import Swal from 'sweetalert2';
 import { computed, ref } from 'vue';
@@ -701,7 +702,7 @@ const toggleActive = (id: number) => {
                                         <p
                                             class="text-[10px] font-medium text-gray-500"
                                         >
-                                            Rp {{ v.price.toLocaleString() }}
+                                            {{ formatIDR(v.price) }}
                                         </p>
                                     </div>
 

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import DashboardLayout from '@/layouts/DashboardLayout.vue';
+import { formatIDR } from '@/lib/format';
 import { Head, Link, router } from '@inertiajs/vue3';
 import {
     AlertCircle,
@@ -60,12 +61,6 @@ onUnmounted(() => {
 const wishlistItemsCount = computed(() => allWishlistEntries.value.length);
 
 // --- HELPERS ---
-const formatCurrency = (amount) =>
-    new Intl.NumberFormat('id-ID', {
-        style: 'currency',
-        currency: 'IDR',
-        minimumFractionDigits: 0,
-    }).format(amount || 0);
 
 const getImageUrl = (path) => {
     if (!path) return '/images/default-product.png';
@@ -262,7 +257,7 @@ const moveToCart = (item) => {
                                             <span
                                                 class="text-[10px] text-gray-400 line-through"
                                                 >{{
-                                                    formatCurrency(item.price)
+                                                    formatIDR(item.price)
                                                 }}</span
                                             >
                                             <span
@@ -275,16 +270,14 @@ const moveToCart = (item) => {
                                         <div
                                             class="text-sm font-black text-rose-600"
                                         >
-                                            {{
-                                                formatCurrency(item.final_price)
-                                            }}
+                                            {{ formatIDR(item.final_price) }}
                                         </div>
                                     </div>
                                     <div
                                         v-else
                                         class="text-sm font-black text-gray-900"
                                     >
-                                        {{ formatCurrency(item.price) }}
+                                        {{ formatIDR(item.price) }}
                                     </div>
                                 </div>
                             </div>
@@ -456,9 +449,7 @@ const moveToCart = (item) => {
                                         >
                                             SAVE
                                             {{
-                                                formatCurrency(
-                                                    getSavedAmount(item),
-                                                )
+                                                formatIDR(getSavedAmount(item))
                                             }}
                                         </span>
                                         <span
@@ -471,15 +462,13 @@ const moveToCart = (item) => {
                                         </span>
                                         <span
                                             class="text-xs text-gray-400 line-through decoration-rose-300"
-                                            >{{
-                                                formatCurrency(item.price)
-                                            }}</span
+                                            >{{ formatIDR(item.price) }}</span
                                         >
                                     </div>
                                     <div
                                         class="text-2xl font-black tracking-tight text-rose-600"
                                     >
-                                        {{ formatCurrency(item.final_price) }}
+                                        {{ formatIDR(item.final_price) }}
                                     </div>
                                 </div>
 
@@ -487,7 +476,7 @@ const moveToCart = (item) => {
                                     <div
                                         class="text-2xl font-black tracking-tight text-gray-900"
                                     >
-                                        {{ formatCurrency(item.price) }}
+                                        {{ formatIDR(item.price) }}
                                     </div>
                                 </div>
                             </div>
