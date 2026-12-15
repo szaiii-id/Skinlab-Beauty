@@ -7,6 +7,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\BanRequest;
 use App\Models\User;
+use App\Notifications\AccountBanned;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -77,7 +78,7 @@ class BanRequestController extends Controller
             // Ban the user
             $banRequest->user->ban($banRequest->reason, $currentAdmin);
 
-            $banRequest->user->notify(new \App\Notifications\AccountBanned(
+            $banRequest->user->notify(new AccountBanned(
                 $banRequest->reason,
                 $banRequest->description // Sertakan deskripsi asli dari request admin
             ));

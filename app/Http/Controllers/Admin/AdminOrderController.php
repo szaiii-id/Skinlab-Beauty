@@ -4,7 +4,11 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Order;
+use App\Models\OrderCancellation;
 use App\Models\ProductVariant;
+use App\Notifications\CancellationRejected;
+use App\Notifications\OrderCancelled;
+use App\Notifications\OrderStatusUpdated;
 use App\Services\ShippingService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -155,7 +159,7 @@ class AdminOrderController extends Controller
                 $order->update($updateData);
 
                 if ($order->user) {
-                    $order->user->notify(new \App\Notifications\OrderStatusUpdated($order));
+                    $order->user->notify(new OrderStatusUpdated($order));
                 }
 
                 Log::info('Order updated successfully', [
@@ -202,7 +206,7 @@ class AdminOrderController extends Controller
             } else {
                 // Jika User TIDAK request (Admin batal paksa), BUAT RECORD BARU
                 // Agar tercatat di history pembatalan
-                \App\Models\OrderCancellation::create([
+                OrderCancellation::create([
                     'order_id' => $order->id,
                     'reason' => 'Force Cancelled by Admin', // Alasan default user side
                     'status' => 'approved',
@@ -218,7 +222,7 @@ class AdminOrderController extends Controller
             ]);
 
             if ($order->user) {
-                $order->user->notify(new \App\Notifications\OrderCancelled($order));
+                $order->user->notify(new OrderCancelled($order));
             }
 
             // 3. Kembalikan Stok (Restock)
@@ -635,7 +639,7 @@ class AdminOrderController extends Controller
             $order->update(['order_status' => 'processing']);
 
             if ($order->user) {
-                $order->user->notify(new \App\Notifications\CancellationRejected($order));
+                $order->user->notify(new CancellationRejected($order));
             }
 
             // 3. Optional: Send Notification to User

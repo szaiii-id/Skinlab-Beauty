@@ -7,6 +7,7 @@ use App\Models\Order;
 use App\Models\OrderReturn;
 use App\Models\Review;
 use App\Models\SkincareRoutine;
+use App\Models\User;
 use App\Models\UserReward;
 use App\Models\UserSkinProfile;
 use App\Services\BrandService;
@@ -41,7 +42,7 @@ class HandleInertiaRequests extends Middleware
         $hasRoutine = false;
         $hasSkinAnalysis = false; // Default false
 
-        if ($user && $user instanceof \App\Models\User) {
+        if ($user && $user instanceof User) {
             // Order Status
             $activeOrderStatus = Order::where('user_id', $user->id)
                 ->whereIn('order_status', ['pending', 'processing', 'pickup_scheduled', 'shipped'])
@@ -74,7 +75,7 @@ class HandleInertiaRequests extends Middleware
             'wishlistCount' => $wishlistCount,
 
             'pendingOrdersCount' => function () use ($request) {
-                if ($request->user() && $request->user() instanceof \App\Models\User) {
+                if ($request->user() && $request->user() instanceof User) {
                     return Order::where('user_id', $request->user()->id)
                         ->whereIn('order_status', ['pending', 'paid', 'shipped'])
                         ->count();
@@ -118,7 +119,7 @@ class HandleInertiaRequests extends Middleware
             // --- AUTH ---
             'auth' => [
                 'user' => $user ? (
-                    $user instanceof \App\Models\User
+                    $user instanceof User
                         ? $user->load(['membership', 'skinProfile'])
                         : $user
                 ) : null,

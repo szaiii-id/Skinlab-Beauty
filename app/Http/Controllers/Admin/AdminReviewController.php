@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Review;
+use App\Notifications\ReviewHidden;
+use App\Notifications\ReviewReplied;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -56,7 +58,7 @@ class AdminReviewController extends Controller
         $status = $review->is_hidden ? 'hidden' : 'visible';
 
         if ($review->is_hidden && $review->user) {
-            $review->user->notify(new \App\Notifications\ReviewHidden($review));
+            $review->user->notify(new ReviewHidden($review));
         }
 
         return back()->with('success', "Review is now {$status}.");
@@ -90,7 +92,7 @@ class AdminReviewController extends Controller
         ]);
 
         if ($review->user) {
-            $review->user->notify(new \App\Notifications\ReviewReplied($review));
+            $review->user->notify(new ReviewReplied($review));
         }
 
         return back()->with('success', 'Balasan berhasil dikirim.');

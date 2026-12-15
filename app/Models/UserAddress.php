@@ -8,6 +8,9 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Laravolt\Indonesia\Models\City;
+use Laravolt\Indonesia\Models\District;
+use Laravolt\Indonesia\Models\Province;
 
 class UserAddress extends Model
 {
@@ -39,17 +42,17 @@ class UserAddress extends Model
 
     public function province(): BelongsTo
     {
-        return $this->belongsTo(\Laravolt\Indonesia\Models\Province::class, 'province_code', 'code');
+        return $this->belongsTo(Province::class, 'province_code', 'code');
     }
 
     public function city(): BelongsTo
     {
-        return $this->belongsTo(\Laravolt\Indonesia\Models\City::class, 'city_code', 'code');
+        return $this->belongsTo(City::class, 'city_code', 'code');
     }
 
     public function district(): BelongsTo
     {
-        return $this->belongsTo(\Laravolt\Indonesia\Models\District::class, 'district_code', 'code');
+        return $this->belongsTo(District::class, 'district_code', 'code');
     }
 
     public function user(): BelongsTo

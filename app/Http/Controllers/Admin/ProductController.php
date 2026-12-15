@@ -105,7 +105,7 @@ class ProductController extends Controller
     public function edit(string $id)
     {
         // Ambil produk beserta relasinya
-        $product = \App\Models\Product::with(['variants', 'brand', 'category'])->findOrFail($id);
+        $product = Product::with(['variants', 'brand', 'category'])->findOrFail($id);
 
         return Inertia::render('Admin/Product/Create', [
             'product' => $product,

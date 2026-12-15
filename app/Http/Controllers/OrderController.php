@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Exceptions\DomainException;
 use App\Models\Order;
+use App\Models\Review;
 use App\Services\OrderService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -56,7 +57,7 @@ class OrderController extends Controller
             foreach ($order->items as $item) {
                 $productId = $item->productVariant->product_id ?? null;
                 if ($productId) {
-                    $item->is_reviewed = \App\Models\Review::where('order_id', $order->id)
+                    $item->is_reviewed = Review::where('order_id', $order->id)
                         ->where('product_id', $productId)
                         ->where('user_id', $userId)
                         ->exists();

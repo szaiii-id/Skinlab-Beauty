@@ -7,11 +7,16 @@ use App\Models\Admin;
 use App\Models\BanRequest;
 use App\Models\Reward;
 use App\Models\User;
-use App\Services\CustomerService;
+use App\Notifications\AccountBanned;
+use App\Notifications\AccountRestored;
+use App\Notifications\GiftReceived;
+use App\Notifications\NewBanRequestCreated;
+use App\Services\CustomerService; // Pastikan ini ada
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log; // Pastikan ini ada
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Notification;
 use Inertia\Inertia;
 
 class CustomerController extends Controller
@@ -78,7 +83,7 @@ class CustomerController extends Controller
                 $targetUsers = User::whereIn('id', $request->user_ids)->get();
 
                 foreach ($targetUsers as $targetUser) {
-                    $targetUser->notify(new \App\Notifications\GiftReceived($rewardObj));
+                    $targetUser->notify(new GiftReceived($rewardObj));
                 }
 
                 $message = "Hadiah terkirim ke {$result['success']} pengguna.";
@@ -162,7 +167,7 @@ class CustomerController extends Controller
                 // Ban user langsung
                 $user->ban($data['reason'], $admin);
 
-                $user->notify(new \App\Notifications\AccountBanned($data['reason'], $data['description']));
+                $user->notify(new AccountBanned($data['reason'], $data['description']));
 
                 // PERBAIKAN 2: Hilangkan json_encode, kirim array murni
                 $evidenceData = $data['evidence_notes'] ? ['notes' => $data['evidence_notes']] : null;
@@ -252,7 +257,7 @@ class CustomerController extends Controller
             if ($count > 0) {
                 $superAdmins = Admin::where('role', 'super_admin')->get();
 
-                \Illuminate\Support\Facades\Notification::send($superAdmins, new \App\Notifications\NewBanRequestCreated($admin, $count));
+                Notification::send($superAdmins, new NewBanRequestCreated($admin, $count));
             }
 
             // PERBAIKAN 3: Ganti Log channel custom jadi Log default
@@ -313,7 +318,7 @@ class CustomerController extends Controller
                         'banned_by' => null,
                     ]);
 
-                    $user->notify(new \App\Notifications\AccountRestored);
+                    $user->notify(new AccountRestored);
 
                     // 2. UPDATE HISTORY BAN REQUEST (Best Practice)
                     // Cari request ban terakhir yang statusnya 'approved'
