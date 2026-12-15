@@ -20,18 +20,17 @@ class ProductVariant extends Model
         'price',
         'stock',
         'sku',
-        'image_url'
+        'image_url',
     ];
 
     protected $appends = [
         'final_price',
         'discount_info',
-        'image'
+        'image',
     ];
 
     /**
      * Get the product that owns the ProductVariant
-     *
      */
     public function product(): BelongsTo
     {
@@ -40,8 +39,6 @@ class ProductVariant extends Model
 
     /**
      * Get all of the orderItens for the ProductVariant
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */
     public function orderItems(): HasMany
     {
@@ -51,15 +48,20 @@ class ProductVariant extends Model
     public function promoBanners()
     {
         return $this->belongsToMany(PromoBanner::class, 'product_promo_banner', 'product_variant_id', 'promo_banner_id')
-                    ->withPivot(['discount_type', 'discount_value'])
-                    ->withTimestamps();
+            ->withPivot(['discount_type', 'discount_value'])
+            ->withTimestamps();
     }
 
     // --- 1. ACCESSOR GAMBAR ASLI (image_url) ---
     public function getImageUrlAttribute($value)
     {
-        if (!$value) return null;
-        if (str_contains($value, 'http')) return $value;
+        if (! $value) {
+            return null;
+        }
+        if (str_contains($value, 'http')) {
+            return $value;
+        }
+
         return Storage::url($value);
     }
 
@@ -90,17 +92,19 @@ class ProductVariant extends Model
 
         // Jika tidak ada promo, kembalikan null atau harga asli
         // Karena di controller Anda pakai '?? $variant->price', return null disini aman.
-        return null; 
+        return null;
     }
-    
+
     public function getDiscountInfoAttribute()
     {
-        $activePromo = $this->promoBanners->first(fn($b) => $b->is_live);
-        if (!$activePromo) return null;
+        $activePromo = $this->promoBanners->first(fn ($b) => $b->is_live);
+        if (! $activePromo) {
+            return null;
+        }
 
         return [
             'type' => $activePromo->pivot->discount_type,
-            'value' => $activePromo->pivot->discount_value
+            'value' => $activePromo->pivot->discount_value,
         ];
     }
 }

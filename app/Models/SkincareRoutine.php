@@ -17,7 +17,7 @@ class SkincareRoutine extends Model
         'note',
         'reminder_time',
         'is_reminder_active',
-        'repeat_frequency'
+        'repeat_frequency',
     ];
 
     public function product(): BelongsTo

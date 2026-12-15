@@ -10,7 +10,7 @@ class RoutineCompletion extends Model
         'user_id',
         'skincare_routine_id',
         'year_month',
-        'completed_days'
+        'completed_days',
     ];
 
     protected $casts = [

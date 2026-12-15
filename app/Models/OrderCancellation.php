@@ -13,7 +13,7 @@ class OrderCancellation extends Model
         'order_id',
         'reason',
         'status',
-        'admin_note'
+        'admin_note',
     ];
 
     public function order()
