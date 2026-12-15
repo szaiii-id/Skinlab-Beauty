@@ -6,7 +6,7 @@ use App\Exceptions\DomainException;
 use App\Models\ProductVariant;
 use App\Models\UserAddress;
 use App\Models\UserReward;
-use App\Services\OrderService;
+use App\Services\Orders\OrderService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;

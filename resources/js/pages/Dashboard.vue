@@ -7,8 +7,8 @@ import { onMounted, ref } from 'vue';
 // Components
 import DashboardHero from '@/components/DashboardHero.vue';
 import DashboardStats from '@/components/DashboardStats.vue';
-import RecentOrders from '@/components/RecentOrders.vue';
-import TrackingModal from '@/components/TrackingModal.vue';
+import RecentOrders from '@/components/orders/RecentOrders.vue';
+import TrackingModal from '@/components/orders/TrackingModal.vue';
 
 defineOptions({ layout: DashboardLayout });
 

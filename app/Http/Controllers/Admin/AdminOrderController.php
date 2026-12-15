@@ -9,7 +9,7 @@ use App\Models\ProductVariant;
 use App\Notifications\CancellationRejected;
 use App\Notifications\OrderCancelled;
 use App\Notifications\OrderStatusUpdated;
-use App\Services\AdminOrderService;
+use App\Services\Orders\AdminOrderService;
 use App\Services\ShippingService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;

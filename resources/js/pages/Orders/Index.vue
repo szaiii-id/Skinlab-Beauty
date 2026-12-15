@@ -9,10 +9,10 @@ import Swal from 'sweetalert2';
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 
 // Components
-import CancelOrderModal from '@/components/CancelOrderModal.vue';
-import ReturnOrderModal from '@/components/ReturnOrderModal.vue';
+import CancelOrderModal from '@/components/orders/CancelOrderModal.vue';
+import ReturnOrderModal from '@/components/orders/ReturnOrderModal.vue';
+import TrackingModal from '@/components/orders/TrackingModal.vue';
 import ReviewModal from '@/components/RiviewModal.vue';
-import TrackingModal from '@/components/TrackingModal.vue';
 
 defineOptions({ layout: DashboardLayout });
 

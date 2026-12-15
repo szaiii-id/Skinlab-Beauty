@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import AddressManager from '@/components/AddressManager.vue';
-import OrderSummary from '@/components/OrderSummary.vue';
+import OrderSummary from '@/components/orders/OrderSummary.vue';
 import PaymentMethodSelector from '@/components/PaymentMethodSelector.vue';
 import ShippingSelection from '@/components/ShippingSelection.vue';
 import AppNavbarLayout from '@/layouts/app/AppNavbarLayout.vue';

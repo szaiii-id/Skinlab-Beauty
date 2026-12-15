@@ -36,8 +36,14 @@ treat this file as the setup source of truth, and `docs/refactor/` as the refact
 - Customer shop routes sit behind `auth` + `verified`. Catalog, cart, and checkout are
   **not** public — guests must register and verify email before browsing.
 - Backend flow: Controller -> FormRequest (only some endpoints) -> Service
-  (`app/Services`) -> Repository (`app/Repositories`, products/brands/categories/banners
-  only) -> Model. Several controllers still contain business logic.
+  (`app/Services`; order-domain services grouped under `app/Services/Orders/`
+  as the feature-grouping pilot — new order services belong there) ->
+  Repository (`app/Repositories`, products/brands/categories/banners only) ->
+  Model. Several controllers still contain business logic.
+- Frontend feature grouping: order components live in
+  `resources/js/components/orders/`; shared/admin-wide components stay at the
+  top level or under `components/Admin/`. New feature components should be
+  grouped by feature folder instead of the flat components root.
 - Shared Inertia props live in `app/Http/Middleware/HandleInertiaRequests.php` and
   run several queries per request. Check it first when frontend data is missing.
 - Frontend: `resources/js/pages`, `layouts`, `components` (67 flat files plus `ui/`
