@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Events\Skin\SkinCareRecommendedToUser;
 use App\Http\Controllers\Controller;
 use App\Models\Product;
-use App\Models\Reward;
-use App\Models\UserSkinProfile; // <--- WAJIB IMPORT MODEL INI
-use App\Notifications\SkinCareRecommendation;
+use App\Models\Reward; // <--- WAJIB IMPORT MODEL INI
+use App\Models\UserSkinProfile;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -125,7 +125,7 @@ class AdminSkinAnalysisController extends Controller
             $product = Product::withTrashed()->findOrFail($request->product_id);
 
             // 3. Kirim Notifikasi (Langsung / Realtime)
-            $profile->user->notify(new SkinCareRecommendation($product, $request->message));
+            event(new SkinCareRecommendedToUser($profile->user, $product, $request->message));
 
             return back()->with('success', "Recommendation for '{$product->name}' sent to {$profile->user->name} successfully!");
 
@@ -198,7 +198,7 @@ class AdminSkinAnalysisController extends Controller
                     $autoMessage = "Hi {$profile->user->name}! Based on your skin profile, we recommend: {$bestProduct->name}.";
 
                     // Kirim Notifikasi
-                    $profile->user->notify(new SkinCareRecommendation($bestProduct, $autoMessage));
+                    event(new SkinCareRecommendedToUser($profile->user, $bestProduct, $autoMessage));
 
                     $successCount++;
                 } else {

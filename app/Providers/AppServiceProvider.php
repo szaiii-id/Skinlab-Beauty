@@ -3,6 +3,8 @@
 namespace App\Providers;
 
 use App\Events\Customers\GiftSentToUser;
+use App\Events\Customers\UserBanned;
+use App\Events\Customers\UserRestored;
 use App\Events\Membership\MembershipUpgraded;
 use App\Events\Orders\AdminOrderCancelled;
 use App\Events\Orders\AdminOrderStatusChanged;
@@ -12,13 +14,22 @@ use App\Events\Orders\OrderCancelledByCustomer;
 use App\Events\Orders\OrderPaid;
 use App\Events\Orders\OrderPaymentFailed;
 // Models & Observers
+use App\Events\Orders\ReturnRequestApprovedByAdmin;
+use App\Events\Orders\ReturnRequestRejectedByAdmin;
+use App\Events\Reviews\ReviewHiddenByAdmin;
+use App\Events\Reviews\ReviewRepliedByAdmin;
 use App\Events\Reviews\ReviewSubmitted;
 use App\Events\Skin\RoutineCompleted;
+use App\Events\Skin\SkinCareRecommendedToUser;
+use App\Listeners\Customers\SendAccountNotifications;
 use App\Listeners\Customers\SendGiftNotifications;
 use App\Listeners\Membership\SendMembershipNotifications;
 use App\Listeners\Orders\SendOrderNotifications;
+use App\Listeners\Orders\SendReturnNotifications;
+use App\Listeners\Reviews\SendReviewModerationNotifications;
 use App\Listeners\Reviews\SendReviewNotifications;
 use App\Listeners\Skin\SendRoutineNotifications;
+use App\Listeners\Skin\SendSkinCareNotifications;
 use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Product;
@@ -80,6 +91,13 @@ class AppServiceProvider extends ServiceProvider
         Event::listen(MembershipUpgraded::class, [SendMembershipNotifications::class, 'onMembershipUpgraded']);
         Event::listen(GiftSentToUser::class, [SendGiftNotifications::class, 'onGiftSent']);
         Event::listen(RoutineCompleted::class, [SendRoutineNotifications::class, 'onRoutineCompleted']);
+        Event::listen(UserBanned::class, [SendAccountNotifications::class, 'onUserBanned']);
+        Event::listen(UserRestored::class, [SendAccountNotifications::class, 'onUserRestored']);
+        Event::listen(ReturnRequestApprovedByAdmin::class, [SendReturnNotifications::class, 'onReturnApproved']);
+        Event::listen(ReturnRequestRejectedByAdmin::class, [SendReturnNotifications::class, 'onReturnRejected']);
+        Event::listen(SkinCareRecommendedToUser::class, [SendSkinCareNotifications::class, 'onSkinCareRecommended']);
+        Event::listen(ReviewHiddenByAdmin::class, [SendReviewModerationNotifications::class, 'onReviewHidden']);
+        Event::listen(ReviewRepliedByAdmin::class, [SendReviewModerationNotifications::class, 'onReviewReplied']);
         JsonResource::withoutWrapping();
         PromoBanner::observe(PromoBannerObserver::class);
         Product::observe(ProductObserver::class);

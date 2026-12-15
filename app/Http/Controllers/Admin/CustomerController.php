@@ -2,14 +2,13 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Events\Customers\UserBanned;
+use App\Events\Customers\UserRestored;
 use App\Http\Controllers\Controller;
 use App\Models\Admin;
 use App\Models\BanRequest;
 use App\Models\Reward;
 use App\Models\User;
-use App\Notifications\AccountBanned;
-use App\Notifications\AccountRestored;
-use App\Notifications\GiftReceived;
 use App\Notifications\NewBanRequestCreated;
 use App\Services\Customers\CustomerService; // Pastikan ini ada
 use Illuminate\Http\Request;
@@ -79,12 +78,9 @@ class CustomerController extends Controller
             // KASUS 1: Sukses Sebagian atau Semua
             if ($result['success'] > 0) {
 
-                $rewardObj = Reward::find($request->reward_id);
-                $targetUsers = User::whereIn('id', $request->user_ids)->get();
-
-                foreach ($targetUsers as $targetUser) {
-                    $targetUser->notify(new GiftReceived($rewardObj));
-                }
+                // Notifications are sent by CustomerService via the
+                // GiftSentToUser event (only to users who actually
+                // received the gift); do not notify again here.
 
                 $message = "Hadiah terkirim ke {$result['success']} pengguna.";
 
@@ -148,6 +144,7 @@ class CustomerController extends Controller
         try {
             $count = 0;
             $failed = [];
+            $bannedUsers = [];
 
             foreach ($data['user_ids'] as $userId) {
                 $user = User::find($userId);
@@ -167,7 +164,7 @@ class CustomerController extends Controller
                 // Ban user langsung
                 $user->ban($data['reason'], $admin);
 
-                $user->notify(new AccountBanned($data['reason'], $data['description']));
+                $bannedUsers[] = $user;
 
                 // PERBAIKAN 2: Hilangkan json_encode, kirim array murni
                 $evidenceData = $data['evidence_notes'] ? ['notes' => $data['evidence_notes']] : null;
@@ -188,6 +185,10 @@ class CustomerController extends Controller
             }
 
             DB::commit();
+
+            foreach ($bannedUsers as $bannedUser) {
+                event(new UserBanned($bannedUser, $data['reason'], $data['description']));
+            }
 
             // PERBAIKAN 3: Ganti Log channel custom jadi Log default
             Log::info('Direct ban executed', [
@@ -221,6 +222,7 @@ class CustomerController extends Controller
         try {
             $count = 0;
             $failed = [];
+            $bannedUsers = [];
 
             foreach ($data['user_ids'] as $userId) {
                 $user = User::find($userId);
@@ -318,7 +320,7 @@ class CustomerController extends Controller
                         'banned_by' => null,
                     ]);
 
-                    $user->notify(new AccountRestored);
+                    event(new UserRestored($user));
 
                     // 2. UPDATE HISTORY BAN REQUEST (Best Practice)
                     // Cari request ban terakhir yang statusnya 'approved'

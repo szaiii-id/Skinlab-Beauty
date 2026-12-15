@@ -3,12 +3,12 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Enums\OrderStatus;
+use App\Events\Orders\ReturnRequestApprovedByAdmin;
+use App\Events\Orders\ReturnRequestRejectedByAdmin;
 use App\Http\Controllers\Controller;
 use App\Models\Order;
 use App\Models\OrderReturn;
 use App\Models\ProductVariant;
-use App\Notifications\ReturnRequestApproved;
-use App\Notifications\ReturnRequestRejected;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -78,6 +78,8 @@ class AdminReturnController extends Controller
             return back()->with('error', 'This request has already been processed.');
         }
 
+        $eventToDispatch = null;
+
         DB::beginTransaction();
         try {
             $order = Order::find($returnRequest->order_id);
@@ -110,9 +112,7 @@ class AdminReturnController extends Controller
                     $message = 'Request approved. Item marked as damaged (No stock restore).';
                 }
 
-                if ($order->user) {
-                    $order->user->notify(new ReturnRequestApproved($returnRequest));
-                }
+                $eventToDispatch = new ReturnRequestApprovedByAdmin($returnRequest);
 
             } else {
                 // --- REJECT LOGIC ---
@@ -129,12 +129,14 @@ class AdminReturnController extends Controller
 
                 $message = 'Return request rejected. Order reverted to completed.';
 
-                if ($order->user) {
-                    $order->user->notify(new ReturnRequestRejected($returnRequest));
-                }
+                $eventToDispatch = new ReturnRequestRejectedByAdmin($returnRequest);
             }
 
             DB::commit();
+
+            if ($eventToDispatch) {
+                event($eventToDispatch);
+            }
 
             return redirect()->back()->with('success', $message);
 

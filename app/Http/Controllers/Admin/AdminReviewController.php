@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Events\Reviews\ReviewHiddenByAdmin;
+use App\Events\Reviews\ReviewRepliedByAdmin;
 use App\Http\Controllers\Controller;
 use App\Models\Review;
-use App\Notifications\ReviewHidden;
-use App\Notifications\ReviewReplied;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -57,8 +57,8 @@ class AdminReviewController extends Controller
 
         $status = $review->is_hidden ? 'hidden' : 'visible';
 
-        if ($review->is_hidden && $review->user) {
-            $review->user->notify(new ReviewHidden($review));
+        if ($review->is_hidden) {
+            event(new ReviewHiddenByAdmin($review));
         }
 
         return back()->with('success', "Review is now {$status}.");
@@ -91,9 +91,7 @@ class AdminReviewController extends Controller
             'reply_at' => now(),
         ]);
 
-        if ($review->user) {
-            $review->user->notify(new ReviewReplied($review));
-        }
+        event(new ReviewRepliedByAdmin($review));
 
         return back()->with('success', 'Balasan berhasil dikirim.');
     }
