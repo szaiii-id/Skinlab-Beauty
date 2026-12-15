@@ -256,3 +256,16 @@ export interface AdminBrandRow {
     slug?: string;
     products_count?: number;
 }
+
+/** Field shape of the banner campaign Inertia form. */
+export interface BannerCampaignFormData {
+    id: number | null;
+    title: string;
+    subtitle: string;
+    start_date: string;
+    end_date: string;
+    image: File | null;
+    products: number[];
+    variants: BannerVariantForm[];
+    _method: string;
+}
