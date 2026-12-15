@@ -1,6 +1,10 @@
 <script setup lang="ts">
+import CancelOrderModal from '@/components/orders/CancelOrderModal.vue';
 import CustomerOrderCard from '@/components/orders/CustomerOrderCard.vue';
 import CustomerOrderTabs from '@/components/orders/CustomerOrderTabs.vue';
+import ReturnOrderModal from '@/components/orders/ReturnOrderModal.vue';
+import TrackingModal from '@/components/orders/TrackingModal.vue';
+import ReviewModal from '@/components/RiviewModal.vue';
 import { useCustomerOrders } from '@/composables/useCustomerOrders';
 import DashboardLayout from '@/layouts/DashboardLayout.vue';
 import type { Paginator } from '@/lib/catalog-types';
