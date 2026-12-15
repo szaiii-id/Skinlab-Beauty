@@ -3,7 +3,6 @@
 namespace Tests\Feature\Domain;
 
 use App\Enums\OrderStatus;
-
 use App\Models\Order;
 use App\Models\User;
 use App\Models\UserAddress;

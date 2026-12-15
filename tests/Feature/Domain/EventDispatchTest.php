@@ -3,7 +3,6 @@
 namespace Tests\Feature\Domain;
 
 use App\Enums\OrderStatus;
-
 use App\Events\Membership\MembershipUpgraded;
 use App\Events\Orders\AdminOrderCancelled;
 use App\Events\Orders\OrderPaid;
