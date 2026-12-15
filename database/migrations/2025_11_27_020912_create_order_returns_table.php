@@ -14,12 +14,12 @@ return new class extends Migration
         Schema::create('order_returns', function (Blueprint $table) {
             $table->id();
             $table->foreignId('order_id')->constrained()->onDelete('cascade');
-            $table->foreignId('user_id')->constrained(); 
-            $table->string('reason'); 
-            $table->text('description'); 
-            $table->string('evidence_file'); 
-            $table->enum('solution', ['refund', 'exchange']); 
-            $table->string('status')->default('pending'); 
+            $table->foreignId('user_id')->constrained();
+            $table->string('reason');
+            $table->text('description');
+            $table->string('evidence_file');
+            $table->enum('solution', ['refund', 'exchange']);
+            $table->string('status')->default('pending');
             $table->text('admin_note')->nullable();
             $table->timestamps();
         });

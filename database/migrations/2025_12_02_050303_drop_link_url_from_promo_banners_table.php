@@ -26,7 +26,7 @@ return new class extends Migration
     {
         Schema::table('promo_banners', function (Blueprint $table) {
             // Saat rollback, kembalikan kolomnya jika belum ada
-            if (!Schema::hasColumn('promo_banners', 'link_url')) {
+            if (! Schema::hasColumn('promo_banners', 'link_url')) {
                 $table->string('link_url')->nullable();
             }
         });

@@ -1,20 +1,18 @@
-<script setup>
-import AppNavbar from '@/components/AppNavbar.vue'; 
+<script setup lang="ts">
 import AppFooter from '@/components/AppFooter.vue';
+import AppNavbar from '@/components/AppNavbar.vue';
 import ScrollToTop from '@/components/ScrollToTop.vue';
-
 </script>
 
 <template>
     <div class="min-h-screen bg-rose-50 pb-20 md:pb-0">
-        
         <AppNavbar />
 
         <main>
             <slot />
         </main>
-        
-        <AppFooter /> 
+
+        <AppFooter />
         <ScrollToTop />
     </div>
 </template>

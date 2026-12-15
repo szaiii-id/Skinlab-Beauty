@@ -3,10 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Services\CartService;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
-use Illuminate\Http\RedirectResponse;
 
 class CartController extends Controller
 {
@@ -22,9 +22,9 @@ class CartController extends Controller
         // Panggil getCart dari service agar data disinkronkan dengan DB
         // (Harga terupdate, Stok terupdate)
         $cart = $this->cartService->getCart();
-        
+
         return Inertia::render('Cart/Index', [
-            'cart' => $cart
+            'cart' => $cart,
         ]);
     }
 
@@ -37,13 +37,18 @@ class CartController extends Controller
 
         try {
             $this->cartService->addToCart(
-                $request->variant_id, 
+                $request->variant_id,
                 $request->quantity
             );
+
             return back()->with('toast_success', 'Berhasil ditambahkan ke keranjang.');
 
         } catch (\Illuminate\Validation\ValidationException $e) {
-            return back()->withErrors($e->errors())->with('toast_error', $e->getMessage());
+            $first = collect($e->errors())->flatten()->first();
+
+            return back()
+                ->withErrors($e->errors())
+                ->with('toast_error', $first ?? __('errors.cart'));
         }
     }
 
@@ -55,8 +60,9 @@ class CartController extends Controller
 
         try {
             $this->cartService->updateQuantity($variantId, $request->quantity);
+
             return back()->with('toast_success', 'Keranjang diperbarui.');
-            
+
         } catch (\Illuminate\Validation\ValidationException $e) {
             return back()->with('toast_error', 'Stok tidak mencukupi.');
         }
@@ -65,6 +71,7 @@ class CartController extends Controller
     public function destroy($variantId): RedirectResponse
     {
         $this->cartService->removeFromCart($variantId);
+
         return back()->with('toast_success', 'Item dihapus dari keranjang.');
     }
 }

@@ -9,17 +9,22 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 | API Routes
 |--------------------------------------------------------------------------
-| Route di sini tidak memiliki session. Gunakan web.php untuk route
-| yang membutuhkan login user (FCM, Address, dll).
+| Route di sini tidak memiliki session bawaan Laravel. Sanctum dipasang
+| sebagai stateful guard sehingga route yang butuh login tetap bisa memakai
+| session dari aplikasi web.
 */
 
 // Public Routes (No Auth Required)
 Route::get('/instant-search', [InstantSearchController::class, 'index']);
-Route::post('/shipping/check-rates', [ShippingController::class, 'checkRates']);
+
+// Authenticated customer routes
+Route::middleware('auth:sanctum')->group(function () {
+    Route::post('/shipping/check-rates', [ShippingController::class, 'checkRates'])
+        ->middleware('throttle:60,1');
+});
 
 // Callbacks / Webhooks (Dari Pihak Ketiga)
-Route::post('/midtrans-callback', [PaymentCallbackController::class, 'handle']);
-Route::post('/webhook/komerce', [ShippingController::class, 'handleWebhook']);
-
-// Tracking Public (Opsional, jika ada fitur lacak tanpa login)
-Route::get('/orders/{id}/track-public', [ShippingController::class, 'trackShipment']);
+Route::post('/midtrans-callback', [PaymentCallbackController::class, 'handle'])
+    ->middleware('throttle:120,1');
+Route::post('/webhook/komerce', [ShippingController::class, 'handleWebhook'])
+    ->middleware('throttle:120,1');

@@ -18,6 +18,7 @@ use Illuminate\Support\Str;
 class ProductService
 {
     private const CACHE_TAG_PRODUCTS = 'products';
+
     private const CACHE_TTL = 3600; // 1 Jam
 
     protected ProductRepository $productRepository;
@@ -35,19 +36,19 @@ class ProductService
         $queryParams = request()->query(); // Ambil semua ?page=1&sort=desc
         ksort($queryParams); // Urutkan parameter agar konsisten
         $queryString = http_build_query($queryParams);
-        
+
         return "{$prefix}:{$queryString}";
     }
 
-    public function getAllProducts(): LengthAwarePaginator 
+    public function getAllProducts(): LengthAwarePaginator
     {
         // Cache Key contoh: "products:all:page=1"
         $cacheKey = $this->getCacheKey('products:all');
 
         return Cache::tags([self::CACHE_TAG_PRODUCTS])->remember(
-            $cacheKey, 
-            self::CACHE_TTL, 
-            fn() => $this->productRepository->getAllProductsWithVariants()
+            $cacheKey,
+            self::CACHE_TTL,
+            fn () => $this->productRepository->getAllProductsWithVariants()
         );
     }
 
@@ -59,7 +60,7 @@ class ProductService
         return Cache::tags([self::CACHE_TAG_PRODUCTS])->remember(
             $cacheKey,
             self::CACHE_TTL,
-            fn() => $this->productRepository->findByIdWithVariants($id)
+            fn () => $this->productRepository->findByIdWithVariants($id)
         );
     }
 
@@ -68,7 +69,7 @@ class ProductService
         return Cache::tags([self::CACHE_TAG_PRODUCTS])->remember(
             'products:new_releases',
             self::CACHE_TTL,
-            fn() => $this->productRepository->getNewReleases()
+            fn () => $this->productRepository->getNewReleases()
         );
     }
 
@@ -77,7 +78,7 @@ class ProductService
         return Cache::tags([self::CACHE_TAG_PRODUCTS])->remember(
             'products:best_sellers',
             self::CACHE_TTL,
-            fn() => $this->productRepository->getBestSellers()
+            fn () => $this->productRepository->getBestSellers()
         );
     }
 
@@ -88,7 +89,7 @@ class ProductService
         return Cache::tags([self::CACHE_TAG_PRODUCTS])->remember(
             $cacheKey,
             self::CACHE_TTL,
-            fn() => $this->productRepository->getProductsByCategoryId($categoryId)
+            fn () => $this->productRepository->getProductsByCategoryId($categoryId)
         );
     }
 
@@ -99,13 +100,13 @@ class ProductService
         return Cache::tags([self::CACHE_TAG_PRODUCTS])->remember(
             $cacheKey,
             self::CACHE_TTL,
-            fn() => $this->productRepository->getProductsByBrandId($brandId)
+            fn () => $this->productRepository->getProductsByBrandId($brandId)
         );
     }
 
     /**
      * SEARCH: DO NOT CACHE
-     * Alasan: Kombinasi keyword user tidak terbatas. 
+     * Alasan: Kombinasi keyword user tidak terbatas.
      * Jika di-cache, memori Redis akan penuh dengan sampah pencarian.
      */
     public function searchProducts(string $query): LengthAwarePaginator
@@ -132,7 +133,7 @@ class ProductService
         return Cache::tags([self::CACHE_TAG_PRODUCTS])->remember($cacheKey, 600, function () use ($user) {
             $profile = UserSkinProfile::where('user_id', $user->id)->first();
 
-            if (!$profile) {
+            if (! $profile) {
                 return ['products' => [], 'skin_type' => null];
             }
 
@@ -140,8 +141,8 @@ class ProductService
             $query = \App\Models\Product::with(['variants', 'category', 'brand'])
                 ->whereJsonContains('suitability_tags', $profile->skin_type);
 
-            if (!empty($profile->skin_concerns)) {
-                $query->orWhere(function($q) use ($profile) {
+            if (! empty($profile->skin_concerns)) {
+                $query->orWhere(function ($q) use ($profile) {
                     foreach ($profile->skin_concerns as $concern) {
                         $q->orWhereJsonContains('suitability_tags', $concern);
                     }
@@ -150,7 +151,7 @@ class ProductService
 
             return [
                 'products' => $query->inRandomOrder()->take(4)->get(),
-                'skin_type' => $profile->skin_type
+                'skin_type' => $profile->skin_type,
             ];
         });
     }
@@ -158,15 +159,17 @@ class ProductService
     // --- SEARCH (ELASTICSEARCH) ---
     public function searchForAdmin(string $query = '', int $perPage = 10): LengthAwarePaginator
     {
-        if (empty($query)) {
-            return Product::with(['category', 'brand'])
-                ->withCount('variants')
-                ->latest()
-                ->paginate($perPage);
-        }
-        // Wildcard search agar pencarian lebih fleksibel
-        return Product::search("*{$query}*")
-            ->query(fn ($q) => $q->with(['category', 'brand'])->withCount('variants'))
+        return Product::with(['category', 'brand'])
+            ->withCount('variants')
+            ->when($query !== '', function ($builder) use ($query) {
+                $builder->where(function ($inner) use ($query) {
+                    $inner->where('name', 'like', "%{$query}%")
+                        ->orWhere('slug', 'like', "%{$query}%")
+                        ->orWhereHas('brand', fn ($brand) => $brand->where('name', 'like', "%{$query}%"))
+                        ->orWhereHas('category', fn ($category) => $category->where('name', 'like', "%{$query}%"));
+                });
+            })
+            ->latest()
             ->paginate($perPage);
     }
 
@@ -177,21 +180,21 @@ class ProductService
 
         // Handle Thumbnail
         if ($thumbnail) {
-            $filename = Str::slug($data['name']) . '-' . Str::random(10) . '.' . $thumbnail->getClientOriginalExtension();
+            $filename = Str::slug($data['name']).'-'.Str::random(10).'.'.$thumbnail->getClientOriginalExtension();
             // Simpan PATH saja ke database, bukan URL
             $path = $thumbnail->storeAs('products', $filename, $disk);
-            $data['thumbnail'] = $path; 
+            $data['thumbnail'] = $path;
         }
 
-        $data['slug'] = Str::slug($data['name']) . '-' . Str::random(4);
+        $data['slug'] = Str::slug($data['name']).'-'.Str::random(4);
 
         // Handle Variants
         foreach ($variants as &$variant) {
             if (empty($variant['sku'])) {
-                $variant['sku'] = 'SLB-' . date('y') . strtoupper(Str::random(5));
+                $variant['sku'] = 'SLB-'.date('y').strtoupper(Str::random(5));
             }
             if (isset($variant['image_file']) && $variant['image_file'] instanceof UploadedFile) {
-                $vFilename = $variant['sku'] . '-' . Str::random(6) . '.' . $variant['image_file']->getClientOriginalExtension();
+                $vFilename = $variant['sku'].'-'.Str::random(6).'.'.$variant['image_file']->getClientOriginalExtension();
                 $vPath = $variant['image_file']->storeAs('products/variants', $vFilename, $disk);
                 $variant['image_url'] = $vPath; // Simpan Path
             }
@@ -199,6 +202,7 @@ class ProductService
 
         $product = $this->productRepository->createProductWithVariants($data, $variants);
         $this->invalidateCache();
+
         return $product;
     }
 
@@ -213,13 +217,13 @@ class ProductService
             // Kita pakai getRawOriginal agar mendapatkan path murni (contoh: 'products/foto.jpg')
             // tanpa terpengaruh oleh Accessor URL (http://...)
             $oldThumbnail = $product->getRawOriginal('thumbnail');
-            
+
             if ($oldThumbnail && Storage::disk($disk)->exists($oldThumbnail)) {
                 Storage::disk($disk)->delete($oldThumbnail);
             }
-            
+
             // Upload gambar baru
-            $filename = Str::slug($data['name']) . '-' . Str::random(10) . '.' . $thumbnail->getClientOriginalExtension();
+            $filename = Str::slug($data['name']).'-'.Str::random(10).'.'.$thumbnail->getClientOriginalExtension();
             $data['thumbnail'] = $thumbnail->storeAs('products', $filename, $disk);
         } else {
             unset($data['thumbnail']); // Jangan update jika tidak ada file baru
@@ -227,29 +231,29 @@ class ProductService
 
         // --- 2. PROCESS VARIANTS ---
         foreach ($variants as &$variant) {
-            
+
             // A. Auto SKU (Logika Lama - DIPERTAHANKAN)
             if (empty($variant['sku'])) {
-                $variant['sku'] = 'SLB-' . date('y') . strtoupper(Str::random(5));
+                $variant['sku'] = 'SLB-'.date('y').strtoupper(Str::random(5));
             }
-            
+
             // B. Cek Duplikat SKU (Logika Lama - DIPERTAHANKAN)
-            if (!isset($variant['id'])) {
+            if (! isset($variant['id'])) {
                 if (ProductVariant::where('sku', $variant['sku'])->exists()) {
-                    $variant['sku'] = 'SLB-' . date('y') . strtoupper(Str::random(6));
+                    $variant['sku'] = 'SLB-'.date('y').strtoupper(Str::random(6));
                 }
             }
-            
+
             // C. Handle Variant Image
             if (isset($variant['image_file']) && $variant['image_file'] instanceof UploadedFile) {
-                
+
                 // [BARU] Hapus gambar varian lama jika ini adalah edit varian
                 if (isset($variant['id'])) {
                     $existingVariant = ProductVariant::find($variant['id']);
-                    
+
                     if ($existingVariant) {
                         $oldVariantImage = $existingVariant->getRawOriginal('image_url');
-                        
+
                         if ($oldVariantImage && Storage::disk($disk)->exists($oldVariantImage)) {
                             Storage::disk($disk)->delete($oldVariantImage);
                         }
@@ -257,7 +261,7 @@ class ProductService
                 }
 
                 // Upload gambar baru
-                $vFilename = $variant['sku'] . '-' . Str::random(6) . '.' . $variant['image_file']->getClientOriginalExtension();
+                $vFilename = $variant['sku'].'-'.Str::random(6).'.'.$variant['image_file']->getClientOriginalExtension();
                 $vPath = $variant['image_file']->storeAs('products/variants', $vFilename, $disk);
                 $variant['image_url'] = $vPath;
             }
@@ -265,7 +269,7 @@ class ProductService
 
         // 3. Update Database via Repository
         $this->productRepository->updateProductWithVariants($product, $data, $variants);
-        
+
         // 4. Bersihkan Cache
         $this->invalidateCache();
 
@@ -276,7 +280,7 @@ class ProductService
     {
         $product = Product::with('variants')->find($id);
 
-        if (!$product) {
+        if (! $product) {
             return false;
         }
 
@@ -288,9 +292,9 @@ class ProductService
         $disk = config('filesystems.default', 'public');
 
         if ($hasSales) {
-            
+
             $deleted = $this->productRepository->delete($product);
-        
+
         } else {
             $thumbPath = $product->getRawOriginal('thumbnail');
             if ($thumbPath && Storage::disk($disk)->exists($thumbPath)) {

@@ -14,16 +14,16 @@ return new class extends Migration
         Schema::create('order_items', function (Blueprint $table) {
             $table->id();
             $table->foreignId('order_id')->constrained('orders')->cascadeOnDelete();
-            
+
             // Pastikan ini sesuai dengan nama tabel varian produk Anda di gambar
             // Di gambar ada file: create_product_variants_table.php
-            $table->foreignId('product_variant_id')->constrained('product_variants'); 
-            
+            $table->foreignId('product_variant_id')->constrained('product_variants');
+
             $table->string('product_name');
             $table->integer('quantity');
             $table->decimal('price', 15, 2);
             $table->decimal('subtotal', 15, 2);
-            
+
             $table->timestamps();
         });
     }

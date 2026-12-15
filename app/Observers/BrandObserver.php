@@ -23,7 +23,7 @@ class BrandObserver
         Cache::tags(['brands'])->flush();
 
         // 2. PENTING: Hapus cache produk juga.
-        // Alasan: Produk menyimpan relasi ke Brand. Jika nama Brand berubah, 
+        // Alasan: Produk menyimpan relasi ke Brand. Jika nama Brand berubah,
         // cache produk lama mungkin masih menampilkan nama Brand yang lama.
         Cache::tags(['products'])->flush();
     }

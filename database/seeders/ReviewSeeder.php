@@ -3,19 +3,18 @@
 namespace Database\Seeders;
 
 use App\Models\Order;
-use App\Models\OrderItem;
+use Carbon\Carbon;
+use Faker\Factory as Faker;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
-use Faker\Factory as Faker;
-use Carbon\Carbon;
 
 class ReviewSeeder extends Seeder
 {
     public function run(): void
     {
         $faker = Faker::create('id_ID');
-        
-        $this->command->info("🚀 Memulai seeding Reviews...");
+
+        $this->command->info('🚀 Memulai seeding Reviews...');
         $startTime = microtime(true);
 
         // 1. Ambil Order yang SUDAH SELESAI (Completed)
@@ -29,6 +28,7 @@ class ReviewSeeder extends Seeder
 
         if ($completedOrders->isEmpty()) {
             $this->command->error("❌ Tidak ada order 'completed'. Jalankan OrderSeeder dulu!");
+
             return;
         }
 
@@ -36,14 +36,18 @@ class ReviewSeeder extends Seeder
         $batchSize = 500;
 
         foreach ($completedOrders as $order) {
-            
+
             // Random: Tidak semua user rajin kasih review (hanya 70%)
-            if (rand(1, 100) > 70) continue;
+            if (rand(1, 100) > 70) {
+                continue;
+            }
 
             // Loop setiap item dalam order tersebut
             foreach ($order->items as $item) {
                 // Pastikan produknya masih ada (karena relasi bisa nullOnDelete)
-                if (!$item->productVariant || !$item->productVariant->product_id) continue;
+                if (! $item->productVariant || ! $item->productVariant->product_id) {
+                    continue;
+                }
 
                 $productId = $item->productVariant->product_id;
 
@@ -58,9 +62,9 @@ class ReviewSeeder extends Seeder
                 $adminReply = null;
                 $replyAt = null;
                 if (rand(1, 100) <= 30) {
-                    $adminReply = ($rating >= 4) 
+                    $adminReply = ($rating >= 4)
                         ? "Terima kasih Kak {$faker->firstName}, semoga cocok ya! Ditunggu order selanjutnya 💖"
-                        : "Mohon maaf atas ketidaknyamanannya Kak. Silakan hubungi CS kami untuk solusi lebih lanjut ya 🙏";
+                        : 'Mohon maaf atas ketidaknyamanannya Kak. Silakan hubungi CS kami untuk solusi lebih lanjut ya 🙏';
                     $replyAt = Carbon::parse($order->updated_at)->addDays(rand(1, 7));
                 }
 
@@ -87,7 +91,7 @@ class ReviewSeeder extends Seeder
         }
 
         // Insert sisa data terakhir
-        if (!empty($reviewsBuffer)) {
+        if (! empty($reviewsBuffer)) {
             DB::table('reviews')->insertOrIgnore($reviewsBuffer);
         }
 
@@ -102,30 +106,30 @@ class ReviewSeeder extends Seeder
     {
         if ($rating == 5) {
             return $faker->randomElement([
-                'Bagus banget, cocok di kulit aku!', 
-                'Pengiriman cepat, packing aman bubble wrap tebal.', 
+                'Bagus banget, cocok di kulit aku!',
+                'Pengiriman cepat, packing aman bubble wrap tebal.',
                 'Suka banget sama teksturnya, bakal langganan.',
-                'Terbaik! Harga murah tapi kualitas oke.'
+                'Terbaik! Harga murah tapi kualitas oke.',
             ]);
         } elseif ($rating == 4) {
             return $faker->randomElement([
-                'Produk bagus, cuma pengiriman agak lama.', 
-                'Lumayan cocok, baru coba seminggu.', 
+                'Produk bagus, cuma pengiriman agak lama.',
+                'Lumayan cocok, baru coba seminggu.',
                 'Barang sesuai pesanan, thanks seller.',
-                'Oke sih, tapi wanginya agak menyengat dikit.'
+                'Oke sih, tapi wanginya agak menyengat dikit.',
             ]);
         } elseif ($rating == 3) {
             return $faker->randomElement([
-                'Biasa aja sih efeknya di aku.', 
-                'Pengiriman lama banget kurirnya nyasar.', 
-                'Isinya dikit ternyata, kirain botol gede.'
+                'Biasa aja sih efeknya di aku.',
+                'Pengiriman lama banget kurirnya nyasar.',
+                'Isinya dikit ternyata, kirain botol gede.',
             ]);
         } else {
             return $faker->randomElement([
-                'Gak cocok, malah bikin breakout parah.', 
-                'Kecewa, barangnya tumpah pas nyampe.', 
+                'Gak cocok, malah bikin breakout parah.',
+                'Kecewa, barangnya tumpah pas nyampe.',
                 'Respon penjual lambat banget.',
-                'Jangan beli disini, pengiriman lama.'
+                'Jangan beli disini, pengiriman lama.',
             ]);
         }
     }

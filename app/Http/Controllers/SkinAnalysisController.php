@@ -4,8 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreSkinAnalysisRequest;
 use App\Http\Resources\ProductResource;
-use App\Services\SkinAnalysisService;
 use App\Models\UserSkinProfile;
+use App\Services\SkinAnalysisService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Inertia\Inertia;
@@ -27,16 +27,16 @@ class SkinAnalysisController extends Controller
     public function index(): Response
     {
         $user = Auth::user();
-        
+
         // Fetch Profile
         $profile = UserSkinProfile::where('user_id', $user->id)->first();
-        
+
         // Fetch Recommendations via Service
         $recommendedProducts = $this->skinAnalysisService->getRecommendations($user);
 
         return Inertia::render('SkinAnalysis/Index', [
-            'existingProfile'     => $profile,
-            'recommendedProducts' => ProductResource::collection($recommendedProducts) 
+            'existingProfile' => $profile,
+            'recommendedProducts' => ProductResource::collection($recommendedProducts),
         ]);
     }
 
@@ -47,7 +47,7 @@ class SkinAnalysisController extends Controller
     {
         // Logic processing is delegated to Service
         $this->skinAnalysisService->analyzeAndSaveProfile(
-            Auth::user(), 
+            Auth::user(),
             $request->validated()
         );
 

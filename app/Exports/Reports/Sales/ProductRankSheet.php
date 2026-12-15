@@ -5,17 +5,18 @@ namespace App\Exports\Reports\Sales;
 use App\Models\OrderItem;
 use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Concerns\FromQuery;
+use Maatwebsite\Excel\Concerns\ShouldAutoSize;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
 use Maatwebsite\Excel\Concerns\WithStyles;
 use Maatwebsite\Excel\Concerns\WithTitle;
-use Maatwebsite\Excel\Concerns\ShouldAutoSize;
-use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 use PhpOffice\PhpSpreadsheet\Style\Border;
+use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
-class ProductRankSheet implements FromQuery, WithHeadings, WithMapping, WithStyles, WithTitle, ShouldAutoSize
+class ProductRankSheet implements FromQuery, ShouldAutoSize, WithHeadings, WithMapping, WithStyles, WithTitle
 {
     protected $startDate;
+
     protected $endDate;
 
     public function __construct($start, $end)
@@ -52,7 +53,7 @@ class ProductRankSheet implements FromQuery, WithHeadings, WithMapping, WithStyl
     {
         return [
             $row->sku,
-            $row->name . ' (' . $row->volume . ')',
+            $row->name.' ('.$row->volume.')',
             $row->qty_sold,
             $row->revenue,
         ];
@@ -69,9 +70,9 @@ class ProductRankSheet implements FromQuery, WithHeadings, WithMapping, WithStyl
             'font' => ['bold' => true, 'color' => ['argb' => 'FFFFFFFF']],
             'fill' => ['fillType' => 'solid', 'startColor' => ['argb' => 'FFBE185D']],
         ]);
-        $sheet->getStyle('D2:D' . $sheet->getHighestRow())->getNumberFormat()->setFormatCode('"Rp "#,##0');
-        $sheet->getStyle('A1:D' . $sheet->getHighestRow())->applyFromArray([
-            'borders' => ['allBorders' => ['borderStyle' => Border::BORDER_THIN]]
+        $sheet->getStyle('D2:D'.$sheet->getHighestRow())->getNumberFormat()->setFormatCode('"Rp "#,##0');
+        $sheet->getStyle('A1:D'.$sheet->getHighestRow())->applyFromArray([
+            'borders' => ['allBorders' => ['borderStyle' => Border::BORDER_THIN]],
         ]);
     }
 }

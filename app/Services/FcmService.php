@@ -11,24 +11,28 @@ class FcmService
 {
     /**
      * Kirim Notifikasi ke Satu User (Ke Semua Device-nya)
+     *
      * * @param int $userId ID User penerima
-     * @param string $title Judul Notifikasi
-     * @param string $body Isi Pesan
-     * @param string $link Link tujuan saat diklik (default ke home)
+     * @param  string  $title  Judul Notifikasi
+     * @param  string  $body  Isi Pesan
+     * @param  string  $link  Link tujuan saat diklik (default ke home)
      */
     public function sendToUser($userId, $title, $body, $link = '/')
     {
         // 1. Ambil semua token device milik user
         $tokens = FcmToken::where('user_id', $userId)->pluck('token')->toArray();
 
-        if (empty($tokens)) return;
+        if (empty($tokens)) {
+            return;
+        }
 
         // 2. Dapatkan Akses Token Google (Hanya sekali request)
         $accessToken = $this->getAccessToken();
         $projectId = $this->getProjectId();
 
-        if (!$accessToken || !$projectId) {
+        if (! $accessToken || ! $projectId) {
             Log::error('FCM Service: Gagal mendapatkan Access Token atau Project ID.');
+
             return;
         }
 
@@ -52,10 +56,10 @@ class FcmService
                         ],
                         'webpush' => [
                             'fcm_options' => [
-                                'link' => url($link)
-                            ]
-                        ]
-                    ]
+                                'link' => url($link),
+                            ],
+                        ],
+                    ],
                 ]);
 
             // Hapus token jika sudah tidak valid (User uninstall/logout paksa)
@@ -67,22 +71,26 @@ class FcmService
             }
 
         } catch (\Exception $e) {
-            Log::error("FCM Send Error: " . $e->getMessage());
+            Log::error('FCM Send Error: '.$e->getMessage());
         }
     }
 
     private function getAccessToken()
     {
         $credentialsPath = storage_path('app/firebase_credentials.json');
-        if (!file_exists($credentialsPath)) return null;
+        if (! file_exists($credentialsPath)) {
+            return null;
+        }
 
         try {
-            $client = new Client();
+            $client = new Client;
             $client->setAuthConfig($credentialsPath);
             $client->addScope('https://www.googleapis.com/auth/firebase.messaging');
+
             return $client->fetchAccessTokenWithAssertion()['access_token'];
         } catch (\Exception $e) {
-            Log::error("FCM Auth Error: " . $e->getMessage());
+            Log::error('FCM Auth Error: '.$e->getMessage());
+
             return null;
         }
     }
@@ -90,9 +98,12 @@ class FcmService
     private function getProjectId()
     {
         $credentialsPath = storage_path('app/firebase_credentials.json');
-        if (!file_exists($credentialsPath)) return null;
-        
+        if (! file_exists($credentialsPath)) {
+            return null;
+        }
+
         $json = json_decode(file_get_contents($credentialsPath), true);
+
         return $json['project_id'] ?? null;
     }
 }

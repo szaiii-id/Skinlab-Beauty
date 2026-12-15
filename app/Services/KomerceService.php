@@ -2,20 +2,21 @@
 
 namespace App\Services;
 
-use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
 class KomerceService
 {
     private const BASE_URL = 'https://rajaongkir.komerce.id/api/v1/destination/domestic-destination';
+
     private const CACHE_TTL = 604800; // Cache 7 Hari
 
     public function findDestinationId(string $districtName, string $cityName): ?int
     {
         $cleanCity = trim(str_replace(['KOTA ', 'KABUPATEN '], '', strtoupper($cityName)));
         $cleanDistrict = trim(strtoupper($districtName));
-        
+
         // Cache Key Unik
         $cacheKey = "komerce:id:{$cleanDistrict}:{$cleanCity}";
 
@@ -29,8 +30,8 @@ class KomerceService
         try {
             $apiKey = config('rajaongkir.api_key');
             $query = "$district $city";
-            
-            Log::info("🔍 Komerce API Hit: " . $query);
+
+            Log::info('🔍 Komerce API Hit: '.$query);
 
             $response = Http::withHeaders(['key' => $apiKey])
                 ->timeout(5)
@@ -38,13 +39,14 @@ class KomerceService
 
             if ($response->successful()) {
                 $results = $response->json()['data'] ?? [];
-                if (!empty($results)) {
+                if (! empty($results)) {
                     return (int) $results[0]['id'];
                 }
             }
         } catch (\Exception $e) {
-            Log::error("Komerce API Error: " . $e->getMessage());
+            Log::error('Komerce API Error: '.$e->getMessage());
         }
+
         return null;
     }
 }

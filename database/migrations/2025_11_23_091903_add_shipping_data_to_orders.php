@@ -24,7 +24,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('orders', function (Blueprint $table) {
-            $table->dropColumn(['shipping_tracking_number', 'shipping_label_url', 'komerce_order_id']);         
+            $table->dropColumn(['shipping_tracking_number', 'shipping_label_url', 'komerce_order_id']);
         });
     }
 };

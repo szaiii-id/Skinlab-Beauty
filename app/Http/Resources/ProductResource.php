@@ -4,9 +4,8 @@ namespace App\Http\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
-use App\Http\Resources\CategoryResource;
-use App\Http\Resources\ProductVariantResource;
-use App\Http\Resources\BrandResource; // <-- Pastikan Import Resource Brand, bukan Model
+
+// <-- Pastikan Import Resource Brand, bukan Model
 
 class ProductResource extends JsonResource
 {
@@ -17,16 +16,16 @@ class ProductResource extends JsonResource
             'slug' => $this->slug,
             'name' => $this->name,
             'description' => $this->description,
-            'thumbnail' => $this->thumbnail, 
+            'thumbnail' => $this->thumbnail,
             'price' => $this->variants->min('price') ?? 0,
-            'suitability_tags' => $this->suitability_tags ?? [], 
+            'suitability_tags' => $this->suitability_tags ?? [],
             'tags' => $this->suitability_tags ?? [],
             'category' => new CategoryResource($this->whenLoaded('category')),
             'brand' => new BrandResource($this->whenLoaded('brand')),
             'variants' => ProductVariantResource::collection($this->whenLoaded('variants')),
-            
-            'reviews' => $this->whenLoaded('reviews', function() {
-                return $this->reviews->map(function($review) {
+
+            'reviews' => $this->whenLoaded('reviews', function () {
+                return $this->reviews->map(function ($review) {
                     return [
                         'id' => $review->id,
                         'rating' => $review->rating,

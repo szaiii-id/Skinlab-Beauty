@@ -15,8 +15,10 @@ class WishlistService
     public function getWishlist(): array
     {
         $wishlistSession = Session::get('wishlist', []);
-        
-        if (empty($wishlistSession)) return [];
+
+        if (empty($wishlistSession)) {
+            return [];
+        }
 
         $variantIds = array_keys($wishlistSession);
 
@@ -34,19 +36,19 @@ class WishlistService
                 'product_slug' => $variant->product->slug,
                 'name' => $variant->product->name, // Nama Produk Asli
                 'volume' => $variant->volume,
-                
+
                 // DATA VITAL UNTUK PRODUCT CARD:
                 'price' => $variant->price,
                 'final_price' => $variant->final_price, // Ambil dari Accessor Model
                 'discount_info' => $variant->discount_info, // Ambil dari Accessor Model
                 'image_url' => $variant->product->thumbnail,
                 'stock' => $variant->stock,
-                
+
                 // INFO TAMBAHAN:
                 'brand_name' => $variant->product->brand->name ?? '',
                 'category_name' => $variant->product->category->name ?? '',
                 'tags' => $variant->product->suitability_tags,
-                
+
                 'added_at' => $wishlistSession[$variant->id]['added_at'] ?? now(),
             ];
         }
@@ -70,7 +72,7 @@ class WishlistService
         // Cek keberadaan produk (Validasi ringan)
         $variant = ProductVariant::with('product')->find($variantId);
 
-        if (!$variant) {
+        if (! $variant) {
             throw ValidationException::withMessages(['product' => 'Produk tidak ditemukan.']);
         }
 
@@ -78,7 +80,7 @@ class WishlistService
         $wishlist[$variantId] = [
             'variant_id' => $variant->id,
             'added_at' => now(), // Kita simpan timestamp sekedar info
-            // Data lain sebenarnya tidak perlu disimpan lengkap di session 
+            // Data lain sebenarnya tidak perlu disimpan lengkap di session
             // karena akan di-load ulang di getWishlist(), tapi untuk backup oke saja.
         ];
 

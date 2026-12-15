@@ -13,7 +13,7 @@ class GeocodingService
             'q' => $address,
             'limit' => 5,
             'countrycodes' => 'id',
-            'addressdetails' => 1
+            'addressdetails' => 1,
         ]);
 
         return $response->json() ?? [];
@@ -26,7 +26,7 @@ class GeocodingService
             'lat' => $lat,
             'lon' => $lng,
             'zoom' => 18,
-            'addressdetails' => 1
+            'addressdetails' => 1,
         ]);
 
         return $response->json() ?? [];

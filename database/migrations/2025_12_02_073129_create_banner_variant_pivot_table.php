@@ -13,17 +13,17 @@ return new class extends Migration
 
         Schema::create('product_promo_banner', function (Blueprint $table) {
             $table->id();
-            
+
             // Relasi ke Banner
             $table->foreignId('promo_banner_id')->constrained()->cascadeOnDelete();
-            
+
             // Relasi ke VARIAN (Bukan Product lagi)
             $table->foreignId('product_variant_id')->constrained('product_variants')->cascadeOnDelete();
-            
+
             // Data Diskon Unik per Varian
             $table->string('discount_type')->default('percent'); // 'percent' or 'fixed'
             $table->integer('discount_value')->default(0);
-            
+
             $table->timestamps();
         });
     }

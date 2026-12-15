@@ -8,12 +8,13 @@ use App\Services\AddressService;
 use App\Services\GeocodingService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Validator;
 
 class AddressController extends Controller
 {
     protected AddressService $addressService;
+
     protected GeocodingService $geocodingService;
 
     public function __construct(AddressService $addressService, GeocodingService $geocodingService)
@@ -34,14 +35,15 @@ class AddressController extends Controller
                 ->orderBy('is_default', 'desc')
                 ->orderBy('updated_at', 'desc')
                 ->get();
-            
+
             return response()->json([
                 'success' => true,
                 'data' => $addresses,
-                'message' => 'Addresses retrieved successfully'
+                'message' => 'Addresses retrieved successfully',
             ]);
         } catch (\Exception $e) {
-            Log::error('Get Addresses Error: ' . $e->getMessage());
+            Log::error('Get Addresses Error: '.$e->getMessage());
+
             return response()->json(['success' => false, 'message' => 'Failed to retrieve addresses'], 500);
         }
     }
@@ -74,10 +76,11 @@ class AddressController extends Controller
 
             return response()->json([
                 'success' => true,
-                'message' => 'Address created successfully'
+                'message' => 'Address created successfully',
             ], 201);
         } catch (\Exception $e) {
-            Log::error('Create Address Error: ' . $e->getMessage());
+            Log::error('Create Address Error: '.$e->getMessage());
+
             return response()->json(['success' => false, 'message' => 'Failed to create address'], 500);
         }
     }
@@ -90,7 +93,7 @@ class AddressController extends Controller
         $userId = $request->user()->id;
         $address = UserAddress::where('user_id', $userId)->find($id);
 
-        if (!$address) {
+        if (! $address) {
             return response()->json(['success' => false, 'message' => 'Address not found'], 404);
         }
 
@@ -117,7 +120,8 @@ class AddressController extends Controller
 
             return response()->json(['success' => true, 'message' => 'Address updated successfully']);
         } catch (\Exception $e) {
-            Log::error('Update Address Error: ' . $e->getMessage());
+            Log::error('Update Address Error: '.$e->getMessage());
+
             return response()->json(['success' => false, 'message' => 'Failed to update address'], 500);
         }
     }
@@ -130,13 +134,14 @@ class AddressController extends Controller
         try {
             $deleted = $this->addressService->deleteAddress($request->user()->id, $id);
 
-            if (!$deleted) {
+            if (! $deleted) {
                 return response()->json(['success' => false, 'message' => 'Address not found'], 404);
             }
 
             return response()->json(['success' => true, 'message' => 'Address deleted successfully']);
         } catch (\Exception $e) {
-            Log::error('Delete Address Error: ' . $e->getMessage());
+            Log::error('Delete Address Error: '.$e->getMessage());
+
             return response()->json(['success' => false, 'message' => 'Failed to delete address'], 500);
         }
     }
@@ -148,14 +153,15 @@ class AddressController extends Controller
     {
         try {
             $success = $this->addressService->setAsDefault($request->user()->id, $id);
-            
-            if (!$success) {
+
+            if (! $success) {
                 return response()->json(['success' => false, 'message' => 'Address not found'], 404);
             }
 
             return response()->json(['success' => true, 'message' => 'Default address set successfully']);
         } catch (\Exception $e) {
-            Log::error('Set Default Address Error: ' . $e->getMessage());
+            Log::error('Set Default Address Error: '.$e->getMessage());
+
             return response()->json(['success' => false, 'message' => 'Failed to set default address'], 500);
         }
     }
@@ -175,10 +181,11 @@ class AddressController extends Controller
             return response()->json([
                 'success' => true,
                 'data' => $defaultAddress,
-                'message' => 'Default address retrieved successfully'
+                'message' => 'Default address retrieved successfully',
             ]);
         } catch (\Exception $e) {
-            Log::error('Get Default Address Error: ' . $e->getMessage());
+            Log::error('Get Default Address Error: '.$e->getMessage());
+
             return response()->json(['success' => false, 'message' => 'Failed to retrieve default address'], 500);
         }
     }
@@ -198,13 +205,15 @@ class AddressController extends Controller
 
         try {
             $results = $this->geocodingService->search($request->address);
+
             return response()->json([
-                'success' => true, 
-                'data' => $results, 
-                'message' => 'Geocoding results retrieved'
+                'success' => true,
+                'data' => $results,
+                'message' => 'Geocoding results retrieved',
             ]);
         } catch (\Exception $e) {
-            Log::error('Geocode Error: ' . $e->getMessage());
+            Log::error('Geocode Error: '.$e->getMessage());
+
             return response()->json(['success' => false, 'message' => 'Geocoding failed'], 500);
         }
     }
@@ -225,13 +234,15 @@ class AddressController extends Controller
 
         try {
             $result = $this->geocodingService->reverse($request->lat, $request->lng);
+
             return response()->json([
-                'success' => true, 
-                'data' => $result, 
-                'message' => 'Reverse geocoding result retrieved'
+                'success' => true,
+                'data' => $result,
+                'message' => 'Reverse geocoding result retrieved',
             ]);
         } catch (\Exception $e) {
-            Log::error('Reverse Geocode Error: ' . $e->getMessage());
+            Log::error('Reverse Geocode Error: '.$e->getMessage());
+
             return response()->json(['success' => false, 'message' => 'Reverse Geocoding failed'], 500);
         }
     }

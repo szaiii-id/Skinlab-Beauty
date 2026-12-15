@@ -36,12 +36,16 @@ return [
     ],
 
     'fcm' => [
-        'token' => env('FCM_TOKEN'), 
+        'token' => env('FCM_TOKEN'),
         'driver' => 'file', // Kita paksa baca file JSON
     ],
 
     'firebase' => [
         'credentials' => storage_path('app/firebase_credentials.json'),
+    ],
+
+    'komerce' => [
+        'webhook_token' => env('KOMERCE_WEBHOOK_TOKEN'),
     ],
 
 ];

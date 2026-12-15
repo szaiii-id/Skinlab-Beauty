@@ -5,9 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\Order;
 use App\Services\OrderService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Midtrans\Config;
 use Midtrans\Notification;
-use Illuminate\Support\Facades\Log;
 
 class PaymentCallbackController extends Controller
 {
@@ -35,9 +35,10 @@ class PaymentCallbackController extends Controller
 
         try {
             // 2. Parse Notification Instance
-            $notification = new Notification();
+            $notification = new Notification;
         } catch (\Exception $e) {
-            Log::error("Midtrans Notification Error: " . $e->getMessage());
+            Log::error('Midtrans Notification Error: '.$e->getMessage());
+
             return response(['message' => 'Invalid notification signature'], 400);
         }
 
@@ -48,14 +49,15 @@ class PaymentCallbackController extends Controller
         $fraud = $notification->fraud_status;
 
         // 4. Find Order
-        // We use eager loading 'items.productVariant' because if payment failed, 
+        // We use eager loading 'items.productVariant' because if payment failed,
         // the Service needs this data to restore stock.
         $order = Order::with(['items.productVariant', 'user'])
             ->where('order_number', $orderId)
             ->first();
 
-        if (!$order) {
+        if (! $order) {
             Log::warning("Callback received for unknown Order ID: {$orderId}");
+
             return response(['message' => 'Order not found'], 404);
         }
 
@@ -72,16 +74,13 @@ class PaymentCallbackController extends Controller
                         $this->orderService->processPaymentSuccess($order);
                     }
                 }
-            } 
-            elseif ($status == 'settlement') {
+            } elseif ($status == 'settlement') {
                 // SUCCESS: Bank Transfer, GoPay, QRIS, etc.
                 $this->orderService->processPaymentSuccess($order);
-            } 
-            elseif ($status == 'pending') {
+            } elseif ($status == 'pending') {
                 // PENDING: Waiting for payment
                 $order->update(['payment_status' => 'pending']);
-            } 
-            elseif ($status == 'deny' || $status == 'expire' || $status == 'cancel') {
+            } elseif ($status == 'deny' || $status == 'expire' || $status == 'cancel') {
                 // FAILED: Payment failed or expired
                 $this->orderService->processPaymentFailure($order);
             }
@@ -89,7 +88,8 @@ class PaymentCallbackController extends Controller
             return response(['message' => 'OK']);
 
         } catch (\Exception $e) {
-            Log::error("Error processing callback for Order #{$orderId}: " . $e->getMessage());
+            Log::error("Error processing callback for Order #{$orderId}: ".$e->getMessage());
+
             return response(['message' => 'Internal Server Error'], 500);
         }
     }

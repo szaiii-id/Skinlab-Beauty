@@ -21,9 +21,9 @@ class StoreSkinAnalysisRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'answers'        => 'required|array',
-            'concerns'       => 'array',         
-            'custom_concern' => 'nullable|string|max:500'
+            'answers' => 'required|array',
+            'concerns' => 'array',
+            'custom_concern' => 'nullable|string|max:500',
         ];
     }
 }

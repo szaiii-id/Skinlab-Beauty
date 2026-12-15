@@ -19,9 +19,9 @@ class ProductVariantFactory extends Factory
         return [
 
             'volume' => fake()->randomElement(['30ml', '50ml', '100ml']),
-            'color_shade' => null, 
+            'color_shade' => null,
 
-            'price' => fake()->numberBetween(100, 350) * 1000, 
+            'price' => fake()->numberBetween(100, 350) * 1000,
             'stock' => fake()->numberBetween(10, 100),
             'sku' => fake()->unique()->ean8(),
         ];

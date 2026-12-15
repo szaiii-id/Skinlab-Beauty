@@ -1,10 +1,10 @@
-<script setup>
-import { Head, Link, router } from '@inertiajs/vue3';
+<script setup lang="ts">
 import AppNavbarLayout from '@/layouts/app/AppNavbarLayout.vue';
-import { ref, onMounted, onUnmounted } from 'vue';
+import { Head, Link, router } from '@inertiajs/vue3';
+import { onMounted, onUnmounted, ref } from 'vue';
 
 defineOptions({
-    layout: AppNavbarLayout
+    layout: AppNavbarLayout,
 });
 
 // --- AUTO REDIRECT LOGIC ---
@@ -37,39 +37,57 @@ onUnmounted(() => {
 <template>
     <Head title="Order Successful - SkinLab Beauty" />
 
-    <div class="min-h-screen bg-rose-50 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 font-sans">
-        <div class="max-w-md w-full bg-white p-10 rounded-2xl shadow-xl border border-rose-100 text-center transform transition-all relative overflow-hidden">
-            
-            <div class="mx-auto flex items-center justify-center h-24 w-24 rounded-full bg-green-100 mb-6 animate-bounce-slow">
-                <svg class="h-12 w-12 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+    <div
+        class="flex min-h-screen items-center justify-center bg-rose-50 px-4 py-12 font-sans sm:px-6 lg:px-8"
+    >
+        <div
+            class="relative w-full max-w-md transform overflow-hidden rounded-2xl border border-rose-100 bg-white p-10 text-center shadow-xl transition-all"
+        >
+            <div
+                class="animate-bounce-slow mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-green-100"
+            >
+                <svg
+                    class="h-12 w-12 text-green-600"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                >
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="3"
+                        d="M5 13l4 4L19 7"
+                    ></path>
                 </svg>
             </div>
 
-            <h2 class="text-3xl font-bold text-gray-900 mb-2">
+            <h2 class="mb-2 text-3xl font-bold text-gray-900">
                 Order Successful!
             </h2>
-            
-            <p class="text-gray-600 mb-6 leading-relaxed">
-                Thank you for shopping at <span class="font-semibold text-rose-600">SkinLab Beauty</span>. 
-                <br>
-                Your order is being processed. Please check your dashboard for payment and shipping status.
+
+            <p class="mb-6 leading-relaxed text-gray-600">
+                Thank you for shopping at
+                <span class="font-semibold text-rose-600">SkinLab Beauty</span>.
+                <br />
+                Your order is being processed. Please check your dashboard for
+                payment and shipping status.
             </p>
 
-            <p class="text-sm text-gray-400 mb-8 italic">
+            <p class="mb-8 text-sm text-gray-400 italic">
                 Redirecting to dashboard in {{ countdown }}s...
             </p>
 
             <div class="space-y-4">
-                <button 
+                <button
                     @click="redirectToDashboard"
-                    class="w-full flex justify-center items-center gap-2 py-3.5 px-4 border border-transparent text-base font-bold rounded-xl text-white bg-rose-600 hover:bg-rose-700 transition-all shadow-lg shadow-rose-200 hover:shadow-rose-300"
+                    class="flex w-full items-center justify-center gap-2 rounded-xl border border-transparent bg-rose-600 px-4 py-3.5 text-base font-bold text-white shadow-lg shadow-rose-200 transition-all hover:bg-rose-700 hover:shadow-rose-300"
                 >
                     View My Orders Now
                 </button>
-                
-                <Link href="/catalog" 
-                    class="w-full flex justify-center items-center gap-2 py-3.5 px-4 border-2 border-gray-200 text-base font-bold rounded-xl text-gray-700 bg-white hover:bg-gray-50 hover:text-rose-600 hover:border-rose-200 transition-all"
+
+                <Link
+                    href="/catalog"
+                    class="flex w-full items-center justify-center gap-2 rounded-xl border-2 border-gray-200 bg-white px-4 py-3.5 text-base font-bold text-gray-700 transition-all hover:border-rose-200 hover:bg-gray-50 hover:text-rose-600"
                 >
                     Continue Shopping
                 </Link>
@@ -83,7 +101,14 @@ onUnmounted(() => {
     animation: bounce 2s infinite;
 }
 @keyframes bounce {
-    0%, 100% { transform: translateY(-5%); animation-timing-function: cubic-bezier(0.8, 0, 1, 1); }
-    50% { transform: translateY(0); animation-timing-function: cubic-bezier(0, 0, 0.2, 1); }
+    0%,
+    100% {
+        transform: translateY(-5%);
+        animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+    }
+    50% {
+        transform: translateY(0);
+        animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+    }
 }
 </style>

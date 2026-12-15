@@ -2,11 +2,11 @@
 
 namespace App\Services;
 
-use App\Models\User;
-use App\Models\SkincareRoutine;
-use App\Models\RoutineCompletion;
 use App\Models\PointTransaction;
 use App\Models\Product;
+use App\Models\RoutineCompletion;
+use App\Models\SkincareRoutine;
+use App\Models\User;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Log;
 class SkincareService
 {
     protected PointService $pointService;
+
     protected FcmService $fcmService;
 
     public function __construct(PointService $pointService, FcmService $fcmService)
@@ -27,7 +28,7 @@ class SkincareService
     {
         $today = now()->day;
         $completedDays = $routine->currentMonthCompletion->completed_days ?? [];
-        
+
         // Ambil Gambar (Prioritas Thumbnail Produk)
         $imageUrl = null;
         if ($routine->product) {
@@ -45,7 +46,7 @@ class SkincareService
             'repeat_frequency' => $routine->repeat_frequency,
             'product_id' => $routine->product_id,
             'custom_product_name' => $routine->custom_product_name,
-            
+
             // INFO TAMBAHAN (AGAR CARD TIDAK KOSONG)
             'brand_name' => $routine->product?->brand?->name,
             'category_name' => $routine->product?->category?->name,
@@ -58,7 +59,9 @@ class SkincareService
     public function createRoutine(User $user, array $data): void
     {
         $times = array_filter($data['reminder_times'] ?? []);
-        if (empty($times)) $times = [null]; // Minimal 1 slot kosong
+        if (empty($times)) {
+            $times = [null];
+        } // Minimal 1 slot kosong
 
         DB::transaction(function () use ($user, $data, $times) {
             foreach ($times as $timeInput) {
@@ -73,7 +76,7 @@ class SkincareService
         DB::transaction(function () use ($user, $originalId, $data) {
             // 1. Cari Routine Asli untuk tahu Product ID nya
             $original = SkincareRoutine::where('user_id', $user->id)->findOrFail($originalId);
-            
+
             // 2. Hapus SEMUA jadwal produk tersebut (agar bersih)
             $query = SkincareRoutine::where('user_id', $user->id);
             if ($original->product_id) {
@@ -85,7 +88,9 @@ class SkincareService
 
             // 3. Buat Ulang Jadwal Baru (Sesuai input User)
             $times = array_filter($data['reminder_times'] ?? []);
-            if (empty($times)) $times = [null];
+            if (empty($times)) {
+                $times = [null];
+            }
 
             foreach ($times as $timeInput) {
                 $this->insertSingleRoutine($user, $data, $timeInput);
@@ -97,7 +102,7 @@ class SkincareService
     private function insertSingleRoutine($user, $data, $timeInput)
     {
         $finalTime = $this->convertTimeInput($timeInput, $data['timezone_input'] ?? null);
-        $period = $timeInput && (int)substr($timeInput, 0, 2) >= 15 ? 'pm' : 'am';
+        $period = $timeInput && (int) substr($timeInput, 0, 2) >= 15 ? 'pm' : 'am';
 
         SkincareRoutine::create([
             'user_id' => $user->id,
@@ -108,19 +113,19 @@ class SkincareService
             'note' => $data['note'],
             'reminder_time' => $finalTime,
             'is_reminder_active' => $data['is_reminder_active'] ?? false,
-            'repeat_frequency' => $data['repeat_frequency']
+            'repeat_frequency' => $data['repeat_frequency'],
         ]);
     }
 
     public function updateRoutine(SkincareRoutine $routine, array $data): void
     {
-        $finalTime = $routine->reminder_time; 
+        $finalTime = $routine->reminder_time;
 
         // Logic Update Waktu
-        if (!empty($data['reminder_time'])) {
-             $finalTime = $this->convertTimeInput($data['reminder_time'], $data['timezone_input'] ?? null);
-        } elseif (isset($data['is_reminder_active']) && !$data['is_reminder_active']) {
-             $finalTime = null;
+        if (! empty($data['reminder_time'])) {
+            $finalTime = $this->convertTimeInput($data['reminder_time'], $data['timezone_input'] ?? null);
+        } elseif (isset($data['is_reminder_active']) && ! $data['is_reminder_active']) {
+            $finalTime = null;
         }
 
         $routine->update([
@@ -128,14 +133,14 @@ class SkincareService
             'note' => $data['note'],
             'reminder_time' => $finalTime,
             'is_reminder_active' => $data['is_reminder_active'] ?? false,
-            'repeat_frequency' => $data['repeat_frequency']
+            'repeat_frequency' => $data['repeat_frequency'],
         ]);
     }
 
     public function toggleCompletion(User $user, int $routineId): void
     {
         $routine = SkincareRoutine::where('user_id', $user->id)->findOrFail($routineId);
-        
+
         $todayDate = now();
         $currentMonth = $todayDate->format('Y-m');
         $currentDay = $todayDate->day;
@@ -146,16 +151,16 @@ class SkincareService
         );
 
         $days = $log->completed_days ?? [];
-        $justCompleted = false; 
+        $justCompleted = false;
 
         if (in_array($currentDay, $days)) {
             $days = array_values(array_diff($days, [$currentDay]));
         } else {
             $days[] = $currentDay;
             sort($days);
-            $justCompleted = true; 
+            $justCompleted = true;
         }
-        
+
         $log->completed_days = $days;
         $log->save(); // SAVE STATUS CENTANG
 
@@ -167,13 +172,18 @@ class SkincareService
     // --- HELPERS ---
     private function convertTimeInput(?string $timeInput, ?string $timezone): ?string
     {
-        if (!$timeInput) return null;
+        if (! $timeInput) {
+            return null;
+        }
         try {
             $tz = $timezone ?? 'Asia/Jakarta';
             $userTime = Carbon::createFromFormat('H:i', substr($timeInput, 0, 5), $tz);
             $userTime->setTimezone('UTC');
+
             return $userTime->format('H:i:s');
-        } catch (\Exception $e) { return null; }
+        } catch (\Exception $e) {
+            return null;
+        }
     }
 
     private function checkAndAwardDailyBonus(User $user): void
@@ -183,14 +193,18 @@ class SkincareService
             ->whereDate('created_at', now()->toDateString())
             ->exists();
 
-        if ($alreadyAwarded) return;
+        if ($alreadyAwarded) {
+            return;
+        }
 
         $allUserRoutines = SkincareRoutine::where('user_id', $user->id)->get();
-        if ($allUserRoutines->isEmpty()) return;
+        if ($allUserRoutines->isEmpty()) {
+            return;
+        }
 
         $todayDay = now()->day;
         $completedCount = 0;
-        
+
         foreach ($allUserRoutines as $rt) {
             $log = $rt->currentMonthCompletion ?? RoutineCompletion::where('skincare_routine_id', $rt->id)
                 ->where('year_month', now()->format('Y-m'))
@@ -202,21 +216,21 @@ class SkincareService
 
         if ($completedCount >= $allUserRoutines->count()) {
             $this->pointService->addPoints(
-                $user, 
-                5, 
-                'routine_daily', 
-                "Daily Routine Bonus (" . now()->format('Y-m-d') . ")"
+                $user,
+                5,
+                'routine_daily',
+                'Daily Routine Bonus ('.now()->format('Y-m-d').')'
             );
 
             try {
                 $this->fcmService->sendToUser(
                     $user->id,
-                    "Routine Complete! 🎉",
-                    "Great job! You earned +5 Points today.",
-                    "/rewards" 
+                    'Routine Complete! 🎉',
+                    'Great job! You earned +5 Points today.',
+                    '/rewards'
                 );
             } catch (\Exception $e) {
-                Log::error("FCM Error: " . $e->getMessage());
+                Log::error('FCM Error: '.$e->getMessage());
             }
         }
     }
@@ -224,28 +238,29 @@ class SkincareService
     public function getUserRoutines(User $user)
     {
         $today = now()->day;
-        
+
         return SkincareRoutine::with([
-                'product' => function($query) {
-                    $query->select('id', 'name', 'thumbnail', 'brand_id', 'category_id', 'suitability_tags'); 
-                },
-                'product.brand:id,name',       
-                'product.category:id,name',
-                'currentMonthCompletion'
-            ])
+            'product' => function ($query) {
+                $query->select('id', 'name', 'thumbnail', 'brand_id', 'category_id', 'suitability_tags');
+            },
+            'product.brand:id,name',
+            'product.category:id,name',
+            'currentMonthCompletion',
+        ])
             ->where('user_id', $user->id)
             ->orderBy('step_order', 'asc')
             ->orderBy('reminder_time', 'asc')
             ->get()
             ->map(function ($routine) use ($today) {
                 $completedDays = $routine->currentMonthCompletion->completed_days ?? [];
+
                 return [
                     'id' => $routine->id,
                     'name' => $routine->product ? $routine->product->name : $routine->custom_product_name,
                     'image_url' => $routine->product->thumbnail ?? null,
                     'note' => $routine->note,
                     'step_order' => $routine->step_order,
-                    'reminder_time' => $routine->reminder_time, 
+                    'reminder_time' => $routine->reminder_time,
                     'is_reminder_active' => (bool) $routine->is_reminder_active,
                     'repeat_frequency' => $routine->repeat_frequency,
                     'product_id' => $routine->product_id,

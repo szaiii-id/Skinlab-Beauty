@@ -13,6 +13,7 @@ use Inertia\Response;
 class HomeController extends Controller
 {
     protected ProductService $productService;
+
     protected PromoBannerService $promoBannerService;
 
     public function __construct(ProductService $productService, PromoBannerService $promoBannerService)
@@ -35,7 +36,7 @@ class HomeController extends Controller
         // 3. Ambil rekomendasi personal (Cached per User di Service)
         if (Auth::check()) {
             $recommendationData = $this->productService->getPersonalizedRecommendations(Auth::user());
-            
+
             $recommendedProducts = $recommendationData['products'];
             $userSkinType = $recommendationData['skin_type'];
         }
@@ -45,7 +46,7 @@ class HomeController extends Controller
             'bestSellers' => ProductResource::collection($bestSellers),
             'promoBanners' => PromoBannerResource::collection($promoBanners),
             'recommendedProducts' => ProductResource::collection($recommendedProducts),
-            'userSkinType' => $userSkinType
+            'userSkinType' => $userSkinType,
         ]);
     }
 }

@@ -2,15 +2,16 @@
 
 namespace App\Notifications;
 
+use App\Channels\FcmChannel;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Notifications\Notification;
 // GANTI INI: Pakai Custom Channel Anda
-use App\Channels\FcmChannel; 
+use Illuminate\Notifications\Notification;
 
 class OrderStatusUpdated extends Notification implements ShouldQueue
 {
     use Queueable;
+
     protected $order;
 
     public function __construct($order)
@@ -32,19 +33,19 @@ class OrderStatusUpdated extends Notification implements ShouldQueue
     {
         return [
             'title' => 'Order Update 📦',
-            'body'  => 'Order #' . $this->order->order_number . ' is now: ' . ucfirst($this->order->order_status),
-            'link'  => url('/user/orders/' . $this->order->id)
+            'body' => 'Order #'.$this->order->order_number.' is now: '.ucfirst($this->order->order_status),
+            'link' => url('/user/orders/'.$this->order->id),
         ];
     }
 
     public function toArray($notifiable)
     {
         return [
-            'title'    => 'Order Update',
-            'message'  => 'Status changed to ' . ucfirst($this->order->order_status),
+            'title' => 'Order Update',
+            'message' => 'Status changed to '.ucfirst($this->order->order_status),
             'order_id' => $this->order->id,
-            'link'     => '/user/orders/' . $this->order->id, // Tambahkan link
-            'type'     => 'order_update'
+            'link' => '/user/orders/'.$this->order->id, // Tambahkan link
+            'type' => 'order_update',
         ];
     }
 }

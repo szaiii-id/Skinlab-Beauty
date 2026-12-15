@@ -3,8 +3,8 @@
 namespace App\Repositories;
 
 use App\Models\Product;
-use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
 
 class ProductRepository
@@ -12,19 +12,19 @@ class ProductRepository
     public function getAllProductsWithVariants(): LengthAwarePaginator
     {
         return Product::with(['variants', 'category', 'brand'])
-            ->orderBy('name', 'asc') 
+            ->orderBy('name', 'asc')
             ->paginate(12)
-            ->appends(request()->query()); 
+            ->appends(request()->query());
     }
 
     public function findByIdWithVariants(int $id): ?Product
     {
         // Eager load reviews juga agar efisien
         return Product::with([
-            'variants', 
-            'category', 
-            'brand', 
-            'reviews' => function($q) {
+            'variants',
+            'category',
+            'brand',
+            'reviews' => function ($q) {
                 $q->latest(); // Review terbaru muncul paling atas
                 $q->with('user'); // Load data user
             }])
@@ -51,32 +51,32 @@ class ProductRepository
     {
         return Product::with(['variants', 'category', 'brand'])
             ->where('category_id', $categoryId)
-            ->orderBy('name', 'asc') 
+            ->orderBy('name', 'asc')
             ->paginate(12)
-            ->appends(request()->query()); 
+            ->appends(request()->query());
     }
-        
+
     public function getProductsByBrandId(int $brandId): LengthAwarePaginator
     {
         return Product::with(['variants', 'category', 'brand'])
             ->where('brand_id', $brandId)
-            ->orderBy('name', 'asc') 
+            ->orderBy('name', 'asc')
             ->paginate(12)
-            ->appends(request()->query()); 
+            ->appends(request()->query());
     }
 
     public function searchProducts(string $query): LengthAwarePaginator
     {
         return Product::with(['variants', 'category', 'brand'])
-            ->where(function($q) use ($query) {
-                $q->where('name', 'LIKE', '%' . $query . '%')
-                  ->orWhere('description', 'LIKE', '%' . $query . '%');
+            ->where(function ($q) use ($query) {
+                $q->where('name', 'LIKE', '%'.$query.'%')
+                    ->orWhere('description', 'LIKE', '%'.$query.'%');
             })
             ->orWhereHas('brand', function ($q) use ($query) {
-                $q->where('name', 'LIKE', '%' . $query . '%');
+                $q->where('name', 'LIKE', '%'.$query.'%');
             })
             ->orWhereHas('category', function ($q) use ($query) {
-                $q->where('name', 'LIKE', '%' . $query . '%');
+                $q->where('name', 'LIKE', '%'.$query.'%');
             })
             ->orderBy('name', 'asc')
             ->paginate(12)
@@ -86,15 +86,15 @@ class ProductRepository
     public function getInstantSearchResult(string $query, int $limit = 8): Collection
     {
         return Product::with(['variants', 'category', 'brand'])
-             ->where(function($q) use ($query) {
-                $q->where('name', 'LIKE', '%' . $query . '%')
-                  ->orWhere('description', 'LIKE', '%' . $query . '%');
+            ->where(function ($q) use ($query) {
+                $q->where('name', 'LIKE', '%'.$query.'%')
+                    ->orWhere('description', 'LIKE', '%'.$query.'%');
             })
             ->orWhereHas('brand', function ($q) use ($query) {
-                $q->where('name', 'LIKE', '%' . $query . '%');
+                $q->where('name', 'LIKE', '%'.$query.'%');
             })
             ->orWhereHas('category', function ($q) use ($query) {
-                $q->where('name', 'LIKE', '%' . $query . '%');
+                $q->where('name', 'LIKE', '%'.$query.'%');
             })
             ->orderBy('name', 'asc')
             ->take($limit)
@@ -104,7 +104,7 @@ class ProductRepository
     public function createProductWithVariants(array $productData, array $variantsData): Product
     {
         return DB::transaction(function () use ($productData, $variantsData) {
-            
+
             $product = Product::create($productData);
 
             foreach ($variantsData as $variant) {
@@ -123,7 +123,7 @@ class ProductRepository
     public function updateProductWithVariants(Product $product, array $productData, array $variantsData): Product
     {
         return DB::transaction(function () use ($product, $productData, $variantsData) {
-            
+
             // 1. Update Induk Produk
             $product->update($productData);
 
@@ -136,14 +136,14 @@ class ProductRepository
             // 3. Hapus Varian Lama yang TIDAK ADA di Form
             // Menggunakan try-catch agar jika varian terkunci oleh order (Foreign Key), sistem tidak crash.
             try {
-                if (!empty($submittedVariantIds)) {
+                if (! empty($submittedVariantIds)) {
                     // Hapus varian milik produk ini yang ID-nya TIDAK ADA di list form
                     $product->variants()->whereNotIn('id', $submittedVariantIds)->delete();
                 } else {
                     // Kasus langka: Jika user menghapus SEMUA varian di form, coba hapus semua di DB
                     // (Ini mungkin akan gagal jika ada order, tapi aman karena try-catch)
-                   // $product->variants()->delete(); 
-                   // Note: Biasanya kita memaksa minimal 1 varian di Frontend, jadi blok else ini jarang kena.
+                    // $product->variants()->delete();
+                    // Note: Biasanya kita memaksa minimal 1 varian di Frontend, jadi blok else ini jarang kena.
                 }
             } catch (\Exception $e) {
                 // Silent fail: Jika varian tidak bisa dihapus karena sudah ada transaksi (order_items),
@@ -161,7 +161,7 @@ class ProductRepository
                         'stock' => $variant['stock'], // Pastikan 'stock' (English)
                         'sku' => $variant['sku'],
                         // Image URL hanya diupdate jika ada perubahan di Service Layer (tidak null)
-                        'image_url' => $variant['image_url'] ?? null, 
+                        'image_url' => $variant['image_url'] ?? null,
                     ]);
                 } else {
                     // --- CREATE VARIANT BARU ---
@@ -177,7 +177,7 @@ class ProductRepository
     public function delete(Product $product): bool
     {
         $product->variants()->delete();
-        
+
         return $product->delete();
     }
 }

@@ -2,10 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Models\UserAddress;
 use App\Models\Order;
+use App\Models\UserAddress;
 use App\Services\ShippingService;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 class ShippingController extends Controller
 {
@@ -23,22 +24,29 @@ class ShippingController extends Controller
     {
         $request->validate([
             'address_id' => 'required|exists:user_addresses,id',
-            'items'      => 'required|array'
+            'items' => 'required|array',
         ]);
 
         try {
-            $address = UserAddress::findOrFail($request->address_id);
-            
+            $address = UserAddress::where('user_id', $request->user()->id)
+                ->findOrFail($request->address_id);
+
             if (empty($address->komerce_destination_id)) {
-                return response()->json(['message' => 'Address not verified. Please edit address.'], 400);
+                return response()->json([
+                    'message' => 'Alamat belum terverifikasi. Silakan perbarui alamat Anda.',
+                ], 422);
             }
 
             $rates = $this->shippingService->calculateRates($address, $request->items);
 
             return response()->json(['rates' => $rates]);
+        } catch (\Throwable $e) {
+            Log::error('Shipping rate calculation failed', [
+                'user_id' => $request->user()?->id,
+                'exception' => $e,
+            ]);
 
-        } catch (\Exception $e) {
-            return response()->json(['message' => $e->getMessage()], 500);
+            return response()->json(['message' => __('errors.shipping')], 500);
         }
     }
 
@@ -56,13 +64,15 @@ class ShippingController extends Controller
             $data = $this->shippingService->bookShipment($order);
 
             return response()->json([
-                'status'  => 'success',
-                'message' => 'Booking Successful! Tracking Number: ' . $data['order_no'],
-                'data'    => $data
+                'status' => 'success',
+                'message' => 'Booking Successful! Tracking Number: '.$data['order_no'],
+                'data' => $data,
             ]);
 
-        } catch (\Exception $e) {
-            return response()->json(['status' => 'error', 'message' => $e->getMessage()], 500);
+        } catch (\Throwable $e) {
+            Log::error('Shipping booking failed', ['order_id' => $orderId, 'exception' => $e]);
+
+            return response()->json(['status' => 'error', 'message' => __('errors.admin_booking')], 500);
         }
     }
 
@@ -78,11 +88,12 @@ class ShippingController extends Controller
             return response()->json([
                 'status' => 'success',
                 'message' => 'Label generated',
-                'url'    => $url
+                'url' => $url,
             ]);
+        } catch (\Throwable $e) {
+            Log::error('Shipping label generation failed', ['order_id' => $orderId, 'exception' => $e]);
 
-        } catch (\Exception $e) {
-            return response()->json(['status' => 'error', 'message' => $e->getMessage()], 500);
+            return response()->json(['status' => 'error', 'message' => __('errors.admin_label')], 500);
         }
     }
 
@@ -97,11 +108,12 @@ class ShippingController extends Controller
 
             return response()->json([
                 'status' => 'success',
-                'data'   => $data
+                'data' => $data,
             ]);
+        } catch (\Throwable $e) {
+            Log::error('Shipment tracking failed', ['order_id' => $orderId, 'exception' => $e]);
 
-        } catch (\Exception $e) {
-            return response()->json(['status' => 'error', 'message' => $e->getMessage()], 500);
+            return response()->json(['status' => 'error', 'message' => __('errors.shipping')], 500);
         }
     }
 
@@ -116,11 +128,12 @@ class ShippingController extends Controller
 
             return response()->json([
                 'status' => 'success',
-                'message' => 'Shipment canceled successfully.'
+                'message' => 'Shipment canceled successfully.',
             ]);
+        } catch (\Throwable $e) {
+            Log::error('Shipment cancellation failed', ['order_id' => $orderId, 'exception' => $e]);
 
-        } catch (\Exception $e) {
-            return response()->json(['status' => 'error', 'message' => $e->getMessage()], 500);
+            return response()->json(['status' => 'error', 'message' => __('errors.admin_cancel')], 500);
         }
     }
 
@@ -136,11 +149,12 @@ class ShippingController extends Controller
             return response()->json([
                 'status' => 'success',
                 'local_status' => $order->order_status,
-                'komerce_data' => $data
+                'komerce_data' => $data,
             ]);
+        } catch (\Throwable $e) {
+            Log::error('Shipping order detail failed', ['order_id' => $orderId, 'exception' => $e]);
 
-        } catch (\Exception $e) {
-            return response()->json(['status' => 'error', 'message' => $e->getMessage()], 500);
+            return response()->json(['status' => 'error', 'message' => __('errors.shipping')], 500);
         }
     }
 
@@ -150,10 +164,10 @@ class ShippingController extends Controller
     public function schedulePickup(Request $request)
     {
         $request->validate([
-            'order_ids'      => 'required|array',
-            'pickup_date'    => 'required|date_format:Y-m-d',
-            'pickup_time'    => 'required',
-            'pickup_vehicle' => 'required|in:Motor,Mobil,Truk'
+            'order_ids' => 'required|array',
+            'pickup_date' => 'required|date_format:Y-m-d',
+            'pickup_time' => 'required',
+            'pickup_vehicle' => 'required|in:Motor,Mobil,Truk',
         ]);
 
         try {
@@ -165,13 +179,14 @@ class ShippingController extends Controller
             );
 
             return response()->json([
-                'status'  => 'success',
+                'status' => 'success',
                 'message' => 'Pickup Scheduled Successfully!',
-                'data'    => $data
+                'data' => $data,
             ]);
+        } catch (\Throwable $e) {
+            Log::error('Pickup scheduling failed', ['exception' => $e]);
 
-        } catch (\Exception $e) {
-            return response()->json(['status' => 'error', 'message' => $e->getMessage()], 500);
+            return response()->json(['status' => 'error', 'message' => __('errors.admin_schedule')], 500);
         }
     }
 
@@ -180,10 +195,27 @@ class ShippingController extends Controller
      */
     public function handleWebhook(Request $request)
     {
+        $expected = (string) config('services.komerce.webhook_token');
+
+        if ($expected === '') {
+            Log::warning('Komerce webhook received but KOMERCE_WEBHOOK_TOKEN is not configured.');
+
+            return response()->json(['status' => 'error'], 503);
+        }
+
+        if (! hash_equals($expected, (string) $request->header('X-Webhook-Token'))) {
+            Log::warning('Komerce webhook rejected: invalid token.', ['ip' => $request->ip()]);
+
+            return response()->json(['status' => 'error'], 403);
+        }
+
         try {
             $this->shippingService->updateStatusFromWebhook($request->all());
+
             return response()->json(['status' => 'ok']);
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
+            Log::error('Komerce webhook processing failed', ['exception' => $e]);
+
             return response()->json(['status' => 'error'], 500);
         }
     }

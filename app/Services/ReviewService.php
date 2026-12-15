@@ -2,16 +2,17 @@
 
 namespace App\Services;
 
+use App\Exceptions\DomainException;
 use App\Models\Order;
 use App\Models\Review;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
-use Exception;
 
 class ReviewService
 {
     protected PointService $pointService;
+
     protected FcmService $fcmService;
 
     public function __construct(PointService $pointService, FcmService $fcmService)
@@ -30,25 +31,25 @@ class ReviewService
 
         // 2. Execute Transaction
         DB::transaction(function () use ($user, $data) {
-            
+
             $imagePath = null;
             if (isset($data['image']) && $data['image'] instanceof \Illuminate\Http\UploadedFile) {
                 $imagePath = $data['image']->store('reviews', 'public');
             }
             // A. Create Review Record
             $review = Review::create([
-                'user_id'    => $user->id,
+                'user_id' => $user->id,
                 'product_id' => $data['product_id'],
-                'order_id'   => $data['order_id'],
-                'rating'     => $data['rating'],
-                'comment'    => $data['comment'] ?? null,
-                'image'      => $imagePath
+                'order_id' => $data['order_id'],
+                'rating' => $data['rating'],
+                'comment' => $data['comment'] ?? null,
+                'image' => $imagePath,
             ]);
 
             // B. Grant Reward (10 Points)
             // We fetch product name for clearer point description
             $productName = $review->product->name ?? 'Product';
-            
+
             $this->pointService->addPoints(
                 $user,
                 10,
@@ -57,18 +58,18 @@ class ReviewService
             );
 
             // C. Send Notification (Async-like via Service)
-            // We do this inside transaction or right after. 
+            // We do this inside transaction or right after.
             // If strictly inside, ensure FcmService handles exceptions so DB doesn't rollback on net error.
             try {
                 $this->fcmService->sendToUser(
                     $user->id,
-                    "Points Received! 🌟",
-                    "Thanks for your review! You earned +10 Points.",
-                    "/products/" . ($review->product->slug ?? '')
+                    'Points Received! 🌟',
+                    'Thanks for your review! You earned +10 Points.',
+                    '/products/'.($review->product->slug ?? '')
                 );
             } catch (\Exception $e) {
                 // Log only, do not fail the review submission
-                Log::warning("Failed sending review notification: " . $e->getMessage());
+                Log::warning('Failed sending review notification: '.$e->getMessage());
             }
         });
     }
@@ -84,8 +85,8 @@ class ReviewService
             ->where('order_status', 'completed')
             ->first();
 
-        if (!$order) {
-            throw new Exception("Reviews are only allowed for completed orders.");
+        if (! $order) {
+            throw new DomainException('Ulasan hanya dapat dikirim untuk pesanan yang sudah selesai.');
         }
 
         // Check 2: Is Duplicate?
@@ -95,7 +96,7 @@ class ReviewService
             ->exists();
 
         if ($exists) {
-            throw new Exception("You have already reviewed this product for this order.");
+            throw new DomainException('Anda sudah mengulas produk ini untuk pesanan tersebut.');
         }
     }
 }

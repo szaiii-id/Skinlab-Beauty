@@ -21,7 +21,7 @@ class AdminOrderController extends Controller
         $this->shippingService = $shippingService;
     }
 
-   /**
+    /**
      * Display listing of orders (Index).
      */
     public function index(Request $request)
@@ -35,26 +35,26 @@ class AdminOrderController extends Controller
 
         // 1. Filter Search (Order ID / Nama User / Email)
         if ($search) {
-            $query->where(function($q) use ($search) {
+            $query->where(function ($q) use ($search) {
                 $q->where('order_number', 'like', "%{$search}%")
-                ->orWhere('shipping_tracking_number', 'like', "%{$search}%")
-                ->orWhere('resi_number', 'like', "%{$search}%")
-                ->orWhereHas('user', function($u) use ($search) {
-                    $u->where('name', 'like', "%{$search}%")
-                        ->orWhere('email', 'like', "%{$search}%");
-                });
+                    ->orWhere('shipping_tracking_number', 'like', "%{$search}%")
+                    ->orWhere('resi_number', 'like', "%{$search}%")
+                    ->orWhereHas('user', function ($u) use ($search) {
+                        $u->where('name', 'like', "%{$search}%")
+                            ->orWhere('email', 'like', "%{$search}%");
+                    });
             });
         }
 
         // 2. Filter Status - Handle semua variasi pickup_scheduled
         if ($status !== 'all') {
             if ($status === 'schedule_pickup') {
-                $query->where(function($q) {
+                $query->where(function ($q) {
                     $q->where('order_status', 'schedule_pickup')
-                    ->orWhere('order_status', 'PICKUP_SCHEDULED')
-                    ->orWhere('order_status', 'pickup_scheduled')
-                    ->orWhere('order_status', 'like', '%pickup%')
-                    ->orWhere('order_status', 'like', '%PICKUP%');
+                        ->orWhere('order_status', 'PICKUP_SCHEDULED')
+                        ->orWhere('order_status', 'pickup_scheduled')
+                        ->orWhere('order_status', 'like', '%pickup%')
+                        ->orWhere('order_status', 'like', '%PICKUP%');
                 });
             } else {
                 $query->where('order_status', $status);
@@ -70,10 +70,10 @@ class AdminOrderController extends Controller
             'pending' => Order::where('order_status', 'pending')->count(),
             'processing' => Order::where('order_status', 'processing')->count(),
             // Menghitung semua variasi status pickup
-            'schedule_pickup' => Order::where(function($q) {
+            'schedule_pickup' => Order::where(function ($q) {
                 $q->where('order_status', 'schedule_pickup')
-                ->orWhere('order_status', 'pickup_scheduled')
-                ->orWhere('order_status', 'PICKUP_SCHEDULED');
+                    ->orWhere('order_status', 'pickup_scheduled')
+                    ->orWhere('order_status', 'PICKUP_SCHEDULED');
             })->count(),
             'shipped' => Order::where('order_status', 'shipped')->count(),
             'cancellation_requested' => Order::where('order_status', 'cancellation_requested')->count(),
@@ -82,7 +82,7 @@ class AdminOrderController extends Controller
         return Inertia::render('Admin/Orders/Index', [
             'orders' => $query->paginate(10)->withQueryString(),
             'filters' => $request->only(['search', 'status', 'date']),
-            'counts' => $counts
+            'counts' => $counts,
         ]);
     }
 
@@ -92,21 +92,21 @@ class AdminOrderController extends Controller
     public function show($id)
     {
         $order = Order::with([
-            'user', 
+            'user',
             'items.productVariant.product',
             'shippingAddress.province',
             'shippingAddress.city',
             'shippingAddress.district',
             'cancellation',
-            'returns'
+            'returns',
         ])->findOrFail($id);
 
         return Inertia::render('Admin/Orders/Show', [
-            'order' => $order
+            'order' => $order,
         ]);
     }
 
-   /**
+    /**
      * Update Order Status (Manual Resi or State Change).
      */
     public function update(Request $request, $id)
@@ -119,9 +119,9 @@ class AdminOrderController extends Controller
         ]);
 
         Log::info('=== UPDATE ORDER STATUS ===');
-        Log::info('Order ID: ' . $id);
-        Log::info('Current Status: ' . $order->order_status);
-        Log::info('New Status: ' . $validated['order_status']);
+        Log::info('Order ID: '.$id);
+        Log::info('Current Status: '.$order->order_status);
+        Log::info('New Status: '.$validated['order_status']);
         Log::info('===========================');
 
         // Normalize untuk validasi
@@ -131,43 +131,46 @@ class AdminOrderController extends Controller
         // Validasi: Completed hanya bisa jika status shipped
         if ($newStatus === 'completed' && $currentStatus !== 'shipped') {
             Log::error('Validation failed: Order must be shipped before completing');
+
             return back()->with('error', 'Order must be shipped before completing.');
         }
 
         // Validasi: Shipped hanya bisa jika status schedule_pickup atau pickup_scheduled
         $allowedForShipped = ['schedule_pickup', 'pickup_scheduled'];
-        if ($newStatus === 'shipped' && !in_array($currentStatus, $allowedForShipped)) {
-            Log::error('Validation failed: Please schedule pickup first. Current: ' . $currentStatus);
+        if ($newStatus === 'shipped' && ! in_array($currentStatus, $allowedForShipped)) {
+            Log::error('Validation failed: Please schedule pickup first. Current: '.$currentStatus);
+
             return back()->with('error', 'Please schedule pickup first before marking as shipped.');
         }
 
         try {
             DB::transaction(function () use ($order, $validated) {
                 $updateData = ['order_status' => $validated['order_status']];
-                
+
                 // Jika update ke shipped dan ada resi number, update tracking number juga
-                if (strtolower($validated['order_status']) === 'shipped' && !empty($validated['resi_number'])) {
+                if (strtolower($validated['order_status']) === 'shipped' && ! empty($validated['resi_number'])) {
                     $updateData['resi_number'] = $validated['resi_number'];
                 }
-                
+
                 $order->update($updateData);
 
                 if ($order->user) {
                     $order->user->notify(new \App\Notifications\OrderStatusUpdated($order));
                 }
-                
+
                 Log::info('Order updated successfully', [
                     'order_id' => $order->id,
                     'old_status' => $order->getOriginal('order_status'),
-                    'new_status' => $validated['order_status']
+                    'new_status' => $validated['order_status'],
                 ]);
             });
 
             return back()->with('success', 'Order status updated successfully.');
 
-        } catch (\Exception $e) {
-            Log::error('Update failed: ' . $e->getMessage());
-            return back()->with('error', 'Update failed: ' . $e->getMessage());
+        } catch (\Throwable $e) {
+            Log::error('Order update failed', ['exception' => $e]);
+
+            return back()->with('error', __('errors.admin_update'));
         }
     }
 
@@ -194,7 +197,7 @@ class AdminOrderController extends Controller
                 // Jika sudah ada request, kita Approve & isi Admin Note
                 $order->cancellation->update([
                     'status' => 'approved',
-                    'admin_note' => $request->reason // Alasan admin menyetujui/membatalkan
+                    'admin_note' => $request->reason, // Alasan admin menyetujui/membatalkan
                 ]);
             } else {
                 // Jika User TIDAK request (Admin batal paksa), BUAT RECORD BARU
@@ -203,7 +206,7 @@ class AdminOrderController extends Controller
                     'order_id' => $order->id,
                     'reason' => 'Force Cancelled by Admin', // Alasan default user side
                     'status' => 'approved',
-                    'admin_note' => $request->reason // Alasan real admin
+                    'admin_note' => $request->reason, // Alasan real admin
                 ]);
             }
 
@@ -211,7 +214,7 @@ class AdminOrderController extends Controller
             $order->update([
                 'order_status' => Order::STATUS_CANCELLED,
                 // Opsional: Append note ke tabel order utama juga
-                'notes' => $order->notes . "\n[Admin Cancelled]: " . $request->reason
+                'notes' => $order->notes."\n[Admin Cancelled]: ".$request->reason,
             ]);
 
             if ($order->user) {
@@ -239,17 +242,20 @@ class AdminOrderController extends Controller
             if ($order->shipping_tracking_number) {
                 try {
                     $this->shippingService->cancelBooking($order);
-                } catch (\Exception $e) {
-                    Log::warning("Courier cancel warning: " . $e->getMessage());
+                } catch (\Throwable $e) {
+                    Log::warning('Courier cancellation failed', ['exception' => $e]);
                 }
             }
 
             DB::commit();
+
             return back()->with('success', 'Order cancelled successfully.');
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             DB::rollBack();
-            return back()->with('error', 'Error cancelling: ' . $e->getMessage());
+            Log::error('Order cancellation failed', ['exception' => $e]);
+
+            return back()->with('error', __('errors.admin_cancel'));
         }
     }
 
@@ -267,10 +273,12 @@ class AdminOrderController extends Controller
 
             $result = $this->shippingService->bookShipment($order);
 
-            return back()->with('success', 'Booking Successful! Order No: ' . ($result['order_no'] ?? 'N/A'));
+            return back()->with('success', 'Booking Successful! Order No: '.($result['order_no'] ?? 'N/A'));
 
-        } catch (\Exception $e) {
-            return back()->with('error', 'Booking Failed: ' . $e->getMessage());
+        } catch (\Throwable $e) {
+            Log::error('Shipping booking failed', ['exception' => $e]);
+
+            return back()->with('error', __('errors.admin_booking'));
         }
     }
 
@@ -280,10 +288,10 @@ class AdminOrderController extends Controller
     public function schedulePickup(Request $request)
     {
         $request->validate([
-            'order_ids'      => 'required|array',
-            'pickup_date'    => 'required|date',
-            'pickup_time'    => 'required',
-            'pickup_vehicle' => 'required|in:Motor,Mobil,Truk'
+            'order_ids' => 'required|array',
+            'pickup_date' => 'required|date',
+            'pickup_time' => 'required',
+            'pickup_vehicle' => 'required|in:Motor,Mobil,Truk',
         ]);
 
         try {
@@ -296,8 +304,10 @@ class AdminOrderController extends Controller
 
             return back()->with('success', 'Pickup scheduled successfully! AWB generated.');
 
-        } catch (\Exception $e) {
-            return back()->with('error', 'Schedule Failed: ' . $e->getMessage());
+        } catch (\Throwable $e) {
+            Log::error('Pickup scheduling failed', ['exception' => $e]);
+
+            return back()->with('error', __('errors.admin_schedule'));
         }
     }
 
@@ -310,18 +320,18 @@ class AdminOrderController extends Controller
 
         $success = 0;
         $failed = 0;
-        
+
         foreach ($request->ids as $id) {
             try {
                 $order = Order::with('items.productVariant', 'shippingAddress')->find($id);
-                if ($order && !$order->shipping_tracking_number && $order->order_status === 'processing') {
+                if ($order && ! $order->shipping_tracking_number && $order->order_status === 'processing') {
                     $this->shippingService->bookShipment($order);
                     $success++;
                 } else {
                     $failed++;
                 }
-            } catch (\Exception $e) {
-                Log::error("Bulk book error order {$id}: " . $e->getMessage());
+            } catch (\Throwable $e) {
+                Log::error('Bulk booking failed', ['order_id' => $id, 'exception' => $e]);
                 $failed++;
             }
         }
@@ -340,10 +350,10 @@ class AdminOrderController extends Controller
     public function bulkSchedulePickup(Request $request)
     {
         $request->validate([
-            'order_ids'      => 'required|array',
-            'pickup_date'    => 'required|date',
-            'pickup_time'    => 'required',
-            'pickup_vehicle' => 'required|in:Motor,Mobil,Truk'
+            'order_ids' => 'required|array',
+            'pickup_date' => 'required|date',
+            'pickup_time' => 'required',
+            'pickup_vehicle' => 'required|in:Motor,Mobil,Truk',
         ]);
 
         try {
@@ -356,8 +366,10 @@ class AdminOrderController extends Controller
 
             return back()->with('success', 'Bulk pickup scheduled successfully!');
 
-        } catch (\Exception $e) {
-            return back()->with('error', 'Bulk schedule failed: ' . $e->getMessage());
+        } catch (\Throwable $e) {
+            Log::error('Bulk pickup scheduling failed', ['exception' => $e]);
+
+            return back()->with('error', __('errors.admin_schedule'));
         }
     }
 
@@ -368,9 +380,9 @@ class AdminOrderController extends Controller
     {
         try {
             $order = Order::findOrFail($id);
-            
+
             // 1. Validasi: Order harus punya order_no Komerce
-            if (!$order->shipping_tracking_number) {
+            if (! $order->shipping_tracking_number) {
                 return response("
                     <!DOCTYPE html>
                     <html>
@@ -395,74 +407,56 @@ class AdminOrderController extends Controller
                     </html>
                 ", 400);
             }
-            
+
             $orderNo = $order->shipping_tracking_number;
-            
+
             // 2. Cek apakah file PDF sudah ada di storage (cache)
-            $fileName = 'shipping_label_' . $orderNo . '.pdf';
-            $storagePath = 'labels/' . $fileName;
-            
+            $fileName = 'shipping_label_'.$orderNo.'.pdf';
+            $storagePath = 'labels/'.$fileName;
+
             if (Storage::disk('public')->exists($storagePath)) {
-                $filePath = storage_path('app/public/' . $storagePath);
+                $filePath = storage_path('app/public/'.$storagePath);
+
                 return response()->file($filePath, [
                     'Content-Type' => 'application/pdf',
-                    'Content-Disposition' => 'inline; filename="Label-' . $order->order_number . '.pdf"'
+                    'Content-Disposition' => 'inline; filename="Label-'.$order->order_number.'.pdf"',
                 ]);
             }
-            
+
             // 3. Generate via ShippingService
             $pdfUrl = $this->shippingService->generateLabel($order);
-            
+
             // 4. Redirect ke file PDF
             return redirect($pdfUrl);
-            
-        } catch (\Exception $e) {
-            Log::error('Label print failed: ' . $e->getMessage());
-            
-            $orderNumber = $order->order_number ?? 'N/A';
-            $orderNo = $order->shipping_tracking_number ?? 'N/A';
-            $error = htmlspecialchars($e->getMessage());
-            
-            return response("
-                <!DOCTYPE html>
-                <html>
-                <head>
-                    <title>Label Error</title>
-                    <style>
-                        body { font-family: Arial, sans-serif; padding: 40px; }
-                        .container { max-width: 600px; margin: 0 auto; }
-                        .error-card { background: white; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); padding: 30px; }
-                        .error-header { color: #dc2626; border-bottom: 2px solid #fecaca; padding-bottom: 15px; }
-                        .info-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 15px; margin: 20px 0; }
-                        .btn { display: inline-block; padding: 12px 24px; border-radius: 8px; text-decoration: none; margin: 10px 5px; cursor: pointer; border: none; }
-                        .btn-primary { background: #3b82f6; color: white; }
-                        .btn-secondary { background: #6b7280; color: white; }
-                        .code { font-family: monospace; background: #f1f5f9; padding: 5px 10px; border-radius: 4px; }
-                    </style>
-                </head>
-                <body>
-                    <div class='container'>
-                        <div class='error-card'>
-                            <div class='error-header'>
-                                <h2>⚠️ Label Generation Failed</h2>
-                                <p><strong>Error:</strong> {$error}</p>
-                            </div>
-                            
-                            <div class='info-box'>
-                                <p><strong>Order:</strong> #{$orderNumber}</p>
-                                <p><strong>Komerce Order No:</strong> <span class='code'>{$orderNo}</span></p>
-                                <p><em>Please check the order number in Komerce dashboard.</em></p>
-                            </div>
-                            
-                            <div style='margin-top: 30px;'>
-                                <button onclick='window.history.back()' class='btn btn-primary'>← Back to Order</button>
-                                <button onclick='window.location.reload()' class='btn btn-secondary'>🔄 Retry</button>
-                            </div>
-                        </div>
-                    </div>
-                </body>
-                </html>
-            ", 500);
+
+        } catch (\Throwable $e) {
+            Log::error('Label printing failed', ['exception' => $e]);
+
+            $orderNumber = $order->order_number ?? '-';
+            $orderNo = $order->shipping_tracking_number ?? '-';
+            $message = __('errors.admin_label');
+
+            return response(
+                '<!DOCTYPE html><html lang="id"><head><meta charset="utf-8">'
+                .'<title>Label gagal dibuat</title>'
+                .'<style>body{font-family:system-ui,sans-serif;padding:40px;background:#f8fafc;color:#0f172a}'
+                .'main{max-width:560px;margin:0 auto;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:32px}'
+                .'h1{font-size:20px;margin:0 0 12px}p{line-height:1.6;margin:8px 0}'
+                .'dl{background:#f8fafc;border-radius:8px;padding:16px;margin:20px 0}dt{font-size:12px;color:#475569}'
+                .'dd{margin:2px 0 12px;font-family:ui-monospace,monospace}'
+                .'a,button{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:8px;'
+                .'font-size:14px;text-decoration:none;border:1px solid #cbd5e1;background:#fff;color:#0f172a;cursor:pointer}'
+                .'</style></head><body><main>'
+                .'<h1>Label pengiriman gagal dibuat</h1>'
+                .'<p>'.htmlspecialchars($message, ENT_QUOTES, 'UTF-8').'</p>'
+                .'<dl><dt>Nomor pesanan</dt><dd>'.htmlspecialchars((string) $orderNumber, ENT_QUOTES, 'UTF-8').'</dd>'
+                .'<dt>Nomor Komerce</dt><dd>'.htmlspecialchars((string) $orderNo, ENT_QUOTES, 'UTF-8').'</dd></dl>'
+                .'<p><a href="javascript:window.history.back()">Kembali ke pesanan</a> '
+                .'<button type="button" onclick="window.location.reload()">Coba lagi</button></p>'
+                .'</main></body></html>',
+                500,
+                ['Content-Type' => 'text/html; charset=utf-8'],
+            );
         }
     }
 
@@ -473,11 +467,11 @@ class AdminOrderController extends Controller
     {
         $request->validate([
             'order_ids' => 'required|array',
-            'order_ids.*' => 'exists:orders,id'
+            'order_ids.*' => 'exists:orders,id',
         ]);
 
         $orderIds = $request->order_ids;
-        
+
         // Generate PDF untuk masing-masing order
         foreach ($orderIds as $orderId) {
             try {
@@ -485,12 +479,12 @@ class AdminOrderController extends Controller
                 if ($order && $order->shipping_tracking_number) {
                     $this->shippingService->generateLabel($order);
                 }
-            } catch (\Exception $e) {
-                Log::error("Bulk print label failed for order {$orderId}: " . $e->getMessage());
+            } catch (\Throwable $e) {
+                Log::error('Bulk label printing failed', ['order_id' => $orderId, 'exception' => $e]);
             }
         }
 
-        return back()->with('success', 'Labels generation initiated for ' . count($orderIds) . ' orders.');
+        return back()->with('success', 'Labels generation initiated for '.count($orderIds).' orders.');
     }
 
     /**
@@ -505,21 +499,22 @@ class AdminOrderController extends Controller
 
         $success = 0;
         $failed = 0;
-        
+
         foreach ($request->ids as $id) {
             try {
                 $order = Order::with('items')->find($id);
-                
-                if (!$order || in_array($order->order_status, ['completed', 'cancelled'])) {
+
+                if (! $order || in_array($order->order_status, ['completed', 'cancelled'])) {
                     $failed++;
+
                     continue;
                 }
-                
+
                 // Proses cancel
                 $order->update(['order_status' => 'cancelled']);
-                $order->notes = ($order->notes ?? '') . "\n[Bulk Cancelled]: " . $request->reason;
+                $order->notes = ($order->notes ?? '')."\n[Bulk Cancelled]: ".$request->reason;
                 $order->save();
-                
+
                 // Restock items
                 foreach ($order->items as $item) {
                     if ($item->product_variant_id) {
@@ -527,20 +522,20 @@ class AdminOrderController extends Controller
                             ->increment('stock', $item->quantity);
                     }
                 }
-                
+
                 // Cancel kurir jika sudah booking
                 if ($order->shipping_tracking_number) {
                     try {
                         $this->shippingService->cancelBooking($order);
-                    } catch (\Exception $e) {
-                        Log::warning("Courier cancel failed: " . $e->getMessage());
+                    } catch (\Throwable $e) {
+                        Log::warning('Courier cancellation failed', ['exception' => $e]);
                     }
                 }
-                
+
                 $success++;
-                
-            } catch (\Exception $e) {
-                Log::error("Bulk cancel failed for order {$id}: " . $e->getMessage());
+
+            } catch (\Throwable $e) {
+                Log::error('Bulk cancellation failed', ['order_id' => $id, 'exception' => $e]);
                 $failed++;
             }
         }
@@ -561,12 +556,12 @@ class AdminOrderController extends Controller
         $request->validate([
             'order_ids' => 'required|array',
             'order_ids.*' => 'exists:orders,id',
-            'status' => 'required|in:processing,pickup_scheduled,shipped,completed'
+            'status' => 'required|in:processing,pickup_scheduled,shipped,completed',
         ]);
 
         $count = Order::whereIn('id', $request->order_ids)
             ->update(['order_status' => $request->status]);
-            
+
         return back()->with('success', "{$count} orders updated to {$request->status}.");
     }
 
@@ -578,16 +573,18 @@ class AdminOrderController extends Controller
         try {
             $order = Order::findOrFail($id);
             $trackingData = $this->shippingService->trackShipment($order);
-            
+
             return response()->json([
                 'success' => true,
-                'data' => $trackingData
+                'data' => $trackingData,
             ]);
-            
-        } catch (\Exception $e) {
+
+        } catch (\Throwable $e) {
+            Log::error('Shipment tracking failed', ['exception' => $e]);
+
             return response()->json([
                 'success' => false,
-                'message' => $e->getMessage()
+                'message' => __('errors.shipping'),
             ], 500);
         }
     }
@@ -600,16 +597,18 @@ class AdminOrderController extends Controller
         try {
             $order = Order::findOrFail($id);
             $detail = $this->shippingService->getOrderDetail($order);
-            
+
             return response()->json([
                 'success' => true,
-                'data' => $detail
+                'data' => $detail,
             ]);
-            
-        } catch (\Exception $e) {
+
+        } catch (\Throwable $e) {
+            Log::error('Shipment detail lookup failed', ['exception' => $e]);
+
             return response()->json([
                 'success' => false,
-                'message' => $e->getMessage()
+                'message' => __('errors.shipping'),
             ], 500);
         }
     }
@@ -628,7 +627,7 @@ class AdminOrderController extends Controller
             if ($order->cancellation) {
                 $order->cancellation->update([
                     'status' => 'rejected',
-                    'admin_note' => $request->admin_note
+                    'admin_note' => $request->admin_note,
                 ]);
             }
 

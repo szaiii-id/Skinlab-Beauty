@@ -6,7 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import AuthLayout from '@/layouts/AuthLayout.vue';
-import { useForm, Head } from '@inertiajs/vue3';
+import { Head, useForm } from '@inertiajs/vue3';
 import { ref } from 'vue';
 
 defineProps<{
@@ -20,7 +20,7 @@ const form = useForm({
 
 // [NEW] Client-side Error State
 const clientErrors = ref({
-    email: ''
+    email: '',
 });
 
 // 2. Validation Logic
@@ -49,7 +49,7 @@ const submit = () => {
     form.post('/forgot-password', {
         onFinish: () => {
             // Optional: You can clear the email or keep it
-            // form.reset(); 
+            // form.reset();
         },
     });
 };
@@ -62,9 +62,9 @@ const submit = () => {
     >
         <Head title="Forgot Password" />
 
-        <div 
-            v-if="status" 
-            class="mb-6 rounded-xl bg-green-50 p-4 text-sm text-green-700 border border-green-200 shadow-sm flex items-start gap-3"
+        <div
+            v-if="status"
+            class="mb-6 flex items-start gap-3 rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-700 shadow-sm"
         >
             <span class="text-lg">✉️</span>
             <div>
@@ -74,9 +74,8 @@ const submit = () => {
         </div>
 
         <form @submit.prevent="submit" class="space-y-6" novalidate>
-            
             <div class="grid gap-2">
-                <Label for="email" class="text-rose-700 font-medium text-base">
+                <Label for="email" class="text-base font-medium text-rose-700">
                     Email Address
                 </Label>
                 <Input
@@ -88,28 +87,41 @@ const submit = () => {
                     autocomplete="username"
                     placeholder="name@example.com"
                     class="transition-all duration-200"
-                    :class="{ 
-                        'border-red-500 focus:border-red-500 focus:ring-red-500 bg-red-50/10': form.errors.email || clientErrors.email,
-                        'border-gray-300 focus:border-rose-500 focus:ring-rose-500': !form.errors.email && !clientErrors.email
+                    :class="{
+                        'border-red-500 bg-red-50/10 focus:border-red-500 focus:ring-red-500':
+                            form.errors.email || clientErrors.email,
+                        'border-gray-300 focus:border-rose-500 focus:ring-rose-500':
+                            !form.errors.email && !clientErrors.email,
                     }"
                 />
-                <InputError :message="form.errors.email || clientErrors.email" />
+                <InputError
+                    :message="form.errors.email || clientErrors.email"
+                />
             </div>
 
             <div class="flex items-center justify-center pt-2">
                 <Button
-                    class="w-full bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-medium py-3 px-4 rounded-xl transition-all duration-300 transform hover:scale-[1.02] shadow-lg hover:shadow-xl border-0 disabled:opacity-70 disabled:cursor-not-allowed"
+                    class="w-full transform rounded-xl border-0 bg-gradient-to-r from-rose-500 to-pink-500 px-4 py-3 font-medium text-white shadow-lg transition-all duration-300 hover:scale-[1.02] hover:from-rose-600 hover:to-pink-600 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-70"
                     :disabled="form.processing"
                     type="submit"
                 >
                     <Spinner v-if="form.processing" class="mr-2 h-5 w-5" />
-                    {{ form.processing ? 'Sending Link...' : 'Email Password Reset Link' }}
+                    {{
+                        form.processing
+                            ? 'Sending Link...'
+                            : 'Email Password Reset Link'
+                    }}
                 </Button>
             </div>
 
-            <div class="text-center text-sm text-gray-600 border-t border-rose-100 pt-4">
-                Remember your password? 
-                <TextLink href="/login" class="text-rose-600 hover:text-rose-800 font-bold hover:underline ml-1">
+            <div
+                class="border-t border-rose-100 pt-4 text-center text-sm text-gray-600"
+            >
+                Remember your password?
+                <TextLink
+                    href="/login"
+                    class="ml-1 font-bold text-rose-600 hover:text-rose-800 hover:underline"
+                >
                     Log in
                 </TextLink>
             </div>

@@ -37,8 +37,9 @@ class ProcessOrder implements ShouldQueue
         $order = Order::find($this->orderId);
 
         // Safety check: If order was deleted before job ran
-        if (!$order) {
+        if (! $order) {
             Log::warning("ProcessOrder Job Skipped: Order ID {$this->orderId} not found.");
+
             return;
         }
 
@@ -46,20 +47,20 @@ class ProcessOrder implements ShouldQueue
 
         try {
             // --- SIMULATION OF HEAVY TASKS ---
-            
+
             // Task A: Generate PDF Invoice (Simulated 2 seconds)
             // In real app: PdfService::generate($order);
-            Log::info("Step 1: Generating PDF Invoice...");
-            sleep(2); 
-            
+            Log::info('Step 1: Generating PDF Invoice...');
+            sleep(2);
+
             // Task B: Send Email Notification to Courier/Warehouse (Simulated 2 seconds)
             // In real app: Mail::to('warehouse@skinlab.com')->send(new ShippingOrderMail($order));
-            Log::info("Step 2: Sending notification email to Warehouse...");
+            Log::info('Step 2: Sending notification email to Warehouse...');
             sleep(2);
 
             // Task C: Sync Stock with External ERP/System (Simulated 1 second)
             // In real app: ErpService::syncInventory($order);
-            Log::info("Step 3: Syncing stock with external ERP...");
+            Log::info('Step 3: Syncing stock with external ERP...');
             sleep(1);
 
             // --- JOB FINISHED ---
@@ -68,11 +69,11 @@ class ProcessOrder implements ShouldQueue
         } catch (\Exception $e) {
             // Error Handling
             Log::error("=== JOB FAILED: Order #{$order->order_number} ===");
-            Log::error("Reason: " . $e->getMessage());
+            Log::error('Reason: '.$e->getMessage());
 
             // Optional: Release the job back to queue to retry after 10 seconds
             // $this->release(10);
-            
+
             // Or explicitly mark as failed
             $this->fail($e);
         }

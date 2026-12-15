@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\OrderReturn;
 use App\Models\Order;
+use App\Models\OrderReturn;
 use App\Models\ProductVariant;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -37,8 +37,8 @@ class AdminReturnController extends Controller
             'returns' => $returns,
             'filters' => [
                 'status' => $status,
-                'search' => $search
-            ]
+                'search' => $search,
+            ],
         ]);
     }
 
@@ -48,12 +48,12 @@ class AdminReturnController extends Controller
     public function show($id)
     {
         $returnRequest = OrderReturn::with([
-            'order.user', 
-            'order.items.productVariant.product'
+            'order.user',
+            'order.items.productVariant.product',
         ])->findOrFail($id);
 
         return Inertia::render('Admin/Returns/Show', [
-            'returnRequest' => $returnRequest
+            'returnRequest' => $returnRequest,
         ]);
     }
 
@@ -65,7 +65,7 @@ class AdminReturnController extends Controller
         $request->validate([
             'action' => 'required|in:approve,reject',
             'admin_note' => 'nullable|string',
-            'restock' => 'boolean' // Menerima input checkbox dari Frontend
+            'restock' => 'boolean', // Menerima input checkbox dari Frontend
         ]);
 
         $returnRequest = OrderReturn::with('order.items')->findOrFail($id);
@@ -86,18 +86,11 @@ class AdminReturnController extends Controller
                 $returnRequest->update([
                     'status' => 'approved',
                     'admin_note' => $request->admin_note,
-                    'is_restocked' => $shouldRestock
+                    'is_restocked' => $shouldRestock,
                 ]);
 
                 // 3. Update Order Status
-                // Gunakan withoutSyncingToSearch untuk mencegah error jika Elasticsearch mati
-                if (method_exists(Order::class, 'withoutSyncingToSearch')) {
-                    Order::withoutSyncingToSearch(function () use ($order) {
-                        $order->update(['order_status' => 'returned']);
-                    });
-                } else {
-                    $order->update(['order_status' => 'returned']);
-                }
+                $order->update(['order_status' => 'returned']);
 
                 // 4. LOGIKA RESTOCK
                 // Hanya jalankan jika Admin mencentang checkbox "Return to Stock?"
@@ -119,22 +112,16 @@ class AdminReturnController extends Controller
 
             } else {
                 // --- REJECT LOGIC ---
-                
+
                 // 1. Update Return Status
                 $returnRequest->update([
                     'status' => 'rejected',
                     'admin_note' => $request->admin_note,
-                    'is_restocked' => false // Tidak direstock karena ditolak (barang masih di user)
+                    'is_restocked' => false, // Tidak direstock karena ditolak (barang masih di user)
                 ]);
 
                 // 2. Kembalikan Status Order ke Completed
-                if (method_exists(Order::class, 'withoutSyncingToSearch')) {
-                    Order::withoutSyncingToSearch(function () use ($order) {
-                        $order->update(['order_status' => 'completed']);
-                    });
-                } else {
-                    $order->update(['order_status' => 'completed']);
-                }
+                $order->update(['order_status' => 'completed']);
 
                 $message = 'Return request rejected. Order reverted to completed.';
 
@@ -144,11 +131,14 @@ class AdminReturnController extends Controller
             }
 
             DB::commit();
+
             return redirect()->back()->with('success', $message);
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             DB::rollBack();
-            return back()->with('error', 'Error processing return: ' . $e->getMessage());
+            \Illuminate\Support\Facades\Log::error('Return processing failed', ['exception' => $e]);
+
+            return back()->with('error', __('errors.return'));
         }
     }
 }

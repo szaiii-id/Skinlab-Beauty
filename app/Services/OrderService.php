@@ -2,30 +2,32 @@
 
 namespace App\Services;
 
+use App\Exceptions\DomainException;
 use App\Models\Order;
+use App\Models\OrderCancellation;
 use App\Models\OrderItem;
 use App\Models\ProductVariant;
-use App\Models\UserReward;
-use App\Models\OrderCancellation;
 use App\Models\User;
+use App\Models\UserReward;
 use Illuminate\Support\Facades\DB;
-use Exception;
 use Illuminate\Support\Facades\Log;
 
 class OrderService
 {
     protected PaymentService $paymentService;
+
     protected FcmService $fcmService;
+
     protected PointService $pointService;       // [BARU]
+
     protected MembershipService $membershipService;
 
     public function __construct(
-        PaymentService $paymentService, 
-        FcmService $fcmService, 
+        PaymentService $paymentService,
+        FcmService $fcmService,
         PointService $pointService,
         MembershipService $membershipService
-    )
-    {
+    ) {
         $this->paymentService = $paymentService;
         $this->fcmService = $fcmService;
         $this->pointService = $pointService;
@@ -35,11 +37,11 @@ class OrderService
     public function createOrder(User $user, array $data): Order
     {
         if ($user->is_banned) {
-            throw new Exception("Your account is currently restricted.");
+            throw new DomainException('Akun Anda sedang dibatasi sehingga belum dapat membuat pesanan.');
         }
 
         return DB::transaction(function () use ($user, $data) {
-            
+
             // 1. Calculate Temporary Subtotal
             $tempSubtotal = 0;
             foreach ($data['items'] as $item) {
@@ -54,7 +56,7 @@ class OrderService
             $discountAmount = 0;
             $usedVoucher = null; // Default null
 
-            if (!empty($data['voucher_code'])) {
+            if (! empty($data['voucher_code'])) {
                 // Cari voucher
                 $voucherCandidate = UserReward::where('code', $data['voucher_code'])
                     ->where('user_id', $user->id)
@@ -65,13 +67,13 @@ class OrderService
 
                 // [FIX 1] Validasi Tegas: Jika voucher ada tapi tidak valid, lempar ERROR.
                 // Jangan biarkan user checkout kalau dia berharap dapat diskon tapi gagal.
-                if (!$voucherCandidate) {
-                    throw new Exception("Voucher tidak valid atau sudah digunakan.");
+                if (! $voucherCandidate) {
+                    throw new DomainException('Voucher tidak valid atau sudah digunakan.');
                 }
 
                 // Cek Minimal Belanja
                 if ($tempSubtotal < $voucherCandidate->reward->min_spend) {
-                     throw new Exception("Total belanja kurang dari syarat minimum voucher (Min: " . number_format($voucherCandidate->reward->min_spend) . ")");
+                    throw new DomainException('Total belanja belum memenuhi minimum voucher (Rp '.number_format($voucherCandidate->reward->min_spend, 0, ',', '.').').');
                 }
 
                 // Jika lolos validasi, baru set variable $usedVoucher
@@ -85,7 +87,7 @@ class OrderService
                 }
 
                 // [FIX 2] Capping Diskon (Best Practice)
-                // Diskon Barang TIDAK BOLEH memotong Ongkir. 
+                // Diskon Barang TIDAK BOLEH memotong Ongkir.
                 // Maksimal diskon = Total Harga Barang.
                 $discountAmount = min($discountAmount, $tempSubtotal);
             }
@@ -94,13 +96,13 @@ class OrderService
             $order = Order::create([
                 'user_id' => $user->id,
                 'shipping_address_id' => $data['shipping_address_id'],
-                'order_number' => 'ORD-' . time() . rand(1000, 9999),
-                'subtotal' => 0, 
+                'order_number' => 'ORD-'.time().rand(1000, 9999),
+                'subtotal' => 0,
                 'shipping_cost' => $data['shipping_cost'],
                 'shipping_courier' => $data['shipping_courier'],
                 'discount_amount' => $discountAmount,
                 'voucher_code' => ($usedVoucher ? $data['voucher_code'] : null), // Hanya simpan kode jika valid
-                'total_amount' => 0, 
+                'total_amount' => 0,
                 'payment_method' => $data['payment_method'],
                 'payment_status' => 'unpaid',
                 'order_status' => 'pending',
@@ -113,8 +115,8 @@ class OrderService
             foreach ($data['items'] as $item) {
                 $variant = ProductVariant::where('id', $item['variant_id'])->lockForUpdate()->first();
 
-                if (!$variant || $variant->stock < $item['quantity']) {
-                    throw new Exception("Out of stock for product: " . ($variant->product->name ?? 'Unknown'));
+                if (! $variant || $variant->stock < $item['quantity']) {
+                    throw new DomainException(__('errors.stock'));
                 }
 
                 $variant->decrement('stock', $item['quantity']);
@@ -138,13 +140,15 @@ class OrderService
             // Karena $discountAmount sudah di-cap di atas (tidak lebih dari subtotal),
             // Rumus ini aman & ongkir tidak ikut terpotong.
             $grandTotal = ($realSubtotal - $discountAmount) + $data['shipping_cost'];
-            
+
             // Safety net terakhir (tidak boleh negatif)
-            if ($grandTotal < 0) $grandTotal = 0;
+            if ($grandTotal < 0) {
+                $grandTotal = 0;
+            }
 
             $order->update([
                 'subtotal' => $realSubtotal,
-                'total_amount' => $grandTotal
+                'total_amount' => $grandTotal,
             ]);
 
             // [FIX 3] Hanya update voucher jika BENAR-BENAR TERPAKAI & VALID
@@ -174,8 +178,8 @@ class OrderService
                 ->firstOrFail();
 
             // Gunakan Constants agar konsisten
-            if (!in_array($order->order_status, [Order::STATUS_PENDING, Order::STATUS_PROCESSING, 'paid'])) { // Sesuaikan jika ada status 'paid' khusus
-                throw new Exception("Order cannot be canceled at this stage.");
+            if (! in_array($order->order_status, [Order::STATUS_PENDING, Order::STATUS_PROCESSING, 'paid'])) { // Sesuaikan jika ada status 'paid' khusus
+                throw new DomainException('Pesanan tidak dapat dibatalkan pada tahap ini.');
             }
 
             // 1. Catat di tabel OrderCancellation
@@ -183,19 +187,19 @@ class OrderService
             $cancellation = OrderCancellation::updateOrCreate(
                 ['order_id' => $order->id],
                 [
-                    'reason' => $reason, 
+                    'reason' => $reason,
                     'status' => 'pending',
                     // Reset admin note jika user mengajukan ulang
-                    'admin_note' => null 
+                    'admin_note' => null,
                 ]
             );
 
             // Skenario A: Masih Pending (Belum diproses gudang) -> Auto Cancel
             if ($order->order_status === Order::STATUS_PENDING) {
-                
+
                 // Update Order Status
                 $order->update(['order_status' => Order::STATUS_CANCELLED]);
-                
+
                 // Auto Approve di tabel cancellation
                 $cancellation->update(['status' => 'approved']);
 
@@ -213,29 +217,30 @@ class OrderService
 
                 $this->fcmService->sendToUser(
                     $user->id,
-                    "Order Canceled ✅",
+                    'Order Canceled ✅',
                     "Order #{$order->order_number} has been successfully canceled.",
-                    "/orders"
+                    '/orders'
                 );
-                
+
                 return ['status' => 'canceled', 'message' => 'Order successfully canceled.'];
             }
-            
+
             // Skenario B: Sudah Dibayar/Proses -> Butuh Approval Admin
             else {
                 $order->update(['order_status' => 'cancellation_requested']);
-                
+
                 $this->fcmService->sendToUser(
                     $user->id,
-                    "Cancellation Requested ⏳",
-                    "Request submitted. Waiting for admin approval.",
-                    "/orders"
+                    'Cancellation Requested ⏳',
+                    'Request submitted. Waiting for admin approval.',
+                    '/orders'
                 );
 
                 return ['status' => 'requested', 'message' => 'Cancellation request submitted. Waiting for admin approval.'];
             }
         });
     }
+
     /**
      * Handle Logic when Payment is Successful
      */
@@ -250,22 +255,22 @@ class OrderService
             // 1. Update Status
             $order->update([
                 'payment_status' => 'paid',
-                'order_status' => 'processing'
+                'order_status' => 'processing',
             ]);
 
             // 2. Grant Rewards (Points & Membership)
-            // We wrap this in try-catch inside grantRewards to prevent 
+            // We wrap this in try-catch inside grantRewards to prevent
             // blocking the order if point system fails.
             $this->grantRewards($order);
 
             // 3. Send Success Notification
             $this->fcmService->sendToUser(
                 $order->user_id,
-                "Payment Confirmed! 🎉",
+                'Payment Confirmed! 🎉',
                 "Order #{$order->order_number} is now being processed.",
-                "/orders"
+                '/orders'
             );
-            
+
             Log::info("Payment success processed for Order #{$order->order_number}");
         });
     }
@@ -284,7 +289,7 @@ class OrderService
             // 1. Update Status
             $order->update([
                 'payment_status' => 'failed',
-                'order_status' => 'canceled'
+                'order_status' => 'canceled',
             ]);
 
             // 2. Restore Stock (Increment stock back)
@@ -297,9 +302,9 @@ class OrderService
             // 3. Send Failed Notification
             $this->fcmService->sendToUser(
                 $order->user_id,
-                "Payment Failed ❌",
+                'Payment Failed ❌',
                 "Order #{$order->order_number} was canceled due to payment failure.",
-                "/orders"
+                '/orders'
             );
 
             Log::info("Payment failed processed for Order #{$order->order_number}, Stock restored.");
@@ -330,7 +335,7 @@ class OrderService
             $this->membershipService->checkAndUpgradeLevel($order->user, $order->subtotal);
 
         } catch (\Exception $e) {
-            Log::error("Reward Granting Error: " . $e->getMessage());
+            Log::error('Reward Granting Error: '.$e->getMessage());
         }
     }
 }

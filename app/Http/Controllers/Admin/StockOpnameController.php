@@ -4,9 +4,9 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\ProductVariant;
+use App\Models\StockHistory;
 use App\Models\StockOpname;
 use App\Models\StockOpnameItem;
-use App\Models\StockHistory;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -20,6 +20,7 @@ class StockOpnameController extends Controller
     public function index()
     {
         $opnames = StockOpname::orderBy('created_at', 'desc')->get();
+
         return Inertia::render('Admin/StockOpname/Index', ['opnames' => $opnames]);
     }
 
@@ -32,11 +33,11 @@ class StockOpnameController extends Controller
         DB::transaction(function () use ($request) {
             // A. Create Opname Header
             $opname = StockOpname::create([
-                'opname_number' => 'SO-' . time(), // Generate unique number
-                'opname_date'   => now(),
-                'status'        => 'processing',
-                'created_by'    => Auth::id(),
-                'notes'         => $request->notes,
+                'opname_number' => 'SO-'.time(), // Generate unique number
+                'opname_date' => now(),
+                'status' => 'processing',
+                'created_by' => Auth::id(),
+                'notes' => $request->notes,
             ]);
 
             // B. Get ALL Product Variants
@@ -45,10 +46,10 @@ class StockOpnameController extends Controller
             // C. Snapshot Data (Lock current system stock)
             foreach ($variants as $variant) {
                 StockOpnameItem::create([
-                    'stock_opname_id'    => $opname->id,
+                    'stock_opname_id' => $opname->id,
                     'product_variant_id' => $variant->id,
-                    'system_qty'         => $variant->stock, // <--- IMPORTANT: Copy current stock
-                    'physical_qty'       => null, // Default null (not counted yet)
+                    'system_qty' => $variant->stock, // <--- IMPORTANT: Copy current stock
+                    'physical_qty' => null, // Default null (not counted yet)
                 ]);
             }
         });
@@ -62,9 +63,9 @@ class StockOpnameController extends Controller
     public function edit($id)
     {
         $opname = StockOpname::with(['items.variant.product'])->findOrFail($id);
-        
+
         return Inertia::render('Admin/StockOpname/Form', [
-            'opname' => $opname
+            'opname' => $opname,
         ]);
     }
 
@@ -80,7 +81,7 @@ class StockOpnameController extends Controller
 
         foreach ($itemsMap as $itemId => $qty) {
             StockOpnameItem::where('id', $itemId)->update([
-                'physical_qty' => $qty
+                'physical_qty' => $qty,
             ]);
         }
 
@@ -89,7 +90,7 @@ class StockOpnameController extends Controller
 
     /**
      * 5. FINALIZE (EXECUTION)
-     * Updates master stock, creates history, and syncs ElasticSearch.
+     * Updates master stock and records history.
      * FIX: Reads Direct Input & Auto-Matches null values.
      */
     public function finish(Request $request, $id)
@@ -100,16 +101,16 @@ class StockOpnameController extends Controller
             return back()->withErrors('Stock Opname is already completed.');
         }
 
-        // ARRAY TO HOLD IDs: To track which products changed for bulk Elastic update
+        // ARRAY TO HOLD IDs: variant IDs whose stock changed in this session
         $updatedVariantIds = [];
 
         DB::transaction(function () use ($opname, $request, &$updatedVariantIds) {
-            
+
             // Get latest input from user
             $submittedItems = $request->items ?? [];
 
             foreach ($opname->items as $item) {
-                
+
                 // Get user input by ID
                 if (array_key_exists($item->id, $submittedItems)) {
                     $inputVal = $submittedItems[$item->id];
@@ -123,7 +124,7 @@ class StockOpnameController extends Controller
                 } else {
                     $physical = $inputVal;
                 }
-                
+
                 // 1. Save to opname item database
                 $item->physical_qty = $physical;
                 $item->save();
@@ -134,14 +135,10 @@ class StockOpnameController extends Controller
                 // 3. Update Master Stock if there is a difference
                 if ($diff !== 0) {
                     $variant = ProductVariant::lockForUpdate()->find($item->product_variant_id);
-                    
+
                     if ($variant) {
-                        // --- ELASTICSEARCH OPTIMIZATION ---
-                        // withoutSyncingToSearch: Update DB without syncing Elastic immediately (for speed)
-                        $variant->withoutSyncingToSearch(function () use ($variant, $physical) {
-                            $variant->stock = $physical; 
-                            $variant->save();
-                        });
+                        $variant->stock = $physical;
+                        $variant->save();
 
                         // Record this variant ID to the array
                         $updatedVariantIds[] = $variant->id;
@@ -149,12 +146,12 @@ class StockOpnameController extends Controller
                         // Record History
                         StockHistory::create([
                             'product_variant_id' => $variant->id,
-                            'type'               => 'opname',
-                            'qty_change'         => $diff,
-                            'current_stock'      => $physical,
-                            'reference_id'       => $opname->id,
-                            'user_id'            => Auth::id(),
-                            'note'               => 'Stock Opname Adjustment'
+                            'type' => 'opname',
+                            'qty_change' => $diff,
+                            'current_stock' => $physical,
+                            'reference_id' => $opname->id,
+                            'user_id' => Auth::id(),
+                            'note' => 'Stock Opname Adjustment',
                         ]);
                     }
                 }
@@ -163,15 +160,8 @@ class StockOpnameController extends Controller
             $opname->update(['status' => 'completed', 'completed_at' => now()]);
         });
 
-        // --- BULK UPDATE ELASTICSEARCH (OUTSIDE TRANSACTION) ---
-        // Send 1 large request to update all changed products at once.
-        if (count($updatedVariantIds) > 0) {
-            // Ensure ProductVariant model uses Searchable trait
-            ProductVariant::whereIn('id', $updatedVariantIds)->searchable();
-        }
-
         return redirect()->route('admin.stock-opname.index')
-                         ->with('success', 'Stock Opname completed! Data & Search Index updated.');
+            ->with('success', 'Stock Opname completed! Inventory data updated.');
     }
 
     /**
@@ -189,7 +179,7 @@ class StockOpnameController extends Controller
 
         // Delete related items first (Manual cleanup for safety)
         $opname->items()->delete();
-        
+
         // Delete the Opname Header
         $opname->delete();
 

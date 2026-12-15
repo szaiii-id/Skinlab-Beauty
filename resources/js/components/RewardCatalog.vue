@@ -1,9 +1,9 @@
-<script setup>
-import { Ticket, Lock, ArrowRight } from 'lucide-vue-next';
+<script setup lang="ts">
+import { ArrowRight, Lock, Ticket } from 'lucide-vue-next';
 
 defineProps({
     rewards: Array,
-    userPoints: Number
+    userPoints: Number,
 });
 
 defineEmits(['redeem']);
@@ -12,52 +12,105 @@ const formatNumber = (num) => new Intl.NumberFormat('en-US').format(num);
 </script>
 
 <template>
-    <div v-if="rewards.length > 0" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 animate-fade-in">
-        
-        <div v-for="reward in rewards" :key="reward.id" class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col h-full group relative overflow-hidden">
-            
-            <div class="w-full h-32 bg-amber-50 rounded-xl mb-4 flex items-center justify-center overflow-hidden relative">
-                <img v-if="reward.image" :src="'/storage/' + reward.image" class="w-full h-full object-cover" />
-                <Ticket v-else class="w-10 h-10 text-amber-400 opacity-80" />
+    <div
+        v-if="rewards.length > 0"
+        class="animate-fade-in grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+    >
+        <div
+            v-for="reward in rewards"
+            :key="reward.id"
+            class="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+        >
+            <div
+                class="relative mb-4 flex h-32 w-full items-center justify-center overflow-hidden rounded-xl bg-amber-50"
+            >
+                <img
+                    v-if="reward.image"
+                    :src="'/storage/' + reward.image"
+                    class="h-full w-full object-cover"
+                />
+                <Ticket v-else class="h-10 w-10 text-amber-400 opacity-80" />
             </div>
-            
-            <h3 class="font-bold text-gray-900 text-lg mb-1 leading-tight">{{ reward.name }}</h3>
-            <p class="text-sm text-gray-500 mb-6 flex-1 leading-relaxed line-clamp-2">
-                {{ reward.description || 'Redeem points to get this exclusive voucher.' }}
+
+            <h3 class="mb-1 text-lg leading-tight font-bold text-gray-900">
+                {{ reward.name }}
+            </h3>
+            <p
+                class="mb-6 line-clamp-2 flex-1 text-sm leading-relaxed text-gray-500"
+            >
+                {{
+                    reward.description ||
+                    'Redeem points to get this exclusive voucher.'
+                }}
             </p>
-            
+
             <div class="mt-auto border-t border-dashed border-gray-100 pt-4">
-                <div class="flex items-center justify-between mb-4">
-                    <span class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Cost</span>
-                    <span class="font-black text-amber-600 text-lg">{{ formatNumber(reward.points_required) }} pts</span>
+                <div class="mb-4 flex items-center justify-between">
+                    <span
+                        class="text-[10px] font-bold tracking-wider text-gray-400 uppercase"
+                        >Cost</span
+                    >
+                    <span class="text-lg font-black text-amber-600"
+                        >{{ formatNumber(reward.points_required) }} pts</span
+                    >
                 </div>
-                
-                <button 
+
+                <button
                     @click="$emit('redeem', reward)"
                     :disabled="userPoints < reward.points_required"
-                    class="w-full py-3 rounded-xl font-bold text-xs uppercase tracking-wide transition-all shadow-sm flex items-center justify-center gap-2 group/btn"
-                    :class="userPoints >= reward.points_required 
-                        ? 'bg-gray-900 text-white hover:bg-amber-500 hover:text-white hover:shadow-amber-200 hover:shadow-lg' 
-                        : 'bg-gray-100 text-gray-400 cursor-not-allowed'"
+                    class="group/btn flex w-full items-center justify-center gap-2 rounded-xl py-3 text-xs font-bold tracking-wide uppercase shadow-sm transition-all"
+                    :class="
+                        userPoints >= reward.points_required
+                            ? 'bg-gray-900 text-white hover:bg-amber-500 hover:text-white hover:shadow-lg hover:shadow-amber-200'
+                            : 'cursor-not-allowed bg-gray-100 text-gray-400'
+                    "
                 >
-                    <Lock v-if="userPoints < reward.points_required" class="w-3 h-3" />
-                    {{ userPoints >= reward.points_required ? 'Redeem Now' : 'Not Enough Points' }}
-                    <ArrowRight v-if="userPoints >= reward.points_required" class="w-3 h-3 group-hover/btn:translate-x-1 transition-transform" />
+                    <Lock
+                        v-if="userPoints < reward.points_required"
+                        class="h-3 w-3"
+                    />
+                    {{
+                        userPoints >= reward.points_required
+                            ? 'Redeem Now'
+                            : 'Not Enough Points'
+                    }}
+                    <ArrowRight
+                        v-if="userPoints >= reward.points_required"
+                        class="h-3 w-3 transition-transform group-hover/btn:translate-x-1"
+                    />
                 </button>
             </div>
         </div>
     </div>
 
-    <div v-else class="text-center py-20 bg-gray-50/50 rounded-3xl border-2 border-dashed border-gray-200">
-        <div class="bg-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 shadow-sm">
-            <Ticket class="w-8 h-8 text-gray-300" />
+    <div
+        v-else
+        class="rounded-3xl border-2 border-dashed border-gray-200 bg-gray-50/50 py-20 text-center"
+    >
+        <div
+            class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-white shadow-sm"
+        >
+            <Ticket class="h-8 w-8 text-gray-300" />
         </div>
-        <h3 class="text-gray-900 font-bold">Catalog Empty</h3>
-        <p class="text-gray-500 text-sm mt-1">No rewards available right now.</p>
+        <h3 class="font-bold text-gray-900">Catalog Empty</h3>
+        <p class="mt-1 text-sm text-gray-500">
+            No rewards available right now.
+        </p>
     </div>
 </template>
 
 <style scoped>
-.animate-fade-in { animation: fadeIn 0.5s ease-out; }
-@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.animate-fade-in {
+    animation: fadeIn 0.5s ease-out;
+}
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
 </style>

@@ -43,14 +43,14 @@ class BrandController extends Controller
             'name' => 'required|string|max:255|unique:brands,name,'.$id,
         ]);
 
-        $this->service->updateBrand((int)$id, $request->all());
+        $this->service->updateBrand((int) $id, $request->all());
 
         return redirect()->back()->with('success', 'Brand updated successfully.');
     }
 
     public function destroy(string $id)
     {
-        $this->service->deleteBrand((int)$id);
+        $this->service->deleteBrand((int) $id);
 
         return redirect()->back()->with('success', 'Brand deleted successfully.');
     }
