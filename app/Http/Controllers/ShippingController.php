@@ -4,18 +4,21 @@ namespace App\Http\Controllers;
 
 use App\Models\Order;
 use App\Models\UserAddress;
-use App\Services\ShippingService;
+use App\Services\Orders\ShippingLabelService;
+use App\Services\Shipping\ShipmentBookingService;
+use App\Services\Shipping\ShipmentRatesService;
+use App\Services\Shipping\ShipmentTrackingService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 
 class ShippingController extends Controller
 {
-    protected ShippingService $shippingService;
-
-    public function __construct(ShippingService $shippingService)
-    {
-        $this->shippingService = $shippingService;
-    }
+    public function __construct(
+        protected ShipmentRatesService $ratesService,
+        protected ShipmentBookingService $bookingService,
+        protected ShipmentTrackingService $trackingService,
+        protected ShippingLabelService $labelService
+    ) {}
 
     /**
      * Check Shipping Rates
@@ -37,7 +40,7 @@ class ShippingController extends Controller
                 ], 422);
             }
 
-            $rates = $this->shippingService->calculateRates($address, $request->items);
+            $rates = $this->ratesService->calculateRates($address, $request->items);
 
             return response()->json(['rates' => $rates]);
         } catch (\Throwable $e) {
@@ -61,7 +64,7 @@ class ShippingController extends Controller
                 ->orWhere('order_number', $orderId)
                 ->firstOrFail();
 
-            $data = $this->shippingService->bookShipment($order);
+            $data = $this->bookingService->bookShipment($order);
 
             return response()->json([
                 'status' => 'success',
@@ -83,7 +86,7 @@ class ShippingController extends Controller
     {
         try {
             $order = Order::findOrFail($orderId);
-            $url = $this->shippingService->generateLabel($order);
+            $url = $this->labelService->generate($order);
 
             return response()->json([
                 'status' => 'success',
@@ -104,7 +107,7 @@ class ShippingController extends Controller
     {
         try {
             $order = Order::findOrFail($orderId);
-            $data = $this->shippingService->trackShipment($order);
+            $data = $this->trackingService->trackShipment($order);
 
             return response()->json([
                 'status' => 'success',
@@ -124,7 +127,7 @@ class ShippingController extends Controller
     {
         try {
             $order = Order::findOrFail($orderId);
-            $this->shippingService->cancelBooking($order);
+            $this->bookingService->cancelBooking($order);
 
             return response()->json([
                 'status' => 'success',
@@ -144,7 +147,7 @@ class ShippingController extends Controller
     {
         try {
             $order = Order::findOrFail($orderId);
-            $data = $this->shippingService->getOrderDetail($order);
+            $data = $this->trackingService->getOrderDetail($order);
 
             return response()->json([
                 'status' => 'success',
@@ -171,7 +174,7 @@ class ShippingController extends Controller
         ]);
 
         try {
-            $data = $this->shippingService->schedulePickup(
+            $data = $this->bookingService->schedulePickup(
                 $request->order_ids,
                 $request->pickup_date,
                 $request->pickup_time,
@@ -210,7 +213,7 @@ class ShippingController extends Controller
         }
 
         try {
-            $this->shippingService->updateStatusFromWebhook($request->all());
+            $this->trackingService->updateStatusFromWebhook($request->all());
 
             return response()->json(['status' => 'ok']);
         } catch (\Throwable $e) {

@@ -1,104 +1,21 @@
 <?php
 
-namespace App\Services;
+namespace App\Services\Shipping;
 
 use App\Models\Order;
-use App\Models\ProductVariant;
-use App\Models\UserAddress;
 use Exception;
-use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Storage;
 
-class ShippingService
+/**
+ * Courier booking lifecycle: book (get AWB), schedule pickup, and
+ * cancel a booking with Komerce.
+ */
+class ShipmentBookingService
 {
-    private string $apiKey;
+    public function __construct(
+        protected KomerceClient $client
+    ) {}
 
-    private string $deliveryKey;
-
-    private string $baseUrlCheckRates;
-
-    private string $baseUrlBooking;
-
-    private int $originId;
-
-    public function __construct()
-    {
-        // Initialize Configuration
-        // Keys may be unset in fresh/test environments; the service must
-        // still be constructible and fail at the HTTP layer, not on boot.
-        $this->apiKey = (string) (config('rajaongkir.api_key') ?? '');
-        $this->deliveryKey = (string) (config('rajaongkir.delivery_key') ?? '');
-
-        $this->baseUrlCheckRates = config('rajaongkir.base_url').'/calculate/domestic-cost';
-        // Komerce base URL for booking/tracking/pickup. Defaults to the
-        // sandbox endpoint; set KOMERCE_API_BASE_URL in production.
-        $this->baseUrlBooking = (string) (config('services.komerce.base_url') ?? '');
-
-        $this->originId = (int) config('rajaongkir.origin_id');
-    }
-
-    /**
-     * Calculate Shipping Rates (Cek Ongkir)
-     */
-    public function calculateRates(UserAddress $address, array $items): array
-    {
-        // 1. Calculate Total Weight
-        $totalWeight = 0;
-        foreach ($items as $item) {
-            $variant = ProductVariant::find($item['variant_id']);
-            $weight = $variant ? ($variant->weight ?? 100) : 100;
-            $totalWeight += ($weight * $item['quantity']);
-        }
-        if ($totalWeight < 1) {
-            $totalWeight = 1000;
-        }
-
-        // 2. Request to API
-        $payload = [
-            'origin' => $this->originId,
-            'originType' => 'subdistrict',
-            'destination' => (int) $address->komerce_destination_id,
-            'destinationType' => 'subdistrict',
-            'weight' => (int) $totalWeight,
-            'courier' => 'jne:pos:tiki:sicepat:jnt',
-        ];
-
-        $response = Http::withHeaders(['key' => $this->apiKey])
-            ->asForm()
-            ->post($this->baseUrlCheckRates, $payload);
-
-        if ($response->failed()) {
-            throw new Exception('API Error: '.($response->json()['meta']['message'] ?? $response->body()));
-        }
-
-        // 3. Format Response
-        $formattedRates = [];
-        $results = $response->json()['data'] ?? [];
-
-        foreach ($results as $rate) {
-            if (isset($rate['code'], $rate['service'], $rate['cost'])) {
-                $formattedRates[] = [
-                    'id' => $rate['code'].'-'.$rate['service'],
-                    'courier_name' => strtoupper($rate['code']),
-                    'service_type' => $rate['service'],
-                    'duration' => ! empty($rate['etd']) ? $rate['etd'].' ' : '-',
-                    'price' => $rate['cost'],
-                    'description' => $rate['description'] ?? '',
-                ];
-            }
-        }
-
-        if (empty($formattedRates)) {
-            throw new Exception('No shipping services found.');
-        }
-
-        return $formattedRates;
-    }
-
-    /**
-     * Request Pickup / Booking Courier
-     */
     /**
      * Request Pickup / Booking Courier (Get Resi)
      */
@@ -110,10 +27,7 @@ class ShippingService
 
         $payload = $this->prepareBookingPayload($order);
 
-        $response = Http::withHeaders([
-            'x-api-key' => $this->deliveryKey,
-            'Content-Type' => 'application/json',
-        ])->post("{$this->baseUrlBooking}/orders/store", $payload);
+        $response = $this->client->bookingPost('/orders/store', $payload);
 
         $result = $response->json();
 
@@ -147,83 +61,6 @@ class ShippingService
     }
 
     /**
-     * Generate Shipping Label (PDF)
-     */
-    public function generateLabel(Order $order): string
-    {
-        if (! $order->shipping_tracking_number) {
-            throw new Exception('Cannot print label. Order is not booked yet.');
-        }
-
-        $queryParams = http_build_query([
-            'page' => 'page_6',
-            'order_no' => $order->shipping_tracking_number,
-        ]);
-
-        $response = Http::withHeaders(['x-api-key' => $this->deliveryKey])
-            ->post("{$this->baseUrlBooking}/orders/print-label?{$queryParams}");
-
-        if ($response->successful()) {
-            $result = $response->json();
-
-            if (isset($result['data']['base_64'])) {
-                $pdfContent = base64_decode($result['data']['base_64']);
-                $fileName = 'shipping_label_'.$order->shipping_tracking_number.'.pdf';
-                $path = 'labels/'.$fileName;
-
-                Storage::disk('public')->put($path, $pdfContent);
-                $publicUrl = asset('storage/'.$path);
-
-                $order->update(['shipping_label_url' => $publicUrl]);
-
-                return $publicUrl;
-            }
-        }
-
-        throw new Exception('Failed to generate label.');
-    }
-
-    /**
-     * Track Shipment Status
-     */
-    public function trackShipment(Order $order): array
-    {
-        if (! $order->shipping_tracking_number) {
-            throw new Exception('Tracking number not found.');
-        }
-
-        $courierParts = explode(' - ', $order->shipping_courier ?? 'jne');
-        $courierCode = strtolower(trim($courierParts[0]));
-
-        $response = Http::withHeaders(['x-api-key' => $this->deliveryKey])
-            ->get("{$this->baseUrlBooking}/orders/history-airway-bill", [
-                'shipping' => $courierCode,
-                'airway_bill' => $order->shipping_tracking_number,
-            ]);
-
-        if ($response->successful()) {
-            $result = $response->json();
-
-            return [
-                'airway_bill' => $result['data']['airway_bill'] ?? $order->shipping_tracking_number,
-                'last_status' => $result['data']['last_status'] ?? 'TRACKED',
-                'history' => $result['data']['history'] ?? [],
-            ];
-        }
-
-        // Graceful fallback if data not found (usually means just booked)
-        if ($response->status() == 400 || $response->status() == 422) {
-            return [
-                'airway_bill' => $order->shipping_tracking_number,
-                'last_status' => 'PENDING PICKUP',
-                'history' => [],
-            ];
-        }
-
-        throw new Exception('Tracking Failed: '.$response->body());
-    }
-
-    /**
      * Cancel Shipment Booking
      */
     public function cancelBooking(Order $order): void
@@ -237,17 +74,14 @@ class ShippingService
             'reason' => 'Canceled by Admin',
         ];
 
-        $response = Http::withHeaders([
-            'x-api-key' => $this->deliveryKey,
-            'Content-Type' => 'application/json',
-        ])->put("{$this->baseUrlBooking}/orders/cancel", $payload);
+        $response = $this->client->bookingPut('/orders/cancel', $payload);
 
         if ($response->successful()) {
             $order->update([
                 'shipping_tracking_number' => null,
                 'shipping_label_url' => null,
                 'komerce_order_id' => null,
-                'order_status' => 'canceled',
+                'order_status' => Order::STATUS_CANCELLED,
             ]);
 
             return;
@@ -304,10 +138,7 @@ class ShippingService
         Log::info('KOMERCE SCHEDULE PICKUP REQUEST:', $payload);
 
         // 3. Request
-        $response = Http::withHeaders([
-            'x-api-key' => $this->deliveryKey,
-            'Content-Type' => 'application/json',
-        ])->post("{$this->baseUrlBooking}/pickup/request", $payload);
+        $response = $this->client->bookingPost('/pickup/request', $payload);
 
         // 4. Handle Response
         $result = $response->json();
@@ -354,37 +185,6 @@ class ShippingService
         }
 
         throw new Exception('Pickup Schedule Failed: '.($result['meta']['message'] ?? 'Unknown Error'));
-    }
-
-    /**
-     * Handle Webhook Logic
-     */
-    public function updateStatusFromWebhook(array $data): void
-    {
-        $resi = $data['cnote'] ?? $data['awb'] ?? null;
-        $courierStatus = strtoupper($data['status'] ?? '');
-
-        if ($resi) {
-            $order = Order::where('shipping_tracking_number', $resi)->first();
-
-            if ($order) {
-                $newStatus = $order->order_status;
-
-                // Map Courier Status to Local Status
-                if (in_array($courierStatus, ['DELIVERED', 'POD'])) {
-                    $newStatus = 'completed';
-                } elseif (in_array($courierStatus, ['RETUR', 'RETURNED'])) {
-                    $newStatus = 'canceled';
-                } elseif (in_array($courierStatus, ['ON PROCESS', 'MANIFEST'])) {
-                    $newStatus = 'shipped';
-                }
-
-                if ($newStatus !== $order->order_status) {
-                    $order->update(['order_status' => $newStatus]);
-                    Log::info("Order #{$order->id} status updated to {$newStatus} via Webhook");
-                }
-            }
-        }
     }
 
     /**
@@ -456,7 +256,7 @@ class ShippingService
             'brand_name' => 'Skin Lab Beauty',
             'shipper_name' => 'Admin Skin Lab',
             'shipper_phone' => '08123456789',
-            'shipper_destination_id' => $this->originId,
+            'shipper_destination_id' => $this->client->originId(),
             'shipper_address' => 'Jl. Gudang Skin Lab No 1',
             'shipper_email' => 'admin@skinlab.com',
 

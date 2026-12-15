@@ -8,7 +8,7 @@ use App\Models\OrderItem;
 use App\Models\Product;
 use App\Models\ProductVariant;
 use App\Models\User;
-use App\Services\ShippingService;
+use App\Services\Shipping\ShipmentBookingService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;
 use Mockery\MockInterface;
@@ -136,7 +136,7 @@ class AdminOrderActionsTest extends TestCase
     {
         [$order] = $this->orderWithItem('processing', 5, 1);
 
-        $this->mock(ShippingService::class, function (MockInterface $mock) {
+        $this->mock(ShipmentBookingService::class, function (MockInterface $mock) {
             $mock->shouldReceive('bookShipment')->once()->andReturn(['order_no' => 'KMR-123']);
         });
 
@@ -153,7 +153,7 @@ class AdminOrderActionsTest extends TestCase
             'shipping_tracking_number' => 'KMR-EXISTING',
         ]);
 
-        $this->mock(ShippingService::class, function (MockInterface $mock) {
+        $this->mock(ShipmentBookingService::class, function (MockInterface $mock) {
             $mock->shouldNotReceive('bookShipment');
         });
 
@@ -164,7 +164,7 @@ class AdminOrderActionsTest extends TestCase
 
     public function test_schedule_pickup_delegates_and_validates_vehicle(): void
     {
-        $this->mock(ShippingService::class, function (MockInterface $mock) {
+        $this->mock(ShipmentBookingService::class, function (MockInterface $mock) {
             $mock->shouldReceive('schedulePickup')->once()->andReturn([]);
         });
 
@@ -213,7 +213,7 @@ class AdminOrderActionsTest extends TestCase
         [$processing] = $this->orderWithItem('processing', 5, 1);
         [$pending] = $this->orderWithItem('pending', 5, 1);
 
-        $this->mock(ShippingService::class, function (MockInterface $mock) {
+        $this->mock(ShipmentBookingService::class, function (MockInterface $mock) {
             $mock->shouldReceive('bookShipment')->once()->andReturn(['order_no' => 'KMR-9']);
         });
 

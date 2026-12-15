@@ -9,7 +9,7 @@ use App\Models\ProductVariant;
 use App\Notifications\CancellationRejected;
 use App\Notifications\OrderCancelled;
 use App\Notifications\OrderStatusUpdated;
-use App\Services\ShippingService;
+use App\Services\Shipping\ShipmentBookingService;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -25,7 +25,8 @@ use Illuminate\Support\Facades\Log;
 class AdminOrderService
 {
     public function __construct(
-        protected ShippingService $shippingService
+        protected ShipmentBookingService $shippingService,
+        protected ShippingLabelService $shippingLabelService
     ) {}
 
     public function search(?string $search, string $status, ?string $date): LengthAwarePaginator
@@ -309,7 +310,7 @@ class AdminOrderService
                 $order = Order::find($orderId);
 
                 if ($order && $order->shipping_tracking_number) {
-                    $this->shippingService->generateLabel($order);
+                    $this->shippingLabelService->generate($order);
                 }
             } catch (\Throwable $e) {
                 Log::error('Bulk label printing failed', ['order_id' => $orderId, 'exception' => $e]);
