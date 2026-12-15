@@ -2,28 +2,21 @@
 
 namespace App\Services\Skin;
 
+use App\Events\Skin\RoutineCompleted;
 use App\Models\PointTransaction;
 use App\Models\Product;
 use App\Models\RoutineCompletion;
 use App\Models\SkincareRoutine;
 use App\Models\User;
-use App\Services\FcmService;
 use App\Services\Rewards\PointService;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
 
 class SkincareService
 {
-    protected PointService $pointService;
-
-    protected FcmService $fcmService;
-
-    public function __construct(PointService $pointService, FcmService $fcmService)
-    {
-        $this->pointService = $pointService;
-        $this->fcmService = $fcmService;
-    }
+    public function __construct(
+        protected PointService $pointService
+    ) {}
 
     // --- FORMATTER DATA (AGAR GAMBAR MUNCUL) ---
     public function formatForFrontend(SkincareRoutine $routine)
@@ -224,16 +217,7 @@ class SkincareService
                 'Daily Routine Bonus ('.now()->format('Y-m-d').')'
             );
 
-            try {
-                $this->fcmService->sendToUser(
-                    $user->id,
-                    'Routine Complete!',
-                    'Great job! You earned +5 Points today.',
-                    '/rewards'
-                );
-            } catch (\Exception $e) {
-                Log::error('FCM Error: '.$e->getMessage());
-            }
+            DB::afterCommit(fn () => event(new RoutineCompleted($user)));
         }
     }
 

@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Events\Reviews\ReviewSubmitted;
 use App\Exceptions\DomainException;
 use App\Models\Order;
 use App\Models\Review;
@@ -9,19 +10,12 @@ use App\Models\User;
 use App\Services\Rewards\PointService;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
 
 class ReviewService
 {
-    protected PointService $pointService;
-
-    protected FcmService $fcmService;
-
-    public function __construct(PointService $pointService, FcmService $fcmService)
-    {
-        $this->pointService = $pointService;
-        $this->fcmService = $fcmService;
-    }
+    public function __construct(
+        protected PointService $pointService
+    ) {}
 
     /**
      * Submit a new review and grant rewards
@@ -32,7 +26,9 @@ class ReviewService
         $this->validateReviewEligibility($user, $data['order_id'], $data['product_id']);
 
         // 2. Execute Transaction
-        DB::transaction(function () use ($user, $data) {
+        $createdReview = null;
+
+        DB::transaction(function () use ($user, $data, &$createdReview) {
 
             $imagePath = null;
             if (isset($data['image']) && $data['image'] instanceof UploadedFile) {
@@ -59,21 +55,10 @@ class ReviewService
                 "Review Bonus: {$productName}"
             );
 
-            // C. Send Notification (Async-like via Service)
-            // We do this inside transaction or right after.
-            // If strictly inside, ensure FcmService handles exceptions so DB doesn't rollback on net error.
-            try {
-                $this->fcmService->sendToUser(
-                    $user->id,
-                    'Points Received!',
-                    'Thanks for your review! You earned +10 Points.',
-                    '/products/'.($review->product->slug ?? '')
-                );
-            } catch (\Exception $e) {
-                // Log only, do not fail the review submission
-                Log::warning('Failed sending review notification: '.$e->getMessage());
-            }
+            $createdReview = $review;
         });
+
+        event(new ReviewSubmitted($createdReview));
     }
 
     /**

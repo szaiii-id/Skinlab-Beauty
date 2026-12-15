@@ -2,13 +2,13 @@
 
 namespace App\Services\Orders;
 
+use App\Events\Orders\AdminOrderCancelled;
+use App\Events\Orders\AdminOrderStatusChanged;
+use App\Events\Orders\CancellationRejectedByAdmin;
 use App\Exceptions\DomainException;
 use App\Models\Order;
 use App\Models\OrderCancellation;
 use App\Models\ProductVariant;
-use App\Notifications\CancellationRejected;
-use App\Notifications\OrderCancelled;
-use App\Notifications\OrderStatusUpdated;
 use App\Services\Shipping\ShipmentBookingService;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\DB;
@@ -116,16 +116,14 @@ class AdminOrderService
 
             $order->update($updateData);
 
-            if ($order->user) {
-                $order->user->notify(new OrderStatusUpdated($order));
-            }
-
             Log::info('Order updated successfully', [
                 'order_id' => $order->id,
                 'old_status' => $order->getOriginal('order_status'),
                 'new_status' => $validated['order_status'],
             ]);
         });
+
+        event(new AdminOrderStatusChanged($order));
     }
 
     /**
@@ -159,10 +157,6 @@ class AdminOrderService
                 'notes' => $order->notes."\n[Admin Cancelled]: ".$reason,
             ]);
 
-            if ($order->user) {
-                $order->user->notify(new OrderCancelled($order));
-            }
-
             $this->restockItems($order);
 
             if ($order->payment_status === Order::PAYMENT_PAID) {
@@ -171,6 +165,8 @@ class AdminOrderService
 
             $this->cancelCourierBooking($order);
         });
+
+        event(new AdminOrderCancelled($order));
     }
 
     /**
@@ -333,10 +329,8 @@ class AdminOrderService
             }
 
             $order->update(['order_status' => 'processing']);
-
-            if ($order->user) {
-                $order->user->notify(new CancellationRejected($order));
-            }
         });
+
+        event(new CancellationRejectedByAdmin($order));
     }
 }

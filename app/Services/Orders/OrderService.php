@@ -2,6 +2,10 @@
 
 namespace App\Services\Orders;
 
+use App\Events\Orders\CancellationRequestedByCustomer;
+use App\Events\Orders\OrderCancelledByCustomer;
+use App\Events\Orders\OrderPaid;
+use App\Events\Orders\OrderPaymentFailed;
 use App\Exceptions\DomainException;
 use App\Models\Order;
 use App\Models\OrderCancellation;
@@ -9,7 +13,6 @@ use App\Models\OrderItem;
 use App\Models\ProductVariant;
 use App\Models\User;
 use App\Models\UserReward;
-use App\Services\FcmService;
 use App\Services\PaymentService;
 use App\Services\Rewards\MembershipService;
 use App\Services\Rewards\PointService;
@@ -18,25 +21,11 @@ use Illuminate\Support\Facades\Log;
 
 class OrderService
 {
-    protected PaymentService $paymentService;
-
-    protected FcmService $fcmService;
-
-    protected PointService $pointService;       // [BARU]
-
-    protected MembershipService $membershipService;
-
     public function __construct(
-        PaymentService $paymentService,
-        FcmService $fcmService,
-        PointService $pointService,
-        MembershipService $membershipService
-    ) {
-        $this->paymentService = $paymentService;
-        $this->fcmService = $fcmService;
-        $this->pointService = $pointService;
-        $this->membershipService = $membershipService;
-    }
+        protected PaymentService $paymentService,
+        protected PointService $pointService,
+        protected MembershipService $membershipService
+    ) {}
 
     public function createOrder(User $user, array $data): Order
     {
@@ -175,11 +164,15 @@ class OrderService
      */
     public function cancelOrder(User $user, int $orderId, string $reason): array
     {
-        return DB::transaction(function () use ($user, $orderId, $reason) {
+        $capturedOrder = null;
+
+        $result = DB::transaction(function () use ($user, $orderId, $reason, &$capturedOrder) {
             $order = Order::where('id', $orderId)
                 ->where('user_id', $user->id)
                 ->lockForUpdate()
                 ->firstOrFail();
+
+            $capturedOrder = $order;
 
             // Gunakan Constants agar konsisten
             if (! in_array($order->order_status, [Order::STATUS_PENDING, Order::STATUS_PROCESSING, 'paid'])) { // Sesuaikan jika ada status 'paid' khusus
@@ -219,13 +212,6 @@ class OrderService
                 //      $this->walletService->refund($user, $order->total_amount);
                 // }
 
-                $this->fcmService->sendToUser(
-                    $user->id,
-                    'Order Canceled',
-                    "Order #{$order->order_number} has been successfully canceled.",
-                    '/orders'
-                );
-
                 return ['status' => Order::STATUS_CANCELLED, 'message' => 'Order successfully canceled.'];
             }
 
@@ -233,16 +219,19 @@ class OrderService
             else {
                 $order->update(['order_status' => 'cancellation_requested']);
 
-                $this->fcmService->sendToUser(
-                    $user->id,
-                    'Cancellation Requested',
-                    'Request submitted. Waiting for admin approval.',
-                    '/orders'
-                );
-
                 return ['status' => 'requested', 'message' => 'Cancellation request submitted. Waiting for admin approval.'];
             }
         });
+
+        if ($capturedOrder) {
+            match ($result['status'] ?? null) {
+                Order::STATUS_CANCELLED => event(new OrderCancelledByCustomer($capturedOrder, $reason)),
+                'requested' => event(new CancellationRequestedByCustomer($capturedOrder, $reason)),
+                default => null,
+            };
+        }
+
+        return $result;
     }
 
     /**
@@ -267,16 +256,10 @@ class OrderService
             // blocking the order if point system fails.
             $this->grantRewards($order);
 
-            // 3. Send Success Notification
-            $this->fcmService->sendToUser(
-                $order->user_id,
-                'Payment Confirmed!',
-                "Order #{$order->order_number} is now being processed.",
-                '/orders'
-            );
-
             Log::info("Payment success processed for Order #{$order->order_number}");
         });
+
+        event(new OrderPaid($order));
     }
 
     /**
@@ -303,16 +286,10 @@ class OrderService
                 }
             }
 
-            // 3. Send Failed Notification
-            $this->fcmService->sendToUser(
-                $order->user_id,
-                'Payment Failed',
-                "Order #{$order->order_number} was canceled due to payment failure.",
-                '/orders'
-            );
-
             Log::info("Payment failed processed for Order #{$order->order_number}, Stock restored.");
         });
+
+        event(new OrderPaymentFailed($order));
     }
 
     /**
