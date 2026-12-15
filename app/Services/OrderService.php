@@ -222,7 +222,7 @@ class OrderService
                     '/orders'
                 );
 
-                return ['status' => 'canceled', 'message' => 'Order successfully canceled.'];
+                return ['status' => Order::STATUS_CANCELLED, 'message' => 'Order successfully canceled.'];
             }
 
             // Skenario B: Sudah Dibayar/Proses -> Butuh Approval Admin
@@ -289,7 +289,7 @@ class OrderService
             // 1. Update Status
             $order->update([
                 'payment_status' => 'failed',
-                'order_status' => 'canceled',
+                'order_status' => Order::STATUS_CANCELLED,
             ]);
 
             // 2. Restore Stock (Increment stock back)

@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Product;
 use App\Models\ProductVariant;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -18,6 +19,7 @@ class ProductVariantFactory extends Factory
     public function definition(): array
     {
         return [
+            'product_id' => Product::factory(),
 
             'volume' => fake()->randomElement(['30ml', '50ml', '100ml']),
             'color_shade' => null,

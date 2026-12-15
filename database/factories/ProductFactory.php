@@ -28,8 +28,8 @@ class ProductFactory extends Factory
         ];
 
         return [
-            'category_id' => Category::inRandomOrder()->first()->id,
-            'brand_id' => Brand::inRandomOrder()->first()->id,
+            'category_id' => Category::factory(),
+            'brand_id' => Brand::factory(),
             'name' => 'Product '.$productName,
             'slug' => Str::slug($productName),
             'description' => fake()->paragraph(),

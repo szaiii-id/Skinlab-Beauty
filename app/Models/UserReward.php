@@ -28,4 +28,9 @@ class UserReward extends Model
     {
         return $this->belongsTo(Reward::class);
     }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }

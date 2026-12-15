@@ -104,15 +104,18 @@ treat this file as the setup source of truth, and `docs/refactor/` as the refact
 
 ## Testing state
 
-- PHP: 55 feature tests passing (`php artisan test` via Sail), including
-  regression suites for error handling, order-tracking ownership, and shared
-  Inertia props (`tests/Feature/Errors`, `tests/Feature/Security`).
+- PHP: 85 tests passing (`php artisan test` via Sail), including domain suites
+  for checkout/payment/stock, reward redemption, cart, review/return, admin
+  role matrix, and product contract (`tests/Feature/Domain`), plus regression
+  suites for error handling, order-tracking ownership, and shared Inertia
+  props (`tests/Feature/Errors`, `tests/Feature/Security`).
 - Frontend: Vitest unit tests for `lib/format` & `lib/order-status`, Vue Test
   Utils component test for `ProductCard` (`npm run test:unit`), Playwright
   guest smoke journeys (`e2e/smoke.spec.ts`, `npm run test:e2e`).
 - Pyramid plan: `docs/refactor/04-testing-piramida.md`. Authenticated E2E
   journeys still need seeded fixtures.
-- Factories exist only for Product, ProductVariant, and User.
+- Factories exist for User, Category, Brand, Product, ProductVariant,
+  UserAddress, Order, OrderItem, Reward, UserReward, OrderReturn, Review.
 
 ## CI reality
 
