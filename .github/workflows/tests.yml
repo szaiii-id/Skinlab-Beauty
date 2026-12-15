@@ -71,6 +71,9 @@ jobs:
       - name: Coverage gate (ratchet, floors only rise)
         run: python3 scripts/coverage_gate.py build/coverage.clover
 
+      - name: Mutation testing (Orders + Rewards, MSI ratchet)
+        run: vendor/bin/infection --threads=auto --no-progress
+
       - name: Upload coverage report
         if: always()
         uses: actions/upload-artifact@v4
