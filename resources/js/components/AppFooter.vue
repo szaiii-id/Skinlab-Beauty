@@ -166,7 +166,7 @@ const handleNewsletterSubmit = () => {
                 class="flex flex-col items-center justify-between gap-4 border-t border-gray-200 pt-8 md:flex-row"
             >
                 <p
-                    class="text-center text-xs text-gray-400 md:order-1 md:text-left"
+                    class="text-center text-xs text-gray-500 md:order-1 md:text-left"
                 >
                     © 2025 SkinLab Beauty. All rights reserved.
                 </p>

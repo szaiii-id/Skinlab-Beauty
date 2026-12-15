@@ -106,7 +106,7 @@ const displayTags = computed(() =>
             />
             <div
                 v-else
-                class="flex h-full w-full flex-col items-center justify-center text-gray-300"
+                class="flex h-full w-full flex-col items-center justify-center text-gray-500"
             >
                 <span class="text-xs font-medium">No Image</span>
             </div>
@@ -159,7 +159,7 @@ const displayTags = computed(() =>
         <div class="relative flex flex-1 flex-col p-3 md:p-4">
             <div class="mb-1 flex items-center justify-between gap-1">
                 <span
-                    class="max-w-[60%] truncate text-[11px] font-extrabold tracking-widest text-gray-400 uppercase transition-colors hover:text-brand-700 md:text-xs"
+                    class="max-w-[60%] truncate text-[11px] font-extrabold tracking-widest text-gray-500 uppercase transition-colors hover:text-brand-700 md:text-xs"
                 >
                     {{ displayBrand }}
                 </span>
@@ -211,7 +211,7 @@ const displayTags = computed(() =>
                     {{ ratingValue > 0 ? ratingValue.toFixed(1) : 'New' }}
                 </span>
                 <span
-                    class="ml-0.5 pt-0.5 text-[11px] text-gray-400 md:text-xs"
+                    class="ml-0.5 pt-0.5 text-[11px] text-gray-500 md:text-xs"
                 >
                     ({{ reviewCount }})
                 </span>
@@ -235,7 +235,7 @@ const displayTags = computed(() =>
                 <div class="flex flex-col">
                     <div v-if="hasDiscount" class="flex flex-col leading-none">
                         <span
-                            class="mb-0.5 text-xs text-gray-400 line-through decoration-brand-600/40"
+                            class="mb-0.5 text-xs text-gray-500 line-through decoration-brand-600/40"
                         >
                             {{ formatIDR(displayPrice) }}
                         </span>

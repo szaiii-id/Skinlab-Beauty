@@ -2,11 +2,15 @@
 
 namespace Database\Seeders;
 
+use App\Models\Admin;
 use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Product;
 use App\Models\ProductVariant;
+use App\Models\User;
+use App\Models\UserAddress;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 /**
  * Minimal disposable catalog for the E2E smoke tests.
@@ -51,6 +55,45 @@ class E2ETestSeeder extends Seeder
                 'price' => 150000,
                 'stock' => 5,
                 'image_url' => null,
+            ],
+        );
+
+        // --- Authenticated fixtures (verified customer + default
+        // address, no 2FA so login lands straight on the dashboard) ---
+        $customer = User::firstOrCreate(
+            ['email' => 'e2e-customer@example.test'],
+            [
+                'name' => 'E2E Customer',
+                'password' => Hash::make('password'),
+                'email_verified_at' => now(),
+                'two_factor_secret' => null,
+                'two_factor_recovery_codes' => null,
+                'two_factor_confirmed_at' => null,
+            ],
+        );
+
+        UserAddress::firstOrCreate(
+            ['user_id' => $customer->id, 'is_default' => true],
+            [
+                'receiver_name' => 'E2E Customer',
+                'phone_number' => '081234567890',
+                'province_code' => '31',
+                'city_code' => '3171',
+                'district_code' => '3171010',
+                'full_address' => 'Jl. E2E Test No. 1, Jakarta',
+                'postal_code' => '12110',
+                'type' => 'home',
+                'is_active' => true,
+            ],
+        );
+
+        Admin::firstOrCreate(
+            ['email' => 'e2e-admin@example.test'],
+            [
+                'name' => 'E2E Admin',
+                'password' => Hash::make('password'),
+                'role' => 'super_admin',
+                'is_active' => true,
             ],
         );
     }
