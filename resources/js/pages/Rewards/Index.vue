@@ -1,5 +1,10 @@
 <script setup lang="ts">
 import DashboardLayout from '@/layouts/DashboardLayout.vue'; // Pastikan path layout sesuai project Anda
+import type {
+    PointHistoryRow,
+    RewardRow,
+    UserVoucherRow,
+} from '@/lib/reward-types';
 import { Head, router } from '@inertiajs/vue3';
 import { Gift, History, Ticket } from 'lucide-vue-next';
 import Swal from 'sweetalert2';
@@ -14,19 +19,19 @@ import UserVouchers from '@/components/rewards/UserVouchers.vue';
 defineOptions({ layout: DashboardLayout });
 
 // Props dari Controller
-defineProps({
-    points: Number,
-    tier: String, // Menerima data level member (Bronze/Silver/Gold)
-    rewards: Array,
-    my_vouchers: Array,
-    history: Array,
-});
+defineProps<{
+    points: number;
+    tier: string;
+    rewards: RewardRow[];
+    my_vouchers: UserVoucherRow[];
+    history: PointHistoryRow[];
+}>();
 
 // State untuk Tab Aktif
 const activeTab = ref('catalog'); // Default tab
 
 // Action: Handle Redeem dengan Konfirmasi SweetAlert
-const handleRedeem = (reward) => {
+const handleRedeem = (reward: RewardRow) => {
     Swal.fire({
         title: '<span class="text-gray-900 font-bold">Redeem Reward?</span>',
         text: `Exchange ${reward.points_required} points for "${reward.name}"?`,

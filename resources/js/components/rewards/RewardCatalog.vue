@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { formatNumber } from '@/lib/format';
+import type { RewardRow } from '@/lib/reward-types';
 import { ArrowRight, Lock, Ticket } from 'lucide-vue-next';
 
-defineProps({
-    rewards: Array,
-    userPoints: Number,
-});
+defineProps<{
+    rewards: RewardRow[];
+    userPoints: number;
+}>();
 
 defineEmits(['redeem']);
 </script>

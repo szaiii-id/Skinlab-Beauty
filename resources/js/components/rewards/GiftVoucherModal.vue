@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { RewardRow } from '@/lib/reward-types';
 import { router } from '@inertiajs/vue3';
 import {
     AlertTriangle,
@@ -13,16 +14,16 @@ import Swal from 'sweetalert2';
 import { computed, ref } from 'vue';
 
 // Props received from Parent
-const props = defineProps({
-    show: Boolean, // Show status
-    users: Array, // Selected users (Set of IDs)
-    rewards: Array, // Reward data from DB
-    submitUrl: String, // Target URL
-});
+const props = defineProps<{
+    show?: boolean;
+    users: Set<number>;
+    rewards: RewardRow[];
+    submitUrl: string;
+}>();
 
 const emit = defineEmits(['close', 'success']);
 
-const selectedRewardId = ref('');
+const selectedRewardId = ref<number | string>('');
 const isSending = ref(false);
 const isDropdownOpen = ref(false);
 
@@ -32,7 +33,7 @@ const selectedReward = computed(() => {
 });
 
 // Function to handle selection from custom dropdown
-const selectReward = (id) => {
+const selectReward = (id: number) => {
     selectedRewardId.value = id;
     isDropdownOpen.value = false;
 };
@@ -63,7 +64,11 @@ const submitGift = () => {
                         isSending.value = false;
 
                         // Access Flash Messages from Laravel
-                        const flash = page.props.flash || {};
+                        const flash = (page.props.flash ?? {}) as {
+                            error?: string;
+                            warning?: string;
+                            success?: string;
+                        };
 
                         // CASE 1: Error (Flash Error)
                         if (flash.error) {
