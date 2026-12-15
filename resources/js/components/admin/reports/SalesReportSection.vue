@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { useSalesChart } from '@/composables/useSalesChart';
 import { formatIDR } from '@/lib/format';
+import type { ReportData } from '@/lib/report-types';
 import { TrendingDown, TrendingUp } from 'lucide-vue-next';
 
-const props = defineProps({
-    data: { type: Object, default: () => ({}) },
-});
+const props = defineProps<{
+    data: ReportData;
+}>();
 
 const { isTrendingUp, trendColor, chartPoints, chartPath, areaPath } =
     useSalesChart(() => props.data);
@@ -81,7 +82,7 @@ const { isTrendingUp, trendColor, chartPoints, chartPath, areaPath } =
                         <div class="flex items-center gap-4">
                             <span
                                 class="font-mono text-lg font-bold text-slate-300"
-                                >0{{ i + 1 }}</span
+                                >0{{ Number(i) + 1 }}</span
                             >
                             <div>
                                 <p class="font-bold text-slate-700">

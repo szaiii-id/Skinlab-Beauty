@@ -6,6 +6,7 @@ import LoyaltyReportSection from '@/components/admin/reports/LoyaltyReportSectio
 import OperationsReportSection from '@/components/admin/reports/OperationsReportSection.vue';
 import SalesReportSection from '@/components/admin/reports/SalesReportSection.vue';
 import AdminLayout from '@/layouts/AdminLayout.vue';
+import type { ReportData } from '@/lib/report-types';
 import { Link, router } from '@inertiajs/vue3';
 import {
     AlertTriangle,
@@ -19,11 +20,11 @@ import {
 } from 'lucide-vue-next';
 import { ref } from 'vue';
 
-const props = defineProps({
-    tab: String,
-    data: Object,
-    filters: Object,
-});
+const props = defineProps<{
+    tab: string;
+    data: ReportData;
+    filters: { start_date: string; end_date: string };
+}>();
 
 // State
 const startDate = ref(props.filters.start_date);
@@ -76,7 +77,7 @@ const tabs = [
 ];
 
 // Actions
-const switchTab = (tabId) => {
+const switchTab = (tabId: string) => {
     router.get(
         route('admin.reports.index'),
         { tab: tabId, start_date: startDate.value, end_date: endDate.value },

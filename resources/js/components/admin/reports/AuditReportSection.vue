@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { formatIDR } from '@/lib/format';
+import type { ReportData } from '@/lib/report-types';
 import { Package, ShieldAlert } from 'lucide-vue-next';
 
-defineProps({
-    data: { type: Object, default: () => ({}) },
-});
+defineProps<{
+    data: ReportData;
+}>();
 </script>
 
 <template>
