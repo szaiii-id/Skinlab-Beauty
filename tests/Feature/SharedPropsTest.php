@@ -22,13 +22,13 @@ class SharedPropsTest extends TestCase
     {
         parent::setUp();
 
-        Route::middleware('web')->get('/__props', fn () => Inertia::render('Welcome'));
+        Route::middleware('web')->get('/__props', fn () => Inertia::render('Home'));
     }
 
     public function test_guest_receives_no_operational_counters(): void
     {
         $this->get('/__props')->assertInertia(fn (Assert $page) => $page
-            ->component('Welcome')
+            ->component('Home')
             ->where('counts', [])
         );
     }

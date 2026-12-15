@@ -4,7 +4,6 @@ namespace App\Services\Catalog;
 
 use App\Models\PromoBanner;
 use App\Repositories\Catalog\PromoBannerRepository;
-use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
@@ -36,20 +35,6 @@ class PromoBannerService
         });
     }
 
-    /**
-     * ====================================================================
-     * BAGIAN BACKEND (ADMIN MANAGEMENT)
-     * ====================================================================
-     */
-
-    // 1. GET LIST FOR TABLE
-    public function getForAdmin(): LengthAwarePaginator
-    {
-        return $this->repo->getForDataTable();
-    }
-
-    // 2. CREATE (UPLOAD + SYNC VARIANTS)
-    // Perhatikan parameter ke-3 sekarang $syncVariants (format pivot)
     public function createBanner(array $data, ?UploadedFile $image, array $syncVariants = []): PromoBanner
     {
         $disk = config('filesystems.default', 'public');

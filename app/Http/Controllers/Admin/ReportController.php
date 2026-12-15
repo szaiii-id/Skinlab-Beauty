@@ -2,12 +2,13 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Exports\Reports\Sales\SalesReportExport;
 use App\Http\Controllers\Controller;
 use App\Models\BanRequest;
 use App\Models\Order;
 use App\Models\OrderCancellation;
-use App\Models\OrderItem;
 // Models (Lengkap Sesuai Kode Asli Anda)
+use App\Models\OrderItem;
 use App\Models\OrderReturn;
 use App\Models\ProductVariant;
 use App\Models\Review;
@@ -19,6 +20,7 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
+use Maatwebsite\Excel\Facades\Excel;
 
 class ReportController extends Controller
 {
@@ -62,7 +64,12 @@ class ReportController extends Controller
 
     public function export(Request $request)
     {
-        return back()->with('message', 'Export functionality is ready.');
+        $start = $request->get('start_date') ? Carbon::parse($request->get('start_date'))->startOfDay() : Carbon::now()->startOfMonth();
+        $end = $request->get('end_date') ? Carbon::parse($request->get('end_date'))->endOfDay() : Carbon::now()->endOfMonth();
+
+        $fileName = 'laporan-penjualan-'.$start->format('Y-m-d').'-sampai-'.$end->format('Y-m-d').'.xlsx';
+
+        return Excel::download(new SalesReportExport($start->format('Y-m-d'), $end->format('Y-m-d')), $fileName);
     }
 
     // --- CENTRAL LOGIC ---

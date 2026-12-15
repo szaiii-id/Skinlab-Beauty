@@ -2,7 +2,6 @@
 
 namespace App\Services\Customers;
 
-use App\Enums\OrderStatus;
 use App\Events\Customers\GiftSentToUser;
 use App\Exceptions\DomainException;
 use App\Models\User;
@@ -15,85 +14,6 @@ class CustomerService
     public function __construct(
         protected RewardService $rewardService
     ) {}
-
-    /**
-     * Get filtered users dengan logic baru
-     */
-    public function getFilteredUsers($filter = 'all', $search = null)
-    {
-        $query = User::query();
-
-        // === FILTER LOGIC ===
-        if ($filter === 'sleeping_beauty') {
-            // User TIDAK order dalam 90 hari terakhir
-            $query->whereDoesntHave('orders', function ($q) {
-                $q->where('created_at', '>=', now()->subDays(90));
-            });
-        } elseif ($filter === 'loyal_queen') {
-            // User dengan spend ≥2jt ATAU completed order ≥5
-            $query->whereHas('orders', function ($q) {
-                $q->select('user_id')
-                    ->where('order_status', 'completed')
-                    ->groupBy('user_id')
-                    ->havingRaw('SUM(total_amount) >= 2000000 OR COUNT(*) >= 5');
-            });
-        } elseif ($filter === 'first_time_buyers') {
-            // 🌱 User pertama kali belanja dalam 30 hari
-            $query->whereHas('orders', function ($q) {
-                $q->select('user_id')
-                    ->where('order_status', 'completed')
-                    ->groupBy('user_id')
-                    ->havingRaw('COUNT(*) = 1') // Hanya 1 transaksi
-                    ->havingRaw('MAX(created_at) >= ?', [now()->subDays(30)]);
-            });
-        }
-        // 'all' → no filter
-
-        // === SEARCH ===
-        if (! empty($search)) {
-            $query->where(function ($q) use ($search) {
-                $q->where('name', 'like', "%{$search}%")
-                    ->orWhere('email', 'like', "%{$search}%");
-            });
-        }
-
-        // === ORDER/SORTING LOGIC ===
-        if ($filter === 'all') {
-            // DEFAULT: Sort by Last Order Date (aktifitas terkini)
-            $query->orderByRaw('
-                COALESCE(
-                    (SELECT MAX(created_at) FROM orders 
-                     WHERE user_id = users.id AND order_status = "completed"),
-                    users.created_at
-                ) DESC
-            ');
-        } else {
-            // Untuk filter lain: sort by created_at (default)
-            $query->latest();
-        }
-
-        // === GET RESULTS ===
-        $users = $query->with(['orders' => function ($q) {
-            $q->where('order_status', 'completed');
-        }])->paginate(10);
-
-        // === MANUAL CALCULATION (untuk frontend) ===
-        $users->getCollection()->transform(function ($user) {
-            $completedOrders = $user->orders->where('order_status', OrderStatus::Completed);
-
-            $user->orders_count = $user->orders->count();
-            $user->completed_orders_count = $completedOrders->count();
-            $user->orders_sum_total_amount = $completedOrders->sum('total_amount');
-
-            // Hitung last order date untuk display
-            $lastOrder = $user->orders->sortByDesc('created_at')->first();
-            $user->last_order_date = $lastOrder ? $lastOrder->created_at : null;
-
-            return $user;
-        });
-
-        return $users;
-    }
 
     /**
      * Get filtered users optimized
