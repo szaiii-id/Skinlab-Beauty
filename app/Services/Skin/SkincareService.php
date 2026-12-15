@@ -112,26 +112,6 @@ class SkincareService
         ]);
     }
 
-    public function updateRoutine(SkincareRoutine $routine, array $data): void
-    {
-        $finalTime = $routine->reminder_time;
-
-        // Logic Update Waktu
-        if (! empty($data['reminder_time'])) {
-            $finalTime = $this->convertTimeInput($data['reminder_time'], $data['timezone_input'] ?? null);
-        } elseif (isset($data['is_reminder_active']) && ! $data['is_reminder_active']) {
-            $finalTime = null;
-        }
-
-        $routine->update([
-            'step_order' => $data['step_order'],
-            'note' => $data['note'],
-            'reminder_time' => $finalTime,
-            'is_reminder_active' => $data['is_reminder_active'] ?? false,
-            'repeat_frequency' => $data['repeat_frequency'],
-        ]);
-    }
-
     public function toggleCompletion(User $user, int $routineId): void
     {
         $routine = SkincareRoutine::where('user_id', $user->id)->findOrFail($routineId);
@@ -219,43 +199,5 @@ class SkincareService
 
             DB::afterCommit(fn () => event(new RoutineCompleted($user)));
         }
-    }
-
-    public function getUserRoutines(User $user)
-    {
-        $today = now()->day;
-
-        return SkincareRoutine::with([
-            'product' => function ($query) {
-                $query->select('id', 'name', 'thumbnail', 'brand_id', 'category_id', 'suitability_tags');
-            },
-            'product.brand:id,name',
-            'product.category:id,name',
-            'currentMonthCompletion',
-        ])
-            ->where('user_id', $user->id)
-            ->orderBy('step_order', 'asc')
-            ->orderBy('reminder_time', 'asc')
-            ->get()
-            ->map(function ($routine) use ($today) {
-                $completedDays = $routine->currentMonthCompletion->completed_days ?? [];
-
-                return [
-                    'id' => $routine->id,
-                    'name' => $routine->product ? $routine->product->name : $routine->custom_product_name,
-                    'image_url' => $routine->product->thumbnail ?? null,
-                    'note' => $routine->note,
-                    'step_order' => $routine->step_order,
-                    'reminder_time' => $routine->reminder_time,
-                    'is_reminder_active' => (bool) $routine->is_reminder_active,
-                    'repeat_frequency' => $routine->repeat_frequency,
-                    'product_id' => $routine->product_id,
-                    'custom_product_name' => $routine->custom_product_name,
-                    'brand_name' => $routine->product?->brand?->name,
-                    'category_name' => $routine->product?->category?->name,
-                    'tags' => $routine->product?->suitability_tags ?? [],
-                    'is_completed_today' => in_array($today, $completedDays),
-                ];
-            });
     }
 }

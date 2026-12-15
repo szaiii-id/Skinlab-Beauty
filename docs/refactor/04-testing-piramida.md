@@ -1,7 +1,7 @@
 # Piramida Pengujian (Unit, Component, Integration, E2E)
 
 > **Status implementasi (PR 1–6):** fondasi terpasang — integration test PHP/MySQL
-> (145 test lulus, termasuk regresi error-handling, kepemilikan tracking, shared
+> (147 test lulus, termasuk regresi error-handling, kepemilikan tracking, shared
 > props, dan suite domain uang: checkout/rollback/cap diskon, transisi & idempotensi
 > pembayaran, reward, cart session, review/return, matriks role admin, kontrak
 > ProductResource), unit test Vitest untuk `lib/format.ts` & `lib/order-status.ts`, component
