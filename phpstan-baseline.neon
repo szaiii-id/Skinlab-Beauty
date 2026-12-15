@@ -1,0 +1,889 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Method App\\Exports\\Reports\\Sales\\DailyTransactionSheet\:\:query\(\) has invalid return type Laravel\\Scout\\Builder\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Exports/Reports/Sales/DailyTransactionSheet.php
+
+		-
+			message: '#^Parameter \#1 \$row of method PhpOffice\\PhpSpreadsheet\\Worksheet\\Worksheet\:\:getRowDimension\(\) expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Exports/Reports/Sales/DailyTransactionSheet.php
+
+		-
+			message: '#^Relation ''user'' is not found in App\\Models\\Order model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Exports/Reports/Sales/DailyTransactionSheet.php
+
+		-
+			message: '#^Method App\\Exports\\Reports\\Sales\\ProductRankSheet\:\:query\(\) has invalid return type Laravel\\Scout\\Builder\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Exports/Reports/Sales/ProductRankSheet.php
+
+		-
+			message: '#^Relation ''cancellation'' is not found in App\\Models\\Order model\.$#'
+			identifier: larastan.relationExistence
+			count: 3
+			path: app/Http/Controllers/Admin/AdminOrderController.php
+
+		-
+			message: '#^Relation ''items'' is not found in App\\Models\\Order model\.$#'
+			identifier: larastan.relationExistence
+			count: 3
+			path: app/Http/Controllers/Admin/AdminOrderController.php
+
+		-
+			message: '#^Relation ''returns'' is not found in App\\Models\\Order model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Http/Controllers/Admin/AdminOrderController.php
+
+		-
+			message: '#^Relation ''shippingAddress'' is not found in App\\Models\\Order model\.$#'
+			identifier: larastan.relationExistence
+			count: 2
+			path: app/Http/Controllers/Admin/AdminOrderController.php
+
+		-
+			message: '#^Relation ''user'' is not found in App\\Models\\Order model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Http/Controllers/Admin/AdminOrderController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Order\:\:\$items\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Admin/AdminReturnController.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: app/Http/Controllers/Admin/AdminReturnController.php
+
+		-
+			message: '#^Relation ''order'' is not found in App\\Models\\OrderReturn model\.$#'
+			identifier: larastan.relationExistence
+			count: 4
+			path: app/Http/Controllers/Admin/AdminReturnController.php
+
+		-
+			message: '#^Relation ''product'' is not found in App\\Models\\Review model\.$#'
+			identifier: larastan.relationExistence
+			count: 2
+			path: app/Http/Controllers/Admin/AdminReviewController.php
+
+		-
+			message: '#^Relation ''user'' is not found in App\\Models\\Review model\.$#'
+			identifier: larastan.relationExistence
+			count: 2
+			path: app/Http/Controllers/Admin/AdminReviewController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Product\:\:\$image_url\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Admin/AdminSkinAnalysisController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\UserSkinProfile\:\:\$user\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Admin/AdminSkinAnalysisController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\UserSkinProfile\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\UserSkinProfile\>\:\:\$user\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Admin/AdminSkinAnalysisController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$price\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Admin/AdminSkinAnalysisController.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:withTrashed\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Controllers/Admin/AdminSkinAnalysisController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\Product\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Http/Controllers/Admin/AdminSkinAnalysisController.php
+
+		-
+			message: '#^Relation ''user'' is not found in App\\Models\\UserSkinProfile model\.$#'
+			identifier: larastan.relationExistence
+			count: 5
+			path: app/Http/Controllers/Admin/AdminSkinAnalysisController.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:ban\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Controllers/Admin/BanRequestController.php
+
+		-
+			message: '#^Parameter \#1 \$user of class App\\Events\\Customers\\UserBanned constructor expects App\\Models\\User, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Admin/BanRequestController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\PromoBanner\:\:\$selected_variants\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Admin/BannerController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\PromoBanner\:\:\$variants\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Admin/BannerController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Admin/BannerController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$thumbnail\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Admin/BannerController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\ProductVariant\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Http/Controllers/Admin/BannerController.php
+
+		-
+			message: '#^Relation ''variants'' is not found in App\\Models\\PromoBanner model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Http/Controllers/Admin/BannerController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Order\:\:\$date_group\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Admin/DashboardController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$product\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Admin/DashboardController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Http/Controllers/Admin/ReportController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$product\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Admin/ReportController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$sku\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Admin/ReportController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$volume\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Admin/ReportController.php
+
+		-
+			message: '#^Array has 2 duplicate keys with value ''type'' \(''type'', ''type''\)\.$#'
+			identifier: array.duplicateKey
+			count: 1
+			path: app/Http/Controllers/Admin/ReportController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\StockHistory\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Http/Controllers/Admin/ReportController.php
+
+		-
+			message: '#^Relation ''order'' is not found in App\\Models\\OrderReturn model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Http/Controllers/Admin/ReportController.php
+
+		-
+			message: '#^Relation ''reward'' is not found in App\\Models\\UserReward model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Http/Controllers/Admin/ReportController.php
+
+		-
+			message: '#^Relation ''user'' is not found in App\\Models\\Order model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Http/Controllers/Admin/ReportController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\StockOpname\:\:\$physical_qty\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Http/Controllers/Admin/StockOpnameController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\StockOpname\:\:\$product_variant_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Admin/StockOpnameController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\StockOpname\:\:\$system_qty\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Http/Controllers/Admin/StockOpnameController.php
+
+		-
+			message: '#^Access to protected property Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\StockOpname\>\:\:\$items\.$#'
+			identifier: property.protected
+			count: 1
+			path: app/Http/Controllers/Admin/StockOpnameController.php
+
+		-
+			message: '#^Relation ''items'' is not found in App\\Models\\StockOpname model\.$#'
+			identifier: larastan.relationExistence
+			count: 2
+			path: app/Http/Controllers/Admin/StockOpnameController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/CheckoutController.php
+
+		-
+			message: '#^Relation ''reward'' is not found in App\\Models\\UserReward model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Http/Controllers/CheckoutController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Order\:\:\$items\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/OrderController.php
+
+		-
+			message: '#^Relation ''items'' is not found in App\\Models\\Order model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Http/Controllers/OrderController.php
+
+		-
+			message: '#^Relation ''returnRequest'' is not found in App\\Models\\Order model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Http/Controllers/OrderController.php
+
+		-
+			message: '#^Relation ''reviews'' is not found in App\\Models\\Order model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Http/Controllers/OrderController.php
+
+		-
+			message: '#^Relation ''shippingAddress'' is not found in App\\Models\\Order model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Http/Controllers/OrderController.php
+
+		-
+			message: '#^Relation ''items'' is not found in App\\Models\\Order model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Http/Controllers/PaymentCallbackController.php
+
+		-
+			message: '#^Relation ''user'' is not found in App\\Models\\Order model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Http/Controllers/PaymentCallbackController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\PromoBanner\:\:\$variants\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/ProductPageController.php
+
+		-
+			message: '#^Relation ''variants'' is not found in App\\Models\\PromoBanner model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Http/Controllers/ProductPageController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$tier\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/RewardController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/SkincareRoutineController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\Product\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Http/Controllers/SkincareRoutineController.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\AdminProductResource\:\:\$brand_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/AdminProductResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\AdminProductResource\:\:\$category_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/AdminProductResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\AdminProductResource\:\:\$description\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/AdminProductResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\AdminProductResource\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/AdminProductResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\AdminProductResource\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/AdminProductResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\AdminProductResource\:\:\$thumbnail\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/AdminProductResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\AdminProductResource\:\:\$variants\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/AdminProductResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\BrandResource\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/BrandResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\BrandResource\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/BrandResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\BrandResource\:\:\$slug\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/BrandResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\CategoryResource\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/CategoryResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\CategoryResource\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/CategoryResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\CategoryResource\:\:\$slug\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/CategoryResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\ProductResource\:\:\$description\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/ProductResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\ProductResource\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/ProductResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\ProductResource\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/ProductResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\ProductResource\:\:\$reviews\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Http/Resources/ProductResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\ProductResource\:\:\$slug\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/ProductResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\ProductResource\:\:\$thumbnail\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/ProductResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\ProductResource\:\:\$variants\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/ProductResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\ProductVariantResource\:\:\$color_shade\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/ProductVariantResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\ProductVariantResource\:\:\$discount_info\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/ProductVariantResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\ProductVariantResource\:\:\$final_price\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/ProductVariantResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\ProductVariantResource\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/ProductVariantResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\ProductVariantResource\:\:\$image\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/ProductVariantResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\ProductVariantResource\:\:\$price\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/ProductVariantResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\ProductVariantResource\:\:\$stock\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/ProductVariantResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\ProductVariantResource\:\:\$volume\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/ProductVariantResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\PromoBannerResource\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Http/Resources/PromoBannerResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\PromoBannerResource\:\:\$image\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/PromoBannerResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\PromoBannerResource\:\:\$image_url\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/PromoBannerResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\PromoBannerResource\:\:\$is_active\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/PromoBannerResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\PromoBannerResource\:\:\$subtitle\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/PromoBannerResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\PromoBannerResource\:\:\$title\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/PromoBannerResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Order\:\:\$user\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Listeners/Orders/SendOrderNotifications.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\OrderReturn\:\:\$order\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Listeners/Orders/SendReturnNotifications.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Review\:\:\$user\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Listeners/Reviews/SendReviewModerationNotifications.php
+
+		-
+			message: '#^Match arm comparison between ''rejected'' and ''rejected'' is always true\.$#'
+			identifier: match.alwaysTrue
+			count: 1
+			path: app/Models/BanRequest.php
+
+		-
+			message: '#^Expression on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.expr
+			count: 1
+			path: app/Models/Product.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\ProductVariant\:\:\$promoBanners\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/ProductVariant.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$created_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^Expression on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.expr
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>value" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: app/Notifications/OrderStatusUpdated.php
+
+		-
+			message: '#^Called ''env'' outside of the config directory which returns null when the config is cached, use ''config''\.$#'
+			identifier: larastan.noEnvCallsOutsideOfConfig
+			count: 2
+			path: app/Providers/AppServiceProvider.php
+
+		-
+			message: '#^Relation ''reviews'' is not found in App\\Models\\Product model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Repositories/Catalog/ProductRepository.php
+
+		-
+			message: '#^Access to an undefined property Laravolt\\Indonesia\\Models\\City\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Addresses/AddressService.php
+
+		-
+			message: '#^Access to an undefined property Laravolt\\Indonesia\\Models\\District\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Addresses/AddressService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/CartService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/CartService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$slug\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/CartService.php
+
+		-
+			message: '#^Relation ''promoBanners'' is not found in App\\Models\\ProductVariant model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Services/CartService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\UserReward\:\:\$reward\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Customers/CustomerService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Order\:\:\$cancellation\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/Orders/AdminOrderService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Order\:\:\$items\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Orders/AdminOrderService.php
+
+		-
+			message: '#^Relation ''items'' is not found in App\\Models\\Order model\.$#'
+			identifier: larastan.relationExistence
+			count: 3
+			path: app/Services/Orders/AdminOrderService.php
+
+		-
+			message: '#^Relation ''shippingAddress'' is not found in App\\Models\\Order model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Services/Orders/AdminOrderService.php
+
+		-
+			message: '#^Relation ''user'' is not found in App\\Models\\Order model\.$#'
+			identifier: larastan.relationExistence
+			count: 2
+			path: app/Services/Orders/AdminOrderService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Order\:\:\$items\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/Orders/OrderService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Order\:\:\$user\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/Orders/OrderService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\UserReward\:\:\$reward\.$#'
+			identifier: property.notFound
+			count: 6
+			path: app/Services/Orders/OrderService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Orders/OrderService.php
+
+		-
+			message: '#^Match arm comparison between ''requested'' and ''requested'' is always true\.$#'
+			identifier: match.alwaysTrue
+			count: 1
+			path: app/Services/Orders/OrderService.php
+
+		-
+			message: '#^Offset ''status'' on array\{status\: ''requested'', message\: ''Cancellation…''\}\|array\{status\: App\\Enums\\OrderStatus\:\:Cancelled, message\: ''Order successfully…''\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Services/Orders/OrderService.php
+
+		-
+			message: '#^Parameter \#2 \$newTransactionAmount of method App\\Services\\Rewards\\MembershipService\:\:checkAndUpgradeLevel\(\) expects float, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/Orders/OrderService.php
+
+		-
+			message: '#^Relation ''reward'' is not found in App\\Models\\UserReward model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Services/Orders/OrderService.php
+
+		-
+			message: '#^Parameter \#1 \$num of function ceil expects float\|int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/PaymentService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$tier\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Rewards/MembershipService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$total_spend\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Rewards/MembershipService.php
+
+		-
+			message: '#^Relation ''reward'' is not found in App\\Models\\UserReward model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Services/Rewards/RewardService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Order\:\:\$items\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Shipping/ShipmentBookingService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Order\:\:\$shippingAddress\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Shipping/ShipmentBookingService.php
+
+		-
+			message: '#^Access to an undefined property App\\Services\\Shipping\\ShipmentBookingService\:\:\$baseUrlBooking\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Shipping/ShipmentBookingService.php
+
+		-
+			message: '#^Access to an undefined property App\\Services\\Shipping\\ShipmentBookingService\:\:\$deliveryKey\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Shipping/ShipmentBookingService.php
+
+		-
+			message: '#^Call to static method withHeaders\(\) on an unknown class App\\Services\\Shipping\\Http\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Services/Shipping/ShipmentBookingService.php
+
+		-
+			message: '#^Offset 0 on non\-empty\-list\<string\> on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Services/Shipping/ShipmentBookingService.php
+
+		-
+			message: '#^Parameter \#2 \$context of static method Illuminate\\Log\\Logger\:\:warning\(\) expects array, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/Shipping/ShipmentBookingService.php
+
+		-
+			message: '#^Relation ''shippingAddress'' is not found in App\\Models\\Order model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Services/Shipping/ShipmentBookingService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$brand\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Skin/SkincareService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$category\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Skin/SkincareService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Skin/SkincareService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$suitability_tags\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Skin/SkincareService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$thumbnail\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Skin/SkincareService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>suitability_tags" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/Skin/SkincareService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/WishlistService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/WishlistService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$slug\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/WishlistService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$suitability_tags\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/WishlistService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$thumbnail\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/WishlistService.php
+
+		-
+			message: '#^Relation ''promoBanners'' is not found in App\\Models\\ProductVariant model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Services/WishlistService.php
