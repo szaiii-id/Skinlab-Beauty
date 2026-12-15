@@ -3,6 +3,7 @@
 namespace Tests\Feature\Domain;
 
 use App\Models\User;
+use App\Models\UserSkinProfile;
 use App\Services\Skin\SkinAnalysisService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -107,6 +108,6 @@ class SkinAnalysisServiceTest extends TestCase
         $profile = $this->analyze(['answers' => ['C', 'C']]);
 
         $this->assertSame('Oily Skin', $profile->fresh()->skin_type);
-        $this->assertSame(1, \App\Models\UserSkinProfile::where('user_id', $this->user->id)->count());
+        $this->assertSame(1, UserSkinProfile::where('user_id', $this->user->id)->count());
     }
 }
