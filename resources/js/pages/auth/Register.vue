@@ -32,8 +32,8 @@ const setFormField = (
 
 <template>
     <AuthLayout
-        title="Create an account"
-        description="Join our beauty community and discover your perfect skincare routine"
+        title="Buat akun"
+        description="Bergabung dan temukan rutinitas skincare yang cocok untukmu"
     >
         <Head title="Register" />
 
@@ -54,7 +54,7 @@ const setFormField = (
             <p class="flex items-center gap-2 font-bold">
                 <AlertTriangle class="inline h-4 w-4" /> Registration Failed
             </p>
-            <p class="mb-2">Please fix the following errors:</p>
+            <p class="mb-2">Perbaiki kesalahan berikut:</p>
             <ul class="ml-1 list-inside list-disc space-y-1 text-xs">
                 <li v-for="(error, key) in form.errors" :key="key">
                     {{ error }}
@@ -83,13 +83,13 @@ const setFormField = (
                 size="lg"
             >
                 <Spinner v-if="form.processing" class="mr-2 h-5 w-5" />
-                {{ form.processing ? 'Creating Account...' : 'Create Account' }}
+                {{ form.processing ? 'Membuat akun…' : 'Buat Akun' }}
             </Button>
 
             <div
                 class="border-t border-brand-100 pt-4 text-center text-sm text-brand-600"
             >
-                Already have an account?
+                Sudah punya akun?
                 <TextLink
                     href="/login"
                     class="ml-1 font-medium text-brand-500 underline transition-colors duration-200 hover:text-brand-700"

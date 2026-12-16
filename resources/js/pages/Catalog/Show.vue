@@ -60,14 +60,14 @@ const {
 
     <ProductToast
         :show="showCartPopup"
-        title="Added to Cart"
-        message="Ready for checkout!"
+        title="Ditambahkan ke keranjang"
+        message="Siap checkout!"
         :icon="ShoppingCart"
         variant="emerald"
     />
     <ProductToast
         :show="showWishlistPopup"
-        title="Wishlist Updated"
+        title="Wishlist diperbarui"
         :message="wishlistMessage"
         :icon="Heart"
         variant="rose"

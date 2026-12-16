@@ -46,14 +46,14 @@ const emit = defineEmits<{
                         <h3
                             class="flex items-center gap-2 text-xl font-bold text-gray-900"
                         >
-                            Track Package
+                            Lacak Paket
                             <span
                                 class="rounded-full border border-brand-100 bg-brand-50 px-2 py-0.5 text-xs font-bold tracking-wider text-brand-600 uppercase"
-                                >Live</span
+                                >Aktif</span
                             >
                         </h3>
                         <p class="mt-1 text-xs text-gray-500">
-                            Monitor your delivery status
+                            Pantau status pengirimanmu
                         </p>
                     </div>
                     <button
@@ -72,10 +72,10 @@ const emit = defineEmits<{
                 <div
                     class="flex items-center justify-between border-t border-gray-100 bg-white px-6 py-4 text-xs text-gray-400"
                 >
-                    <p>Data updated in real-time (Simulation).</p>
+                    <p>Data diperbarui waktu nyata (simulasi).</p>
                     <div class="flex items-center gap-1">
                         <CheckCircle class="h-3 w-3 text-emerald-500" />
-                        <span>Verified</span>
+                        <span>Terverifikasi</span>
                     </div>
                 </div>
             </div>

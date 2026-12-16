@@ -256,8 +256,8 @@ export function useProductDetail(
         action(currentVariant.value.variant_id, {
             onSuccess: () => {
                 wishlistMessage.value = isWished.value
-                    ? 'Removed from Wishlist'
-                    : 'Added to Wishlist!';
+                    ? 'Dihapus dari wishlist'
+                    : 'Ditambahkan ke wishlist!';
                 showWishlistPopup.value = true;
                 setTimeout(() => {
                     showWishlistPopup.value = false;

@@ -43,9 +43,15 @@ export function useReturnOrderForm(
         if (!form.evidence) {
             Swal.fire({
                 icon: 'warning',
-                title: 'Missing Evidence',
-                text: 'Please upload a photo or video proof.',
-                confirmButtonColor: '#ea580c',
+                title: 'Bukti belum diunggah',
+                text: 'Unggah foto atau video bukti pengembalian terlebih dahulu.',
+                confirmButtonText: 'Mengerti',
+                customClass: {
+                    confirmButton:
+                        'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+                    cancelButton:
+                        'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+                },
             });
             return;
         }
@@ -53,11 +59,12 @@ export function useReturnOrderForm(
         // 2. Validate Order ID
         const orderId = getOrderId();
         if (!orderId) {
-            Swal.fire(
-                'Error',
-                'Order data is missing. Please refresh.',
-                'error',
-            );
+            Swal.fire({
+                icon: 'error',
+                title: 'Data pesanan tidak ditemukan',
+                text: 'Muat ulang halaman ini lalu coba lagi.',
+                confirmButtonText: 'Mengerti',
+            });
             return;
         }
 
@@ -73,9 +80,15 @@ export function useReturnOrderForm(
                 form.reset();
                 Swal.fire({
                     icon: 'success',
-                    title: 'Request Submitted',
-                    text: 'Your return request has been sent for approval.',
-                    confirmButtonColor: '#ea580c',
+                    title: 'Pengembalian diajukan',
+                    text: 'Permintaan pengembalianmu sudah terkirim dan sedang ditinjau tim kami.',
+                    confirmButtonText: 'Mengerti',
+                    customClass: {
+                        confirmButton:
+                            'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+                        cancelButton:
+                            'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+                    },
                 });
             },
             onError: (errors) => {
@@ -83,9 +96,16 @@ export function useReturnOrderForm(
                 const firstError = Object.values(errors)[0];
                 Swal.fire({
                     icon: 'error',
-                    title: 'Submission Failed',
-                    text: firstError || 'Please check your input.',
-                    confirmButtonColor: '#ef4444',
+                    title: 'Pengajuan gagal',
+                    text:
+                        firstError || 'Periksa kembali isianmu lalu coba lagi.',
+                    confirmButtonText: 'Mengerti',
+                    customClass: {
+                        confirmButton:
+                            'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+                        cancelButton:
+                            'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+                    },
                 });
             },
         });

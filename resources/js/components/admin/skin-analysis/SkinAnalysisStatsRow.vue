@@ -31,7 +31,7 @@ defineProps<{
                 {{ counts.total }}
             </p>
             <p class="mt-1 text-xs font-medium text-gray-400">
-                Analyzed Profiles
+                Profil Teranalisis
             </p>
         </div>
 
@@ -46,13 +46,13 @@ defineProps<{
                 </div>
                 <span
                     class="rounded-full bg-amber-50 px-2 py-1 text-xs font-semibold text-amber-600"
-                    >Oily</span
+                    >Berminyak</span
                 >
             </div>
             <p class="text-3xl font-bold text-gray-800">
                 {{ counts.oily }}
             </p>
-            <p class="mt-1 text-xs font-medium text-gray-400">Customers</p>
+            <p class="mt-1 text-xs font-medium text-gray-400">Pelanggan</p>
         </div>
 
         <div
@@ -66,13 +66,13 @@ defineProps<{
                 </div>
                 <span
                     class="rounded-full bg-brand-50 px-2 py-1 text-xs font-semibold text-brand-600"
-                    >Dry</span
+                    >Kering</span
                 >
             </div>
             <p class="text-3xl font-bold text-gray-800">
                 {{ counts.dry }}
             </p>
-            <p class="mt-1 text-xs font-medium text-gray-400">Customers</p>
+            <p class="mt-1 text-xs font-medium text-gray-400">Pelanggan</p>
         </div>
 
         <div
@@ -86,13 +86,13 @@ defineProps<{
                 </div>
                 <span
                     class="rounded-full bg-brand-50 px-2 py-1 text-xs font-semibold text-brand-600"
-                    >Combo</span
+                    >Kombinasi</span
                 >
             </div>
             <p class="text-3xl font-bold text-gray-800">
                 {{ counts.combination }}
             </p>
-            <p class="mt-1 text-xs font-medium text-gray-400">Customers</p>
+            <p class="mt-1 text-xs font-medium text-gray-400">Pelanggan</p>
         </div>
     </div>
 </template>

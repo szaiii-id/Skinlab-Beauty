@@ -35,7 +35,7 @@ defineEmits<{
                 class="flex items-center justify-between border-b border-gray-100 bg-gray-50/50 px-6 py-4"
             >
                 <h3 class="text-lg font-bold text-gray-900">
-                    Request Details #{{ request?.id }}
+                    Detail Permintaan #{{ request?.id }}
                 </h3>
                 <button
                     @click="$emit('close')"
@@ -79,7 +79,7 @@ defineEmits<{
                         </h4>
 
                         <p class="mt-1 text-sm text-gray-700">
-                            Reviewed by
+                            Ditinjau oleh
                             <strong>{{ request?.reviewer?.name }}</strong>
                             on {{ formatDate(request?.reviewed_at) }}
                         </p>
@@ -98,7 +98,7 @@ defineEmits<{
                         <div>
                             <label
                                 class="text-xs font-bold text-gray-400 uppercase"
-                                >Target User</label
+                                >Pengguna Target</label
                             >
                             <div
                                 class="mt-1 flex items-center gap-3 rounded-lg border border-gray-100 bg-gray-50 p-3"
@@ -122,7 +122,7 @@ defineEmits<{
                         <div>
                             <label
                                 class="text-xs font-bold text-gray-400 uppercase"
-                                >Reason Category</label
+                                >Kategori Alasan</label
                             >
                             <p class="mt-1 text-sm font-medium text-gray-900">
                                 {{ getReasonLabel(request?.reason) }}
@@ -132,7 +132,7 @@ defineEmits<{
                         <div>
                             <label
                                 class="text-xs font-bold text-gray-400 uppercase"
-                                >Requested By</label
+                                >Diajukan Oleh</label
                             >
                             <p class="mt-1 text-sm text-gray-900">
                                 {{ request?.requester?.name }}
@@ -150,7 +150,7 @@ defineEmits<{
                         <div>
                             <label
                                 class="text-xs font-bold text-gray-400 uppercase"
-                                >Description</label
+                                >Deskripsi</label
                             >
                             <div
                                 class="mt-1 rounded-lg border border-gray-200 bg-gray-50 p-3 text-sm leading-relaxed font-medium text-gray-900"
@@ -162,7 +162,7 @@ defineEmits<{
                         <div v-if="request?.evidence">
                             <label
                                 class="text-xs font-bold text-gray-400 uppercase"
-                                >Evidence / Notes</label
+                                >Bukti / Catatan</label
                             >
                             <div
                                 class="mt-1 rounded-lg border border-gray-200 bg-gray-50 p-3 font-sans text-sm font-medium whitespace-pre-wrap text-gray-900"
@@ -189,16 +189,16 @@ defineEmits<{
                     @click="$emit('open-reject', request)"
                     class="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-bold text-gray-600 shadow-sm transition-colors hover:bg-gray-50"
                 >
-                    Reject Request
+                    Tolak permintaan
                 </button>
                 <button
                     @click="$emit('approve', request)"
                     class="flex items-center gap-2 rounded-lg bg-brand-600 px-4 py-2 text-sm font-bold text-white shadow-sm transition-colors hover:bg-brand-700"
                 >
                     <span v-if="isProcessing" class="flex items-center gap-2">
-                        <Loader2 class="h-4 w-4 animate-spin" /> Processing...
+                        <Loader2 class="h-4 w-4 animate-spin" /> Memproses…
                     </span>
-                    <span v-else>Approve & Ban User</span>
+                    <span v-else>Setujui & blokir pengguna</span>
                 </button>
             </div>
             <div
@@ -209,7 +209,7 @@ defineEmits<{
                     @click="$emit('close')"
                     class="rounded-lg border border-gray-300 bg-white px-5 py-2 text-sm font-bold text-gray-700 shadow-sm transition-all hover:bg-gray-50"
                 >
-                    Close
+                    Tutup
                 </button>
             </div>
         </div>

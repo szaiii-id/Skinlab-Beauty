@@ -109,10 +109,10 @@ onMounted(() => {
                 </div>
                 <div>
                     <h2 class="text-base font-bold text-gray-900 sm:text-lg">
-                        Address Book
+                        Buku Alamat
                     </h2>
                     <p class="text-xs text-gray-500">
-                        Manage your shipping addresses.
+                        Kelola alamat pengirimanmu.
                     </p>
                 </div>
             </div>
@@ -121,7 +121,7 @@ onMounted(() => {
                 class="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-bold text-white shadow-md transition hover:bg-brand-700 hover:shadow-lg active:scale-95 sm:w-auto sm:active:scale-100"
             >
                 <Plus class="h-4 w-4" />
-                <span>Add Address</span>
+                <span>Tambah Alamat</span>
             </button>
         </div>
 
@@ -129,7 +129,7 @@ onMounted(() => {
             <div
                 class="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-b-2 border-brand-600"
             ></div>
-            <p class="text-sm text-gray-500">Loading addresses...</p>
+            <p class="text-sm text-gray-500">Memuat alamat…</p>
         </div>
 
         <div
@@ -141,15 +141,17 @@ onMounted(() => {
             >
                 <MapPin class="h-6 w-6 text-gray-300" />
             </div>
-            <p class="mb-1 font-bold text-gray-900">No saved addresses</p>
+            <p class="mb-1 font-bold text-gray-900">
+                Belum ada alamat tersimpan
+            </p>
             <p class="mb-4 text-xs text-gray-400">
-                Add an address for faster checkout.
+                Tambahkan alamat agar checkout lebih cepat.
             </p>
             <button
                 @click="openCreateForm"
                 class="text-sm font-bold text-brand-600 hover:underline"
             >
-                Add Address Now
+                Tambah alamat sekarang
             </button>
         </div>
 
@@ -216,7 +218,7 @@ onMounted(() => {
                         @click="openEditForm(defaultAddress)"
                         class="flex w-full items-center justify-center gap-2 rounded-xl border border-brand-200 bg-white py-2.5 text-sm font-bold text-brand-600 shadow-sm transition hover:bg-brand-50 active:scale-95 sm:hidden"
                     >
-                        <Pencil class="h-4 w-4" /> Edit Address
+                        <Pencil class="h-4 w-4" /> Ubah Alamat
                     </button>
 
                     <div class="hidden justify-end sm:flex">
@@ -316,16 +318,14 @@ onMounted(() => {
                                     class="col-span-1 flex flex-col items-center justify-center gap-1 rounded-lg border border-brand-100 bg-brand-50 py-2 text-brand-600 transition hover:bg-brand-100 active:scale-95"
                                 >
                                     <Pencil class="h-4 w-4" />
-                                    <span class="text-xs font-bold">Edit</span>
+                                    <span class="text-xs font-bold">Ubah</span>
                                 </button>
                                 <button
                                     @click="openDeleteModal(address)"
                                     class="col-span-1 flex flex-col items-center justify-center gap-1 rounded-lg border border-red-100 bg-red-50 py-2 text-red-600 transition hover:bg-red-100 active:scale-95"
                                 >
                                     <Trash2 class="h-4 w-4" />
-                                    <span class="text-xs font-bold"
-                                        >Delete</span
-                                    >
+                                    <span class="text-xs font-bold">Hapus</span>
                                 </button>
                             </div>
 

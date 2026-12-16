@@ -29,7 +29,7 @@ defineProps<{
                         {{ formatIDR(data.potentialLoss || 0) }}
                     </h2>
                     <p class="mt-1 text-sm text-gray-500">
-                        Value of orders cancelled in this period.
+                        Nilai pesanan yang dibatalkan pada periode ini.
                     </p>
                 </div>
             </div>
@@ -79,23 +79,25 @@ defineProps<{
                         v-if="!data.cancellations?.length"
                         class="py-4 text-center text-sm text-gray-400 italic"
                     >
-                        No cancellations recorded.
+                        Tidak ada pembatalan tercatat.
                     </div>
                 </div>
             </div>
         </div>
 
         <div class="rounded-2xl border border-gray-200 bg-white p-8 shadow-sm">
-            <h3 class="mb-6 font-bold text-gray-800">Recent Product Returns</h3>
+            <h3 class="mb-6 font-bold text-gray-800">
+                Pengembalian Produk Terbaru
+            </h3>
             <div class="overflow-x-auto">
                 <table class="responsive-table w-full text-left text-sm">
                     <thead
                         class="border-b border-gray-100 bg-gray-50 text-xs font-bold text-gray-500 uppercase"
                     >
                         <tr>
-                            <th class="px-4 py-3">Date</th>
-                            <th class="px-4 py-3">Customer</th>
-                            <th class="px-4 py-3">Reason</th>
+                            <th class="px-4 py-3">Tanggal</th>
+                            <th class="px-4 py-3">Pelanggan</th>
+                            <th class="px-4 py-3">Alasan</th>
                             <th class="px-4 py-3 text-center">Status</th>
                         </tr>
                     </thead>
@@ -106,19 +108,19 @@ defineProps<{
                             class="transition-colors hover:bg-gray-50"
                         >
                             <td
-                                data-label="Date"
+                                data-label="Tanggal"
                                 class="px-4 py-3 font-mono text-gray-600"
                             >
                                 {{ formatDate(ret.created_at) }}
                             </td>
                             <td
-                                data-label="Customer"
+                                data-label="Pelanggan"
                                 class="px-4 py-3 font-bold text-gray-800"
                             >
                                 {{ ret.order?.user?.name || 'Guest' }}
                             </td>
                             <td
-                                data-label="Reason"
+                                data-label="Alasan"
                                 class="px-4 py-3 text-gray-700"
                             >
                                 {{ ret.reason }}
@@ -144,7 +146,7 @@ defineProps<{
                                 colspan="4"
                                 class="p-8 text-center text-gray-400 italic"
                             >
-                                No returns found in this period.
+                                Tidak ada pengembalian pada periode ini.
                             </td>
                         </tr>
                     </tbody>

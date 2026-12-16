@@ -158,21 +158,30 @@ export function useCustomerOrders(getOrders: () => CustomerOrdersPaginator) {
                 onSuccess: () => router.reload(),
                 onPending: () => router.reload(),
                 onError: () =>
-                    Swal.fire('Error', 'Payment failed or cancelled.', 'error'),
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Pembayaran belum selesai',
+                        text: 'Coba lagi atau pilih metode pembayaran lain. Tidak ada dana yang terpotong dari percobaan ini.',
+                        confirmButtonText: 'Mengerti',
+                    }),
             });
         }
     };
 
     const confirmReceived = (order: CustomerOrderRow) => {
         Swal.fire({
-            title: 'Order Received?',
-            text: 'Are you sure you have received the order? This will mark the order as Completed.',
+            title: 'Pesanan sudah diterima?',
+            text: 'Sudah menerima pesanan ini? Statusnya akan berubah menjadi Selesai.',
             icon: 'question',
             showCancelButton: true,
-            confirmButtonText: 'Yes, Received',
-            confirmButtonColor: '#059669',
-            cancelButtonText: 'Cancel',
-            cancelButtonColor: '#6b7280',
+            confirmButtonText: 'Ya, sudah diterima',
+            cancelButtonText: 'Batal',
+            customClass: {
+                confirmButton:
+                    'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+                cancelButton:
+                    'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+            },
         }).then((result) => {
             if (result.isConfirmed) {
                 router.post(
@@ -180,11 +189,12 @@ export function useCustomerOrders(getOrders: () => CustomerOrdersPaginator) {
                     {},
                     {
                         onSuccess: () => {
-                            Swal.fire(
-                                'Success!',
-                                'Order marked as completed.',
-                                'success',
-                            );
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Berhasil',
+                                text: 'Pesanan ditandai selesai.',
+                                confirmButtonText: 'Mengerti',
+                            });
                         },
                     },
                 );
@@ -193,13 +203,13 @@ export function useCustomerOrders(getOrders: () => CustomerOrdersPaginator) {
     };
 
     const tabs = [
-        { id: 'all', label: 'All' },
-        { id: 'pending', label: 'Unpaid' },
-        { id: 'processing', label: 'Processing' },
-        { id: 'shipped', label: 'Shipped' },
-        { id: 'completed', label: 'Completed' },
-        { id: 'cancelled', label: 'Cancelled' },
-        { id: 'return_requested', label: 'Return' },
+        { id: 'all', label: 'Semua' },
+        { id: 'pending', label: 'Belum dibayar' },
+        { id: 'processing', label: 'Diproses' },
+        { id: 'shipped', label: 'Dikirim' },
+        { id: 'completed', label: 'Selesai' },
+        { id: 'cancelled', label: 'Dibatalkan' },
+        { id: 'return_requested', label: 'Pengembalian diminta' },
     ];
 
     return {

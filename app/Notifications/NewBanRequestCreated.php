@@ -35,8 +35,8 @@ class NewBanRequestCreated extends Notification implements ShouldQueue
     public function toFcm($notifiable)
     {
         return [
-            'title' => 'New Ban Request',
-            'body' => "Admin {$this->requestingAdmin->name} requested to ban {$this->count} users.",
+            'title' => 'Permintaan Blokir Baru',
+            'body' => "Admin {$this->requestingAdmin->name} mengajukan blokir untuk {$this->count} pengguna.",
             'link' => url('/admin/ban-requests'),
         ];
     }
@@ -47,7 +47,7 @@ class NewBanRequestCreated extends Notification implements ShouldQueue
     public function toMail($notifiable)
     {
         return (new MailMessage)
-            ->subject('Action Required: New Ban Request')
+            ->subject('Perlu Tindakan: Permintaan Blokir Baru')
             ->greeting('Hello Super Admin,')
             ->line('Admin '.$this->requestingAdmin->name.' has requested to ban '.$this->count.' users.')
             ->line('Please review the evidence and approve or reject this request.')
@@ -60,8 +60,8 @@ class NewBanRequestCreated extends Notification implements ShouldQueue
     public function toArray($notifiable)
     {
         return [
-            'title' => 'New Ban Request',
-            'message' => $this->count.' users pending ban review.',
+            'title' => 'Permintaan Blokir Baru',
+            'message' => $this->count.' pengguna menunggu peninjauan blokir.',
             'link' => '/admin/ban-requests', // Tambahkan link agar bisa diklik
             'type' => 'alert', // Tipe notifikasi untuk icon (opsional)
         ];

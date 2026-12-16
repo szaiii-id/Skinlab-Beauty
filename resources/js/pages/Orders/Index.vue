@@ -49,7 +49,7 @@ const {
 </script>
 
 <template>
-    <Head title="My Orders" />
+    <Head title="Pesanan Saya" />
 
     <div class="min-h-screen bg-gray-50/50 py-6 md:py-8">
         <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -58,10 +58,10 @@ const {
             >
                 <div>
                     <h1 class="text-2xl font-bold text-gray-900 md:text-3xl">
-                        My Orders
+                        Pesanan Saya
                     </h1>
                     <p class="mt-1 text-sm text-gray-500 md:text-base">
-                        Manage and track your recent purchases
+                        Kelola dan lacak pembelian terakhirmu
                     </p>
                 </div>
             </div>
@@ -85,10 +85,10 @@ const {
                     <Package class="h-10 w-10 text-gray-400" />
                 </div>
                 <h3 class="mb-2 text-xl font-bold text-gray-900">
-                    No orders found
+                    Pesanan tidak ditemukan
                 </h3>
                 <p class="mb-6 text-gray-500">
-                    Looks like you haven't placed any orders yet.
+                    Sepertinya kamu belum pernah memesan.
                 </p>
                 <Link
                     :href="route('products.index')"

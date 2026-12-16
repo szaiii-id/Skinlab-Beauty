@@ -65,8 +65,10 @@ test('customer can log in, add to cart and check out with COD', async ({
 
     // Add to cart (icon button with title tooltip); the
     // confirmation popup is the web-first sync point.
-    await page.locator('button[title="Add to Cart"]').first().click();
-    await expect(page.locator('body')).toContainText('Added to Cart');
+    await page.locator('button[title="Tambah ke Keranjang"]').first().click();
+    await expect(page.locator('body')).toContainText(
+        'Ditambahkan ke keranjang',
+    );
 
     // Cart page shows the seeded product, then checkout.
     await page.goto('/cart');
@@ -80,8 +82,8 @@ test('customer can log in, add to cart and check out with COD', async ({
 
     // COD avoids the Midtrans Snap popup; shipping auto-selects
     // the stubbed JNE rate, which enables Pay Now.
-    await page.getByRole('button', { name: /Cash on Delivery/ }).click();
-    const payNow = page.getByRole('button', { name: /Pay Now/ });
+    await page.getByRole('button', { name: /Bayar di Tempat \(COD\)/ }).click();
+    const payNow = page.getByRole('button', { name: /Bayar Sekarang/ });
     await expect(payNow).toBeEnabled({ timeout: 15000 });
     await payNow.click();
 

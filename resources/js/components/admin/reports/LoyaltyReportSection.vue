@@ -13,9 +13,11 @@ defineProps<{
         <div class="rounded-2xl bg-rose-500 p-8 text-white shadow-lg">
             <div class="mb-6 flex items-center justify-between">
                 <h3 class="flex items-center gap-2 text-xl font-bold">
-                    <Crown class="h-6 w-6" /> The Sultan List (Top Spenders)
+                    <Crown class="h-6 w-6" /> Daftar Sultan (Pembelanja Teratas)
                 </h3>
-                <p class="text-sm opacity-80">High Value Customers Analysis</p>
+                <p class="text-sm opacity-80">
+                    Analisis Pelanggan Bernilai Tinggi
+                </p>
             </div>
             <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
                 <div
@@ -34,7 +36,7 @@ defineProps<{
                                 {{ user.name }}
                             </p>
                             <p class="text-xs opacity-70">
-                                {{ user.freq }}x Orders
+                                {{ user.freq }}x Pesanan
                             </p>
                         </div>
                     </div>

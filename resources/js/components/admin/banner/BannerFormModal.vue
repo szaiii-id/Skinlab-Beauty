@@ -61,7 +61,7 @@ defineEmits<{
                 class="flex shrink-0 items-center justify-between border-b border-gray-100 bg-gray-50/80 px-6 py-4"
             >
                 <h3 class="text-lg font-extrabold text-gray-900">
-                    {{ isEditing ? 'Edit Campaign' : 'New Campaign' }}
+                    {{ isEditing ? 'Ubah Banner' : 'Banner Baru' }}
                 </h3>
                 <button
                     type="button"
@@ -112,7 +112,7 @@ defineEmits<{
                         </svg>
                         <span
                             class="text-xs font-bold text-gray-500 uppercase group-hover:text-brand-700"
-                            >Click to Upload Cover
+                            >Klik untuk Mengunggah Sampul
                             <span class="text-red-500">*</span></span
                         >
                     </div>
@@ -135,7 +135,7 @@ defineEmits<{
                     <div>
                         <label
                             class="mb-1.5 block text-xs font-extrabold tracking-wide text-gray-800 uppercase"
-                            >Title <span class="text-red-500">*</span></label
+                            >Judul <span class="text-red-500">*</span></label
                         >
                         <input
                             :value="form.title"
@@ -147,7 +147,7 @@ defineEmits<{
                                 )
                             "
                             class="w-full rounded-xl border border-gray-300 px-4 py-2.5 text-sm font-medium text-gray-900 transition-all placeholder:text-gray-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-600"
-                            placeholder="e.g. 12.12 Sale"
+                            placeholder="cth. Promo 12.12"
                         />
                         <p
                             v-if="form.errors.title || clientErrors.title"
@@ -159,7 +159,7 @@ defineEmits<{
                     <div>
                         <label
                             class="mb-1.5 block text-xs font-extrabold tracking-wide text-gray-800 uppercase"
-                            >Subtitle <span class="text-red-500">*</span></label
+                            >Subjudul <span class="text-red-500">*</span></label
                         >
                         <input
                             :value="form.subtitle"
@@ -171,7 +171,7 @@ defineEmits<{
                                 )
                             "
                             class="w-full rounded-xl border border-gray-300 px-4 py-2.5 text-sm font-medium text-gray-900 transition-all placeholder:text-gray-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-600"
-                            placeholder="e.g. Up to 50% Off"
+                            placeholder="cth. Diskon hingga 50%"
                         />
                         <p
                             v-if="clientErrors.subtitle"
@@ -189,7 +189,7 @@ defineEmits<{
                     <div>
                         <label
                             class="mb-1.5 block text-xs font-extrabold text-brand-700"
-                            >Start Date (Live)
+                            >Tanggal Mulai (Tayang)
                             <span class="text-red-500">*</span></label
                         >
                         <input
@@ -220,7 +220,7 @@ defineEmits<{
                     <div>
                         <label
                             class="mb-1.5 block text-xs font-extrabold text-brand-700"
-                            >End Date (Expire)
+                            >Tanggal Berakhir
                             <span class="text-red-500">*</span></label
                         >
                         <input
@@ -253,7 +253,7 @@ defineEmits<{
                     >
                         <label
                             class="text-xs font-extrabold text-gray-700 uppercase"
-                            >Select Variants & Discount</label
+                            >Pilih Varian & Diskon</label
                         >
                         <input
                             :value="search"
@@ -263,7 +263,7 @@ defineEmits<{
                                     ($event.target as HTMLInputElement).value,
                                 )
                             "
-                            placeholder="Search variant..."
+                            placeholder="Cari varian…"
                             class="w-40 rounded-lg border border-gray-300 py-1.5 pl-3 text-xs font-medium text-gray-900 focus:ring-brand-600"
                         />
                     </div>
@@ -364,7 +364,7 @@ defineEmits<{
                     @click="$emit('close')"
                     class="rounded-xl border border-gray-300 px-5 py-2.5 text-sm font-bold text-gray-700 transition-all hover:bg-gray-100"
                 >
-                    Cancel
+                    Batal
                 </button>
                 <button
                     type="submit"
@@ -392,7 +392,7 @@ defineEmits<{
                             d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
                         ></path>
                     </svg>
-                    {{ form.processing ? 'Saving...' : 'Save Campaign' }}
+                    {{ form.processing ? 'Menyimpan…' : 'Simpan Banner' }}
                 </button>
             </div>
         </form>

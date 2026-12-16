@@ -36,13 +36,13 @@ const handleCompletion = () => {
 // Retake with Beautiful Popup
 const retakeTest = () => {
     Swal.fire({
-        title: '<span class="text-gray-900 font-bold text-xl">Retake Analysis?</span>',
-        html: '<p class="text-gray-600 text-sm">Your previous skin profile data will be <b>overwritten</b>.</p>',
+        title: '<span class="text-gray-900 font-bold text-xl">Ulangi analisis?</span>',
+        html: '<p class="text-gray-600 text-sm">Data profil kulitmu sebelumnya akan <b>ditulis ulang</b>.</p>',
         icon: 'question',
         iconColor: '#e11d48', // Rose-600
         showCancelButton: true,
-        confirmButtonText: 'Yes, Start Over',
-        cancelButtonText: 'Cancel',
+        confirmButtonText: 'Ya, mulai ulang',
+        cancelButtonText: 'Batal',
         buttonsStyling: false,
         customClass: {
             popup: 'rounded-2xl border border-brand-100 shadow-2xl p-6',
@@ -60,7 +60,7 @@ const retakeTest = () => {
 </script>
 
 <template>
-    <Head title="Skin Analysis" />
+    <Head title="Analisis Kulit" />
 
     <div class="min-h-screen bg-brand-50 py-6 pb-24 sm:py-8 sm:pb-8">
         <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -68,12 +68,12 @@ const retakeTest = () => {
                 <h1
                     class="mb-1 flex items-center justify-center gap-2 text-2xl font-light text-gray-900 sm:mb-2 sm:justify-start sm:text-3xl"
                 >
-                    Skin Analysis
+                    Analisis Kulit
                     <Sparkles class="h-5 w-5 text-brand-400 sm:hidden" />
                 </h1>
                 <p class="text-sm text-gray-600 sm:text-base">
-                    Discover your skin type and get personalized product
-                    recommendations.
+                    Kenali tipe kulitmu dan dapatkan rekomendasi produk yang
+                    dipersonalisasi.
                 </p>
             </div>
 
@@ -93,21 +93,21 @@ const retakeTest = () => {
                     </div>
 
                     <h3 class="mb-2 text-xl font-bold text-gray-900">
-                        No Skin Profile
+                        Belum Ada Profil Kulit
                     </h3>
                     <p
                         class="mx-auto mb-8 max-w-xs text-sm leading-relaxed text-gray-500"
                     >
-                        You haven't analyzed your skin yet. It only takes
-                        <span class="font-bold text-brand-500">2 minutes</span>
-                        to find your perfect match.
+                        Kamu belum menganalisis kulitmu. Hanya butuh
+                        <span class="font-bold text-brand-500">2 menit</span>
+                        untuk menemukan produk yang cocok.
                     </p>
 
                     <button
                         @click="startQuiz"
                         class="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 py-3.5 font-bold text-white transition-all duration-300 hover:shadow-lg hover:shadow-brand-200 active:scale-95"
                     >
-                        Start Analysis <ChevronRight class="h-4 w-4" />
+                        Mulai Analisis <ChevronRight class="h-4 w-4" />
                     </button>
                 </div>
 
@@ -120,17 +120,16 @@ const retakeTest = () => {
                         <ScanFace class="h-12 w-12 text-brand-500" />
                     </div>
                     <h3 class="mb-2 text-xl font-semibold text-gray-900">
-                        No Skin Profile Yet
+                        Belum Ada Profil Kulit
                     </h3>
                     <p class="mx-auto mb-8 max-w-lg text-gray-600">
-                        You haven't analyzed your skin yet. It only takes 2
-                        minutes.
+                        Kamu belum menganalisis kulitmu. Hanya butuh 2 menit.
                     </p>
                     <button
                         @click="startQuiz"
                         class="inline-flex items-center rounded-lg bg-brand-600 px-6 py-3 font-semibold text-white shadow-lg shadow-brand-200 transition-colors hover:bg-brand-700"
                     >
-                        Start Analysis <ChevronRight class="ml-2 h-4 w-4" />
+                        Mulai Analisis <ChevronRight class="ml-2 h-4 w-4" />
                     </button>
                 </div>
             </div>

@@ -46,7 +46,7 @@ const {
 </script>
 
 <template>
-    <Head title="Customer Management" />
+    <Head title="Manajemen Pelanggan" />
 
     <div class="mx-auto max-w-7xl">
         <AdminCustomersHeader

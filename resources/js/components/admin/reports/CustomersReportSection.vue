@@ -12,7 +12,7 @@ defineProps<{
                 class="rounded-2xl border border-gray-50 bg-white p-8 shadow-sm"
             >
                 <h3 class="mb-4 font-bold text-gray-800">
-                    Skin Profile Distribution
+                    Distribusi Profil Kulit
                 </h3>
                 <div class="space-y-4">
                     <div v-for="stat in data.skinStats" :key="stat.skin_type">
@@ -41,7 +41,9 @@ defineProps<{
             <div
                 class="rounded-2xl border border-gray-50 bg-white p-8 shadow-sm"
             >
-                <h3 class="mb-4 font-bold text-gray-800">Top Skin Concerns</h3>
+                <h3 class="mb-4 font-bold text-gray-800">
+                    Keluhan Kulit Teratas
+                </h3>
                 <div class="flex flex-col gap-2">
                     <div
                         v-for="(count, concern) in data.topConcerns"
@@ -62,7 +64,7 @@ defineProps<{
             <div
                 class="rounded-2xl border border-gray-50 bg-white p-8 shadow-sm"
             >
-                <h3 class="mb-4 font-bold text-gray-800">Top Locations</h3>
+                <h3 class="mb-4 font-bold text-gray-800">Lokasi Teratas</h3>
                 <ul class="space-y-2">
                     <li
                         v-for="city in data.topCities"

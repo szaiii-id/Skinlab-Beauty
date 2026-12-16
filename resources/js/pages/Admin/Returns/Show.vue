@@ -51,7 +51,7 @@ const formatDate = (date: string) =>
 </script>
 
 <template>
-    <Head title="Return Detail" />
+    <Head title="Detail Pengembalian" />
 
     <div class="mx-auto max-w-6xl">
         <div class="mb-6 flex items-center gap-3">
@@ -101,7 +101,7 @@ const formatDate = (date: string) =>
                         >
                             <span
                                 class="text-xs font-bold tracking-wider text-amber-600 uppercase"
-                                >Reason Category</span
+                                >Kategori Alasan</span
                             >
                             <p class="mt-1 font-bold text-gray-900">
                                 {{ returnRequest.reason }}
@@ -112,7 +112,7 @@ const formatDate = (date: string) =>
                         >
                             <span
                                 class="text-xs font-bold tracking-wider text-brand-600 uppercase"
-                                >Requested Solution</span
+                                >Solusi yang Diminta</span
                             >
                             <p class="mt-1 font-bold text-gray-900 uppercase">
                                 {{ returnRequest.solution }}
@@ -125,7 +125,7 @@ const formatDate = (date: string) =>
                     >
                         <span
                             class="text-xs font-bold tracking-wider text-gray-400 uppercase"
-                            >Customer Description</span
+                            >Deskripsi Pelanggan</span
                         >
                         <p
                             class="mt-2 leading-relaxed font-medium whitespace-pre-wrap text-gray-800"
@@ -160,7 +160,7 @@ const formatDate = (date: string) =>
                             :disabled="isProcessing"
                             class="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 py-3.5 font-bold text-white shadow-lg shadow-brand-200 transition-all hover:bg-brand-700 disabled:opacity-50"
                         >
-                            <CheckCircle class="h-5 w-5" /> Approve Request
+                            <CheckCircle class="h-5 w-5" /> Setujui Permintaan
                         </button>
 
                         <button
@@ -168,7 +168,7 @@ const formatDate = (date: string) =>
                             :disabled="isProcessing"
                             class="flex w-full items-center justify-center gap-2 rounded-xl border-2 border-red-100 bg-white py-3.5 font-bold text-red-600 transition-all hover:border-red-200 hover:bg-red-50 disabled:opacity-50"
                         >
-                            <XCircle class="h-5 w-5" /> Reject Request
+                            <XCircle class="h-5 w-5" /> Tolak Permintaan
                         </button>
                     </div>
                 </div>
@@ -178,7 +178,7 @@ const formatDate = (date: string) =>
                     class="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm"
                 >
                     <h3 class="mb-3 text-lg font-bold text-gray-900">
-                        Admin Decision
+                        Keputusan Admin
                     </h3>
                     <div
                         class="rounded-xl border p-4 text-sm"
@@ -220,13 +220,13 @@ const formatDate = (date: string) =>
                         <hr class="my-2 border-black/10" />
 
                         <p class="mb-1 text-xs font-bold uppercase opacity-60">
-                            Admin Note:
+                            Catatan Admin:
                         </p>
                         <p v-if="returnRequest.admin_note" class="italic">
                             "{{ returnRequest.admin_note }}"
                         </p>
                         <p v-else class="italic opacity-70">
-                            No note provided.
+                            Belum ada catatan.
                         </p>
                     </div>
                 </div>
@@ -238,7 +238,7 @@ const formatDate = (date: string) =>
                         class="mb-4 flex items-center gap-2 font-bold text-gray-900"
                     >
                         <Package class="h-5 w-5 text-gray-400" />
-                        Order Summary
+                        Ringkasan Pesanan
                     </h3>
 
                     <div
@@ -261,7 +261,7 @@ const formatDate = (date: string) =>
 
                     <div class="space-y-3 text-sm">
                         <div class="flex justify-between">
-                            <span class="text-gray-500">Order ID</span>
+                            <span class="text-gray-500">Nomor Pesanan</span>
                             <Link
                                 :href="
                                     route(
@@ -285,7 +285,7 @@ const formatDate = (date: string) =>
                             >
                         </div>
                         <div class="flex justify-between">
-                            <span class="text-gray-500">Payment</span>
+                            <span class="text-gray-500">Pembayaran</span>
                             <span
                                 class="font-medium text-gray-700 capitalize"
                                 >{{ returnRequest.order?.payment_method }}</span

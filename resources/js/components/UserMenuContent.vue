@@ -11,13 +11,13 @@ import { LogOut, Settings } from 'lucide-vue-next'; // (Biarkan import Settings)
 </script>
 
 <template>
-    <DropdownMenuLabel>My Account</DropdownMenuLabel>
+    <DropdownMenuLabel>Akun Saya</DropdownMenuLabel>
     <DropdownMenuSeparator />
     <DropdownMenuGroup>
         <DropdownMenuItem as-child>
             <Link href="/my-account">
                 <Settings class="mr-2 h-4 w-4" />
-                <span>My Account</span>
+                <span>Akun Saya</span>
             </Link>
         </DropdownMenuItem>
     </DropdownMenuGroup>
@@ -25,7 +25,7 @@ import { LogOut, Settings } from 'lucide-vue-next'; // (Biarkan import Settings)
     <DropdownMenuItem as-child>
         <button type="button" class="w-full" @click="router.post(logout())">
             <LogOut class="mr-2 h-4 w-4" />
-            <span>Log out</span>
+            <span>Keluar</span>
         </button>
     </DropdownMenuItem>
 </template>

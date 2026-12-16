@@ -57,7 +57,7 @@ const themeClasses = computed(() => {
                 class="flex items-baseline gap-2 text-4xl font-black tracking-tighter drop-shadow-sm md:text-5xl"
             >
                 {{ formatNumber(points) }}
-                <span class="text-2xl font-bold opacity-70">pts</span>
+                <span class="text-2xl font-bold opacity-70">poin</span>
             </h1>
 
             <div class="mt-8 flex flex-wrap items-center gap-4">

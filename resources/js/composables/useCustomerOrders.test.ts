@@ -327,9 +327,11 @@ describe('useCustomerOrders actions', () => {
         swalFire.mockClear();
         postOptions.onSuccess?.();
         expect(swalFire).toHaveBeenCalledWith(
-            'Success!',
-            'Order marked as completed.',
-            'success',
+            expect.objectContaining({
+                icon: 'success',
+                title: 'Berhasil',
+                text: 'Pesanan ditandai selesai.',
+            }),
         );
     });
 

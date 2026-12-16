@@ -29,22 +29,34 @@ const submit = () => {
     const options = {
         onSuccess: () => {
             Swal.fire({
-                title: 'Success!',
+                title: 'Berhasil',
                 text: isEdit
-                    ? 'Staff profile updated.'
-                    : 'New staff member registered.',
+                    ? 'Profil staf diperbarui.'
+                    : 'Staf baru berhasil didaftarkan.',
                 icon: 'success',
-                confirmButtonColor: '#f43f5e',
-                customClass: { popup: 'rounded-2xl font-sans' },
+                confirmButtonText: 'Mengerti',
+                customClass: {
+                    popup: 'rounded-2xl',
+                    confirmButton:
+                        'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+                    cancelButton:
+                        'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+                },
             });
         },
         onError: () => {
             Swal.fire({
-                title: 'Error',
-                text: 'Please check the input fields.',
+                title: 'Gagal menyimpan',
+                text: 'Periksa kembali isian formulirnya.',
                 icon: 'error',
-                confirmButtonColor: '#f43f5e',
-                customClass: { popup: 'rounded-2xl font-sans' },
+                confirmButtonText: 'Mengerti',
+                customClass: {
+                    popup: 'rounded-2xl',
+                    confirmButton:
+                        'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+                    cancelButton:
+                        'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+                },
             });
         },
     };
@@ -58,7 +70,7 @@ const submit = () => {
 </script>
 
 <template>
-    <AdminLayout :title="isEdit ? 'Edit Staff' : 'Add New Staff'">
+    <AdminLayout :title="isEdit ? 'Ubah Staf' : 'Tambah Staf Baru'">
         <div class="mx-auto max-w-3xl font-sans">
             <div class="mb-8 flex items-center justify-between">
                 <div class="flex items-center gap-4">
@@ -84,12 +96,12 @@ const submit = () => {
                         <h1 class="text-2xl font-bold text-gray-800">
                             {{
                                 isEdit
-                                    ? 'Edit Staff Profile'
-                                    : 'Register New Staff'
+                                    ? 'Ubah Profil Staf'
+                                    : 'Daftarkan Staf Baru'
                             }}
                         </h1>
                         <p class="text-sm text-gray-500">
-                            Fill in the details to assign access.
+                            Isi detail berikut untuk menetapkan akses.
                         </p>
                     </div>
                 </div>
@@ -112,7 +124,7 @@ const submit = () => {
                             d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2"
                         />
                     </svg>
-                    View Badge
+                    Lihat Kartu ID
                 </button>
             </div>
 
@@ -130,7 +142,7 @@ const submit = () => {
                             <div class="space-y-2">
                                 <label
                                     class="text-sm font-semibold text-gray-700"
-                                    >Full Name</label
+                                    >Nama Lengkap</label
                                 >
                                 <input
                                     v-model="form.name"
@@ -149,7 +161,7 @@ const submit = () => {
                             <div class="space-y-2">
                                 <label
                                     class="text-sm font-semibold text-gray-700"
-                                    >Email Address</label
+                                    >Alamat Email</label
                                 >
                                 <input
                                     v-model="form.email"
@@ -191,7 +203,7 @@ const submit = () => {
                                         Warehouse
                                     </div>
                                     <p class="text-xs text-gray-400">
-                                        Manage products & stock.
+                                        Kelola produk & stok.
                                     </p>
                                 </div>
                             </label>
@@ -209,7 +221,7 @@ const submit = () => {
                                         Marketing
                                     </div>
                                     <p class="text-xs text-gray-400">
-                                        Manage orders & chat.
+                                        Kelola pesanan & chat.
                                     </p>
                                 </div>
                             </label>
@@ -279,7 +291,7 @@ const submit = () => {
                         <Link
                             :href="route('admin.staff.index')"
                             class="rounded-2xl border border-gray-200 px-8 py-4 font-bold text-gray-600 transition-colors hover:bg-gray-50"
-                            >Cancel</Link
+                            >Batal</Link
                         >
                         <button
                             type="submit"

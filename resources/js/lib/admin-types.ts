@@ -209,6 +209,18 @@ export interface AdminCounts {
     pending_returns: number;
     pending_bans: number;
     pending_reviews: number;
+    pending_messages?: number;
+}
+
+export interface ContactMessageRow {
+    id: number;
+    name: string;
+    email: string;
+    subject?: string | null;
+    message: string;
+    user_id?: number | null;
+    status: string;
+    created_at: string;
 }
 
 /** Customer dashboard stats (DashboardService::getUserStats). */

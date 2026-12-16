@@ -127,7 +127,7 @@ defineEmits<{
         >
             <div class="text-left">
                 <p class="mb-0.5 text-xs font-bold text-gray-400 uppercase">
-                    Price
+                    Harga
                 </p>
 
                 <div
@@ -178,7 +178,7 @@ defineEmits<{
                     :disabled="item.stock <= 0"
                     class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-3 text-xs font-bold tracking-wide text-white uppercase shadow-md shadow-brand-200 transition-all hover:shadow-lg active:scale-95 disabled:cursor-not-allowed disabled:from-gray-300 disabled:to-gray-400 disabled:shadow-none"
                 >
-                    <ShoppingCart class="h-3.5 w-3.5" /> Move to Cart
+                    <ShoppingCart class="h-3.5 w-3.5" /> Pindah ke Keranjang
                 </button>
 
                 <div class="flex gap-2">

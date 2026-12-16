@@ -32,8 +32,8 @@ class OrderCancelled extends Notification implements ShouldQueue
     public function toFcm($notifiable)
     {
         return [
-            'title' => 'Order Cancelled',
-            'body' => 'Order #'.$this->order->order_number.' has been cancelled by Admin.',
+            'title' => 'Pesanan Dibatalkan',
+            'body' => 'Pesanan #'.$this->order->order_number.' telah dibatalkan oleh Admin.',
             'link' => url('/user/orders/'.$this->order->id),
         ];
     }
@@ -42,7 +42,7 @@ class OrderCancelled extends Notification implements ShouldQueue
     {
         return (new MailMessage)
             ->error()
-            ->subject('IMPORTANT: Order #'.$this->order->order_number.' Cancelled')
+            ->subject('PENTING: Pesanan #'.$this->order->order_number.' Dibatalkan')
             ->greeting('Hello '.$notifiable->name.',')
             ->line('We regret to inform you that your order #'.$this->order->order_number.' has been CANCELLED.')
             ->line('**Reason/Note:** '.($this->order->notes ?? 'No specific reason provided.'))
@@ -53,8 +53,8 @@ class OrderCancelled extends Notification implements ShouldQueue
     public function toArray($notifiable)
     {
         return [
-            'title' => 'Order Cancelled',
-            'message' => 'Order #'.$this->order->order_number.' was cancelled.',
+            'title' => 'Pesanan Dibatalkan',
+            'message' => 'Pesanan #'.$this->order->order_number.' telah dibatalkan.',
             'order_id' => $this->order->id,
             'link' => '/user/orders/'.$this->order->id, // Tambahkan link biar bisa diklik di lonceng
             'type' => 'order_cancelled',

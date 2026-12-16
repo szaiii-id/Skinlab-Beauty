@@ -228,9 +228,16 @@ export function useBannerCampaigns(
         if (!validateForm()) {
             Swal.fire({
                 icon: 'error',
-                title: 'Validation Error',
-                text: 'Please fill in all required fields.',
-                confirmButtonColor: '#4c7a5b',
+                title: 'Formulir belum lengkap',
+                text: 'Isi semua kolom yang wajib diisi.',
+                confirmButtonText: 'Mengerti',
+                customClass: {
+                    popup: 'rounded-2xl',
+                    confirmButton:
+                        'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+                    cancelButton:
+                        'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+                },
             });
             return;
         }
@@ -243,26 +250,45 @@ export function useBannerCampaigns(
             onSuccess: () => {
                 showModal.value = false;
                 Swal.fire({
-                    title: 'Success',
-                    text: 'Campaign saved!',
+                    title: 'Berhasil',
+                    text: 'Banner berhasil disimpan!',
                     icon: 'success',
-                    confirmButtonColor: '#4c7a5b',
+                    confirmButtonText: 'Mengerti',
+                    customClass: {
+                        popup: 'rounded-2xl',
+                        confirmButton:
+                            'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+                        cancelButton:
+                            'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+                    },
                 });
             },
             onError: (err) => {
                 console.error(err);
-                Swal.fire('Error', 'Check form inputs', 'error');
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Gagal menyimpan',
+                    text: 'Periksa kembali isian formulirnya.',
+                    confirmButtonText: 'Mengerti',
+                });
             },
         });
     };
 
     const deleteBanner = (id: number) => {
         Swal.fire({
-            title: 'Delete?',
+            title: 'Hapus banner?',
             icon: 'warning',
             showCancelButton: true,
-            confirmButtonColor: '#4c7a5b',
-            confirmButtonText: 'Yes',
+            cancelButtonText: 'Batal',
+            customClass: {
+                popup: 'rounded-2xl',
+                confirmButton:
+                    'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+                cancelButton:
+                    'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+            },
+            confirmButtonText: 'Ya, hapus',
         }).then((r) => {
             if (r.isConfirmed)
                 router.delete(route('admin.banners.destroy', id));

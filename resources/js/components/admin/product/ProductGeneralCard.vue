@@ -27,7 +27,7 @@ defineEmits<{
         <div class="grid grid-cols-1 gap-6 p-6 md:grid-cols-2">
             <div class="md:col-span-1">
                 <label class="mb-2 block text-sm font-bold text-gray-700"
-                    >Product Name</label
+                    >Nama Produk</label
                 >
                 <input
                     :value="form.name"
@@ -40,7 +40,7 @@ defineEmits<{
                     "
                     type="text"
                     class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 font-medium text-gray-900 transition-all placeholder:text-gray-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 focus:outline-none"
-                    placeholder="e.g. 5% Niacinamide Barrier Serum"
+                    placeholder="cth. Serum Niacinamide 5% Barrier"
                 />
                 <p
                     v-if="form.errors.name"
@@ -51,7 +51,7 @@ defineEmits<{
             </div>
             <div class="md:col-span-2">
                 <label class="mb-2 block text-sm font-bold text-gray-700"
-                    >Description</label
+                    >Deskripsi</label
                 >
                 <textarea
                     :value="form.description"
@@ -64,7 +64,7 @@ defineEmits<{
                     "
                     rows="3"
                     class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 font-medium text-gray-900 transition-all placeholder:text-gray-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 focus:outline-none"
-                    placeholder="Describe the product benefits..."
+                    placeholder="Jelaskan manfaat produk…"
                 ></textarea>
                 <p
                     v-if="form.errors.description"

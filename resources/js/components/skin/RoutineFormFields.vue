@@ -49,7 +49,7 @@ defineEmits<{
     <div :class="{ 'pointer-events-none opacity-75': isEdit }">
         <label
             class="mb-2 ml-1 block text-xs font-extrabold tracking-widest text-gray-700 uppercase"
-            >Product</label
+            >Produk</label
         >
 
         <div
@@ -103,7 +103,7 @@ defineEmits<{
                 "
                 @focus="$emit('update:dropdown-open', true)"
                 type="text"
-                placeholder="Type product name..."
+                placeholder="Ketik nama produk…"
                 class="w-full rounded-2xl border border-gray-200 bg-gray-50 py-3.5 pr-4 pl-12 font-medium text-gray-900 placeholder-gray-400 shadow-sm transition-all focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/20"
             />
 
@@ -147,7 +147,7 @@ defineEmits<{
                 v-if="searchQuery && !selectedStoreProduct"
                 class="mt-2 flex items-center gap-2 rounded-xl border border-brand-100 bg-brand-50 p-3 text-xs text-brand-600"
             >
-                <PenTool class="h-3.5 w-3.5" /> Use manual name:
+                <PenTool class="h-3.5 w-3.5" /> Gunakan nama manual:
                 <b class="text-gray-900">"{{ searchQuery }}"</b>
             </div>
         </div>
@@ -156,7 +156,7 @@ defineEmits<{
     <div>
         <label
             class="mb-3 ml-1 block text-xs font-extrabold tracking-widest text-gray-700 uppercase"
-            >Frequency</label
+            >Frekuensi</label
         >
         <div class="mb-3 grid grid-cols-2 gap-3">
             <button
@@ -169,7 +169,7 @@ defineEmits<{
                         : 'border-gray-200 bg-gray-50 text-gray-500 hover:border-gray-300 hover:bg-gray-100'
                 "
             >
-                <Calendar class="h-4 w-4" /> Daily
+                <Calendar class="h-4 w-4" /> Setiap Hari
             </button>
             <button
                 type="button"
@@ -190,7 +190,7 @@ defineEmits<{
             class="animate-in rounded-xl border border-brand-100 bg-brand-50/50 p-4 shadow-sm slide-in-from-top-2"
         >
             <div class="flex items-center gap-3">
-                <span class="text-sm font-bold text-gray-700">Every</span>
+                <span class="text-sm font-bold text-gray-700">Setiap</span>
                 <input
                     :value="form.repeat_frequency"
                     @input="
@@ -203,10 +203,10 @@ defineEmits<{
                     min="2"
                     class="w-20 rounded-lg border border-gray-300 bg-white text-center text-lg font-bold text-gray-900 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
                 />
-                <span class="text-sm font-bold text-gray-700">Days</span>
+                <span class="text-sm font-bold text-gray-700">Hari</span>
             </div>
             <p class="mt-2 text-xs font-medium text-gray-500">
-                Example: 2 = Every other day (Skin Cycling)
+                Contoh: 2 = selang sehari (skin cycling)
             </p>
         </div>
     </div>
@@ -214,7 +214,7 @@ defineEmits<{
     <div>
         <label
             class="mb-3 ml-1 block text-xs font-extrabold tracking-widest text-gray-700 uppercase"
-            >Reminder Time</label
+            >Waktu Pengingat</label
         >
 
         <div class="space-y-3">
@@ -262,7 +262,7 @@ defineEmits<{
                     class="rounded-md bg-gray-200 p-1 text-gray-600 transition-colors group-hover:bg-brand-100 group-hover:text-brand-600"
                     ><Plus class="h-3 w-3"
                 /></span>
-                Add Another Time
+                Tambah Waktu Lain
             </button>
         </div>
     </div>
@@ -271,7 +271,7 @@ defineEmits<{
         <div class="col-span-1">
             <label
                 class="mb-2 ml-1 block text-xs font-extrabold text-gray-500 uppercase"
-                >Step</label
+                >Langkah</label
             >
             <input
                 :value="form.step_order"
@@ -290,7 +290,7 @@ defineEmits<{
         <div class="col-span-2">
             <label
                 class="mb-2 ml-1 block text-xs font-extrabold text-gray-500 uppercase"
-                >Note</label
+                >Catatan</label
             >
             <input
                 :value="form.note"
@@ -302,7 +302,7 @@ defineEmits<{
                     )
                 "
                 type="text"
-                placeholder="e.g. 2 pumps"
+                placeholder="cth. 2 pump"
                 class="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 font-medium text-gray-900 placeholder-gray-400 shadow-sm focus:bg-white focus:ring-2 focus:ring-brand-500/20"
             />
         </div>

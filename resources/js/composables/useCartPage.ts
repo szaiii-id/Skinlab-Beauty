@@ -88,21 +88,21 @@ export function useCartPage(getCart: () => Record<string, CartItemRow>) {
     const getStockStatus = (stock: number): CartStockStatus => {
         if (stock <= 0)
             return {
-                label: 'Sold Out',
+                label: 'Habis',
                 color: 'text-gray-400',
                 bg: 'bg-gray-100 border-gray-200',
                 icon: PackageX,
             };
         if (stock < 5)
             return {
-                label: `Hurry! Only ${stock} left`,
+                label: `Tersisa ${stock} lagi`,
                 color: 'text-amber-600',
                 bg: 'bg-amber-50 border-amber-100',
                 icon: AlertCircle,
                 animate: true,
             };
         return {
-            label: 'In Stock',
+            label: 'Tersedia',
             color: 'text-emerald-600',
             bg: 'bg-emerald-50 border-emerald-100',
             icon: PackageCheck,
@@ -157,14 +157,19 @@ export function useCartPage(getCart: () => Record<string, CartItemRow>) {
 
     const removeFromCart = (variantId: string | number) => {
         Swal.fire({
-            title: 'Remove Item?',
-            text: 'Remove this item from your cart?',
+            title: 'Hapus item?',
+            text: 'Item ini akan dihapus dari keranjangmu.',
             icon: 'warning',
             showCancelButton: true,
-            confirmButtonColor: '#f43f5e',
-            confirmButtonText: 'Yes, remove',
-            cancelButtonText: 'No',
-            customClass: { popup: 'rounded-2xl' },
+            confirmButtonText: 'Ya, hapus',
+            cancelButtonText: 'Batal',
+            customClass: {
+                popup: 'rounded-2xl',
+                confirmButton:
+                    'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+                cancelButton:
+                    'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+            },
         }).then((result) => {
             if (result.isConfirmed) {
                 router.delete(`/cart/${variantId}`, { preserveScroll: true });
@@ -178,20 +183,25 @@ export function useCartPage(getCart: () => Record<string, CartItemRow>) {
         if (user && user.is_banned) {
             return Swal.fire({
                 icon: 'error',
-                title: 'Account Restricted',
-                text: 'Your purchasing privileges have been suspended.',
-                confirmButtonColor: '#e11d48',
-                confirmButtonText: 'Contact Support',
-                background: '#fff',
-                customClass: { popup: 'rounded-2xl shadow-xl' },
+                title: 'Akun dibatasi',
+                text: 'Kamu tidak dapat melakukan pembelian saat ini. Hubungi dukungan untuk bantuan.',
+                confirmButtonText: 'Hubungi dukungan',
+                customClass: {
+                    popup: 'rounded-2xl',
+                    confirmButton:
+                        'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+                    cancelButton:
+                        'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+                },
             });
         }
         if (selectedItemsCount.value === 0)
-            return Swal.fire(
-                'Select Items',
-                'Please select at least 1 item.',
-                'info',
-            );
+            return Swal.fire({
+                icon: 'info',
+                title: 'Pilih item dulu',
+                text: 'Pilih minimal 1 item untuk checkout.',
+                confirmButtonText: 'Mengerti',
+            });
         const items = Array.from(selectedItems.value);
         const qtyMap: Record<string, number> = {};
         items.forEach((id) => {

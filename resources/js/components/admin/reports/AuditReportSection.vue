@@ -17,13 +17,13 @@ defineProps<{
                 <p
                     class="text-xs font-bold tracking-widest text-gray-400 uppercase"
                 >
-                    Inventory Loss Value (Opname)
+                    Nilai Kehilangan Inventaris (Opname)
                 </p>
                 <h2 class="mt-2 text-2xl font-black tracking-tight md:text-3xl">
                     {{ formatIDR(data.opnameLoss || 0) }}
                 </h2>
                 <p class="mt-2 text-sm text-gray-500">
-                    Discrepancy found during physical stock check.
+                    Selisih ditemukan saat pengecekan stok fisik.
                 </p>
             </div>
             <Package class="h-16 w-16 text-gray-600 opacity-50" />
@@ -35,7 +35,7 @@ defineProps<{
             <div class="flex items-center gap-2 border-b border-gray-50 p-6">
                 <ShieldAlert class="h-5 w-5 text-rose-500" />
                 <h3 class="font-bold text-gray-800">
-                    Security Audit: Banned Users
+                    Audit Keamanan: Pengguna Diblokir
                 </h3>
             </div>
             <table class="responsive-table w-full text-left text-sm">
@@ -43,10 +43,10 @@ defineProps<{
                     class="bg-gray-50 text-xs font-bold text-gray-500 uppercase"
                 >
                     <tr>
-                        <th class="px-6 py-4">Date</th>
-                        <th class="px-6 py-4">User</th>
-                        <th class="px-6 py-4">Reason</th>
-                        <th class="px-6 py-4">Requested By</th>
+                        <th class="px-6 py-4">Tanggal</th>
+                        <th class="px-6 py-4">Pengguna</th>
+                        <th class="px-6 py-4">Alasan</th>
+                        <th class="px-6 py-4">Diajukan Oleh</th>
                         <th class="px-6 py-4 text-center">Status</th>
                     </tr>
                 </thead>
@@ -57,22 +57,22 @@ defineProps<{
                         class="hover:bg-gray-50"
                     >
                         <td
-                            data-label="Date"
+                            data-label="Tanggal"
                             class="px-6 py-4 font-mono text-gray-500"
                         >
                             {{ ban.created_at }}
                         </td>
                         <td
-                            data-label="User"
+                            data-label="Pengguna"
                             class="px-6 py-4 font-bold text-gray-800"
                         >
                             {{ ban.user?.name }}
                         </td>
-                        <td data-label="Reason" class="px-6 py-4 text-rose-600">
+                        <td data-label="Alasan" class="px-6 py-4 text-rose-600">
                             {{ ban.reason }}
                         </td>
                         <td
-                            data-label="Requested By"
+                            data-label="Diajukan Oleh"
                             class="px-6 py-4 text-gray-500"
                         >
                             {{ ban.requester?.name || 'System' }}
@@ -99,7 +99,7 @@ defineProps<{
                             colspan="5"
                             class="px-6 py-8 text-center text-gray-400 italic"
                         >
-                            No security incidents found.
+                            Tidak ada insiden keamanan ditemukan.
                         </td>
                     </tr>
                 </tbody>

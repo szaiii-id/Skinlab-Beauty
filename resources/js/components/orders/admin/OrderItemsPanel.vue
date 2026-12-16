@@ -21,11 +21,11 @@ defineProps<{
                 >
                     <Package class="h-5 w-5 text-brand-700" />
                 </div>
-                Order Items
+                Item Pesanan
             </h3>
             <span
                 class="rounded-full border border-brand-100 bg-brand-100 px-3 py-1 text-xs font-bold text-brand-700"
-                >{{ order.items.length }} Items</span
+                >{{ order.items.length }} Item</span
             >
         </div>
         <div class="divide-y divide-gray-100">

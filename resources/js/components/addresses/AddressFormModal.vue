@@ -129,7 +129,7 @@ const setFormField = (field: keyof AddressPayload, value: string | boolean) => {
                     @click="close"
                     class="flex-1 rounded-xl border border-gray-300 bg-white px-6 py-3 font-medium text-gray-700 transition-all hover:border-gray-400 hover:bg-gray-50"
                 >
-                    Cancel
+                    Batal
                 </button>
                 <button
                     type="button"
@@ -137,7 +137,7 @@ const setFormField = (field: keyof AddressPayload, value: string | boolean) => {
                     :disabled="isSubmitting.value || !isFormValid"
                     class="flex flex-1 items-center justify-center space-x-2 rounded-xl bg-brand-600 px-6 py-3 font-medium text-white shadow-lg shadow-brand-200 transition-all hover:bg-brand-700 disabled:cursor-not-allowed disabled:bg-gray-400"
                 >
-                    <span v-if="isSubmitting.value">Saving...</span>
+                    <span v-if="isSubmitting.value">Menyimpan…</span>
                     <span v-else>{{
                         address ? 'Update Address' : 'Save Address'
                     }}</span>

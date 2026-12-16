@@ -113,7 +113,7 @@ describe('actions', () => {
         actions.printLabel();
 
         expect(Swal.fire).toHaveBeenCalledWith(
-            expect.objectContaining({ title: 'Cannot Print Label' }),
+            expect.objectContaining({ title: 'Label belum bisa dicetak' }),
         );
         expect(window.open).not.toHaveBeenCalled();
     });
@@ -138,7 +138,9 @@ describe('actions', () => {
         actions.markAsCompleted();
 
         expect(Swal.fire).toHaveBeenCalledWith(
-            expect.objectContaining({ title: 'Cannot Complete Order' }),
+            expect.objectContaining({
+                title: 'Pesanan belum bisa diselesaikan',
+            }),
         );
         expect(actions.form.put).not.toHaveBeenCalled();
     });
@@ -178,7 +180,7 @@ describe('actions', () => {
         actions.submitSchedule();
 
         expect(Swal.fire).toHaveBeenCalledWith(
-            expect.objectContaining({ title: 'No Tracking Number' }),
+            expect.objectContaining({ title: 'Nomor resi belum ada' }),
         );
         expect(actions.scheduleForm.post).not.toHaveBeenCalled();
     });

@@ -32,17 +32,29 @@ watch(
 // Delete Logic
 const deleteProduct = (id: number) => {
     Swal.fire({
-        title: 'Delete Product?',
-        text: 'All variants will be deleted too!',
+        title: 'Hapus produk?',
+        text: 'Seluruh varian produk ini ikut terhapus!',
         icon: 'warning',
         showCancelButton: true,
-        confirmButtonColor: '#4c7a5b',
-        confirmButtonText: 'Yes, delete it!',
+        cancelButtonText: 'Batal',
+        customClass: {
+            popup: 'rounded-2xl',
+            confirmButton:
+                'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+            cancelButton:
+                'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+        },
+        confirmButtonText: 'Ya, hapus',
     }).then((result) => {
         if (result.isConfirmed) {
             router.delete(route('admin.products.destroy', id), {
                 onSuccess: () =>
-                    Swal.fire('Deleted!', 'Product removed.', 'success'),
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Terhapus',
+                        text: 'Produk berhasil dihapus.',
+                        confirmButtonText: 'Mengerti',
+                    }),
             });
         }
     });
@@ -50,7 +62,7 @@ const deleteProduct = (id: number) => {
 </script>
 
 <template>
-    <Head title="Products" />
+    <Head title="Produk" />
 
     <AdminLayout>
         <div
@@ -60,10 +72,10 @@ const deleteProduct = (id: number) => {
                 <h1
                     class="text-3xl font-extrabold tracking-tight text-gray-900"
                 >
-                    Products
+                    Produk
                 </h1>
                 <p class="mt-1 text-sm font-medium text-gray-600">
-                    Manage your product catalog and inventory.
+                    Kelola katalog produk dan inventaris.
                 </p>
             </div>
 
@@ -84,7 +96,7 @@ const deleteProduct = (id: number) => {
                         d="M12 4v16m8-8H4"
                     ></path>
                 </svg>
-                Add Product
+                Tambah Produk
             </Link>
         </div>
 
@@ -96,7 +108,7 @@ const deleteProduct = (id: number) => {
                     v-model="search"
                     type="text"
                     class="w-full max-w-md rounded-xl border border-gray-200 bg-white py-2.5 pr-4 pl-4 text-sm font-medium text-gray-900 transition-all placeholder:text-gray-400 focus:ring-2 focus:ring-brand-600 focus:outline-none"
-                    placeholder="Search by name, SKU, or brand..."
+                    placeholder="Cari berdasarkan nama, SKU, atau merek…"
                 />
             </div>
 
@@ -109,9 +121,9 @@ const deleteProduct = (id: number) => {
                             class="bg-brand-50/30 text-xs font-extrabold tracking-wider text-gray-700 uppercase"
                         >
                             <th class="rounded-tl-2xl px-6 py-4">
-                                Product Info
+                                Info Produk
                             </th>
-                            <th class="px-6 py-4">Brand & Category</th>
+                            <th class="px-6 py-4">Brand & Kategori</th>
                             <th class="px-6 py-4 text-center">Variants</th>
                             <th class="rounded-tr-2xl px-6 py-4 text-right">
                                 Actions
@@ -171,7 +183,7 @@ const deleteProduct = (id: number) => {
                                 </div>
                             </td>
 
-                            <td class="px-6 py-4" data-label="Brand & Category">
+                            <td class="px-6 py-4" data-label="Brand & Kategori">
                                 <div class="flex flex-col gap-1">
                                     <span
                                         class="inline-flex w-fit items-center rounded border border-brand-100 bg-brand-50 px-2 py-0.5 text-xs font-bold text-brand-700"
@@ -259,7 +271,7 @@ const deleteProduct = (id: number) => {
                                 colspan="4"
                                 class="px-6 py-12 text-center font-medium text-gray-400"
                             >
-                                No products found.
+                                Produk tidak ditemukan.
                             </td>
                         </tr>
                     </tbody>

@@ -30,7 +30,7 @@ defineEmits<{
                     Reject Request
                 </h3>
                 <p class="mb-4 text-sm font-medium text-gray-900">
-                    Why are you rejecting this ban request for
+                    Kenapa kamu menolak permintaan blokir untuk
                     <strong>{{ targetName }}</strong
                     >?
                 </p>
@@ -53,15 +53,15 @@ defineEmits<{
                         @click="$emit('close')"
                         class="px-4 py-2 font-medium text-gray-500 hover:text-gray-700"
                     >
-                        Cancel
+                        Batal
                     </button>
                     <button
                         @click="$emit('submit')"
                         :disabled="!reason || isProcessing"
                         class="flex items-center gap-2 rounded-lg bg-gray-800 px-4 py-2 font-bold text-white hover:bg-gray-900 disabled:opacity-50"
                     >
-                        <span v-if="isProcessing">Processing...</span>
-                        <span v-else>Confirm Rejection</span>
+                        <span v-if="isProcessing">Memproses…</span>
+                        <span v-else>Konfirmasi penolakan</span>
                     </button>
                 </div>
             </div>

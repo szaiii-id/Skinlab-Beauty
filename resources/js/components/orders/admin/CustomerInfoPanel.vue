@@ -17,7 +17,7 @@ defineProps<{
             >
                 <User class="h-5 w-5 text-brand-700" />
             </div>
-            Customer
+            Pelanggan
         </h3>
         <div class="mb-4 flex items-center gap-3.5">
             <div

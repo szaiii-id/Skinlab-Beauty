@@ -42,7 +42,7 @@ const setFormField = (
 </script>
 
 <template>
-    <Head title="Promo Campaigns" />
+    <Head title="Banner Promo" />
 
     <AdminLayout>
         <!-- HEADER -->
@@ -51,17 +51,17 @@ const setFormField = (
                 <h1
                     class="text-2xl font-extrabold tracking-tight text-gray-900"
                 >
-                    Promo Campaigns
+                    Banner Promo
                 </h1>
                 <p class="mt-1 text-sm font-medium text-gray-600">
-                    Manage banners and variant discounts.
+                    Kelola banner dan diskon varian.
                 </p>
             </div>
             <button
                 @click="openModal()"
                 class="flex items-center gap-2 rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-all hover:shadow-md"
             >
-                + New Campaign
+                + Banner Baru
             </button>
         </div>
 

@@ -35,7 +35,7 @@ defineEmits<{
                 class="flex items-center justify-between border-b border-gray-100 bg-brand-50 p-5"
             >
                 <span class="text-lg font-bold tracking-tight text-gray-800"
-                    >Categories & Menu</span
+                    >Kategori & Menu</span
                 >
                 <button
                     @click="$emit('close')"
@@ -51,7 +51,7 @@ defineEmits<{
                         @click="$emit('update:category-open', !categoryOpen)"
                         class="flex w-full items-center justify-between rounded-lg px-3 py-2 text-sm font-bold text-gray-800 hover:bg-gray-50"
                     >
-                        <span>Shop by Category</span>
+                        <span>Belanja berdasarkan kategori</span>
                         <ChevronDown
                             class="h-4 w-4 text-gray-400 duration-300"
                             :class="{ 'rotate-180': categoryOpen }"
@@ -77,7 +77,7 @@ defineEmits<{
                         @click="$emit('update:brand-open', !brandOpen)"
                         class="flex w-full items-center justify-between rounded-lg px-3 py-2 text-sm font-bold text-gray-800 hover:bg-gray-50"
                     >
-                        <span>Shop by Brand</span>
+                        <span>Belanja berdasarkan merek</span>
                         <ChevronDown
                             class="h-4 w-4 text-gray-400 duration-300"
                             :class="{ 'rotate-180': brandOpen }"

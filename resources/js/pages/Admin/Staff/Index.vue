@@ -33,15 +33,19 @@ const deleteStaff = (id: number, name: string) => {
     if (id === usePage().props.auth.user.id) return;
 
     Swal.fire({
-        title: 'Remove Staff?',
-        text: `Are you sure you want to remove "${name}"? This cannot be undone.`,
+        title: 'Hapus staf?',
+        text: `Yakin ingin menghapus "${name}"? Tindakan ini tidak dapat dibatalkan.`,
         icon: 'warning',
         showCancelButton: true,
-        confirmButtonColor: '#e11d48',
-        cancelButtonColor: '#94a3b8',
-        confirmButtonText: 'Yes, Remove',
-        cancelButtonText: 'Cancel',
-        customClass: { popup: 'rounded-2xl font-sans' },
+        confirmButtonText: 'Ya, hapus',
+        cancelButtonText: 'Batal',
+        customClass: {
+            popup: 'rounded-2xl',
+            confirmButton:
+                'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+            cancelButton:
+                'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+        },
     }).then((result) => {
         if (result.isConfirmed) {
             router.delete(route('admin.staff.destroy', id));
@@ -77,17 +81,17 @@ const toggleStatus = (staff: StaffRow) => {
 </script>
 
 <template>
-    <AdminLayout title="Staff Management">
+    <AdminLayout title="Staf & Peran">
         <div class="space-y-8 font-sans text-gray-600">
             <div
                 class="flex flex-col items-center justify-between gap-6 md:flex-row"
             >
                 <div>
                     <h1 class="text-3xl font-bold tracking-tight text-gray-800">
-                        Staff & Roles
+                        Staf & Peran
                     </h1>
                     <p class="mt-2 text-lg font-light text-gray-500">
-                        Manage team access and permissions.
+                        Kelola akses dan izin tim.
                     </p>
                 </div>
 
@@ -109,7 +113,7 @@ const toggleStatus = (staff: StaffRow) => {
                                 d="M12 4v16m8-8H4"
                             />
                         </svg>
-                        Add New Staff
+                        Tambah Staf Baru
                     </span>
                 </Link>
             </div>
@@ -119,7 +123,7 @@ const toggleStatus = (staff: StaffRow) => {
                     v-model="search"
                     @keyup.enter="handleSearch"
                     type="text"
-                    placeholder="Search by name or email..."
+                    placeholder="Cari berdasarkan nama atau email…"
                     class="w-full rounded-2xl border border-gray-100 bg-white py-3 pr-4 pl-12 font-medium text-gray-800 placeholder-gray-400 shadow-sm transition-all focus:border-brand-600 focus:ring-2 focus:ring-brand-100"
                 />
                 <span
@@ -239,7 +243,7 @@ const toggleStatus = (staff: StaffRow) => {
                         <span
                             v-else
                             class="text-xs font-medium text-gray-300 italic"
-                            >You</span
+                            >Kamu</span
                         >
 
                         <div class="flex gap-2">
@@ -308,7 +312,7 @@ const toggleStatus = (staff: StaffRow) => {
 
             <div v-if="staffs.length === 0" class="py-16 text-center">
                 <p class="text-gray-400">
-                    No staff members found matching your search.
+                    Staf tidak ditemukan untuk pencarianmu.
                 </p>
             </div>
         </div>

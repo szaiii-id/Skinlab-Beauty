@@ -15,10 +15,15 @@ export interface AdminOrderDetail {
     [key: string]: unknown;
 }
 
-const CONFIRM_COLOR = '#4c7a5b';
-const SWAL_CHROME = {
-    background: '#f2f7f2',
-    color: '#3e6449',
+const SWAL_BUTTONS = {
+    cancelButtonText: 'Batal',
+    customClass: {
+        popup: 'rounded-2xl',
+        confirmButton:
+            'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+        cancelButton:
+            'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+    },
 } as const;
 
 /**
@@ -78,12 +83,11 @@ export function useAdminOrderDetailActions(getOrder: () => AdminOrderDetail) {
         if (!canPrintLabel.value) {
             Swal.fire({
                 icon: 'warning',
-                title: 'Cannot Print Label',
-                html: `Order must be in <strong>"Pickup Scheduled"</strong> status first.<br>
-                  Please schedule pickup before printing label.`,
-                confirmButtonText: 'OK',
-                confirmButtonColor: CONFIRM_COLOR,
-                ...SWAL_CHROME,
+                title: 'Label belum bisa dicetak',
+                html: `Pesanan harus berstatus <strong>"Pickup terjadwal"</strong> dulu.<br>
+                  Jadwalkan pickup sebelum mencetak label.`,
+                confirmButtonText: 'Mengerti',
+                ...SWAL_BUTTONS,
             });
             return;
         }
@@ -99,14 +103,12 @@ export function useAdminOrderDetailActions(getOrder: () => AdminOrderDetail) {
 
     const requestBooking = () => {
         Swal.fire({
-            title: 'Get Resi Number?',
-            text: `Requesting AWB from ${getOrder().shipping_courier || 'Courier'}...`,
+            title: 'Ambil nomor resi?',
+            text: `Meminta nomor resi dari ${getOrder().shipping_courier || 'Kurir'}…`,
             icon: 'question',
             showCancelButton: true,
-            confirmButtonText: 'Yes, Get Resi',
-            confirmButtonColor: CONFIRM_COLOR,
-            cancelButtonColor: '#6b7280',
-            ...SWAL_CHROME,
+            confirmButtonText: 'Ya, ambil resi',
+            ...SWAL_BUTTONS,
         }).then((result) => {
             if (result.isConfirmed) {
                 isBooking.value = true;
@@ -116,19 +118,19 @@ export function useAdminOrderDetailActions(getOrder: () => AdminOrderDetail) {
                     {
                         onSuccess: () =>
                             Swal.fire({
-                                title: 'Success!',
-                                text: 'Resi Generated!',
+                                title: 'Berhasil',
+                                text: 'Nomor resi berhasil dibuat!',
                                 icon: 'success',
-                                confirmButtonColor: CONFIRM_COLOR,
-                                ...SWAL_CHROME,
+                                ...SWAL_BUTTONS,
                             }),
                         onError: (err: { message?: string }) =>
                             Swal.fire({
-                                title: 'Failed',
-                                text: err.message || 'Booking failed.',
+                                title: 'Gagal',
+                                text:
+                                    err.message ||
+                                    'Pembuatan resi gagal. Coba lagi sebentar.',
                                 icon: 'error',
-                                confirmButtonColor: CONFIRM_COLOR,
-                                ...SWAL_CHROME,
+                                ...SWAL_BUTTONS,
                             }),
                         onFinish: () => {
                             isBooking.value = false;
@@ -143,10 +145,9 @@ export function useAdminOrderDetailActions(getOrder: () => AdminOrderDetail) {
         if (!getOrder().shipping_tracking_number) {
             Swal.fire({
                 icon: 'error',
-                title: 'No Tracking Number',
-                text: 'Please get resi number first before scheduling pickup.',
-                confirmButtonColor: CONFIRM_COLOR,
-                ...SWAL_CHROME,
+                title: 'Nomor resi belum ada',
+                text: 'Ambil nomor resi dulu sebelum menjadwalkan pickup.',
+                ...SWAL_BUTTONS,
             });
             return;
         }
@@ -155,20 +156,20 @@ export function useAdminOrderDetailActions(getOrder: () => AdminOrderDetail) {
             onSuccess: () => {
                 showScheduleModal.value = false;
                 Swal.fire({
-                    title: 'Scheduled!',
-                    text: 'Courier pickup has been arranged.',
+                    title: 'Terjadwal!',
+                    text: 'Pickup kurir sudah dijadwalkan.',
                     icon: 'success',
-                    confirmButtonColor: CONFIRM_COLOR,
-                    ...SWAL_CHROME,
+                    ...SWAL_BUTTONS,
                 });
             },
             onError: (err: { message?: string }) =>
                 Swal.fire({
-                    title: 'Error',
-                    text: err.message || 'Failed to schedule pickup.',
+                    title: 'Gagal',
+                    text:
+                        err.message ||
+                        'Penjadwalan pickup gagal. Coba lagi sebentar.',
                     icon: 'error',
-                    confirmButtonColor: CONFIRM_COLOR,
-                    ...SWAL_CHROME,
+                    ...SWAL_BUTTONS,
                 }),
         });
     };
@@ -177,24 +178,21 @@ export function useAdminOrderDetailActions(getOrder: () => AdminOrderDetail) {
         if (!canMarkAsShipped.value) {
             Swal.fire({
                 icon: 'warning',
-                title: 'Cannot Mark as Shipped',
-                html: `Order must be in <strong>"Pickup Scheduled"</strong> status first.`,
+                title: 'Belum bisa ditandai dikirim',
+                html: `Pesanan harus berstatus <strong>"Pickup terjadwal"</strong> dulu.`,
                 confirmButtonText: 'OK',
-                confirmButtonColor: CONFIRM_COLOR,
-                ...SWAL_CHROME,
+                ...SWAL_BUTTONS,
             });
             return;
         }
 
         Swal.fire({
-            title: 'Mark as Shipped?',
-            text: 'This will confirm the courier has picked up the package.',
+            title: 'Tandai sudah dikirim?',
+            text: 'Paket sudah diambil kurir. Tandai pesanan ini sebagai Dikirim.',
             icon: 'question',
             showCancelButton: true,
-            confirmButtonText: 'Yes, Mark as Shipped',
-            confirmButtonColor: '#7c3aed',
-            cancelButtonColor: '#6b7280',
-            ...SWAL_CHROME,
+            confirmButtonText: 'Ya, tandai dikirim',
+            ...SWAL_BUTTONS,
         }).then((result) => {
             if (result.isConfirmed) {
                 router.put(
@@ -208,22 +206,21 @@ export function useAdminOrderDetailActions(getOrder: () => AdminOrderDetail) {
                     {
                         onSuccess: () => {
                             Swal.fire({
-                                title: 'Success!',
-                                text: 'Order marked as Shipped!',
+                                title: 'Berhasil',
+                                text: 'Pesanan ditandai Dikirim.',
                                 icon: 'success',
-                                confirmButtonColor: CONFIRM_COLOR,
-                                ...SWAL_CHROME,
+                                ...SWAL_BUTTONS,
                             });
                             router.reload({ only: ['order'] });
                         },
                         onError: (errors: { order_status?: string }) => {
                             Swal.fire({
-                                title: 'Error',
+                                title: 'Gagal',
                                 text:
-                                    errors.order_status || 'Failed to update.',
+                                    errors.order_status ||
+                                    'Perubahan status gagal disimpan.',
                                 icon: 'error',
-                                confirmButtonColor: CONFIRM_COLOR,
-                                ...SWAL_CHROME,
+                                ...SWAL_BUTTONS,
                             });
                         },
                     },
@@ -236,43 +233,40 @@ export function useAdminOrderDetailActions(getOrder: () => AdminOrderDetail) {
         if (!canMarkAsCompleted.value) {
             Swal.fire({
                 icon: 'warning',
-                title: 'Cannot Complete Order',
-                html: `Order must be <strong>"Shipped"</strong> before completing.`,
+                title: 'Pesanan belum bisa diselesaikan',
+                html: `Pesanan harus berstatus <strong>"Dikirim"</strong> sebelum diselesaikan.`,
                 confirmButtonText: 'OK',
-                confirmButtonColor: CONFIRM_COLOR,
-                ...SWAL_CHROME,
+                ...SWAL_BUTTONS,
             });
             return;
         }
 
         Swal.fire({
-            title: 'Complete Order?',
-            text: 'This will confirm the customer has received the goods.',
+            title: 'Selesaikan pesanan?',
+            text: 'Pelanggan sudah menerima barang. Tandai pesanan ini Selesai.',
             icon: 'question',
             showCancelButton: true,
-            confirmButtonText: 'Yes, Complete',
-            confirmButtonColor: '#059669',
-            cancelButtonColor: '#6b7280',
-            ...SWAL_CHROME,
+            confirmButtonText: 'Ya, selesaikan',
+            ...SWAL_BUTTONS,
         }).then((res) => {
             if (res.isConfirmed) {
                 form.order_status = 'completed';
                 form.put(route('admin.orders.update', getOrder().id), {
                     onSuccess: () =>
                         Swal.fire({
-                            title: 'Success!',
-                            text: 'Order completed!',
+                            title: 'Berhasil',
+                            text: 'Pesanan selesai.',
                             icon: 'success',
-                            confirmButtonColor: CONFIRM_COLOR,
-                            ...SWAL_CHROME,
+                            ...SWAL_BUTTONS,
                         }),
                     onError: (errors: { order_status?: string }) => {
                         Swal.fire({
-                            title: 'Error',
-                            text: errors.order_status || 'Failed to update.',
+                            title: 'Gagal',
+                            text:
+                                errors.order_status ||
+                                'Perubahan status gagal disimpan.',
                             icon: 'error',
-                            confirmButtonColor: CONFIRM_COLOR,
-                            ...SWAL_CHROME,
+                            ...SWAL_BUTTONS,
                         });
                     },
                 });

@@ -35,7 +35,7 @@ defineProps<{
                     >
                         <span class="flex items-center gap-1.5">
                             <User class="h-3.5 w-3.5 text-gray-400" />
-                            Member since
+                            Anggota sejak
                             {{ formatDate(profile.user.created_at) }}
                         </span>
                         <span class="flex items-center gap-1.5">
@@ -53,7 +53,7 @@ defineProps<{
                         <Activity class="h-5 w-5" />
                     </div>
                     <h3 class="text-lg font-bold text-gray-800">
-                        Skin Diagnosis
+                        Diagnosis Kulit
                     </h3>
                 </div>
 
@@ -63,7 +63,7 @@ defineProps<{
                     >
                         <span
                             class="mb-2 text-xs font-bold tracking-wider text-brand-600 uppercase"
-                            >Primary Skin Type</span
+                            >Tipe Kulit Utama</span
                         >
                         <p
                             class="text-3xl font-black tracking-tight text-brand-700"
@@ -71,7 +71,7 @@ defineProps<{
                             {{ profile.skin_type }}
                         </p>
                         <p class="mt-2 text-sm font-medium text-brand-700/70">
-                            Based on quiz analysis
+                            Berdasarkan analisis kuis
                         </p>
                     </div>
 
@@ -80,7 +80,7 @@ defineProps<{
                     >
                         <span
                             class="mb-3 block text-xs font-bold tracking-wider text-gray-400 uppercase"
-                            >Identified Concerns</span
+                            >Keluhan Teridentifikasi</span
                         >
                         <div class="flex flex-wrap gap-2">
                             <span
@@ -93,7 +93,7 @@ defineProps<{
                             <span
                                 v-if="!profile.skin_concerns.length"
                                 class="text-sm text-gray-400 italic"
-                                >No specific concerns identified.</span
+                                >Tidak ada keluhan khusus teridentifikasi.</span
                             >
                         </div>
                     </div>
@@ -111,7 +111,7 @@ defineProps<{
                 </h3>
                 <span
                     class="rounded bg-gray-50 px-2 py-1 text-xs font-bold text-gray-400"
-                    >Last 5 Orders</span
+                    >5 Pesanan Terakhir</span
                 >
             </div>
 
@@ -153,10 +153,10 @@ defineProps<{
             >
                 <ShoppingBag class="mx-auto mb-2 h-8 w-8 text-gray-300" />
                 <p class="text-sm font-medium text-gray-500">
-                    No completed orders found.
+                    Belum ada pesanan selesai.
                 </p>
                 <p class="mt-1 text-xs text-gray-400">
-                    This might be a new potential customer.
+                    Ini mungkin calon pelanggan baru.
                 </p>
             </div>
         </div>

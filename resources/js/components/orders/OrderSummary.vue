@@ -103,7 +103,9 @@ onUnmounted(() => document.removeEventListener('click', handleClickOutside));
     <div
         class="sticky top-6 z-20 rounded-lg border border-gray-200 bg-white p-6 shadow-sm"
     >
-        <h2 class="mb-4 text-lg font-semibold text-gray-900">Order Summary</h2>
+        <h2 class="mb-4 text-lg font-semibold text-gray-900">
+            Ringkasan Pesanan
+        </h2>
 
         <div
             class="custom-scrollbar mb-6 max-h-80 space-y-4 overflow-y-auto pr-2"
@@ -184,9 +186,9 @@ onUnmounted(() => document.removeEventListener('click', handleClickOutside));
                     <AlertCircle class="h-4 w-4 text-amber-500" />
                     <div>
                         <p class="text-xs font-bold text-amber-700">
-                            Min. spend not met
+                            Belanja minimum belum terpenuhi
                         </p>
-                        <p class="text-xs text-amber-600">Add more items</p>
+                        <p class="text-xs text-amber-600">Tambah item lagi</p>
                     </div>
                 </div>
                 <button
@@ -208,10 +210,10 @@ onUnmounted(() => document.removeEventListener('click', handleClickOutside));
                     }"
                 >
                     <span v-if="availableVouchers.length > 0"
-                        >Select Available Voucher</span
+                        >Pilih Voucher yang Tersedia</span
                     >
                     <span v-else class="text-gray-400 italic"
-                        >No vouchers available</span
+                        >Tidak ada voucher tersedia</span
                     >
                     <ChevronDown
                         class="h-4 w-4 text-gray-400 duration-200"
@@ -288,7 +290,7 @@ onUnmounted(() => document.removeEventListener('click', handleClickOutside));
             </div>
 
             <div class="flex justify-between text-sm">
-                <span class="text-gray-600">Shipping Fee</span>
+                <span class="text-gray-600">Ongkir</span>
                 <span class="font-bold text-gray-900">{{
                     shippingCost ? formatIDR(shippingCost) : '-'
                 }}</span>
@@ -298,7 +300,7 @@ onUnmounted(() => document.removeEventListener('click', handleClickOutside));
                 v-if="selectedVoucher && isVoucherEligible(selectedVoucher)"
                 class="flex animate-pulse justify-between text-sm text-emerald-600"
             >
-                <span class="font-bold">Discount</span>
+                <span class="font-bold">Diskon</span>
                 <span class="font-bold">-{{ formatIDR(voucherDiscount) }}</span>
             </div>
 
@@ -306,7 +308,7 @@ onUnmounted(() => document.removeEventListener('click', handleClickOutside));
                 class="mt-2 flex items-center justify-between border-t border-gray-200 pt-4"
             >
                 <span class="text-lg font-bold text-gray-900"
-                    >Total Payment</span
+                    >Total Pembayaran</span
                 >
                 <span
                     class="text-2xl font-black tracking-tight text-brand-600"
@@ -322,7 +324,7 @@ onUnmounted(() => document.removeEventListener('click', handleClickOutside));
                 class="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 py-4 font-bold text-white shadow-md transition-all hover:shadow-lg active:scale-95 disabled:scale-100 disabled:cursor-not-allowed disabled:from-gray-300 disabled:to-gray-400 disabled:shadow-none"
             >
                 <Loader2 v-if="isProcessing" class="h-5 w-5 animate-spin" />
-                <span v-else>Pay Now</span>
+                <span v-else>Bayar Sekarang</span>
             </button>
         </div>
     </div>

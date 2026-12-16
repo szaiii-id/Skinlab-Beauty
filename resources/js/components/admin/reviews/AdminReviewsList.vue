@@ -159,7 +159,7 @@ defineEmits<{
                     <p
                         class="mb-1 flex items-center gap-1 text-xs font-bold tracking-wide text-brand-600 uppercase"
                     >
-                        <Reply class="h-3 w-3" /> You Replied:
+                        <Reply class="h-3 w-3" /> Balasanmu:
                     </p>
                     <p
                         class="text-brand-800 text-xs leading-relaxed font-medium"
@@ -207,7 +207,7 @@ defineEmits<{
                     <button
                         @click="$emit('delete', review.id)"
                         class="rounded-lg p-2 text-gray-400 transition-all hover:bg-white hover:text-red-600 hover:shadow-sm"
-                        title="Delete Permanently"
+                        title="Hapus Permanen"
                     >
                         <Trash2 class="h-4 w-4" />
                     </button>
@@ -225,9 +225,9 @@ defineEmits<{
         >
             <Star class="h-10 w-10 text-gray-300" />
         </div>
-        <h3 class="text-lg font-bold text-gray-900">No reviews found</h3>
+        <h3 class="text-lg font-bold text-gray-900">Ulasan tidak ditemukan</h3>
         <p class="mt-1 text-sm text-gray-500">
-            Try adjusting your search or filters.
+            Coba ubah kata kunci atau filtermu.
         </p>
         <button
             @click="$emit('clear-filters')"

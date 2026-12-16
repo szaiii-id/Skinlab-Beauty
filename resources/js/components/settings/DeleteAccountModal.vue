@@ -35,7 +35,7 @@ const emit = defineEmits<{
             >
                 <div class="mb-4 flex items-start justify-between">
                     <h2 class="text-lg font-bold text-gray-900">
-                        Are you sure?
+                        Yakin ingin melanjutkan?
                     </h2>
                     <button
                         @click="$emit('close')"
@@ -46,8 +46,8 @@ const emit = defineEmits<{
                 </div>
 
                 <p class="mb-6 text-sm leading-relaxed text-gray-500">
-                    Please enter your password to confirm deletion. This action
-                    cannot be undone.
+                    Masukkan kata sandimu untuk mengonfirmasi penghapusan.
+                    Tindakan ini tidak dapat dibatalkan.
                 </p>
 
                 <div class="mb-6">
@@ -73,7 +73,7 @@ const emit = defineEmits<{
                                 ? 'border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-200'
                                 : 'border-gray-300 focus:border-red-500 focus:ring-2 focus:ring-red-100'
                         "
-                        placeholder="Enter your password"
+                        placeholder="Masukkan kata sandimu"
                         @keyup.enter="$emit('submit')"
                     />
                     <p
@@ -89,15 +89,15 @@ const emit = defineEmits<{
                         @click="$emit('close')"
                         class="rounded-xl bg-gray-100 px-5 py-2.5 text-sm font-bold text-gray-700 transition hover:bg-gray-200"
                     >
-                        Cancel
+                        Batal
                     </button>
                     <button
                         @click="$emit('submit')"
                         :disabled="form.processing"
                         class="flex items-center gap-2 rounded-xl bg-red-600 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-red-200 transition hover:bg-red-700 disabled:opacity-50"
                     >
-                        <span v-if="form.processing">Deleting...</span>
-                        <span v-else>Delete Account</span>
+                        <span v-if="form.processing">Menghapus…</span>
+                        <span v-else>Hapus Akun</span>
                     </button>
                 </div>
             </div>
@@ -117,10 +117,11 @@ const emit = defineEmits<{
                 </div>
 
                 <h2 class="mb-2 text-xl font-bold text-gray-900">
-                    Delete Account?
+                    Hapus akun?
                 </h2>
                 <p class="mb-6 text-sm text-gray-500">
-                    Enter password to confirm. This cannot be undone.
+                    Masukkan kata sandi untuk konfirmasi. Tindakan ini tidak
+                    dapat dibatalkan.
                 </p>
 
                 <div class="mb-6">
@@ -139,7 +140,7 @@ const emit = defineEmits<{
                                 ? 'border-red-500 focus:ring-2 focus:ring-red-200'
                                 : 'border-gray-200 focus:border-red-500 focus:ring-2 focus:ring-red-100'
                         "
-                        placeholder="Password"
+                        placeholder="Kata sandi"
                     />
                     <p
                         v-if="form.errors.password"
@@ -155,14 +156,14 @@ const emit = defineEmits<{
                         :disabled="form.processing"
                         class="flex w-full items-center justify-center gap-2 rounded-xl bg-red-600 py-3.5 font-bold text-white shadow-lg shadow-red-200 active:scale-95"
                     >
-                        <span v-if="form.processing">Deleting...</span>
-                        <span v-else>Confirm Delete</span>
+                        <span v-if="form.processing">Menghapus…</span>
+                        <span v-else>Konfirmasi Hapus</span>
                     </button>
                     <button
                         @click="$emit('close')"
                         class="w-full rounded-xl bg-gray-100 py-3.5 font-bold text-gray-700 active:scale-95"
                     >
-                        Cancel
+                        Batal
                     </button>
                 </div>
             </div>

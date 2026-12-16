@@ -54,10 +54,10 @@ const togglePasswordVisibility = () => {
 
 <template>
     <AuthLayout
-        title="Confirm your password"
-        description="This is a secure area of the application. Please confirm your password before continuing."
+        title="Konfirmasi kata sandimu"
+        description="Area ini aman — konfirmasi kata sandimu untuk melanjutkan."
     >
-        <Head title="Confirm password" />
+        <Head title="Konfirmasi Kata Sandi" />
 
         <form @submit.prevent="submit" class="flex flex-col gap-6" novalidate>
             <div class="space-y-6">
@@ -66,7 +66,7 @@ const togglePasswordVisibility = () => {
                         for="password"
                         class="text-base font-medium text-brand-700"
                     >
-                        Password
+                        Kata Sandi
                     </Label>
 
                     <div class="relative">
@@ -86,7 +86,7 @@ const togglePasswordVisibility = () => {
                             autocomplete="current-password"
                             autofocus
                             v-model="form.password"
-                            placeholder="Enter your password"
+                            placeholder="Masukkan kata sandimu"
                         />
 
                         <button

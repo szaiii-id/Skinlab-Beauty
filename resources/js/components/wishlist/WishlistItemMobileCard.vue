@@ -141,7 +141,7 @@ defineEmits<{
                     :disabled="item.stock <= 0"
                     class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-brand-600 text-xs font-bold text-white shadow-md shadow-brand-200 transition-all active:scale-95 disabled:from-gray-300 disabled:to-gray-400 disabled:shadow-none"
                 >
-                    <ShoppingCart class="h-3.5 w-3.5" /> Move to Cart
+                    <ShoppingCart class="h-3.5 w-3.5" /> Pindah ke Keranjang
                 </button>
             </div>
         </div>

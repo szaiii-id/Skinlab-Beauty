@@ -73,10 +73,10 @@ export function useBanRequests(initialStatus?: string | null) {
     // --- FUNGSI APPROVE ---
     const approveRequest = async (req: BanRequestRow) => {
         const result = await Swal.fire({
-            title: 'Approve & Ban User?',
+            title: 'Setujui & blokir pengguna?',
             html: `
                 <div class="text-left">
-                    <p class="text-gray-900 font-medium mb-2">You are about to ban <strong>${req.user?.name}</strong>.</p>
+                    <p class="text-gray-900 font-medium mb-2">Kamu akan memblokir <strong>${req.user?.name}</strong>.</p>
                     <p class="text-sm text-red-600 font-bold bg-red-50 p-2 rounded border border-red-100">
                         Pengguna ini akan langsung diblokir.
                     </p>
@@ -84,9 +84,15 @@ export function useBanRequests(initialStatus?: string | null) {
             `,
             icon: 'warning',
             showCancelButton: true,
-            confirmButtonColor: '#d33',
-            cancelButtonColor: '#6b7280',
-            confirmButtonText: 'Yes, Ban User',
+            cancelButtonText: 'Batal',
+            customClass: {
+                popup: 'rounded-2xl',
+                confirmButton:
+                    'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+                cancelButton:
+                    'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+            },
+            confirmButtonText: 'Ya, blokir pengguna',
         });
 
         if (result.isConfirmed) {
@@ -96,16 +102,20 @@ export function useBanRequests(initialStatus?: string | null) {
                 showDetailModal.value = false;
 
                 Swal.fire({
-                    title: 'Banned!',
-                    text: 'User has been banned successfully.',
+                    title: 'Terblokir',
+                    text: 'Pengguna berhasil diblokir.',
                     icon: 'success',
-                    confirmButtonColor: '#10b981',
                 });
 
                 router.reload({ only: ['requests'] });
             } catch (error) {
                 console.error(error);
-                Swal.fire('Error', 'Failed to approve request.', 'error');
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Gagal',
+                    text: 'Persetujuan blokir gagal. Coba lagi sebentar.',
+                    confirmButtonText: 'Mengerti',
+                });
             } finally {
                 isProcessing.value = false;
             }
@@ -132,15 +142,21 @@ export function useBanRequests(initialStatus?: string | null) {
             );
             showRejectModal.value = false;
             showDetailModal.value = false;
-            Swal.fire(
-                'Rejected',
-                'The ban request has been rejected.',
-                'success',
-            );
+            Swal.fire({
+                icon: 'success',
+                title: 'Ditolak',
+                text: 'Permintaan blokir ditolak.',
+                confirmButtonText: 'Mengerti',
+            });
             router.reload({ only: ['requests'] });
         } catch (error) {
             console.error(error);
-            Swal.fire('Error', 'Failed to reject request.', 'error');
+            Swal.fire({
+                icon: 'error',
+                title: 'Gagal',
+                text: 'Penolakan permintaan gagal. Coba lagi sebentar.',
+                confirmButtonText: 'Mengerti',
+            });
         } finally {
             isProcessing.value = false;
         }

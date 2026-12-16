@@ -17,11 +17,11 @@ const currentYear = new Date().getFullYear();
                     <span class="font-bold text-brand-600">SkinLab Beauty</span
                     >.</span
                 >
-                <span class="hidden sm:inline">Made with</span>
+                <span class="hidden sm:inline">Dibuat dengan</span>
                 <Heart
                     class="hidden h-3 w-3 fill-brand-500 text-brand-500 sm:block"
                 />
-                <span class="hidden sm:inline">for your glow.</span>
+                <span class="hidden sm:inline">untuk kulit bercahayamu.</span>
             </div>
 
             <div class="flex items-center gap-6">
@@ -32,19 +32,19 @@ const currentYear = new Date().getFullYear();
                     <HelpCircle
                         class="h-4 w-4 text-gray-400 transition-colors group-hover:text-brand-500"
                     />
-                    <span>Need Help?</span>
+                    <span>Butuh bantuan?</span>
                 </Link>
 
                 <div class="flex items-center gap-4 text-gray-400">
                     <Link
                         href="/terms-of-service"
                         class="transition-colors hover:text-gray-600"
-                        >Terms</Link
+                        >Syarat Layanan</Link
                     >
                     <Link
                         href="/privacy-policy"
                         class="transition-colors hover:text-gray-600"
-                        >Privacy</Link
+                        >Kebijakan Privasi</Link
                     >
                 </div>
             </div>

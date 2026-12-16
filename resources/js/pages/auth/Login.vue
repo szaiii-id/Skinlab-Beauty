@@ -41,17 +41,17 @@ const validateForm = () => {
 
     // Cek Email
     if (!form.email) {
-        clientErrors.value.email = 'Email address is required.';
+        clientErrors.value.email = 'Alamat email wajib diisi.';
         isValid = false;
     } else if (!/^\S+@\S+\.\S+$/.test(form.email)) {
         // Opsional: Cek format email sederhana
-        clientErrors.value.email = 'Please enter a valid email address.';
+        clientErrors.value.email = 'Masukkan alamat email yang valid.';
         isValid = false;
     }
 
     // Cek Password
     if (!form.password) {
-        clientErrors.value.password = 'Password is required.';
+        clientErrors.value.password = 'Kata sandi wajib diisi.';
         isValid = false;
     }
 
@@ -80,10 +80,10 @@ const togglePasswordVisibility = () => {
 
 <template>
     <AuthLayout
-        title="Welcome back"
-        description="Please enter your details to sign in"
+        title="Selamat datang kembali"
+        description="Masuk dengan email dan kata sandi kamu"
     >
-        <Head title="Log in" />
+        <Head title="Masuk" />
 
         <div
             v-if="status"
@@ -99,7 +99,7 @@ const togglePasswordVisibility = () => {
         >
             <div class="grid gap-2">
                 <Label for="email" class="text-base font-medium text-brand-700">
-                    Email Address
+                    Alamat Email
                 </Label>
                 <Input
                     id="email"
@@ -129,7 +129,7 @@ const togglePasswordVisibility = () => {
                         for="password"
                         class="text-base font-medium text-brand-700"
                     >
-                        Password
+                        Kata Sandi
                     </Label>
 
                     <Link
@@ -138,7 +138,7 @@ const togglePasswordVisibility = () => {
                         class="hover:text-brand-800 text-sm font-medium text-brand-600 transition-colors hover:underline"
                         tabindex="5"
                     >
-                        Forgot password?
+                        Lupa kata sandi?
                     </Link>
                 </div>
 
@@ -149,7 +149,7 @@ const togglePasswordVisibility = () => {
                         :type="showPassword ? 'text' : 'password'"
                         tabindex="2"
                         autocomplete="current-password"
-                        placeholder="your password"
+                        placeholder="Kata sandimu"
                         class="pr-10 transition-all duration-200"
                         :class="{
                             'border-red-500 bg-red-50/10 focus:border-red-500 focus:ring-red-500':
@@ -227,7 +227,7 @@ const togglePasswordVisibility = () => {
                     for="remember"
                     class="cursor-pointer text-sm leading-none font-medium text-gray-700 peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
                 >
-                    Remember me
+                    Ingat saya
                 </Label>
             </div>
 
@@ -238,21 +238,21 @@ const togglePasswordVisibility = () => {
                 :disabled="form.processing"
             >
                 <Spinner v-if="form.processing" class="mr-2 h-5 w-5" />
-                <span v-if="!form.processing">Sign in</span>
-                <span v-else>Signing in...</span>
+                <span v-if="!form.processing">Masuk</span>
+                <span v-else>Sedang masuk…</span>
             </Button>
 
             <div
                 v-if="canRegister"
                 class="mt-2 border-t border-brand-100 pt-4 text-center text-sm text-gray-600"
             >
-                Don't have an account?
+                Belum punya akun?
                 <Link
                     :href="route('register')"
                     tabindex="5"
                     class="hover:text-brand-800 ml-1 font-bold text-brand-600 transition-colors hover:underline"
                 >
-                    Create an account
+                    Buat akun
                 </Link>
             </div>
         </form>

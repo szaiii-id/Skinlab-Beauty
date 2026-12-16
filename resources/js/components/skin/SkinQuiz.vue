@@ -5,48 +5,48 @@ import { ref } from 'vue';
 
 const emit = defineEmits(['completed', 'back']);
 
-// Data Quiz (English)
+// Data kuis (label tampilan Bahasa Indonesia; nilai concern tetap kanonis)
 const questions = [
     {
         id: 1,
-        text: 'How does your skin feel after washing your face?',
+        text: 'Bagaimana rasanya kulitmu setelah cuci muka?',
         options: [
-            { val: 'A', label: 'Tight and dry' },
-            { val: 'B', label: 'Clean and comfortable' },
-            { val: 'C', label: 'Clean but gets oily quickly' },
-            { val: 'D', label: 'Dry on cheeks, oily on T-zone' },
+            { val: 'A', label: 'Kencang dan kering' },
+            { val: 'B', label: 'Bersih dan nyaman' },
+            { val: 'C', label: 'Bersih, tapi cepat berminyak' },
+            { val: 'D', label: 'Kering di pipi, berminyak di zona-T' },
         ],
     },
     {
         id: 2,
-        text: 'How often does your face look shiny/oily?',
+        text: 'Seberapa sering wajahmu terlihat mengilap atau berminyak?',
         options: [
-            { val: 'A', label: 'Almost never' },
+            { val: 'A', label: 'Hampir tidak pernah' },
             { val: 'B', label: 'Sometimes' },
-            { val: 'C', label: 'Often, all over the face' },
-            { val: 'D', label: 'Only on nose/forehead' },
+            { val: 'C', label: 'Sering, di seluruh wajah' },
+            { val: 'D', label: 'Hanya di hidung/dahi' },
         ],
     },
     {
         id: 3,
-        text: 'How do your pores look?',
+        text: 'Bagaimana tampilan pori-porimu?',
         options: [
-            { val: 'A', label: 'Very small / invisible' },
+            { val: 'A', label: 'Sangat kecil / tidak terlihat' },
             { val: 'B', label: 'Normal' },
-            { val: 'C', label: 'Large and visible' },
-            { val: 'D', label: 'Large only on T-zone' },
+            { val: 'C', label: 'Besar dan terlihat' },
+            { val: 'D', label: 'Besar hanya di zona-T' },
         ],
     },
 ];
 
 const concernsList = [
-    'Acne',
-    'Acne Scars',
-    'Dullness',
-    'Aging / Wrinkles',
-    'Dry / Flaky',
-    'Sensitive',
-    'Blackheads',
+    { value: 'Acne', label: 'Jerawat' },
+    { value: 'Acne Scars', label: 'Bekas jerawat' },
+    { value: 'Dullness', label: 'Kulit kusam' },
+    { value: 'Aging / Wrinkles', label: 'Penuaan / kerutan' },
+    { value: 'Dry / Flaky', label: 'Kering / bersisik' },
+    { value: 'Sensitive', label: 'Sensitif' },
+    { value: 'Blackheads', label: 'Komedo' },
 ];
 
 const currentStep = ref(0);
@@ -96,7 +96,8 @@ const submit = () => {
                     <span
                         class="mb-3 block text-xs font-bold tracking-wider text-brand-600 uppercase"
                     >
-                        Question {{ currentStep + 1 }} of {{ questions.length }}
+                        Pertanyaan {{ currentStep + 1 }} dari
+                        {{ questions.length }}
                     </span>
                     <h2 class="mb-8 text-2xl font-light text-gray-900">
                         {{ questions[currentStep].text }}
@@ -136,35 +137,35 @@ const submit = () => {
                             @click="currentStep--"
                             class="flex items-center gap-2 font-medium text-gray-500 hover:text-gray-900"
                         >
-                            <ArrowLeft class="h-4 w-4" /> Back
+                            <ArrowLeft class="h-4 w-4" /> Kembali
                         </button>
                     </div>
                 </div>
 
                 <div v-else>
                     <h2 class="mb-2 text-2xl font-light text-gray-900">
-                        What are your main skin concerns?
+                        Apa keluhan kulit utamamu?
                     </h2>
                     <p class="mb-6 text-gray-500">
-                        Select the issues you want to address.
+                        Pilih masalah yang ingin kamu atasi.
                     </p>
 
                     <div class="mb-6 grid grid-cols-2 gap-4 md:grid-cols-3">
                         <label
                             v-for="concern in concernsList"
-                            :key="concern"
+                            :key="concern.value"
                             class="relative cursor-pointer"
                         >
                             <input
                                 type="checkbox"
-                                :value="concern"
+                                :value="concern.value"
                                 v-model="form.concerns"
                                 class="peer sr-only"
                             />
                             <div
                                 class="rounded-xl border border-gray-200 p-4 text-center font-medium text-gray-600 transition-all peer-checked:border-brand-500 peer-checked:bg-brand-50 peer-checked:text-brand-700 peer-checked:ring-1 peer-checked:ring-brand-500 hover:bg-gray-50"
                             >
-                                {{ concern }}
+                                {{ concern.label }}
                             </div>
                         </label>
                     </div>
@@ -172,16 +173,20 @@ const submit = () => {
                     <div class="mb-8">
                         <label
                             class="mb-2 block text-sm font-medium text-gray-700"
-                            >Any other concerns? (Optional)</label
+                            >Keluhan lain?
+                            <span class="font-normal text-gray-500"
+                                >(Opsional)</span
+                            ></label
                         >
                         <textarea
                             v-model="form.custom_concern"
                             rows="2"
                             class="w-full rounded-xl border-gray-200 p-3 text-sm shadow-sm focus:border-brand-500 focus:ring-brand-500"
-                            placeholder="Example: I feel bumpiness on my forehead..."
+                            placeholder="Contoh: terasa kasar di dahi…"
                         ></textarea>
                         <p class="mt-1 text-xs text-gray-400">
-                            Our system will match keywords from your input.
+                            Sistem kami akan mencocokkan kata kunci dari
+                            isianmu.
                         </p>
                     </div>
 
@@ -192,7 +197,7 @@ const submit = () => {
                             @click="currentStep--"
                             class="font-medium text-gray-500 hover:text-gray-900"
                         >
-                            Back
+                            Kembali
                         </button>
                         <button
                             @click="submit"
@@ -203,7 +208,7 @@ const submit = () => {
                             "
                             class="inline-flex items-center rounded-lg bg-brand-600 px-8 py-3 font-semibold text-white transition-colors hover:bg-brand-700 disabled:opacity-50"
                         >
-                            See Results
+                            Lihat hasil
                         </button>
                     </div>
                 </div>
@@ -295,28 +300,28 @@ const submit = () => {
 
                 <div v-else class="flex h-full flex-col">
                     <h2 class="mb-1 text-xl font-bold text-gray-900">
-                        Skin Concerns
+                        Keluhan Kulit
                     </h2>
                     <p class="mb-5 text-sm text-gray-500">
-                        Select what applies to you.
+                        Pilih yang sesuai denganmu.
                     </p>
 
                     <div class="mb-6 grid grid-cols-2 gap-3">
                         <label
                             v-for="concern in concernsList"
-                            :key="concern"
+                            :key="concern.value"
                             class="group relative cursor-pointer"
                         >
                             <input
                                 type="checkbox"
-                                :value="concern"
+                                :value="concern.value"
                                 v-model="form.concerns"
                                 class="peer sr-only"
                             />
                             <div
                                 class="rounded-xl border border-gray-200 bg-white p-3 text-center text-xs font-bold text-gray-600 shadow-sm transition-all peer-checked:border-brand-500 peer-checked:bg-brand-50 peer-checked:text-brand-700 active:scale-95"
                             >
-                                {{ concern }}
+                                {{ concern.label }}
                             </div>
                         </label>
                     </div>

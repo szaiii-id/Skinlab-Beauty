@@ -43,13 +43,19 @@ const submitGift = () => {
     if (!selectedRewardId.value) return;
 
     Swal.fire({
-        title: `Send Gift to ${props.users.size} Users?`,
-        text: 'Users will receive a notification and voucher code immediately.',
+        title: `Kirim hadiah ke ${props.users.size} pelanggan?`,
+        text: 'Pelanggan akan langsung menerima notifikasi dan kode voucher.',
         icon: 'question',
         showCancelButton: true,
-        confirmButtonText: 'Yes, Send Now!',
-        confirmButtonColor: '#e11d48',
-        cancelButtonText: 'Cancel',
+        confirmButtonText: 'Ya, kirim sekarang',
+        cancelButtonText: 'Batal',
+        customClass: {
+            popup: 'rounded-2xl',
+            confirmButton:
+                'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+            cancelButton:
+                'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+        },
     }).then((result) => {
         if (result.isConfirmed) {
             isSending.value = true;
@@ -74,10 +80,17 @@ const submitGift = () => {
                         // CASE 1: Error (Flash Error)
                         if (flash.error) {
                             Swal.fire({
-                                title: 'Failed!',
+                                title: 'Gagal',
                                 text: flash.error,
                                 icon: 'error',
-                                confirmButtonColor: '#d33',
+                                confirmButtonText: 'Mengerti',
+                                customClass: {
+                                    popup: 'rounded-2xl',
+                                    confirmButton:
+                                        'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+                                    cancelButton:
+                                        'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+                                },
                             });
                         }
                         // CASE 2: Warning/Skipped (Flash Warning)
@@ -85,10 +98,17 @@ const submitGift = () => {
                             emit('close');
                             emit('success');
                             Swal.fire({
-                                title: 'Notice',
+                                title: 'Catatan',
                                 text: flash.warning,
                                 icon: 'warning',
-                                confirmButtonColor: '#f59e0b',
+                                confirmButtonText: 'Mengerti',
+                                customClass: {
+                                    popup: 'rounded-2xl',
+                                    confirmButton:
+                                        'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+                                    cancelButton:
+                                        'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+                                },
                             });
                         }
                         // CASE 3: Success
@@ -97,22 +117,30 @@ const submitGift = () => {
                             emit('close');
                             emit('success');
                             Swal.fire({
-                                title: 'Success!',
+                                title: 'Berhasil',
                                 text:
-                                    flash.success || 'Gifts sent successfully.',
+                                    flash.success || 'Hadiah berhasil dikirim.',
                                 icon: 'success',
-                                confirmButtonColor: '#10b981',
+                                confirmButtonText: 'Mengerti',
+                                customClass: {
+                                    popup: 'rounded-2xl',
+                                    confirmButton:
+                                        'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+                                    cancelButton:
+                                        'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+                                },
                             });
                         }
                     },
                     onError: (err) => {
                         isSending.value = false;
                         console.error(err);
-                        Swal.fire(
-                            'System Error',
-                            'An error occurred while sending. Check console.',
-                            'error',
-                        );
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Gagal mengirim',
+                            text: 'Terjadi kesalahan saat mengirim. Coba lagi sebentar.',
+                            confirmButtonText: 'Mengerti',
+                        });
                     },
                 },
             );
@@ -167,11 +195,11 @@ const submitGift = () => {
                         <AlertTriangle class="h-6 w-6" />
                     </div>
                     <h4 class="font-bold text-gray-900">
-                        No Rewards Available
+                        Tidak Ada Reward Tersedia
                     </h4>
                     <p class="mt-1 max-w-xs text-xs text-gray-500">
-                        Please create a 'Claim Only' reward in the Marketing
-                        menu first.
+                        Buat reward 'Khusus Hadiah' di menu Pemasaran terlebih
+                        dahulu.
                     </p>
                 </div>
 
@@ -179,7 +207,7 @@ const submitGift = () => {
                     <div class="relative">
                         <label
                             class="mb-2 ml-1 block text-xs font-bold tracking-wider text-gray-400 uppercase"
-                            >Select Reward</label
+                            >Pilih Reward</label
                         >
 
                         <button
@@ -266,7 +294,7 @@ const submitGift = () => {
                             <p
                                 class="mb-1 text-xs font-bold tracking-wide text-gray-700 uppercase"
                             >
-                                Gift Description
+                                Deskripsi Hadiah
                             </p>
                             <p
                                 class="text-sm leading-relaxed text-gray-600 italic"
@@ -334,7 +362,7 @@ const submitGift = () => {
                     @click="$emit('close')"
                     class="flex-1 rounded-xl border border-gray-200 bg-white py-3 text-sm font-bold text-gray-600 transition-all hover:bg-gray-100 hover:text-gray-800"
                 >
-                    Cancel
+                    Batal
                 </button>
                 <button
                     @click="submitGift"

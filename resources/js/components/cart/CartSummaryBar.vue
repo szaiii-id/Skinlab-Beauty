@@ -32,7 +32,7 @@ defineEmits<{
         >
             <span
                 class="text-xs font-bold text-gray-600 transition-colors group-hover:text-brand-600 sm:text-base"
-                >Select All
+                >Pilih Semua
                 <span class="hidden sm:inline"
                     >({{ selectedItemsCount }})</span
                 ></span

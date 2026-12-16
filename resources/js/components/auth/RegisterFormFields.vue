@@ -42,7 +42,7 @@ defineEmits<{
     <div class="grid gap-6">
         <div class="grid gap-2">
             <Label for="name" class="text-base font-medium text-brand-700">
-                Full Name
+                Nama Lengkap
             </Label>
             <Input
                 id="name"
@@ -51,7 +51,7 @@ defineEmits<{
                 autocomplete="name"
                 :model-value="form.name"
                 @update:model-value="$emit('update-field', 'name', $event)"
-                placeholder="Enter your full name"
+                placeholder="Nama lengkap kamu"
                 class="transition-all duration-200"
                 :class="{
                     'border-red-500 bg-red-50/10 focus:border-red-500 focus:ring-red-500':
@@ -65,7 +65,7 @@ defineEmits<{
 
         <div class="grid gap-2">
             <Label for="email" class="text-base font-medium text-brand-700">
-                Email Address
+                Alamat Email
             </Label>
             <Input
                 id="email"
@@ -73,7 +73,7 @@ defineEmits<{
                 autocomplete="email"
                 :model-value="form.email"
                 @update:model-value="$emit('update-field', 'email', $event)"
-                placeholder="your.email@example.com"
+                placeholder="email@contoh.com"
                 class="transition-all duration-200"
                 :class="{
                     'border-red-500 bg-red-50/10 focus:border-red-500 focus:ring-red-500':
@@ -87,7 +87,7 @@ defineEmits<{
 
         <div class="grid gap-2">
             <Label for="password" class="text-base font-medium text-brand-700">
-                Password
+                Kata Sandi
             </Label>
             <div class="relative">
                 <Input
@@ -98,7 +98,7 @@ defineEmits<{
                     @update:model-value="
                         $emit('update-field', 'password', $event)
                     "
-                    placeholder="Create a strong password"
+                    placeholder="Buat kata sandi yang kuat"
                     class="pr-10 transition-all duration-200"
                     :class="{
                         'border-red-500 bg-red-50/10 focus:border-red-500 focus:ring-red-500':
@@ -114,7 +114,11 @@ defineEmits<{
                     tabindex="-1"
                 >
                     <span class="sr-only">
-                        {{ showPassword ? 'Hide password' : 'Show password' }}
+                        {{
+                            showPassword
+                                ? 'Sembunyikan kata sandi'
+                                : 'Tampilkan kata sandi'
+                        }}
                     </span>
                     <svg
                         v-if="showPassword"
@@ -163,7 +167,7 @@ defineEmits<{
                         : 'text-brand-700'
                 "
             >
-                Password must be at least 8 characters long
+                Kata sandi minimal 8 karakter
             </p>
         </div>
 
@@ -172,7 +176,7 @@ defineEmits<{
                 for="password_confirmation"
                 class="text-base font-medium text-brand-700"
             >
-                Confirm Password
+                Konfirmasi Kata Sandi
             </Label>
             <div class="relative">
                 <Input
@@ -183,7 +187,7 @@ defineEmits<{
                     @update:model-value="
                         $emit('update-field', 'password_confirmation', $event)
                     "
-                    placeholder="Confirm your password"
+                    placeholder="Konfirmasi kata sandimu"
                     class="pr-10 transition-all duration-200"
                     :class="{
                         'border-red-500 bg-red-50/10 focus:border-red-500 focus:ring-red-500':
@@ -281,24 +285,24 @@ defineEmits<{
                         for="terms"
                         class="mb-1 block cursor-pointer text-sm leading-relaxed font-medium text-brand-700"
                     >
-                        Agreement to Terms & Policies
+                        Persetujuan Syarat & Kebijakan
                     </Label>
                     <p class="text-xs leading-snug text-brand-600">
-                        By creating an account, you agree to our
+                        Dengan membuat akun, kamu menyetujui
                         <a
                             href="/terms-of-service"
                             class="font-medium text-brand-500 underline transition-colors duration-200 hover:text-brand-700"
                             target="_blank"
                         >
-                            Terms of Service
+                            Syarat Layanan
                         </a>
-                        and acknowledge you have read our
+                        dan memahami bahwa kamu telah membaca
                         <a
                             href="/privacy-policy"
                             class="font-medium text-brand-500 underline transition-colors duration-200 hover:text-brand-700"
                             target="_blank"
                         >
-                            Privacy Policy </a
+                            Kebijakan Privasi</a
                         >.
                     </p>
                 </div>

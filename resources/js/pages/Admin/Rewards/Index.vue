@@ -38,22 +38,30 @@ const openForm = (reward: RewardRow | null = null) => {
 
 const deleteReward = (reward: RewardRow) => {
     Swal.fire({
-        title: 'Delete Reward?',
-        text: `Delete "${reward.name}"? Action cannot be undone.`,
+        title: 'Hapus reward?',
+        text: `Hapus "${reward.name}"? Tindakan ini tidak dapat dibatalkan.`,
         icon: 'warning',
         showCancelButton: true,
-        confirmButtonText: 'Yes, Delete',
-        confirmButtonColor: '#dc2626',
+        confirmButtonText: 'Ya, hapus',
+        cancelButtonText: 'Batal',
+        customClass: {
+            popup: 'rounded-2xl',
+            confirmButton:
+                'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+            cancelButton:
+                'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+        },
     }).then((result) => {
         if (result.isConfirmed) {
             router.delete(route('admin.rewards.destroy', reward.id), {
                 preserveScroll: true,
                 onSuccess: () => {
-                    Swal.fire(
-                        'Deleted!',
-                        'Reward has been removed.',
-                        'success',
-                    );
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Terhapus',
+                        text: 'Reward berhasil dihapus.',
+                        confirmButtonText: 'Mengerti',
+                    });
                 },
             });
         }
@@ -80,7 +88,7 @@ const getStockStatus = (stock: number) => {
 </script>
 
 <template>
-    <Head title="Admin Rewards" />
+    <Head title="Reward Admin" />
 
     <div class="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
         <div
@@ -93,14 +101,14 @@ const getStockStatus = (stock: number) => {
                     Voucher Rewards
                 </h1>
                 <p class="mt-1 text-sm text-gray-600">
-                    Manage points cost and stock.
+                    Kelola biaya poin dan stok.
                 </p>
             </div>
             <button
                 @click="openForm()"
                 class="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-bold text-white shadow-md transition-all hover:bg-brand-700 sm:w-auto"
             >
-                <Plus class="h-5 w-5" /> New Reward
+                <Plus class="h-5 w-5" /> Reward Baru
             </button>
         </div>
 
@@ -118,17 +126,17 @@ const getStockStatus = (stock: number) => {
                         <th
                             class="px-6 py-3 text-left text-xs font-medium tracking-wider text-gray-500 uppercase"
                         >
-                            Cost (Pts)
+                            Biaya (Poin)
                         </th>
                         <th
                             class="px-6 py-3 text-left text-xs font-medium tracking-wider text-gray-500 uppercase"
                         >
-                            Value
+                            Nilai
                         </th>
                         <th
                             class="px-6 py-3 text-left text-xs font-medium tracking-wider text-gray-500 uppercase"
                         >
-                            Stock
+                            Stok
                         </th>
                         <th
                             class="px-6 py-3 text-left text-xs font-medium tracking-wider text-gray-500 uppercase"
@@ -138,7 +146,7 @@ const getStockStatus = (stock: number) => {
                         <th
                             class="px-6 py-3 text-right text-xs font-medium tracking-wider text-gray-500 uppercase"
                         >
-                            Actions
+                            Aksi
                         </th>
                     </tr>
                 </thead>
@@ -163,20 +171,20 @@ const getStockStatus = (stock: number) => {
                                     <p
                                         class="mt-0.5 text-xs font-normal text-gray-500"
                                     >
-                                        Min Spend:
+                                        Belanja Min.:
                                         {{ formatIDR(reward.min_spend) }}
                                     </p>
                                 </div>
                             </div>
                         </td>
                         <td
-                            data-label="Cost (Pts)"
+                            data-label="Biaya (Poin)"
                             class="px-6 py-4 text-sm font-bold whitespace-nowrap text-gray-700"
                         >
                             {{ formatNumber(reward.points_required) }}
                         </td>
                         <td
-                            data-label="Value"
+                            data-label="Nilai"
                             class="px-6 py-4 text-sm whitespace-nowrap text-gray-700"
                         >
                             <span
@@ -191,7 +199,7 @@ const getStockStatus = (stock: number) => {
                             </span>
                         </td>
                         <td
-                            data-label="Stock"
+                            data-label="Stok"
                             class="px-6 py-4 text-sm whitespace-nowrap"
                         >
                             <span
@@ -216,7 +224,7 @@ const getStockStatus = (stock: number) => {
                                 "
                                 class="rounded-full px-3 py-1 text-xs font-bold uppercase"
                             >
-                                {{ reward.is_active ? 'Active' : 'Disabled' }}
+                                {{ reward.is_active ? 'Aktif' : 'Nonaktif' }}
                             </span>
                             <p
                                 class="mt-1 flex items-center gap-1 text-xs text-gray-400"
@@ -232,14 +240,14 @@ const getStockStatus = (stock: number) => {
                                 <button
                                     @click="openForm(reward)"
                                     class="hover:text-brand-900 rounded-full p-2 text-brand-600 transition-colors hover:bg-brand-50"
-                                    title="Edit"
+                                    title="Ubah"
                                 >
                                     <Edit3 class="h-4 w-4" />
                                 </button>
                                 <button
                                     @click="deleteReward(reward)"
                                     class="rounded-full p-2 text-red-600 transition-colors hover:bg-red-50 hover:text-red-900"
-                                    title="Delete"
+                                    title="Hapus"
                                 >
                                     <Trash2 class="h-4 w-4" />
                                 </button>
@@ -302,7 +310,7 @@ const getStockStatus = (stock: number) => {
                 >
                     <div class="space-y-1">
                         <p class="text-xs font-bold text-gray-400 uppercase">
-                            Points Cost
+                            Biaya Poin
                         </p>
                         <p class="text-sm font-bold text-gray-900">
                             {{ formatNumber(reward.points_required) }} pts
@@ -310,7 +318,7 @@ const getStockStatus = (stock: number) => {
                     </div>
                     <div class="space-y-1">
                         <p class="text-xs font-bold text-gray-400 uppercase">
-                            Min Spend
+                            Belanja Minimum
                         </p>
                         <p class="text-sm font-bold text-gray-900">
                             {{ formatIDR(reward.min_spend) }}

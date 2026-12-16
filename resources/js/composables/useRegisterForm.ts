@@ -62,44 +62,43 @@ export function useRegisterForm() {
 
         // Name
         if (!form.name.trim()) {
-            clientErrors.value.name = 'Full Name is required.';
+            clientErrors.value.name = 'Nama lengkap wajib diisi.';
             isValid = false;
         }
 
         // Email
         if (!form.email) {
-            clientErrors.value.email = 'Email Address is required.';
+            clientErrors.value.email = 'Alamat email wajib diisi.';
             isValid = false;
         } else if (!/^\S+@\S+\.\S+$/.test(form.email)) {
-            clientErrors.value.email = 'Please enter a valid email address.';
+            clientErrors.value.email = 'Masukkan alamat email yang valid.';
             isValid = false;
         }
 
         // Password
         if (!form.password) {
-            clientErrors.value.password = 'Password is required.';
+            clientErrors.value.password = 'Kata sandi wajib diisi.';
             isValid = false;
         } else if (form.password.length < 8) {
-            clientErrors.value.password =
-                'Password must be at least 8 characters.';
+            clientErrors.value.password = 'Kata sandi minimal 8 karakter.';
             isValid = false;
         }
 
         // Confirm Password
         if (!form.password_confirmation) {
             clientErrors.value.password_confirmation =
-                'Please confirm your password.';
+                'Konfirmasi kata sandimu.';
             isValid = false;
         } else if (form.password !== form.password_confirmation) {
             clientErrors.value.password_confirmation =
-                'Passwords do not match.';
+                'Konfirmasi kata sandi tidak sama.';
             isValid = false;
         }
 
         // Terms
         if (!form.terms) {
             clientErrors.value.terms =
-                'You must agree to the Terms & Policies.';
+                'Kamu harus menyetujui Syarat & Kebijakan.';
             isValid = false;
         }
 

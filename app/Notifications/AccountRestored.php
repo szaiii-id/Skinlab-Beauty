@@ -29,8 +29,8 @@ class AccountRestored extends Notification implements ShouldQueue
     public function toFcm($notifiable)
     {
         return [
-            'title' => 'Welcome Back!',
-            'body' => 'Your account has been restored. Happy shopping!',
+            'title' => 'Selamat Datang Kembali!',
+            'body' => 'Akunmu telah dipulihkan. Selamat berbelanja!',
             'link' => url('/'),
         ];
     }
@@ -42,7 +42,7 @@ class AccountRestored extends Notification implements ShouldQueue
     {
         return (new MailMessage)
             ->success() // Warna Hijau (Sukses)
-            ->subject('Good News: Your Account Has Been Restored')
+            ->subject('Kabar Baik: Akunmu Telah Dipulihkan')
             ->greeting('Hello '.$notifiable->name.',')
             ->line('The suspension on your account has been lifted.')
             ->line('You can now log in and shop as usual.')
@@ -56,8 +56,8 @@ class AccountRestored extends Notification implements ShouldQueue
     public function toArray($notifiable)
     {
         return [
-            'title' => 'Account Restored',
-            'message' => 'Your account is active again. Welcome back!',
+            'title' => 'Akun Dipulihkan',
+            'message' => 'Akunmu aktif kembali. Selamat datang kembali!',
             'type' => 'system_info',
             'link' => '/',
         ];

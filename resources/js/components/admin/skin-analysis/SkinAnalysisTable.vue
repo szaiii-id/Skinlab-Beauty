@@ -46,7 +46,7 @@ defineEmits<{
                         <th
                             class="px-6 py-4 text-left text-xs font-bold tracking-wider text-gray-400 uppercase"
                         >
-                            Customer Profile
+                            Profil Pelanggan
                         </th>
                         <th
                             class="px-6 py-4 text-left text-xs font-bold tracking-wider text-gray-400 uppercase"
@@ -56,17 +56,17 @@ defineEmits<{
                         <th
                             class="px-6 py-4 text-left text-xs font-bold tracking-wider text-gray-400 uppercase"
                         >
-                            Primary Concerns
+                            Keluhan Utama
                         </th>
                         <th
                             class="px-6 py-4 text-left text-xs font-bold tracking-wider text-gray-400 uppercase"
                         >
-                            Last Analysis
+                            Analisis Terakhir
                         </th>
                         <th
                             class="px-6 py-4 text-right text-xs font-bold tracking-wider text-gray-400 uppercase"
                         >
-                            Action
+                            Aksi
                         </th>
                     </tr>
                 </thead>
@@ -90,7 +90,7 @@ defineEmits<{
                             />
                         </td>
 
-                        <td data-label="Customer Profile" class="px-6 py-4">
+                        <td data-label="Profil Pelanggan" class="px-6 py-4">
                             <div class="flex items-center gap-3.5">
                                 <div
                                     class="flex h-10 w-10 items-center justify-center rounded-full border border-white bg-gray-100 text-sm font-bold text-gray-600 shadow-inner"
@@ -125,7 +125,7 @@ defineEmits<{
                             </span>
                         </td>
 
-                        <td data-label="Primary Concerns" class="px-6 py-4">
+                        <td data-label="Keluhan Utama" class="px-6 py-4">
                             <div class="flex flex-wrap gap-1.5">
                                 <span
                                     v-for="(
@@ -146,7 +146,7 @@ defineEmits<{
                         </td>
 
                         <td
-                            data-label="Last Analysis"
+                            data-label="Analisis Terakhir"
                             class="px-6 py-4 text-sm font-medium text-gray-500"
                         >
                             {{ formatDate(profile.updated_at) }}
@@ -178,10 +178,10 @@ defineEmits<{
                                 <Search class="h-8 w-8 text-gray-300" />
                             </div>
                             <h3 class="text-sm font-bold text-gray-900">
-                                No Profiles Found
+                                Profil tidak ditemukan
                             </h3>
                             <p class="mt-1 text-xs text-gray-500">
-                                Try adjusting your search or filters.
+                                Coba ubah kata kunci atau filtermu.
                             </p>
                         </td>
                     </tr>

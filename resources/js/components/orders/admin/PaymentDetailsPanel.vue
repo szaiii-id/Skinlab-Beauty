@@ -18,7 +18,7 @@ defineProps<{
             >
                 <CreditCard class="h-5 w-5 text-emerald-600" />
             </div>
-            Payment Details
+            Detail Pembayaran
         </h3>
         <div class="space-y-4 text-base">
             <div class="flex justify-between text-gray-700">
@@ -28,7 +28,7 @@ defineProps<{
                 }}</span>
             </div>
             <div class="flex justify-between text-gray-700">
-                <span class="font-medium">Shipping Cost</span>
+                <span class="font-medium">Ongkir</span>
                 <span class="font-semibold text-brand-700"
                     >+ {{ formatIDR(order.shipping_cost) }}</span
                 >
@@ -44,7 +44,7 @@ defineProps<{
                 class="flex items-center justify-between border-t-2 border-dashed border-brand-600 pt-4"
             >
                 <span class="text-lg font-extrabold text-gray-900"
-                    >Grand Total</span
+                    >Total Keseluruhan</span
                 >
                 <span class="text-xl font-extrabold text-brand-700">{{
                     formatIDR(order.total_amount)
@@ -58,7 +58,7 @@ defineProps<{
                 <p
                     class="text-xs font-bold tracking-wider text-brand-700 uppercase"
                 >
-                    Payment Method
+                    Metode Pembayaran
                 </p>
                 <p class="mt-1 text-base font-bold text-gray-900 capitalize">
                     {{ order.payment_method.replace('_', ' ') }}
@@ -69,13 +69,13 @@ defineProps<{
                     v-if="order.payment_status === 'paid'"
                     class="flex items-center gap-1.5 rounded-full border border-emerald-300 bg-emerald-100 px-4 py-1.5 text-sm font-bold text-emerald-800 shadow-sm"
                 >
-                    <CheckCircle class="h-4 w-4" /> PAID
+                    <CheckCircle class="h-4 w-4" /> LUNAS
                 </span>
                 <span
                     v-else-if="order.payment_status === 'unpaid'"
                     class="flex items-center gap-1.5 rounded-full border border-amber-300 bg-amber-100 px-4 py-1.5 text-sm font-bold text-amber-800 shadow-sm"
                 >
-                    <Clock class="h-4 w-4" /> UNPAID
+                    <Clock class="h-4 w-4" /> BELUM DIBAYAR
                 </span>
                 <span
                     v-else

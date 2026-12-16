@@ -23,8 +23,8 @@ defineProps<{
                     {{ formatIDR(data.assetValue || 0) }}
                 </h2>
                 <p class="mt-4 text-sm text-gray-500">
-                    Accumulated value of
-                    {{ data.totalStockCount }} physical items.
+                    Total nilai dari
+                    {{ data.totalStockCount }} item fisik.
                 </p>
             </div>
             <Package class="h-20 w-20 text-gray-700 opacity-50" />
@@ -38,10 +38,11 @@ defineProps<{
                     class="mb-4 flex items-center gap-2 font-bold text-gray-700"
                 >
                     <ShieldAlert class="h-5 w-5 text-gray-500" />
-                    Dead Stock Analysis
+                    Analisis Stok Mati
                 </h3>
                 <p class="mb-4 text-xs text-gray-500">
-                    Items with >50 qty but no sales in this period.
+                    Items with >50 kuantitas tetapi tidak ada penjualan pada
+                    periode ini.
                 </p>
 
                 <div v-if="data.deadStockItems?.length > 0" class="space-y-2">
@@ -72,7 +73,7 @@ defineProps<{
                     v-else
                     class="py-8 text-center text-sm text-gray-400 italic"
                 >
-                    Inventory turnover is healthy. No dead stock detected.
+                    Perputaran inventaris sehat. Tidak terdeteksi stok mati.
                 </div>
             </div>
 
@@ -82,7 +83,8 @@ defineProps<{
                 <h3
                     class="mb-4 flex items-center gap-2 font-bold text-rose-600"
                 >
-                    <AlertTriangle class="h-5 w-5" /> Urgent Restock (Low Stock)
+                    <AlertTriangle class="h-5 w-5" /> Restok Mendesak (Stok
+                    Rendah)
                 </h3>
                 <div class="flex flex-wrap gap-2">
                     <span
@@ -96,7 +98,7 @@ defineProps<{
                         v-if="data.lowStockItems?.length === 0"
                         class="w-full py-8 text-center text-sm text-gray-400 italic"
                     >
-                        All stock levels are sufficient.
+                        Semua level stok mencukupi.
                     </span>
                 </div>
             </div>
@@ -107,7 +109,7 @@ defineProps<{
         >
             <div class="border-b border-gray-50 p-6">
                 <h3 class="font-bold text-gray-800">
-                    Recent Stock Movements (Audit Trail)
+                    Pergerakan Stok Terbaru (Jejak Audit)
                 </h3>
             </div>
             <table class="responsive-table w-full text-left text-sm">
@@ -115,12 +117,12 @@ defineProps<{
                     class="bg-gray-50 text-xs font-bold text-gray-500 uppercase"
                 >
                     <tr>
-                        <th class="px-6 py-4">Date</th>
+                        <th class="px-6 py-4">Tanggal</th>
                         <th class="px-6 py-4">SKU</th>
-                        <th class="px-6 py-4">Product</th>
-                        <th class="px-6 py-4">Type</th>
-                        <th class="px-6 py-4 text-right">Qty</th>
-                        <th class="px-6 py-4 text-right">Current Stock</th>
+                        <th class="px-6 py-4">Produk</th>
+                        <th class="px-6 py-4">Jenis</th>
+                        <th class="px-6 py-4 text-right">Jumlah</th>
+                        <th class="px-6 py-4 text-right">Stok Saat Ini</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-50">
@@ -130,7 +132,7 @@ defineProps<{
                         class="hover:bg-gray-50/50"
                     >
                         <td
-                            data-label="Date"
+                            data-label="Tanggal"
                             class="px-6 py-4 font-mono text-gray-500"
                         >
                             {{ log.date }}
@@ -141,14 +143,11 @@ defineProps<{
                         >
                             {{ log.ref }}
                         </td>
-                        <td
-                            data-label="Product"
-                            class="px-6 py-4 text-gray-600"
-                        >
+                        <td data-label="Produk" class="px-6 py-4 text-gray-600">
                             {{ log.item }}
                         </td>
 
-                        <td data-label="Type" class="px-6 py-4">
+                        <td data-label="Jenis" class="px-6 py-4">
                             <span
                                 class="rounded-md border px-2.5 py-1 text-xs font-bold tracking-wide uppercase"
                                 :class="{
@@ -165,7 +164,7 @@ defineProps<{
                         </td>
 
                         <td
-                            data-label="Qty"
+                            data-label="Jumlah"
                             class="px-6 py-4 text-right font-mono font-bold"
                             :class="{
                                 'text-emerald-600': log.type === 'IN',

@@ -26,12 +26,12 @@ defineEmits<{
 // Dynamic Helper Text
 const ratingText = computed(() => {
     const texts = [
-        'Tap a Star',
-        'Terrible',
-        'Bad',
-        'Average',
-        'Good',
-        'Perfect!',
+        'Ketuk bintang',
+        'Sangat buruk',
+        'Buruk',
+        'Biasa saja',
+        'Bagus',
+        'Sempurna!',
     ];
     return texts[props.form.rating];
 });
@@ -65,7 +65,9 @@ const ratingText = computed(() => {
     </div>
 
     <div class="mb-8 border-b border-gray-100 pb-6 text-center">
-        <p class="mb-3 text-sm font-bold text-gray-600">How was the quality?</p>
+        <p class="mb-3 text-sm font-bold text-gray-600">
+            Bagaimana kualitasnya?
+        </p>
         <div class="mb-2 flex justify-center gap-3">
             <button
                 v-for="star in 5"
@@ -102,7 +104,8 @@ const ratingText = computed(() => {
 
     <div class="mb-6">
         <label class="mb-2 ml-1 block text-sm font-bold text-gray-800"
-            >Add Photo (Optional)</label
+            >Tambah Foto
+            <span class="font-normal text-gray-500">(Opsional)</span></label
         >
 
         <div v-if="!imagePreview" class="group relative cursor-pointer">
@@ -124,7 +127,7 @@ const ratingText = computed(() => {
                 <p
                     class="text-xs font-bold text-gray-600 group-hover:text-brand-600"
                 >
-                    Tap to upload photo
+                    Ketuk untuk mengunggah foto
                 </p>
                 <p class="mt-1 text-xs text-ink-soft">JPG, PNG (Max 2MB)</p>
             </div>
@@ -156,7 +159,7 @@ const ratingText = computed(() => {
 
     <div class="relative mb-2">
         <label class="mb-2 ml-1 block text-sm font-bold text-gray-800"
-            >Tell us more</label
+            >Ceritakan lebih lanjut</label
         >
         <textarea
             :value="form.comment"
@@ -168,11 +171,11 @@ const ratingText = computed(() => {
             "
             rows="3"
             class="w-full resize-none rounded-2xl border border-gray-300 bg-white p-4 text-sm text-gray-900 shadow-sm transition-all placeholder:text-gray-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10"
-            placeholder="What did you like? What could be better?"
+            placeholder="Apa yang kamu suka? Apa yang bisa lebih baik?"
         ></textarea>
         <div class="mt-1 flex justify-end px-1">
             <span class="text-xs font-medium text-ink-soft"
-                >{{ form.comment.length }} chars</span
+                >{{ form.comment.length }} karakter</span
             >
         </div>
         <p

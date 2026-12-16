@@ -79,7 +79,7 @@ const setActiveTab = (courierName: string) => {
         class="relative rounded-lg border border-gray-200 bg-white p-6 shadow-sm"
     >
         <h2 class="mb-4 text-lg font-semibold text-gray-900">
-            Shipping Method
+            Metode Pengiriman
         </h2>
 
         <div
@@ -90,7 +90,7 @@ const setActiveTab = (courierName: string) => {
                 class="mx-auto mb-2 h-6 w-6 animate-spin rounded-full border-b-2 border-brand-600"
             ></div>
             <p class="text-xs font-medium text-gray-500">
-                Checking courier availability...
+                Memeriksa ketersediaan kurir…
             </p>
         </div>
 
@@ -106,7 +106,7 @@ const setActiveTab = (courierName: string) => {
             v-else-if="!hasAddress"
             class="rounded-lg border border-dashed bg-gray-50 py-6 text-center text-sm text-gray-400"
         >
-            Please select a shipping address first.
+            Pilih alamat pengiriman terlebih dahulu.
         </div>
 
         <div v-else class="relative">
@@ -148,10 +148,10 @@ const setActiveTab = (courierName: string) => {
                     </div>
                     <div v-else class="text-left">
                         <p class="text-sm font-medium text-gray-700">
-                            Select Shipping Courier
+                            Pilih Kurir Pengiriman
                         </p>
                         <p class="text-xs text-gray-400">
-                            Choose the best rate for you
+                            Pilih tarif terbaik untukmu
                         </p>
                     </div>
                 </div>
@@ -188,7 +188,7 @@ const setActiveTab = (courierName: string) => {
                                 : 'border-gray-200 bg-white text-gray-600 hover:border-brand-300 hover:text-brand-600'
                         "
                     >
-                        {{ courier }}
+                        {{ courier === 'ALL' ? 'Semua' : courier }}
                     </button>
                 </div>
 
@@ -197,7 +197,7 @@ const setActiveTab = (courierName: string) => {
                         v-if="filteredRates.length === 0"
                         class="p-6 text-center text-xs text-gray-400"
                     >
-                        No services available for this courier.
+                        Tidak ada layanan untuk kurir ini.
                     </div>
 
                     <div

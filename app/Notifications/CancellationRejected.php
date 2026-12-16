@@ -39,8 +39,8 @@ class CancellationRejected extends Notification implements ShouldQueue
     public function toFcm($notifiable)
     {
         return [
-            'title' => 'Cancellation Rejected',
-            'body' => 'Your request to cancel Order #'.$this->order->order_number.' has been rejected. The order will be processed.',
+            'title' => 'Pembatalan Ditolak',
+            'body' => 'Permintaan pembatalan Pesanan #'.$this->order->order_number.' ditolak. Pesanan akan tetap diproses.',
             'link' => url('/user/orders/'.$this->order->id),
         ];
     }
@@ -57,7 +57,7 @@ class CancellationRejected extends Notification implements ShouldQueue
 
         return (new MailMessage)
             ->error() // Warna Merah (Penting)
-            ->subject('Update: Cancellation Request Rejected')
+            ->subject('Pembaruan: Permintaan Pembatalan Ditolak')
             ->greeting('Hello '.$notifiable->name.',')
             ->line('We are writing to inform you that your request to cancel Order #'.$this->order->order_number.' has been **REJECTED**.')
             ->line('**Reason:** '.$reason)
@@ -72,8 +72,8 @@ class CancellationRejected extends Notification implements ShouldQueue
     public function toArray($notifiable)
     {
         return [
-            'title' => 'Cancellation Rejected',
-            'message' => 'Your cancel request for Order #'.$this->order->order_number.' was rejected.',
+            'title' => 'Pembatalan Ditolak',
+            'message' => 'Permintaan pembatalan Pesanan #'.$this->order->order_number.' ditolak.',
             'order_id' => $this->order->id,
             'link' => '/user/orders/'.$this->order->id,
             'type' => 'order_update', // Tipe icon/kategori

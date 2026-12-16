@@ -43,7 +43,7 @@ async function registerAndReachVerify(
     await page.locator('#password').fill('password123');
     await page.locator('#password_confirmation').fill('password123');
     await page.locator('label[for="terms"]').click();
-    await page.getByRole('button', { name: /Create Account/ }).click();
+    await page.getByRole('button', { name: /Buat Akun/ }).click();
     await page.waitForURL(/\/email\/verify/, { timeout: 15000 });
 }
 
@@ -104,7 +104,9 @@ async function expectOtpLanded(page: import('@playwright/test').Page) {
         (url) => url.pathname === '/' || url.pathname === '/dashboard',
         { timeout: 15000 },
     );
-    const verifyButton = page.getByRole('button', { name: /Verify Email/i });
+    const verifyButton = page.getByRole('button', {
+        name: /Verifikasi Email/i,
+    });
     if (await verifyButton.isVisible().catch(() => false)) {
         await verifyButton.click().catch(() => undefined);
     }
@@ -181,18 +183,20 @@ test('catalog search → wishlist → move-to-cart', async ({ page }) => {
         .first()
         .click();
     await expect(
-        page.getByRole('button', { name: /BUY NOW/i }).first(),
+        page.getByRole('button', { name: /Beli Sekarang/i }).first(),
     ).toBeVisible();
     await page.locator('button[title="Wishlist"]').first().click();
-    await expect(page.locator('body')).toContainText('Added to Wishlist');
+    await expect(page.locator('body')).toContainText('Ditambahkan ke wishlist');
     await page.goto('/wishlist');
     await expect(page.locator('body')).toContainText('E2E Test Product');
 
     await page
-        .getByRole('button', { name: /Move to Cart/i })
+        .getByRole('button', { name: /Pindah ke Keranjang/i })
         .first()
         .click();
-    await expect(page.locator('body')).toContainText('Moved to Cart');
+    await expect(page.locator('body')).toContainText(
+        'Dipindahkan ke keranjang',
+    );
     await page.goto('/cart');
     await expect(page.locator('body')).toContainText('E2E Test Product');
 });
@@ -212,10 +216,8 @@ test('sold-out product shows human sold-out state and disabled purchase actions'
         .first()
         .click();
 
-    await expect(page.locator('body')).toContainText(/SOLD OUT/i);
-    const buyNow = page
-        .getByRole('button', { name: /SOLD OUT|Sold Out/i })
-        .last();
+    await expect(page.locator('body')).toContainText(/HABIS/i);
+    const buyNow = page.getByRole('button', { name: /HABIS|Habis/i }).last();
     await expect(buyNow).toBeDisabled();
 });
 
@@ -238,7 +240,7 @@ test('admin stock edit becomes visible on the storefront; warehouse is denied ma
 
     const stockInput = page.locator('tbody input[type="number"]').nth(1);
     await stockInput.fill('42');
-    await page.getByRole('button', { name: /Save Product/ }).click();
+    await page.getByRole('button', { name: /Simpan Produk/ }).click();
     // Anchor to the products index pathname exactly: a substring
     // regex like /\/skinlab-center\/products/ also matches the edit
     // URL we are currently on, which would let the test navigate

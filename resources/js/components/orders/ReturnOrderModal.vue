@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import ReturnOrderFields from '@/components/orders/ReturnOrderFields.vue';
 import { useReturnOrderForm } from '@/composables/useReturnOrderForm';
-import { X } from 'lucide-vue-next';
+import { Loader2, X } from 'lucide-vue-next';
 
 const props = defineProps<{
     show?: boolean;
@@ -47,7 +47,7 @@ const clearEvidence = () => {
                 >
                     <div>
                         <h3 class="text-xl font-bold text-gray-900">
-                            Request Return
+                            Ajukan Pengembalian
                         </h3>
                         <p class="mt-0.5 text-sm text-gray-500">
                             Order #{{ order?.order_number || order?.id }}
@@ -79,19 +79,19 @@ const clearEvidence = () => {
                         @click="$emit('close')"
                         class="rounded-xl border border-gray-300 bg-white px-5 py-2.5 text-sm font-bold text-gray-700 shadow-sm transition-all hover:bg-gray-100 hover:text-gray-900"
                     >
-                        Cancel
+                        Batal
                     </button>
                     <button
                         @click="submitReturn"
                         :disabled="form.processing"
                         class="flex items-center gap-2 rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-amber-200 transition-all disabled:cursor-not-allowed disabled:opacity-70"
                     >
-                        <span v-if="form.processing" class="animate-spin"
-                            >⏳</span
-                        >
-                        {{
-                            form.processing ? 'Submitting...' : 'Submit Request'
-                        }}
+                        <Loader2
+                            v-if="form.processing"
+                            class="h-4 w-4 animate-spin"
+                            aria-hidden="true"
+                        />
+                        {{ form.processing ? 'Mengirim…' : 'Kirim Pengajuan' }}
                     </button>
                 </div>
             </div>
@@ -115,7 +115,7 @@ const clearEvidence = () => {
                 >
                     <div>
                         <h3 class="text-lg font-bold text-gray-900">
-                            Request Return
+                            Ajukan Pengembalian
                         </h3>
                         <p class="text-xs text-gray-500">
                             Order #{{ order?.order_number }}
@@ -135,7 +135,7 @@ const clearEvidence = () => {
                     >
                         <label
                             class="mb-2 block text-xs font-bold tracking-wide text-gray-800 uppercase"
-                            >Return Reason</label
+                            >Alasan Pengembalian</label
                         >
                         <ReturnOrderFields
                             :form="form"
@@ -151,13 +151,15 @@ const clearEvidence = () => {
                             :disabled="form.processing"
                             class="flex w-full items-center justify-center gap-2 rounded-xl bg-amber-500 py-3.5 font-bold text-white shadow-lg shadow-amber-200 active:scale-95"
                         >
-                            <span v-if="form.processing" class="animate-spin"
-                                >⏳</span
-                            >
+                            <Loader2
+                                v-if="form.processing"
+                                class="h-4 w-4 animate-spin"
+                                aria-hidden="true"
+                            />
                             {{
                                 form.processing
-                                    ? 'Submitting...'
-                                    : 'Submit Request'
+                                    ? 'Mengirim…'
+                                    : 'Kirim Pengajuan'
                             }}
                         </button>
                     </div>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { CustomerDashboardStats } from '@/lib/admin-types';
+import { skinTypeLabel } from '@/lib/skin-types';
 import { Link } from '@inertiajs/vue3';
 import { CheckCircle2, ChevronRight, ScanFace, Ticket } from 'lucide-vue-next';
 
@@ -43,9 +44,9 @@ withDefaults(
                 </p>
                 <h3
                     class="truncate text-lg font-semibold text-ink"
-                    :title="stats.skin_type || 'Belum dianalisis'"
+                    :title="skinTypeLabel(stats.skin_type)"
                 >
-                    {{ stats.skin_type || 'Belum dianalisis' }}
+                    {{ skinTypeLabel(stats.skin_type) }}
                 </h3>
             </div>
 

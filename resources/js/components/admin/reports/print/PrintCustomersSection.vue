@@ -18,7 +18,7 @@ defineProps<{
                 <h3
                     class="mb-6 border-b pb-2 font-bold tracking-widest text-gray-800 uppercase"
                 >
-                    Skin Profile Analysis
+                    Analisis Profil Kulit
                 </h3>
                 <div class="space-y-4">
                     <div v-for="stat in data.skinStats" :key="stat.skin_type">

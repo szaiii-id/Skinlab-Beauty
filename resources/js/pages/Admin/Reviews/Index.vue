@@ -40,7 +40,7 @@ const clearFilters = () => {
 </script>
 
 <template>
-    <Head title="Reviews" />
+    <Head title="Ulasan" />
 
     <div class="mx-auto min-h-screen max-w-7xl">
         <div
@@ -53,7 +53,7 @@ const clearFilters = () => {
                     <span class="text-ink">Ulasan Pelanggan</span>
                 </h1>
                 <p class="mt-2 font-medium text-gray-500">
-                    Manage customer feedback & reputation
+                    Kelola ulasan & reputasi pelanggan
                 </p>
             </div>
 
@@ -71,12 +71,12 @@ const clearFilters = () => {
                         "
                         class="cursor-pointer appearance-none rounded-xl border border-gray-200 bg-white py-2.5 pr-8 pl-10 text-sm font-bold text-gray-700 shadow-sm transition-colors hover:border-brand-600 focus:border-brand-600 focus:ring-brand-600"
                     >
-                        <option value="all">All Stars</option>
-                        <option value="5">5 Stars Only</option>
-                        <option value="4">4 Stars Only</option>
-                        <option value="3">3 Stars Only</option>
-                        <option value="2">2 Stars Only</option>
-                        <option value="1">1 Star Only</option>
+                        <option value="all">Semua Bintang</option>
+                        <option value="5">Hanya 5 Bintang</option>
+                        <option value="4">Hanya 4 Bintang</option>
+                        <option value="3">Hanya 3 Bintang</option>
+                        <option value="2">Hanya 2 Bintang</option>
+                        <option value="1">Hanya 1 Bintang</option>
                     </select>
                 </div>
 
@@ -91,7 +91,7 @@ const clearFilters = () => {
                                 (search = (e.target as HTMLInputElement).value)
                         "
                         type="text"
-                        placeholder="Search content..."
+                        placeholder="Cari isi ulasan…"
                         class="w-full rounded-xl border border-gray-200 bg-white py-2.5 pr-4 pl-10 text-sm text-gray-900 shadow-sm transition-all placeholder:text-gray-400 focus:border-brand-600 focus:ring-brand-600"
                     />
                 </div>

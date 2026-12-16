@@ -3,6 +3,8 @@
  * Suitability tags card (skin types + concerns checkboxes).
  * Extracted verbatim from pages/Admin/Product/Create.vue.
  */
+import { skinConcernLabel, skinTypeLabel } from '@/lib/skin-types';
+
 defineProps<{
     skinTypes: string[];
     skinConcerns: string[];
@@ -22,7 +24,7 @@ defineEmits<{
             <h3
                 class="text-xs font-extrabold tracking-wide text-gray-500 uppercase"
             >
-                3. Suitability Tags
+                3. Tag Kesesuaian
             </h3>
         </div>
         <div class="custom-scrollbar flex-1 space-y-6 overflow-y-auto p-6">
@@ -30,7 +32,7 @@ defineEmits<{
                 <p
                     class="mb-3 text-xs font-bold tracking-wider text-gray-400 uppercase"
                 >
-                    Skin Type
+                    Tipe Kulit
                 </p>
                 <div class="flex flex-wrap gap-2.5">
                     <label
@@ -53,7 +55,7 @@ defineEmits<{
                                     : 'border-gray-200 bg-white text-gray-600 hover:border-brand-600 hover:text-brand-700',
                             ]"
                         >
-                            {{ type }}
+                            {{ skinTypeLabel(type) }}
                         </span>
                     </label>
                 </div>
@@ -63,7 +65,7 @@ defineEmits<{
                 <p
                     class="mb-3 text-xs font-bold tracking-wider text-gray-400 uppercase"
                 >
-                    Concerns
+                    Keluhan Kulit
                 </p>
                 <div class="flex flex-wrap gap-2.5">
                     <label
@@ -86,7 +88,7 @@ defineEmits<{
                                     : 'border-gray-200 bg-white text-gray-600 hover:border-brand-600 hover:text-brand-700',
                             ]"
                         >
-                            {{ concern }}
+                            {{ skinConcernLabel(concern) }}
                         </span>
                     </label>
                 </div>

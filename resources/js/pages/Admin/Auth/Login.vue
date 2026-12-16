@@ -24,7 +24,7 @@ const validateForm = () => {
     }
 
     if (!form.password) {
-        clientErrors.value.password = 'Password is required.';
+        clientErrors.value.password = 'Kata sandi wajib diisi.';
         isValid = false;
     }
 
@@ -42,7 +42,7 @@ const submit = () => {
 </script>
 
 <template>
-    <Head title="Admin Portal Access" />
+    <Head title="Akses Portal Admin" />
 
     <div
         class="relative flex min-h-screen items-center justify-center overflow-hidden bg-brand-50"
@@ -82,7 +82,7 @@ const submit = () => {
                             for="email"
                             class="text-xs font-bold tracking-wide text-gray-500 uppercase"
                         >
-                            Access ID / Email
+                            ID Akses / Email
                         </label>
                         <input
                             id="email"
@@ -110,7 +110,7 @@ const submit = () => {
                             for="password"
                             class="text-xs font-bold tracking-wide text-gray-500 uppercase"
                         >
-                            Secure Key
+                            Kunci Akses
                         </label>
                         <div class="relative">
                             <input
@@ -211,7 +211,9 @@ const submit = () => {
                             <span
                                 class="text-sm font-bold tracking-widest text-white uppercase"
                             >
-                                {{ form.processing ? 'Verifying...' : 'Login' }}
+                                {{
+                                    form.processing ? 'Memverifikasi…' : 'Masuk'
+                                }}
                             </span>
                         </div>
                     </button>
@@ -229,7 +231,7 @@ const submit = () => {
                 <p
                     class="text-xs font-medium tracking-wider text-gray-500 uppercase"
                 >
-                    Restricted Area &bullet; Authorized Access Only
+                    Area Terbatas &bullet; Khusus Pengguna Berizin
                 </p>
             </div>
         </div>

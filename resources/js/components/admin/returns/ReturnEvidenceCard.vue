@@ -41,7 +41,7 @@ const isVideo = (path?: string | null) => {
                         :src="`/storage/${evidenceFile}`"
                         type="video/mp4"
                     />
-                    Your browser does not support the video tag.
+                    Perambanmu tidak mendukung tag video.
                 </video>
             </div>
 

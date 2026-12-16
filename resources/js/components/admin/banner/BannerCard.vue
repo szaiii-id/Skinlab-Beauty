@@ -32,22 +32,22 @@ defineEmits<{
                     <span
                         v-if="!banner.is_active"
                         class="rounded-lg bg-gray-900/90 px-2.5 py-1 text-xs font-extrabold text-white uppercase shadow-sm"
-                        >Disabled</span
+                        >Nonaktif</span
                     >
                     <span
                         v-else-if="banner.status_label === 'LIVE NOW'"
                         class="rounded-lg bg-emerald-500 px-2.5 py-1 text-xs font-extrabold text-white uppercase shadow-sm"
-                        >Live</span
+                        >Aktif</span
                     >
                     <span
                         v-else-if="banner.status_label === 'EXPIRED'"
                         class="rounded-lg bg-brand-600/90 px-2.5 py-1 text-xs font-extrabold text-white uppercase shadow-sm"
-                        >Expired</span
+                        >Berakhir</span
                     >
                     <span
                         v-else
                         class="rounded-lg bg-amber-500/90 px-2.5 py-1 text-xs font-extrabold text-white uppercase shadow-sm"
-                        >Upcoming</span
+                        >Akan datang</span
                     >
                 </div>
 

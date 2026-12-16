@@ -66,22 +66,22 @@ const {
                         </div>
                         <div>
                             <h3 class="font-bold text-gray-900">
-                                Customer Care
+                                Perawatan Pelanggan
                             </h3>
                             <p class="text-xs text-gray-500">
-                                Loyalty & Retention
+                                Loyalitas & Retensi
                             </p>
                         </div>
                     </div>
                     <p class="mb-4 text-sm leading-relaxed text-gray-600">
-                        Send a special voucher or gift to encourage this user to
-                        make their first purchase.
+                        Kirim voucher atau hadiah spesial untuk mendorong
+                        pengguna ini melakukan pembelian pertamanya.
                     </p>
                     <button
                         @click="showGiftModal = true"
                         class="flex w-full items-center justify-center gap-2 rounded-xl border border-brand-100 bg-white py-3 font-bold text-brand-700 shadow-sm transition-all hover:border-brand-600 hover:bg-brand-50"
                     >
-                        <Gift class="h-4 w-4" /> Send Gift Voucher
+                        <Gift class="h-4 w-4" /> Kirim Voucher Hadiah
                     </button>
                 </div>
 

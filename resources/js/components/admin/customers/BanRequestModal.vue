@@ -68,7 +68,7 @@ defineEmits<{
             <div class="space-y-4">
                 <div>
                     <label class="mb-1 block text-sm font-medium text-gray-700">
-                        Ban Reason *
+                        Alasan Blokir *
                     </label>
                     <select
                         :value="banReason"
@@ -81,21 +81,23 @@ defineEmits<{
                         class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-red-500 focus:ring-2 focus:ring-red-500"
                     >
                         <option value="return_abuse">
-                            Return Abuse (≥3 invalid returns)
+                            Penyalahgunaan Retur (≥3 retur tidak valid)
                         </option>
-                        <option value="fraud">Fraud / Fake Claims</option>
-                        <option value="toxic_behavior">Toxic Behavior</option>
-                        <option value="payment_issue">Payment Issue</option>
+                        <option value="fraud">Penipuan / Klaim Palsu</option>
+                        <option value="toxic_behavior">Perilaku Merusak</option>
+                        <option value="payment_issue">
+                            Masalah Pembayaran
+                        </option>
                         <option value="policy_violation">
-                            Policy Violation
+                            Pelanggaran Kebijakan
                         </option>
-                        <option value="other">Other</option>
+                        <option value="other">Lainnya</option>
                     </select>
                 </div>
 
                 <div>
                     <label class="mb-1 block text-sm font-medium text-gray-700">
-                        Description *
+                        Deskripsi *
                     </label>
                     <textarea
                         :value="banDescription"
@@ -143,8 +145,8 @@ defineEmits<{
 
                 <div class="rounded-lg border border-gray-200 bg-gray-50 p-3">
                     <p class="mb-2 text-sm font-medium text-gray-700">
-                        Users to
-                        {{ isSuperAdmin ? 'ban' : 'request ban for' }} ({{
+                        Pelanggan yang akan
+                        {{ isSuperAdmin ? 'diblokir' : 'diajukan blokir' }} ({{
                             selectedUsers.size
                         }})
                     </p>
@@ -184,7 +186,7 @@ defineEmits<{
                     class="flex-1 rounded-lg border border-gray-300 py-2.5 font-medium text-gray-700 transition-colors hover:bg-gray-50"
                     :disabled="isSubmittingBan"
                 >
-                    Cancel
+                    Batal
                 </button>
                 <button
                     @click="$emit('submit')"

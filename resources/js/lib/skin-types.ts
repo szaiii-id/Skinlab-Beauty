@@ -91,3 +91,46 @@ export type AdminSkinProfile = SkinProfileRow & {
         }[];
     };
 };
+
+/** Indonesian display label for a stored skin-type value (any casing/spelling). */
+const SKIN_TYPE_LABELS: Record<string, string> = {
+    'dry skin': 'Kering',
+    dry: 'Kering',
+    'normal skin': 'Normal',
+    normal: 'Normal',
+    'oily skin': 'Berminyak',
+    oily: 'Berminyak',
+    'combination skin': 'Kombinasi',
+    combination: 'Kombinasi',
+    'sensitive skin': 'Sensitif',
+    sensitive: 'Sensitif',
+};
+
+export function skinTypeLabel(value?: string | null): string {
+    if (!value) {
+        return 'Belum dianalisis';
+    }
+
+    return SKIN_TYPE_LABELS[value.trim().toLowerCase()] ?? value;
+}
+
+/** Indonesian display label for a canonical concern tag stored on profiles/products. */
+const SKIN_CONCERN_LABELS: Record<string, string> = {
+    Acne: 'Jerawat',
+    'Acne Scars': 'Bekas jerawat',
+    Dullness: 'Kulit kusam',
+    Aging: 'Penuaan',
+    'Anti Aging': 'Anti-penuaan',
+    'Aging / Wrinkles': 'Penuaan / kerutan',
+    'Dark Spots': 'Noda hitam',
+    'Dark Circles': 'Mata panda',
+    Pores: 'Pori besar',
+    Redness: 'Kemerahan',
+    Sensitive: 'Sensitif',
+    Blackheads: 'Komedo',
+    Texture: 'Tekstur kasar',
+};
+
+export function skinConcernLabel(value: string): string {
+    return SKIN_CONCERN_LABELS[value] ?? value;
+}

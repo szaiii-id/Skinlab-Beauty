@@ -5,6 +5,7 @@ import {
     CheckCircle2,
     ChevronDown,
     FileText,
+    Loader2,
     X,
 } from 'lucide-vue-next';
 import Swal from 'sweetalert2';
@@ -18,11 +19,11 @@ const props = defineProps<{
 const emit = defineEmits(['close', 'success']);
 
 const cancelOptions = [
-    'Want to change shipping address',
-    'Want to modify order details (color/size)',
-    'Forgot to use voucher code',
-    'Changed mind / Not buying anymore',
-    'Other',
+    'Mau mengubah alamat pengiriman',
+    'Mau mengubah isi pesanan (warna/ukuran)',
+    'Lupa memakai kode voucher',
+    'Berubah pikiran / tidak jadi membeli',
+    'Lainnya',
 ];
 
 const selectedReason = ref(cancelOptions[0]);
@@ -47,12 +48,12 @@ watch(
 const submitCancel = () => {
     if (!props.order) return;
 
-    // Validate "Other" reason
-    if (selectedReason.value === 'Other') {
+    // Validasi alasan "Lainnya"
+    if (selectedReason.value === 'Lainnya') {
         if (!customReason.value.trim() || customReason.value.length < 5) {
             form.setError(
                 'reason',
-                'Please provide a detailed reason (minimum 5 characters).',
+                'Tulis alasan secara detail (minimal 5 karakter).',
             );
             return;
         }
@@ -67,18 +68,26 @@ const submitCancel = () => {
             emit('success');
             emit('close');
             Swal.fire({
-                title: 'Request Submitted!',
-                text: 'Cancellation request is being processed.',
+                title: 'Pengajuan terkirim',
+                text: 'Permintaan pembatalanmu sedang diproses.',
                 icon: 'success',
-                confirmButtonColor: '#e11d48',
+                confirmButtonText: 'Mengerti',
+                customClass: {
+                    popup: 'rounded-2xl',
+                    confirmButton:
+                        'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+                    cancelButton:
+                        'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+                },
             });
         },
         onError: () => {
-            Swal.fire(
-                'Failed',
-                'An error occurred while canceling the order.',
-                'error',
-            );
+            Swal.fire({
+                icon: 'error',
+                title: 'Gagal membatalkan',
+                text: 'Terjadi kesalahan saat membatalkan pesanan.',
+                confirmButtonText: 'Mengerti',
+            });
         },
     });
 };
@@ -104,10 +113,10 @@ const submitCancel = () => {
                         <h3
                             class="flex items-center gap-2 text-xl font-black text-gray-900"
                         >
-                            Cancel Order
+                            Batalkan Pesanan
                         </h3>
                         <p class="mt-1 text-xs font-medium text-gray-500">
-                            Order
+                            Pesanan
                             <span
                                 class="rounded bg-brand-50 px-1.5 py-0.5 font-mono text-brand-600"
                                 >#{{ order?.order_number }}</span
@@ -138,20 +147,20 @@ const submitCancel = () => {
                         </div>
                         <div>
                             <h4 class="text-sm font-bold text-amber-800">
-                                Approval Required
+                                Perlu Persetujuan Admin
                             </h4>
                             <p
                                 class="mt-1 text-xs leading-relaxed text-amber-700"
                             >
-                                Since the order is paid or processing,
-                                cancellation requires admin approval for stock &
-                                fund refund.
+                                Karena pesanan sudah dibayar atau sedang
+                                diproses, pembatalan memerlukan persetujuan
+                                admin untuk penyesuaian stok & dana.
                             </p>
                         </div>
                     </div>
 
                     <p class="mb-4 text-sm font-bold text-gray-700">
-                        Why do you want to cancel?
+                        Kenapa kamu ingin membatalkan?
                     </p>
 
                     <div class="mb-6 space-y-3">
@@ -211,12 +220,12 @@ const submitCancel = () => {
                     </div>
 
                     <div
-                        v-if="selectedReason === 'Other'"
+                        v-if="selectedReason === 'Lainnya'"
                         class="mb-2 animate-in duration-300 fade-in slide-in-from-top-2"
                     >
                         <label
                             class="mb-2 ml-1 block text-xs font-bold tracking-wider text-gray-500 uppercase"
-                            >Reason Details</label
+                            >Detail Alasan</label
                         >
                         <div class="relative">
                             <FileText
@@ -226,7 +235,7 @@ const submitCancel = () => {
                                 v-model="customReason"
                                 rows="3"
                                 class="w-full resize-none rounded-xl border border-gray-300 py-3 pr-4 pl-10 text-sm text-gray-900 placeholder-gray-400 shadow-sm transition-all focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10"
-                                placeholder="Please explain the reason..."
+                                placeholder="Jelaskan alasannya…"
                             ></textarea>
                         </div>
                         <p
@@ -246,20 +255,22 @@ const submitCancel = () => {
                         @click="$emit('close')"
                         class="rounded-xl border border-transparent px-5 py-2.5 text-sm font-bold text-gray-600 transition-all hover:border-gray-200 hover:bg-white hover:text-gray-900 hover:shadow-sm"
                     >
-                        Cancel
+                        Batal
                     </button>
                     <button
                         @click="submitCancel"
                         :disabled="form.processing"
                         class="flex items-center gap-2 rounded-xl bg-brand-600 px-6 py-2.5 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand-200 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50"
                     >
-                        <span v-if="form.processing" class="animate-spin"
-                            >⏳</span
-                        >
+                        <Loader2
+                            v-if="form.processing"
+                            class="h-4 w-4 animate-spin"
+                            aria-hidden="true"
+                        />
                         {{
                             form.processing
-                                ? 'Processing...'
-                                : 'Confirm Cancellation'
+                                ? 'Memproses…'
+                                : 'Konfirmasi Pembatalan'
                         }}
                     </button>
                 </div>
@@ -284,7 +295,7 @@ const submitCancel = () => {
                 >
                     <div>
                         <h3 class="text-lg font-bold text-gray-900">
-                            Cancel Order
+                            Batalkan Pesanan
                         </h3>
                         <p class="text-xs text-gray-500">
                             Order #{{ order?.order_number }}
@@ -317,11 +328,11 @@ const submitCancel = () => {
                             <h4
                                 class="text-xs font-bold tracking-wider text-amber-800 uppercase"
                             >
-                                Approval Required
+                                Perlu Persetujuan Admin
                             </h4>
                             <p class="mt-1 text-xs text-amber-700">
-                                Cancellation requires admin approval as payment
-                                is already processed.
+                                Pembatalan memerlukan persetujuan admin karena
+                                pembayaran sudah diproses.
                             </p>
                         </div>
                     </div>
@@ -330,7 +341,7 @@ const submitCancel = () => {
                         <p
                             class="mb-3 ml-1 text-xs font-bold tracking-wide text-gray-500 uppercase"
                         >
-                            Select Reason
+                            Pilih Alasan
                         </p>
                         <div class="space-y-3">
                             <label
@@ -373,18 +384,18 @@ const submitCancel = () => {
                     </div>
 
                     <div
-                        v-if="selectedReason === 'Other'"
+                        v-if="selectedReason === 'Lainnya'"
                         class="animate-in rounded-xl border border-gray-100 bg-white p-4 shadow-sm fade-in slide-in-from-top-2"
                     >
                         <label
                             class="mb-2 block text-xs font-bold text-gray-800"
-                            >Detailed Reason</label
+                            >Detail Alasan</label
                         >
                         <textarea
                             v-model="customReason"
                             rows="3"
                             class="w-full rounded-xl border border-gray-200 bg-gray-50 p-3 text-sm text-gray-900 focus:border-brand-500 focus:ring-2 focus:ring-brand-500"
-                            placeholder="Please explain why..."
+                            placeholder="Jelaskan alasannya…"
                         ></textarea>
                         <p
                             v-if="form.errors.reason"
@@ -401,13 +412,15 @@ const submitCancel = () => {
                         :disabled="form.processing"
                         class="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 py-3.5 font-bold text-white shadow-lg shadow-brand-200 transition-all active:scale-95 disabled:opacity-50 disabled:shadow-none"
                     >
-                        <span v-if="form.processing" class="animate-spin"
-                            >⏳</span
-                        >
+                        <Loader2
+                            v-if="form.processing"
+                            class="h-4 w-4 animate-spin"
+                            aria-hidden="true"
+                        />
                         {{
                             form.processing
-                                ? 'Processing...'
-                                : 'Confirm Cancellation'
+                                ? 'Memproses…'
+                                : 'Konfirmasi Pembatalan'
                         }}
                     </button>
                 </div>

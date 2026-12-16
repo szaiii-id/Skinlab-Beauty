@@ -32,8 +32,8 @@ class ReturnRequestApproved extends Notification implements ShouldQueue
     public function toFcm($notifiable)
     {
         return [
-            'title' => 'Return Approved',
-            'body' => 'Your return request for Order #'.$this->returnRequest->order->order_number.' has been approved.',
+            'title' => 'Pengembalian Disetujui',
+            'body' => 'Permintaan pengembalian Pesanan #'.$this->returnRequest->order->order_number.' telah disetujui.',
             'link' => url('/user/returns/'.$this->returnRequest->id),
         ];
     }
@@ -42,7 +42,7 @@ class ReturnRequestApproved extends Notification implements ShouldQueue
     {
         return (new MailMessage)
             ->success() // Warna hijau (berita bagus)
-            ->subject('Action Required: Return Request Approved')
+            ->subject('Perlu Tindakan: Pengembalian Disetujui')
             ->greeting('Hello '.$notifiable->name.',')
             ->line('Good news! Your return request for Order #'.$this->returnRequest->order->order_number.' has been APPROVED.')
             ->line('**Next Step:** Please ship the item(s) to our warehouse within 3 days.')
@@ -52,8 +52,8 @@ class ReturnRequestApproved extends Notification implements ShouldQueue
     public function toArray($notifiable)
     {
         return [
-            'title' => 'Return Approved',
-            'message' => 'Return for Order #'.$this->returnRequest->order->order_number.' approved.',
+            'title' => 'Pengembalian Disetujui',
+            'message' => 'Pengembalian untuk Pesanan #'.$this->returnRequest->order->order_number.' disetujui.',
             'return_id' => $this->returnRequest->id,
             'link' => '/user/returns/'.$this->returnRequest->id,
             'type' => 'return_approved',

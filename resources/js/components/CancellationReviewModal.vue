@@ -4,6 +4,7 @@ import {
     AlertTriangle,
     CheckCircle,
     FileText,
+    Loader2,
     MessageSquare,
     User,
     X,
@@ -43,13 +44,19 @@ const approveCancellation = () => {
     const order = props.order;
     if (!order) return;
     Swal.fire({
-        title: 'Approve Cancellation?',
-        text: 'Order will be cancelled and stock will be restored.',
+        title: 'Setujui pembatalan?',
+        text: 'Pesanan akan dibatalkan dan stok dikembalikan.',
         icon: 'warning',
         showCancelButton: true,
-        confirmButtonColor: '#ef4444',
-        confirmButtonText: 'Yes, Approve Cancel',
-        cancelButtonText: 'Close',
+        confirmButtonText: 'Ya, setujui pembatalan',
+        cancelButtonText: 'Tutup',
+        customClass: {
+            popup: 'rounded-2xl',
+            confirmButton:
+                'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+            cancelButton:
+                'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+        },
         reverseButtons: true,
     }).then((result) => {
         if (result.isConfirmed) {
@@ -61,20 +68,22 @@ const approveCancellation = () => {
                 preserveScroll: true,
                 onSuccess: () => {
                     emit('close');
-                    Swal.fire(
-                        'Approved',
-                        'Request approved successfully.',
-                        'success',
-                    );
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Disetujui',
+                        text: 'Permintaan pembatalan disetujui.',
+                        confirmButtonText: 'Mengerti',
+                    });
                 },
                 onError: (errors) => {
                     // Debugging jika masih gagal
                     console.error('Error Approve:', errors);
-                    Swal.fire(
-                        'Failed',
-                        'Validation error. Check console.',
-                        'error',
-                    );
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Gagal',
+                        text: 'Ada data yang tidak valid. Periksa kembali lalu coba lagi.',
+                        confirmButtonText: 'Mengerti',
+                    });
                 },
             });
         }
@@ -86,22 +95,29 @@ const rejectCancellation = () => {
     const order = props.order;
     if (!order) return;
     if (!form.admin_note || form.admin_note.trim().length < 5) {
-        Swal.fire(
-            'Required',
-            'Please provide a valid rejection reason (min 5 chars).',
-            'error',
-        );
+        Swal.fire({
+            icon: 'error',
+            title: 'Alasan wajib diisi',
+            text: 'Tulis alasan penolakan (minimal 5 karakter).',
+            confirmButtonText: 'Mengerti',
+        });
         return;
     }
 
     Swal.fire({
-        title: 'Reject Request?',
-        text: "Order status will return to 'Processing'.",
+        title: 'Tolak permintaan?',
+        text: 'Status pesanan akan kembali ke Diproses.',
         icon: 'question',
         showCancelButton: true,
-        confirmButtonColor: '#3b82f6',
-        confirmButtonText: 'Yes, Reject & Continue',
-        cancelButtonText: 'Close',
+        confirmButtonText: 'Ya, tolak & lanjutkan',
+        cancelButtonText: 'Tutup',
+        customClass: {
+            popup: 'rounded-2xl',
+            confirmButton:
+                'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+            cancelButton:
+                'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+        },
         reverseButtons: true,
     }).then((result) => {
         if (result.isConfirmed) {
@@ -109,11 +125,12 @@ const rejectCancellation = () => {
                 preserveScroll: true,
                 onSuccess: () => {
                     emit('close');
-                    Swal.fire(
-                        'Rejected',
-                        'Request rejected. Order continued.',
-                        'success',
-                    );
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Ditolak',
+                        text: 'Permintaan ditolak. Pesanan dilanjutkan.',
+                        confirmButtonText: 'Mengerti',
+                    });
                 },
             });
         }
@@ -143,7 +160,7 @@ const rejectCancellation = () => {
                     <div class="rounded-lg bg-amber-100 p-1.5">
                         <AlertTriangle class="h-5 w-5 text-amber-600" />
                     </div>
-                    Review Cancel Request
+                    Tinjau Permintaan Pembatalan
                 </h3>
                 <button
                     @click="$emit('close')"
@@ -161,7 +178,7 @@ const rejectCancellation = () => {
                         <p
                             class="text-xs font-bold tracking-wider text-gray-400 uppercase"
                         >
-                            Order Number
+                            Nomor Pesanan
                         </p>
                         <p
                             class="mt-0.5 font-mono text-base font-bold text-gray-900"
@@ -173,7 +190,7 @@ const rejectCancellation = () => {
                         <p
                             class="text-xs font-bold tracking-wider text-gray-400 uppercase"
                         >
-                            Customer
+                            Pelanggan
                         </p>
                         <div
                             class="mt-0.5 flex items-center justify-end gap-1.5"
@@ -194,8 +211,7 @@ const rejectCancellation = () => {
                     <label
                         class="mb-2 flex items-center gap-2 text-xs font-bold tracking-wider text-gray-500 uppercase"
                     >
-                        <MessageSquare class="h-3 w-3" /> Reason for
-                        Cancellation
+                        <MessageSquare class="h-3 w-3" /> Alasan Pembatalan
                     </label>
                     <div
                         class="relative rounded-xl border border-amber-100 bg-amber-50 p-4"
@@ -209,7 +225,7 @@ const rejectCancellation = () => {
                         >
                             {{
                                 order?.cancellation?.reason ||
-                                'No specific reason provided.'
+                                'Tidak ada alasan khusus.'
                             }}
                         </p>
                     </div>
@@ -219,7 +235,7 @@ const rejectCancellation = () => {
                     <label
                         class="mb-2 block text-xs font-bold tracking-wider text-gray-500 uppercase"
                     >
-                        Admin Response / Rejection Note
+                        Respons Admin / Catatan Penolakan
                     </label>
                     <div class="relative">
                         <FileText
@@ -262,9 +278,13 @@ const rejectCancellation = () => {
                     :disabled="form.processing"
                     class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-red-600 py-3 font-bold text-white transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-red-200 active:translate-y-0 disabled:opacity-50"
                 >
-                    <span v-if="form.processing" class="animate-spin">⏳</span>
+                    <Loader2
+                        v-if="form.processing"
+                        class="h-4 w-4 animate-spin"
+                        aria-hidden="true"
+                    />
                     <CheckCircle v-else class="h-4 w-4" />
-                    {{ form.processing ? 'Processing...' : 'Approve Cancel' }}
+                    {{ form.processing ? 'Memproses…' : 'Setujui Pembatalan' }}
                 </button>
             </div>
         </div>

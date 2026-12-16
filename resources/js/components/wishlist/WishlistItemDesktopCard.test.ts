@@ -16,8 +16,8 @@ const helpers = {
     getImageUrl: () => '/img.jpg',
     getStockStatus: (stock: number) =>
         stock > 0
-            ? { label: 'In Stock', color: '', bg: '', icon: () => null }
-            : { label: 'Sold Out', color: '', bg: '', icon: () => null },
+            ? { label: 'Tersedia', color: '', bg: '', icon: () => null }
+            : { label: 'Habis', color: '', bg: '', icon: () => null },
     getDiscountPercent: () => 0,
     getSavedAmount: () => 0,
 };
@@ -47,7 +47,7 @@ describe('WishlistItemDesktopCard', () => {
 
         const moveButton = wrapper
             .findAll('button')
-            .find((b) => /move to cart/i.test(b.text()));
+            .find((b) => /pindah ke keranjang/i.test(b.text()));
         expect(moveButton).toBeDefined();
         await moveButton!.trigger('click');
 
@@ -76,10 +76,10 @@ describe('WishlistItemDesktopCard', () => {
             props: { item: item({ stock: 0 }), ...helpers },
         });
 
-        expect(wrapper.text()).toContain('Sold Out');
+        expect(wrapper.text()).toContain('Habis');
         const moveButton = wrapper
             .findAll('button')
-            .find((b) => /move to cart/i.test(b.text()));
+            .find((b) => /pindah ke keranjang/i.test(b.text()));
         expect(moveButton).toBeDefined();
         expect((moveButton!.element as HTMLButtonElement).disabled).toBe(true);
     });

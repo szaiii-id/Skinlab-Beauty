@@ -18,9 +18,9 @@ describe('useWishlistPage helpers', () => {
         useWishlistPage(() => ({}));
 
     it('classifies stock states at the thresholds', () => {
-        expect(getStockStatus(0).label).toBe('Sold Out');
-        expect(getStockStatus(4).label).toContain('Only 4 left');
-        expect(getStockStatus(5).label).toBe('In Stock');
+        expect(getStockStatus(0).label).toBe('Habis');
+        expect(getStockStatus(4).label).toContain('Tersisa 4 lagi');
+        expect(getStockStatus(5).label).toBe('Tersedia');
     });
 
     it('computes discount percent only when final price is lower', () => {

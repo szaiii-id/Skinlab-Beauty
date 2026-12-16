@@ -94,7 +94,7 @@ const handleDelete = () => {
         >
             <div class="relative z-10 flex items-center justify-between">
                 <div>
-                    <h1 class="text-2xl font-bold sm:text-3xl">My Routine</h1>
+                    <h1 class="text-2xl font-bold sm:text-3xl">Rutinitasku</h1>
                     <p class="mt-1 text-sm text-brand-100 sm:text-base">
                         Konsisten = kulit bercahaya
                     </p>
@@ -107,7 +107,7 @@ const handleDelete = () => {
                     >
                     <span
                         class="text-xs font-bold tracking-wider uppercase opacity-90 sm:text-xs"
-                        >Today</span
+                        >Hari Ini</span
                     >
                 </div>
             </div>
@@ -128,7 +128,7 @@ const handleDelete = () => {
             >
                 <Plus class="h-5 w-5" />
             </div>
-            <span class="text-base sm:text-lg">Add New Routine</span>
+            <span class="text-base sm:text-lg">Tambah Rutinitas Baru</span>
         </button>
 
         <div class="gap-6 space-y-4 md:grid md:grid-cols-2 md:space-y-0">
@@ -141,9 +141,9 @@ const handleDelete = () => {
                 >
                     <Plus class="h-8 w-8 text-gray-300" />
                 </div>
-                <p class="font-bold text-gray-900">No routines yet</p>
+                <p class="font-bold text-gray-900">Belum ada rutinitas</p>
                 <p class="text-sm text-gray-400">
-                    Start your journey by adding a routine!
+                    Mulai dengan menambahkan rutinitas pertamamu!
                 </p>
             </div>
 
@@ -188,14 +188,14 @@ const handleDelete = () => {
                     <Trash2 class="h-7 w-7" />
                 </div>
                 <h3 class="mb-2 text-xl font-bold text-gray-900">
-                    Delete Routine?
+                    Hapus rutinitas?
                 </h3>
                 <p class="mb-6 text-sm leading-relaxed text-gray-500">
-                    Are you sure you want to delete
+                    Yakin ingin menghapus
                     {{
                         deleteData.type === 'all'
-                            ? 'ALL schedules for'
-                            : 'this schedule for'
+                            ? 'SEMUA jadwal untuk'
+                            : 'jadwal ini untuk'
                     }}
                     <strong class="mt-1 block text-gray-900">{{
                         deleteData.name
@@ -206,13 +206,13 @@ const handleDelete = () => {
                         @click="handleDelete"
                         class="w-full rounded-xl bg-red-600 py-3.5 font-bold text-white shadow-lg shadow-red-200 transition-colors hover:bg-red-700"
                     >
-                        Yes, Delete It
+                        Ya, hapus
                     </button>
                     <button
                         @click="showDeleteModal = false"
                         class="w-full rounded-xl bg-gray-100 py-3.5 font-bold text-gray-700 transition-colors hover:bg-gray-200"
                     >
-                        Cancel
+                        Batal
                     </button>
                 </div>
             </div>

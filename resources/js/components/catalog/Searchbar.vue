@@ -104,7 +104,7 @@ const hasResults = computed(() => searchResults.value.length > 0);
                 v-model="query"
                 @focus="isDropdownOpen = true"
                 @keyup.enter="handleViewAllResults"
-                placeholder="Search products..."
+                placeholder="Cari produk…"
                 class="w-full rounded-full border border-gray-200 bg-gray-100/50 py-2 pr-10 pl-10 text-sm text-gray-700 placeholder-gray-400 shadow-sm transition-all duration-300 focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/10 focus:outline-none"
             />
 
@@ -142,10 +142,10 @@ const hasResults = computed(() => searchResults.value.length > 0);
             >
                 <div v-if="!isLoading && !hasResults" class="p-8 text-center">
                     <p class="text-sm font-medium text-gray-900">
-                        No products found
+                        Produk tidak ditemukan
                     </p>
                     <p class="mt-1 text-xs text-gray-500">
-                        Try a different keyword
+                        Coba kata kunci lain
                     </p>
                 </div>
 
@@ -175,7 +175,7 @@ const hasResults = computed(() => searchResults.value.length > 0);
                         <p
                             class="sticky top-0 z-10 border-b border-gray-100 bg-gray-50/80 px-4 py-2.5 text-xs font-bold tracking-wider text-gray-400 uppercase"
                         >
-                            Suggestions
+                            Saran
                         </p>
 
                         <Link
@@ -225,7 +225,9 @@ const hasResults = computed(() => searchResults.value.length > 0);
                         @click="handleViewAllResults"
                         class="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition-all hover:bg-brand-700 hover:shadow-md"
                     >
-                        <span>View All {{ searchResults.length }} Results</span>
+                        <span
+                            >Lihat semua {{ searchResults.length }} hasil</span
+                        >
                         <ArrowRight class="h-3.5 w-3.5" />
                     </button>
                 </div>

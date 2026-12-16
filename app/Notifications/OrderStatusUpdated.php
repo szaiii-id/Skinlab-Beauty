@@ -32,8 +32,8 @@ class OrderStatusUpdated extends Notification implements ShouldQueue
     public function toFcm($notifiable)
     {
         return [
-            'title' => 'Order Update',
-            'body' => 'Order #'.$this->order->order_number.' is now: '.ucfirst($this->order->order_status?->value ?? ''),
+            'title' => 'Pembaruan Pesanan',
+            'body' => 'Pesanan #'.$this->order->order_number.' sekarang: '.($this->order->order_status?->label() ?? ''),
             'link' => url('/user/orders/'.$this->order->id),
         ];
     }
@@ -41,8 +41,8 @@ class OrderStatusUpdated extends Notification implements ShouldQueue
     public function toArray($notifiable)
     {
         return [
-            'title' => 'Order Update',
-            'message' => 'Status changed to '.ucfirst($this->order->order_status?->value ?? ''),
+            'title' => 'Pembaruan Pesanan',
+            'message' => 'Status berubah menjadi '.($this->order->order_status?->label() ?? ''),
             'order_id' => $this->order->id,
             'link' => '/user/orders/'.$this->order->id, // Tambahkan link
             'type' => 'order_update',

@@ -152,7 +152,7 @@ defineEmits<{
                                 <Star
                                     class="h-3.5 w-3.5 group-hover/btn:fill-current"
                                 />
-                                Review Product
+                                Ulasan Produk
                             </button>
 
                             <div
@@ -163,7 +163,7 @@ defineEmits<{
                                 class="mt-2 flex cursor-default items-center gap-1.5 rounded-lg border border-gray-100 bg-gray-50 px-3 py-1.5 text-xs font-bold text-emerald-600"
                             >
                                 <CheckCircle class="h-3.5 w-3.5" />
-                                Reviewed
+                                Sudah diulas
                             </div>
                         </div>
                     </div>
@@ -219,7 +219,7 @@ defineEmits<{
                                 @click="$emit('review', item, order.id)"
                                 class="mt-2 flex w-full items-center justify-center gap-1 rounded-lg border border-brand-100 bg-brand-50 py-1.5 text-xs font-bold text-brand-600"
                             >
-                                <Star class="h-3 w-3" /> Review
+                                <Star class="h-3 w-3" /> Ulasan
                             </button>
                             <div
                                 v-else-if="
@@ -243,7 +243,7 @@ defineEmits<{
             <div
                 class="flex w-full justify-between text-sm text-gray-600 md:block md:w-auto"
             >
-                <span>Total Order:</span>
+                <span>Total Pesanan:</span>
                 <span class="ml-1 text-lg font-bold text-gray-900">{{
                     formatIDR(order.total_amount)
                 }}</span>
@@ -257,7 +257,7 @@ defineEmits<{
                     @click="$emit('pay', order.snap_token)"
                     class="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-brand-200 transition-all hover:bg-brand-700 md:w-auto"
                 >
-                    Pay Now
+                    Bayar Sekarang
                 </button>
 
                 <button
@@ -270,7 +270,7 @@ defineEmits<{
                     @click="$emit('track', order)"
                     class="flex w-full items-center justify-center gap-2 rounded-xl border border-gray-300 bg-white px-5 py-2.5 text-sm font-bold text-gray-700 transition-all hover:bg-gray-50 md:w-auto"
                 >
-                    <Truck class="h-4 w-4" /> Track Package
+                    <Truck class="h-4 w-4" /> Lacak Paket
                 </button>
 
                 <button
@@ -278,7 +278,7 @@ defineEmits<{
                     @click="$emit('complete', order)"
                     class="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-emerald-200 transition-all hover:bg-emerald-700 md:w-auto"
                 >
-                    <CheckCircle class="h-4 w-4" /> Order Received
+                    <CheckCircle class="h-4 w-4" /> Pesanan Diterima
                 </button>
 
                 <button
@@ -290,7 +290,7 @@ defineEmits<{
                     @click="$emit('cancel', order)"
                     class="w-full rounded-xl border border-gray-300 bg-white px-5 py-2.5 text-center text-sm font-bold text-red-600 transition-all hover:border-red-200 hover:bg-red-50 md:w-auto"
                 >
-                    Cancel Order
+                    Batalkan Pesanan
                 </button>
 
                 <button
@@ -301,7 +301,7 @@ defineEmits<{
                     @click="$emit('return', order)"
                     class="w-full rounded-xl border border-amber-300 bg-white px-5 py-2.5 text-center text-sm font-bold text-amber-600 transition-all hover:bg-amber-50 md:w-auto"
                 >
-                    Request Return
+                    Ajukan Pengembalian
                 </button>
 
                 <div
@@ -309,24 +309,24 @@ defineEmits<{
                     class="flex w-full items-center justify-center gap-1 rounded-xl border border-red-200 bg-red-50 px-5 py-2.5 text-sm font-bold text-red-600 md:w-auto"
                     :title="
                         order.return_request.admin_note ||
-                        'Return request denied'
+                        'Pengembalian ditolak'
                     "
                 >
-                    <X class="h-3.5 w-3.5" /> Return Rejected
+                    <X class="h-3.5 w-3.5" /> Pengembalian Ditolak
                 </div>
 
                 <div
                     v-else-if="order.return_request?.status === 'pending'"
                     class="flex w-full items-center justify-center gap-1 rounded-xl border border-amber-200 bg-amber-50 px-5 py-2.5 text-sm font-bold text-amber-600 md:w-auto"
                 >
-                    <Clock class="h-3.5 w-3.5" /> Return Pending
+                    <Clock class="h-3.5 w-3.5" /> Pengembalian Diproses
                 </div>
 
                 <div
                     v-else-if="order.return_request?.status === 'approved'"
                     class="flex w-full items-center justify-center gap-1 rounded-xl border border-emerald-200 bg-emerald-50 px-5 py-2.5 text-sm font-bold text-emerald-600 md:w-auto"
                 >
-                    <Check class="h-3.5 w-3.5" /> Return Approved
+                    <Check class="h-3.5 w-3.5" /> Pengembalian Disetujui
                 </div>
             </div>
         </div>
@@ -335,7 +335,7 @@ defineEmits<{
             v-if="order.order_status === 'cancelled' && order.notes"
             class="border-t border-red-100 bg-red-50 px-6 py-3 text-sm"
         >
-            <span class="font-bold text-red-700">Cancellation Reason:</span>
+            <span class="font-bold text-red-700">Alasan Pembatalan:</span>
             <span class="ml-1 text-red-600">{{ order.notes }}</span>
         </div>
     </div>

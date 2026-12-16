@@ -72,21 +72,36 @@ const handleSaved = () => {
 // Delete Handler
 const deleteAddress = (id: number) => {
     Swal.fire({
-        title: 'Delete Address?',
-        text: "You won't be able to revert this!",
+        title: 'Hapus alamat?',
+        text: 'Alamat ini akan dihapus permanen dan tidak dapat dikembalikan.',
         icon: 'warning',
         showCancelButton: true,
-        confirmButtonColor: '#e11d48',
-        cancelButtonColor: '#6b7280',
-        confirmButtonText: 'Yes, delete it!',
+        confirmButtonText: 'Ya, hapus',
+        cancelButtonText: 'Batal',
+        customClass: {
+            confirmButton:
+                'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+            cancelButton:
+                'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+        },
     }).then(async (result) => {
         if (result.isConfirmed) {
             try {
                 await axios.delete(`/api/addresses/${id}`);
                 await loadAddresses();
-                Swal.fire('Deleted!', 'Address has been deleted.', 'success');
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Terhapus',
+                    text: 'Alamat berhasil dihapus.',
+                    confirmButtonText: 'Mengerti',
+                });
             } catch {
-                Swal.fire('Error', 'Failed to delete address.', 'error');
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Gagal menghapus',
+                    text: 'Alamat tidak dapat dihapus. Coba lagi beberapa saat lagi.',
+                    confirmButtonText: 'Mengerti',
+                });
             }
         }
     });
@@ -123,7 +138,7 @@ onMounted(() => {
                         <span
                             v-if="activeAddress.is_default"
                             class="rounded-full bg-brand-100 px-2 py-0.5 text-xs font-bold tracking-wide whitespace-nowrap text-brand-700 uppercase md:text-xs"
-                            >Default</span
+                            >Utama</span
                         >
                         <span
                             class="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-bold tracking-wide whitespace-nowrap text-gray-600 uppercase md:text-xs"
@@ -165,10 +180,10 @@ onMounted(() => {
                 />
             </div>
             <p class="text-sm font-bold text-gray-900 md:text-base">
-                No Address Selected
+                Belum Ada Alamat Dipilih
             </p>
             <p class="text-xs text-gray-500 md:text-sm">
-                Click here to add a new shipping address
+                Klik di sini untuk menambah alamat pengiriman baru
             </p>
         </div>
 
@@ -188,7 +203,7 @@ onMounted(() => {
                     class="pt-safe-top flex items-center justify-between border-b border-gray-100 bg-gray-50 p-4 md:rounded-t-2xl md:p-5"
                 >
                     <h3 class="text-lg font-bold text-gray-900">
-                        Select Address
+                        Pilih Alamat
                     </h3>
                     <button
                         @click="isSelectorOpen = false"
@@ -205,9 +220,7 @@ onMounted(() => {
                         <div
                             class="mx-auto mb-2 h-8 w-8 animate-spin rounded-full border-b-2 border-brand-600"
                         ></div>
-                        <p class="text-xs text-gray-500">
-                            Loading addresses...
-                        </p>
+                        <p class="text-xs text-gray-500">Memuat alamat…</p>
                     </div>
 
                     <div
@@ -279,7 +292,7 @@ onMounted(() => {
                         @click="openCreateForm"
                         class="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border-2 border-dashed border-brand-200 py-4 font-bold text-brand-500 transition-all hover:border-brand-400 hover:bg-brand-50 active:scale-95"
                     >
-                        <Plus class="h-5 w-5" /> Add New Address
+                        <Plus class="h-5 w-5" /> Tambah Alamat Baru
                     </button>
 
                     <div class="h-10 md:hidden"></div>

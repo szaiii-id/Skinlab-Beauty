@@ -26,8 +26,8 @@ defineProps<{
                         {{ formatIDR(data.assetValue || 0) }}
                     </h2>
                     <p class="mt-2 text-sm text-gray-400">
-                        Accumulated value of
-                        {{ data.totalStockCount }} physical items.
+                        Total nilai dari
+                        {{ data.totalStockCount }} item fisik.
                     </p>
                 </div>
                 <Package class="h-16 w-16 text-gray-600 opacity-50" />
@@ -71,7 +71,7 @@ defineProps<{
                         v-else
                         class="py-4 text-center text-sm text-gray-400 italic"
                     >
-                        Inventory turnover is healthy.
+                        Perputaran inventaris sehat.
                     </p>
                 </div>
             </div>
@@ -101,7 +101,7 @@ defineProps<{
                         v-else
                         class="py-4 text-center text-sm text-gray-400 italic"
                     >
-                        Stock levels are sufficient.
+                        Level stok mencukupi.
                     </p>
                 </div>
             </div>

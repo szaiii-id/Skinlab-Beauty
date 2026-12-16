@@ -190,7 +190,7 @@ const getFrequencyLabel = (freq?: number) => {
                         <button
                             @click.stop="$emit('edit', slot, group.name)"
                             class="flex h-full items-center justify-center border-r border-gray-100 px-2.5 py-2 text-gray-400 transition-colors hover:bg-brand-50 hover:text-brand-600"
-                            title="Edit Time"
+                            title="Ubah Waktu"
                         >
                             <Edit3 class="h-3.5 w-3.5" />
                         </button>
@@ -199,7 +199,7 @@ const getFrequencyLabel = (freq?: number) => {
                                 $emit('delete-single', slot, group.name)
                             "
                             class="flex h-full items-center justify-center px-2.5 py-2 text-gray-400 transition-colors hover:bg-red-50 hover:text-red-600"
-                            title="Delete this time only"
+                            title="Hapus jadwal ini saja"
                         >
                             <X class="h-3.5 w-3.5" />
                         </button>
@@ -214,7 +214,7 @@ const getFrequencyLabel = (freq?: number) => {
                 <button
                     @click="$emit('delete-all', group.slots[0], group.name)"
                     class="group/del flex w-full flex-col items-center justify-center gap-1 text-gray-300 transition-all hover:text-red-600 sm:w-auto"
-                    title="Delete Entire Product Routine"
+                    title="Hapus Seluruh Rutinitas Produk"
                 >
                     <div
                         class="rounded-xl border border-gray-200 bg-gray-50 p-3 shadow-sm transition-all group-hover/del:border-red-200 group-hover/del:bg-red-50"
@@ -225,11 +225,11 @@ const getFrequencyLabel = (freq?: number) => {
                     <span
                         class="hidden text-xs font-bold tracking-wider uppercase opacity-0 transition-opacity group-hover/del:opacity-100 sm:block"
                     >
-                        Delete All
+                        Hapus Semua
                     </span>
                     <span
                         class="mt-1 text-xs font-bold text-red-500 uppercase sm:hidden"
-                        >Delete All</span
+                        >Hapus Semua</span
                     >
                 </button>
             </div>

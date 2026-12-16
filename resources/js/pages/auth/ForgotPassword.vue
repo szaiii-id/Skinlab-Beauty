@@ -30,10 +30,10 @@ const validateForm = () => {
     clientErrors.value.email = '';
 
     if (!form.email) {
-        clientErrors.value.email = 'Email Address is required.';
+        clientErrors.value.email = 'Alamat email wajib diisi.';
         isValid = false;
     } else if (!/^\S+@\S+\.\S+$/.test(form.email)) {
-        clientErrors.value.email = 'Please enter a valid email address.';
+        clientErrors.value.email = 'Masukkan alamat email yang valid.';
         isValid = false;
     }
 
@@ -58,10 +58,10 @@ const submit = () => {
 
 <template>
     <AuthLayout
-        title="Forgot password?"
-        description="No worries! Enter your email and we will send you a reset link."
+        title="Lupa kata sandi?"
+        description="Tenang saja — masukkan emailmu dan kami kirimkan tautan atur ulang."
     >
-        <Head title="Forgot Password" />
+        <Head title="Lupa Kata Sandi" />
 
         <div
             v-if="status"
@@ -69,7 +69,7 @@ const submit = () => {
         >
             <Mail class="h-5 w-5 shrink-0" />
             <div>
-                <p class="font-bold">Email Sent!</p>
+                <p class="font-bold">Email terkirim!</p>
                 <p>{{ status }}</p>
             </div>
         </div>
@@ -77,7 +77,7 @@ const submit = () => {
         <form @submit.prevent="submit" class="space-y-6" novalidate>
             <div class="grid gap-2">
                 <Label for="email" class="text-base font-medium text-brand-700">
-                    Email Address
+                    Alamat Email
                 </Label>
                 <Input
                     id="email"
@@ -109,7 +109,7 @@ const submit = () => {
                     <Spinner v-if="form.processing" class="mr-2 h-5 w-5" />
                     {{
                         form.processing
-                            ? 'Sending Link...'
+                            ? 'Mengirim tautan…'
                             : 'Email Password Reset Link'
                     }}
                 </Button>
@@ -118,7 +118,7 @@ const submit = () => {
             <div
                 class="border-t border-brand-100 pt-4 text-center text-sm text-gray-600"
             >
-                Remember your password?
+                Ingat kata sandimu?
                 <TextLink
                     href="/login"
                     class="hover:text-brand-800 ml-1 font-bold text-brand-600 hover:underline"

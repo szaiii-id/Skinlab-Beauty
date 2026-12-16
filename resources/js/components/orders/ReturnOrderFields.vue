@@ -34,7 +34,7 @@ defineEmits<{
 <template>
     <div class="mb-6">
         <label class="mb-2 block text-sm font-bold text-gray-800"
-            >Why are you returning this?</label
+            >Kenapa kamu mengembalikan barang ini?</label
         >
         <div class="relative">
             <select
@@ -48,10 +48,14 @@ defineEmits<{
                 "
                 class="block w-full cursor-pointer appearance-none rounded-xl border border-gray-300 bg-gray-50 p-3.5 pr-8 text-sm font-medium text-gray-900 transition-shadow focus:border-amber-500 focus:ring-2 focus:ring-amber-500"
             >
-                <option>Damaged / Not Working</option>
-                <option>Product Mismatch (Wrong Item)</option>
-                <option>Incomplete Package</option>
-                <option>Defective Quality</option>
+                <option value="Damaged / Not Working">
+                    Rusak / Tidak Berfungsi
+                </option>
+                <option value="Product Mismatch (Wrong Item)">
+                    Produk Tidak Sesuai (Barang Salah)
+                </option>
+                <option value="Incomplete Package">Paket Tidak Lengkap</option>
+                <option value="Defective Quality">Kualitas Cacat</option>
             </select>
             <div
                 class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-500"
@@ -66,7 +70,7 @@ defineEmits<{
 
     <div class="mb-6">
         <label class="mb-2 block text-sm font-bold text-gray-800"
-            >Description</label
+            >Deskripsi</label
         >
         <textarea
             :value="form.description"
@@ -79,7 +83,7 @@ defineEmits<{
             "
             rows="3"
             class="w-full rounded-xl border border-gray-300 bg-gray-50 p-3 text-sm text-gray-900 transition-shadow placeholder:text-gray-400 focus:border-amber-500 focus:ring-2 focus:ring-amber-500"
-            placeholder="Please describe the issue in detail (min 10 chars)..."
+            placeholder="Jelaskan masalahnya secara detail (min. 10 karakter)…"
         ></textarea>
         <p v-if="form.errors.description" class="mt-1 text-xs text-red-600">
             {{ form.errors.description }}
@@ -88,7 +92,7 @@ defineEmits<{
 
     <div class="mb-6">
         <label class="mb-3 block text-sm font-bold text-gray-800"
-            >Preferred Solution</label
+            >Solusi yang Diinginkan</label
         >
         <div class="grid grid-cols-2 gap-4">
             <label class="group relative cursor-pointer">
@@ -109,7 +113,7 @@ defineEmits<{
                     </div>
                     <span
                         class="text-sm font-bold text-gray-700 peer-checked:text-amber-800"
-                        >Refund Money</span
+                        >Pengembalian Dana</span
                     >
                 </div>
                 <div
@@ -137,7 +141,7 @@ defineEmits<{
                     </div>
                     <span
                         class="text-sm font-bold text-gray-700 peer-checked:text-amber-800"
-                        >Exchange Item</span
+                        >Tukar Barang</span
                     >
                 </div>
                 <div
@@ -151,7 +155,7 @@ defineEmits<{
 
     <div class="mb-2">
         <label class="mb-2 block text-sm font-bold text-gray-800"
-            >Upload Evidence</label
+            >Unggah Bukti</label
         >
         <div class="group relative">
             <input
@@ -176,10 +180,10 @@ defineEmits<{
                         />
                     </div>
                     <p class="text-center text-sm font-bold text-gray-700">
-                        Click to upload proof
+                        Klik untuk mengunggah bukti
                     </p>
                     <p class="mt-1 text-center text-xs text-gray-500">
-                        Photo or Video (Max 50MB)
+                        Foto atau Video (Maks. 50MB)
                     </p>
                 </div>
 
@@ -219,7 +223,7 @@ defineEmits<{
             <div
                 class="mb-1 flex justify-between text-xs font-bold text-gray-600"
             >
-                <span>Uploading...</span>
+                <span>Mengunggah…</span>
                 <span>{{ form.progress.percentage }}%</span>
             </div>
             <div class="h-2 w-full overflow-hidden rounded-full bg-gray-200">

@@ -29,18 +29,18 @@ const {
         destroy: 'admin.categories.destroy',
     },
     {
-        updated: 'Category has been updated successfully.',
-        created: 'New category added successfully.',
-        deleteTitle: 'Delete Category?',
-        deleteText: "You won't be able to revert this!",
-        deleted: 'Category has been removed.',
+        updated: 'Kategori berhasil diperbarui.',
+        created: 'Kategori baru ditambahkan.',
+        deleteTitle: 'Hapus Kategori?',
+        deleteText: 'Tindakan ini tidak dapat dibatalkan!',
+        deleted: 'Kategori terhapus.',
     },
     props.filters.search,
 );
 </script>
 
 <template>
-    <Head title="Categories" />
+    <Head title="Kategori" />
 
     <AdminLayout>
         <!-- HEADER -->
@@ -52,10 +52,10 @@ const {
                 <h1
                     class="text-3xl font-extrabold tracking-tight text-gray-900"
                 >
-                    Categories
+                    Kategori
                 </h1>
                 <p class="mt-1 text-sm font-medium text-gray-600">
-                    Manage product categories for catalog organization.
+                    Kelola kategori produk untuk organisasi katalog.
                 </p>
             </div>
 
@@ -76,7 +76,7 @@ const {
                         d="M12 4v16m8-8H4"
                     ></path>
                 </svg>
-                New Category
+                Kategori Baru
             </button>
         </div>
 
@@ -109,7 +109,7 @@ const {
                         v-model="search"
                         type="text"
                         class="w-full rounded-xl border border-gray-200 bg-white py-2.5 pr-4 pl-10 text-sm font-medium text-gray-900 shadow-sm transition-all placeholder:text-gray-400 focus:border-transparent focus:ring-2 focus:ring-brand-600 focus:outline-none"
-                        placeholder="Search categories..."
+                        placeholder="Cari kategori…"
                     />
                 </div>
             </div>
@@ -125,7 +125,7 @@ const {
                             class="bg-brand-50/30 text-xs font-extrabold tracking-wider text-gray-700 uppercase"
                         >
                             <th class="rounded-tl-2xl px-6 py-4">
-                                Category Name
+                                Nama Kategori
                             </th>
                             <th class="px-6 py-4">Slug</th>
                             <th class="px-6 py-4 text-center">Status</th>
@@ -141,7 +141,7 @@ const {
                             class="group transition-colors duration-150 hover:bg-brand-50/20"
                         >
                             <!-- Name: Hitam Pekat -->
-                            <td class="px-6 py-4" data-label="Category Name">
+                            <td class="px-6 py-4" data-label="Nama Kategori">
                                 <span
                                     class="text-sm font-bold text-gray-900 transition-colors group-hover:text-brand-700"
                                 >
@@ -166,7 +166,7 @@ const {
                                 <span
                                     class="inline-flex items-center rounded-full border border-emerald-100 bg-emerald-50 px-2.5 py-1 text-xs font-bold tracking-wide text-emerald-600 uppercase"
                                 >
-                                    Active
+                                    Aktif
                                 </span>
                             </td>
 
@@ -245,7 +245,7 @@ const {
                                         </svg>
                                     </div>
                                     <p class="font-medium text-gray-500">
-                                        No categories found.
+                                        Kategori tidak ditemukan.
                                     </p>
                                 </div>
                             </td>
@@ -291,9 +291,7 @@ const {
                     class="flex items-center justify-between border-b border-gray-100 bg-gray-50/50 px-6 py-4"
                 >
                     <h3 class="text-lg font-bold text-gray-800">
-                        {{
-                            isEditing ? 'Edit Category' : 'Create New Category'
-                        }}
+                        {{ isEditing ? 'Ubah Kategori' : 'Buat Kategori Baru' }}
                     </h3>
                     <button
                         @click="closeModal"
@@ -319,7 +317,7 @@ const {
                     <div class="space-y-1.5">
                         <label
                             class="text-xs font-extrabold tracking-wide text-gray-500 uppercase"
-                            >Category Name</label
+                            >Nama Kategori</label
                         >
                         <!-- Input Text di Modal juga dibuat Hitam Pekat (text-gray-900) -->
                         <input
@@ -348,16 +346,16 @@ const {
                             @click="closeModal"
                             class="flex-1 rounded-xl border border-gray-200 px-4 py-3 text-sm font-bold text-gray-600 transition-colors hover:bg-gray-50"
                         >
-                            Cancel
+                            Batal
                         </button>
                         <button
                             type="submit"
                             :disabled="form.processing"
                             class="flex flex-1 items-center justify-center rounded-xl bg-brand-600 px-4 py-3 text-sm font-bold text-white shadow-lg shadow-brand-100 transition-all hover:-translate-y-0.5 hover:shadow-brand-100"
                         >
-                            <span v-if="form.processing">Saving...</span>
+                            <span v-if="form.processing">Menyimpan…</span>
                             <span v-else>{{
-                                isEditing ? 'Update Changes' : 'Create Category'
+                                isEditing ? 'Simpan Perubahan' : 'Buat Kategori'
                             }}</span>
                         </button>
                     </div>

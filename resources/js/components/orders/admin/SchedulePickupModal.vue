@@ -18,8 +18,8 @@ withDefaults(
         awb?: string | null;
     }>(),
     {
-        heading: 'Schedule Physical Pickup',
-        submitLabel: 'Schedule Pickup',
+        heading: 'Jadwalkan Pickup Kurir',
+        submitLabel: 'Jadwalkan Pickup',
         orderNumber: undefined,
         awb: undefined,
     },
@@ -53,7 +53,7 @@ defineEmits<{
                             {{ heading }}
                         </h3>
                         <p class="text-sm text-gray-600">
-                            Call courier to pick up packages.
+                            Hubungi kurir untuk mengambil paket.
                         </p>
                     </div>
                 </div>
@@ -69,7 +69,7 @@ defineEmits<{
                 <div>
                     <label
                         class="mb-2 block text-sm font-semibold text-gray-800"
-                        >Pickup Date</label
+                        >Tanggal Pickup</label
                     >
                     <input
                         v-model="form.pickup_date"
@@ -81,7 +81,7 @@ defineEmits<{
                 <div>
                     <label
                         class="mb-2 block text-sm font-semibold text-gray-800"
-                        >Pickup Time</label
+                        >Waktu Pickup</label
                     >
                     <input
                         v-model="form.pickup_time"
@@ -89,21 +89,21 @@ defineEmits<{
                         class="w-full rounded-lg border-2 border-gray-300 bg-white px-3 py-2.5 text-base text-gray-900 shadow-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500"
                     />
                     <p class="mt-2 text-xs text-gray-600">
-                        Must be at least 90 mins from now.
+                        Minimal 90 menit dari sekarang.
                     </p>
                 </div>
                 <div>
                     <label
                         class="mb-2 block text-sm font-semibold text-gray-800"
-                        >Vehicle Type</label
+                        >Jenis Kendaraan</label
                     >
                     <select
                         v-model="form.pickup_vehicle"
                         class="w-full rounded-lg border-2 border-gray-300 bg-white px-3 py-2.5 text-base text-gray-900 shadow-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500"
                     >
-                        <option value="Motor">Motorcycle (&lt; 5kg)</option>
-                        <option value="Mobil">Car (Bulk / Medium)</option>
-                        <option value="Truk">Truck (Large / Heavy)</option>
+                        <option value="Motor">Motor (&lt; 5kg)</option>
+                        <option value="Mobil">Mobil (Besar / Sedang)</option>
+                        <option value="Truk">Truk (Besar / Berat)</option>
                     </select>
                 </div>
 
@@ -124,8 +124,8 @@ defineEmits<{
                     class="mt-5 rounded-lg border-2 border-emerald-200 bg-emerald-50 p-4"
                 >
                     <p class="mb-2 text-sm font-semibold text-gray-900">
-                        {{ form.order_ids.length }} Orders Ready for Schedule
-                        Pickup
+                        {{ form.order_ids.length }} Pesanan Siap Dijadwalkan
+                        Pickupnya
                     </p>
                     <div
                         class="max-h-24 space-y-1 overflow-y-auto text-xs text-emerald-700"
@@ -146,7 +146,7 @@ defineEmits<{
                     @click="$emit('close')"
                     class="flex-1 rounded-lg border-2 border-gray-300 py-3 text-base font-bold text-gray-800 transition-colors hover:border-emerald-400 hover:bg-emerald-50"
                 >
-                    Cancel
+                    Batal
                 </button>
                 <button
                     @click="$emit('submit')"

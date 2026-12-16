@@ -51,10 +51,10 @@ const {
                     <h1
                         class="text-2xl font-black tracking-tight text-gray-900 sm:text-3xl"
                     >
-                        Shopping Cart
+                        Keranjang Belanja
                     </h1>
                     <p class="text-xs font-medium text-gray-500 sm:text-base">
-                        {{ cartItemsCount }} items ready for checkout
+                        {{ cartItemsCount }} item siap checkout
                     </p>
                 </div>
             </div>
@@ -71,13 +71,13 @@ const {
                     />
                 </div>
                 <h3 class="mb-2 text-xl font-bold text-gray-900 sm:text-2xl">
-                    Your cart is empty
+                    Keranjangmu kosong
                 </h3>
                 <button
                     @click="router.get('/catalog')"
                     class="mt-6 inline-flex items-center gap-2 rounded-xl bg-brand-600 px-6 py-3 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-brand-200 sm:px-8 sm:py-3.5 sm:text-base"
                 >
-                    Start Shopping <ArrowRight class="h-4 w-4" />
+                    Mulai Belanja <ArrowRight class="h-4 w-4" />
                 </button>
             </div>
 
@@ -128,7 +128,7 @@ const {
                 >
                     <span
                         class="inline-block animate-pulse rounded-full border border-gray-100 bg-white px-3 py-1 text-xs font-bold tracking-widest text-gray-400 uppercase shadow-sm sm:px-4 sm:py-1"
-                        >Loading...</span
+                        >Memuat…</span
                     >
                 </div>
 

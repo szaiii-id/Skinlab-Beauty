@@ -127,8 +127,16 @@ export function useProductForm(product: AdminProductEdit | null) {
         else
             Swal.fire({
                 icon: 'warning',
-                text: 'Min 1 variant required.',
-                confirmButtonColor: '#4c7a5b',
+                title: 'Varian belum lengkap',
+                text: 'Tambahkan minimal 1 varian produk.',
+                confirmButtonText: 'Mengerti',
+                customClass: {
+                    popup: 'rounded-2xl',
+                    confirmButton:
+                        'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+                    cancelButton:
+                        'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+                },
             });
     };
 
@@ -150,8 +158,8 @@ export function useProductForm(product: AdminProductEdit | null) {
             onSuccess: () => {
                 Swal.fire({
                     icon: 'success',
-                    title: isEditing ? 'Updated!' : 'Published!',
-                    confirmButtonColor: '#4c7a5b',
+                    title: isEditing ? 'Diperbarui' : 'Diterbitkan',
+                    confirmButtonText: 'Mengerti',
                     timer: 2000,
                 });
                 router.visit(route('admin.products.index'));
@@ -160,9 +168,16 @@ export function useProductForm(product: AdminProductEdit | null) {
                 console.error(errors);
                 Swal.fire({
                     icon: 'error',
-                    title: 'Check Form',
-                    text: 'Please fix validation errors.',
-                    confirmButtonColor: '#4c7a5b',
+                    title: 'Periksa formulir',
+                    text: 'Perbaiki kolom yang ditandai error lalu coba lagi.',
+                    confirmButtonText: 'Mengerti',
+                    customClass: {
+                        popup: 'rounded-2xl',
+                        confirmButton:
+                            'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+                        cancelButton:
+                            'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+                    },
                 });
             },
         });

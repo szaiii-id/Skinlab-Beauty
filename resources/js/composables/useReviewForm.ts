@@ -47,12 +47,12 @@ export function useReviewForm(
     // Dynamic Helper Text
     const ratingText = computed(() => {
         const texts = [
-            'Tap a Star',
-            'Terrible',
-            'Bad',
-            'Average',
-            'Good',
-            'Perfect!',
+            'Ketuk bintang',
+            'Sangat buruk',
+            'Buruk',
+            'Biasa saja',
+            'Bagus',
+            'Sempurna!',
         ];
         return texts[form.rating];
     });
@@ -94,9 +94,16 @@ export function useReviewForm(
                 onClose();
                 Swal.fire({
                     icon: 'success',
-                    title: 'Review Submitted',
-                    text: 'Thanks for your feedback!',
-                    confirmButtonColor: '#e11d48',
+                    title: 'Ulasan terkirim',
+                    text: 'Terima kasih atas ulasanmu!',
+                    confirmButtonText: 'Mengerti',
+                    customClass: {
+                        popup: 'rounded-2xl',
+                        confirmButton:
+                            'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+                        cancelButton:
+                            'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+                    },
                 });
             },
         });
