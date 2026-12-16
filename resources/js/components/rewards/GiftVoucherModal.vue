@@ -134,22 +134,22 @@ const submitGift = () => {
             class="relative w-full max-w-lg animate-in overflow-hidden rounded-3xl bg-white shadow-2xl duration-300 zoom-in-95"
         >
             <div
-                class="flex items-center justify-between border-b border-rose-100 bg-gradient-to-r from-rose-50 to-pink-50 px-8 py-6"
+                class="flex items-center justify-between border-b border-brand-100 bg-brand-50 px-8 py-6"
             >
                 <div>
                     <h3
-                        class="flex items-center gap-2 text-xl font-black text-rose-900"
+                        class="text-brand-900 flex items-center gap-2 text-xl font-black"
                     >
-                        <Gift class="h-6 w-6 text-rose-500" />
+                        <Gift class="h-6 w-6 text-brand-500" />
                         Send Surprise Gift
                     </h3>
-                    <p class="mt-1 text-sm font-medium text-rose-700/80">
+                    <p class="mt-1 text-sm font-medium text-brand-700/80">
                         Target: {{ users.size }} Selected Users
                     </p>
                 </div>
                 <button
                     @click="$emit('close')"
-                    class="flex h-8 w-8 items-center justify-center rounded-full bg-white/50 text-rose-400 shadow-sm transition-all hover:bg-white hover:text-rose-600"
+                    class="flex h-8 w-8 items-center justify-center rounded-full bg-white/50 text-brand-400 shadow-sm transition-all hover:bg-white hover:text-brand-600"
                 >
                     ✕
                 </button>
@@ -161,7 +161,7 @@ const submitGift = () => {
                     class="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50 py-8 text-center"
                 >
                     <div
-                        class="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-rose-100 text-rose-500"
+                        class="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-brand-100 text-brand-500"
                     >
                         <AlertTriangle class="h-6 w-6" />
                     </div>
@@ -183,14 +183,14 @@ const submitGift = () => {
 
                         <button
                             @click="isDropdownOpen = !isDropdownOpen"
-                            class="flex w-full items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-left shadow-sm transition-all hover:border-slate-300 focus:border-rose-500 focus:ring-4 focus:ring-rose-500/10"
+                            class="flex w-full items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-left shadow-sm transition-all hover:border-slate-300 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10"
                         >
                             <span
                                 v-if="selectedReward"
                                 class="flex items-center gap-3"
                             >
                                 <div
-                                    class="flex h-8 w-8 items-center justify-center rounded-lg bg-rose-50 text-rose-500"
+                                    class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-50 text-brand-500"
                                 >
                                     <Gift class="h-4 w-4" />
                                 </div>
@@ -219,22 +219,22 @@ const submitGift = () => {
                                 v-for="reward in rewards"
                                 :key="reward.id"
                                 @click="selectReward(reward.id)"
-                                class="group flex cursor-pointer items-center justify-between border-b border-slate-50 px-4 py-3 transition-colors last:border-0 hover:bg-rose-50"
+                                class="group flex cursor-pointer items-center justify-between border-b border-slate-50 px-4 py-3 transition-colors last:border-0 hover:bg-brand-50"
                             >
                                 <div class="flex items-center gap-3">
                                     <div
-                                        class="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-500 transition-colors group-hover:bg-white group-hover:text-rose-500"
+                                        class="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-500 transition-colors group-hover:bg-white group-hover:text-brand-500"
                                     >
                                         <Gift class="h-4 w-4" />
                                     </div>
                                     <div>
                                         <p
-                                            class="text-sm font-bold text-slate-800 group-hover:text-rose-700"
+                                            class="text-sm font-bold text-slate-800 group-hover:text-brand-700"
                                         >
                                             {{ reward.name }}
                                         </p>
                                         <p
-                                            class="text-[10px] font-medium text-slate-400"
+                                            class="text-xs font-medium text-slate-400"
                                         >
                                             Stock: {{ reward.stock }} available
                                         </p>
@@ -242,7 +242,7 @@ const submitGift = () => {
                                 </div>
                                 <Check
                                     v-if="selectedRewardId === reward.id"
-                                    class="h-4 w-4 text-rose-600"
+                                    class="h-4 w-4 text-brand-600"
                                 />
                             </div>
                         </div>
@@ -288,7 +288,7 @@ const submitGift = () => {
                             >Recipients List</span
                         >
                         <span
-                            class="rounded-full border border-rose-100 bg-rose-50 px-2.5 py-1 text-xs font-bold text-rose-600"
+                            class="rounded-full border border-brand-100 bg-brand-50 px-2.5 py-1 text-xs font-bold text-brand-600"
                         >
                             {{ users.size }} Selected
                         </span>
@@ -338,7 +338,7 @@ const submitGift = () => {
                 <button
                     @click="submitGift"
                     :disabled="isSending || !selectedRewardId"
-                    class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 py-3 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-rose-200 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50"
+                    class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-brand-600 py-3 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand-200 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                     <Loader2 v-if="isSending" class="h-4 w-4 animate-spin" />
                     <Gift v-else class="h-4 w-4" />

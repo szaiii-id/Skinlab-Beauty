@@ -106,7 +106,7 @@ const downloadExcel = () => {
             <div class="flex gap-3">
                 <button
                     @click="downloadExcel"
-                    class="flex items-center gap-2 rounded-lg border border-transparent bg-white px-4 py-2 text-xs font-bold tracking-wider text-emerald-600 uppercase shadow-sm transition hover:bg-emerald-50"
+                    class="flex items-center gap-2 rounded-lg border border-transparent bg-white px-4 py-2 text-xs font-bold tracking-wider text-brand-600 uppercase shadow-sm transition hover:bg-brand-50"
                 >
                     <Download class="h-4 w-4" /> Export Excel
                 </button>
@@ -166,7 +166,7 @@ const downloadExcel = () => {
                     >
                         <div class="w-48 text-center">
                             <p
-                                class="mb-16 text-[10px] tracking-widest text-slate-400 uppercase"
+                                class="mb-16 text-xs tracking-widest text-slate-400 uppercase"
                             >
                                 Approved By
                             </p>
@@ -221,7 +221,7 @@ const downloadExcel = () => {
                     :data="data"
                 />
 
-                <div class="mt-4 text-[10px] text-slate-400 italic">
+                <div class="mt-4 text-xs text-slate-400 italic">
                     * System generated report based on real-time database.
                 </div>
             </div>

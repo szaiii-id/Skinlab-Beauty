@@ -23,14 +23,14 @@ defineEmits<{
         <div
             class="mb-5 flex items-center gap-3 border-b border-gray-100 pb-4 sm:mb-6"
         >
-            <div class="rounded-lg bg-rose-100 p-2 text-rose-600">
+            <div class="rounded-lg bg-brand-100 p-2 text-brand-600">
                 <User class="h-5 w-5" />
             </div>
             <div>
                 <h2 class="text-base font-bold text-gray-900 sm:text-lg">
                     Personal Information
                 </h2>
-                <p class="text-[10px] text-gray-500 sm:text-xs">
+                <p class="text-xs text-gray-500 sm:text-xs">
                     Update your display name and contact details.
                 </p>
             </div>
@@ -58,7 +58,7 @@ defineEmits<{
                         :class="
                             form.errors.name
                                 ? 'border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-200'
-                                : 'border-gray-200 focus:border-rose-500 focus:ring-2 focus:ring-rose-100'
+                                : 'border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-100'
                         "
                         placeholder="Enter your full name"
                         required
@@ -87,7 +87,7 @@ defineEmits<{
                     />
                 </div>
                 <div
-                    class="mt-2 flex items-start gap-2 rounded-lg border border-gray-100 bg-gray-50 p-2 text-[10px] text-gray-500 sm:text-xs"
+                    class="mt-2 flex items-start gap-2 rounded-lg border border-gray-100 bg-gray-50 p-2 text-xs text-gray-500 sm:text-xs"
                 >
                     <AlertCircle class="h-4 w-4 shrink-0 text-gray-400" />
                     <p>Email cannot be changed for security reasons.</p>
@@ -100,7 +100,7 @@ defineEmits<{
                 <button
                     :disabled="form.processing"
                     type="submit"
-                    class="flex w-full items-center justify-center gap-2 rounded-xl bg-rose-600 px-6 py-2.5 text-sm font-bold text-white shadow-lg shadow-rose-200 transition-all hover:bg-rose-700 active:scale-95 disabled:opacity-50 sm:w-auto"
+                    class="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-6 py-2.5 text-sm font-bold text-white shadow-lg shadow-brand-200 transition-all hover:bg-brand-700 active:scale-95 disabled:opacity-50 sm:w-auto"
                 >
                     <Save class="h-4 w-4" />
                     <span>{{

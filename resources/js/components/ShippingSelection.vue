@@ -124,7 +124,7 @@ const setActiveTab = (courierName: string) => {
                         class="flex h-10 w-10 items-center justify-center rounded-full transition-colors"
                         :class="
                             selectedService
-                                ? 'bg-rose-100 text-rose-600'
+                                ? 'bg-brand-100 text-brand-600'
                                 : 'bg-gray-100 text-gray-500'
                         "
                     >
@@ -159,7 +159,7 @@ const setActiveTab = (courierName: string) => {
                 <div class="flex items-center gap-3">
                     <span
                         v-if="selectedService"
-                        class="text-sm font-bold text-rose-600"
+                        class="text-sm font-bold text-brand-600"
                     >
                         {{ formatIDR(selectedService.price) }}
                     </span>
@@ -184,8 +184,8 @@ const setActiveTab = (courierName: string) => {
                         class="rounded-lg border px-3 py-1.5 text-xs font-bold whitespace-nowrap transition-all"
                         :class="
                             activeTab === courier
-                                ? 'border-rose-600 bg-rose-600 text-white shadow-sm'
-                                : 'border-gray-200 bg-white text-gray-600 hover:border-rose-300 hover:text-rose-600'
+                                ? 'border-brand-600 bg-brand-600 text-white shadow-sm'
+                                : 'border-gray-200 bg-white text-gray-600 hover:border-brand-300 hover:text-brand-600'
                         "
                     >
                         {{ courier }}
@@ -204,14 +204,14 @@ const setActiveTab = (courierName: string) => {
                         v-for="service in filteredRates"
                         :key="service.id"
                         @click="selectOption(service)"
-                        class="group flex cursor-pointer items-center justify-between border-b border-gray-50 px-4 py-3 transition-colors last:border-0 hover:bg-rose-50/50"
+                        class="group flex cursor-pointer items-center justify-between border-b border-gray-50 px-4 py-3 transition-colors last:border-0 hover:bg-brand-50/50"
                     >
                         <div class="flex items-center gap-3">
                             <div
-                                class="flex h-8 w-8 items-center justify-center rounded-lg text-[10px] font-bold tracking-tighter uppercase"
+                                class="flex h-8 w-8 items-center justify-center rounded-lg text-xs font-bold tracking-tighter uppercase"
                                 :class="
                                     selectedService?.id === service.id
-                                        ? 'bg-rose-100 text-rose-700'
+                                        ? 'bg-brand-100 text-brand-700'
                                         : 'bg-gray-100 text-gray-500'
                                 "
                             >
@@ -222,13 +222,13 @@ const setActiveTab = (courierName: string) => {
                                 <p
                                     class="text-sm font-bold text-gray-800"
                                     :class="{
-                                        'text-rose-700':
+                                        'text-brand-700':
                                             selectedService?.id === service.id,
                                     }"
                                 >
                                     {{ service.service_type }}
                                 </p>
-                                <p class="text-[10px] text-gray-500">
+                                <p class="text-xs text-gray-500">
                                     Est: {{ service.duration }}
                                 </p>
                             </div>
@@ -238,7 +238,7 @@ const setActiveTab = (courierName: string) => {
                             <p
                                 class="text-sm font-bold text-gray-700"
                                 :class="{
-                                    'text-rose-600':
+                                    'text-brand-600':
                                         selectedService?.id === service.id,
                                 }"
                             >
@@ -246,7 +246,7 @@ const setActiveTab = (courierName: string) => {
                             </p>
                             <span
                                 v-if="selectedService?.id === service.id"
-                                class="flex items-center justify-end gap-1 text-[10px] text-rose-600"
+                                class="flex items-center justify-end gap-1 text-xs text-brand-600"
                             >
                                 Selected <Check class="h-3 w-3" />
                             </span>

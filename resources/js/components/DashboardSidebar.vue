@@ -60,7 +60,7 @@ const getOrderBadge = () => {
 
     // Style dasar Pill
     const baseClass =
-        'px-2 py-0.5 rounded-full font-extrabold uppercase tracking-wider border shadow-sm text-[9px]';
+        'px-2 py-0.5 rounded-full font-extrabold uppercase tracking-wider border shadow-sm text-xs';
 
     if (status === 'shipped') {
         return {
@@ -89,7 +89,7 @@ const getCartBadge = () => {
     if (count > 0) {
         return {
             text: count,
-            class: 'bg-rose-600 text-white font-bold text-[10px] min-w-[18px] h-[18px] flex items-center justify-center rounded-full shadow-sm px-1',
+            class: 'bg-brand-600 text-white font-bold text-xs min-w-[18px] h-[18px] flex items-center justify-center rounded-full shadow-sm px-1',
         };
     }
     return null;
@@ -101,7 +101,7 @@ const getWishlistBadge = () => {
     if (count > 0) {
         return {
             text: count,
-            class: 'bg-pink-500 text-white font-bold text-[10px] min-w-[18px] h-[18px] flex items-center justify-center rounded-full shadow-sm px-1',
+            class: 'bg-brand-500 text-white font-bold text-xs min-w-[18px] h-[18px] flex items-center justify-center rounded-full shadow-sm px-1',
         };
     }
     return null;
@@ -115,7 +115,7 @@ const getRoutineBadge = () => {
 
     return {
         text: 'SETUP',
-        class: 'px-2 py-0.5 rounded-full font-extrabold uppercase tracking-wider border shadow-sm text-[9px] bg-violet-100 text-violet-700 border-violet-200',
+        class: 'px-2 py-0.5 rounded-full font-extrabold uppercase tracking-wider border shadow-sm text-xs bg-violet-100 text-violet-700 border-violet-200',
     };
 };
 
@@ -126,7 +126,7 @@ const getAnalysisBadge = () => {
 
     return {
         text: 'START',
-        class: 'px-2 py-0.5 rounded-full font-extrabold uppercase tracking-wider border shadow-sm text-[9px] bg-indigo-100 text-indigo-700 border-indigo-200',
+        class: 'px-2 py-0.5 rounded-full font-extrabold uppercase tracking-wider border shadow-sm text-xs bg-indigo-100 text-indigo-700 border-indigo-200',
     };
 };
 
@@ -200,28 +200,28 @@ const navigateTo = (route: string) => router.get(route);
 
 <template>
     <aside
-        class="sticky top-0 hidden h-screen w-64 flex-col border-r border-rose-200 bg-white shadow-sm lg:flex"
+        class="sticky top-0 hidden h-screen w-64 flex-col border-r border-brand-200 bg-white shadow-sm lg:flex"
     >
-        <div class="border-b border-rose-100 p-6">
+        <div class="border-b border-brand-100 p-6">
             <div class="cursor-pointer text-center" @click="router.get('/')">
                 <div
-                    class="bg-gradient-to-r from-rose-600 to-pink-600 bg-clip-text text-2xl font-light text-rose-800 text-transparent"
+                    class="text-brand-800 bg-brand-600 bg-clip-text text-2xl font-light text-transparent"
                 >
                     SkinLab
                 </div>
                 <div
-                    class="mt-1 text-xs font-medium tracking-wider text-rose-500 uppercase"
+                    class="mt-1 text-xs font-medium tracking-wider text-brand-500 uppercase"
                 >
                     BEAUTY
                 </div>
             </div>
 
             <div
-                class="group relative mt-4 cursor-pointer rounded-lg border border-rose-200 bg-rose-50 p-3 transition-all hover:bg-rose-100 hover:shadow-sm"
+                class="group relative mt-4 cursor-pointer rounded-lg border border-brand-200 bg-brand-50 p-3 transition-all hover:bg-brand-100 hover:shadow-sm"
                 @click="showCard = true"
             >
                 <div
-                    class="pointer-events-none absolute -top-8 left-1/2 z-10 -translate-x-1/2 rounded bg-gray-800 px-2 py-1 text-[10px] whitespace-nowrap text-white opacity-0 transition-opacity group-hover:opacity-100"
+                    class="pointer-events-none absolute -top-8 left-1/2 z-10 -translate-x-1/2 rounded bg-gray-800 px-2 py-1 text-xs whitespace-nowrap text-white opacity-0 transition-opacity group-hover:opacity-100"
                 >
                     Klik untuk lihat kartu
                     <div
@@ -231,22 +231,22 @@ const navigateTo = (route: string) => router.get(route);
 
                 <div class="flex items-center gap-3">
                     <div
-                        class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-rose-500 to-pink-500 text-lg font-medium text-white"
+                        class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-500 text-lg font-medium text-white"
                     >
                         {{
                             user?.name ? user.name.charAt(0).toUpperCase() : 'U'
                         }}
                     </div>
                     <div class="min-w-0 flex-1">
-                        <p class="truncate text-sm font-medium text-rose-800">
+                        <p class="text-brand-800 truncate text-sm font-medium">
                             {{ user?.name || 'Guest User' }}
                         </p>
-                        <p class="mb-1 truncate text-xs text-rose-600">
+                        <p class="mb-1 truncate text-xs text-brand-600">
                             {{ user?.email || '' }}
                         </p>
 
                         <span
-                            class="inline-flex w-fit items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold tracking-wide uppercase"
+                            class="inline-flex w-fit items-center gap-1 rounded-full px-2 py-0.5 text-xs font-bold tracking-wide uppercase"
                             :class="membershipColor"
                         >
                             <Crown class="h-3 w-3" /> {{ userTier }}
@@ -264,15 +264,17 @@ const navigateTo = (route: string) => router.get(route);
                 :class="[
                     'relative flex w-full items-center gap-3 rounded-lg px-3 py-3 text-left text-sm font-medium transition-colors',
                     isActive(item.route)
-                        ? 'border border-rose-200 bg-rose-50 text-rose-600'
-                        : 'text-gray-700 hover:bg-rose-50 hover:text-rose-600',
+                        ? 'border border-brand-200 bg-brand-50 text-brand-600'
+                        : 'text-gray-700 hover:bg-brand-50 hover:text-brand-600',
                 ]"
             >
                 <component
                     :is="item.icon"
                     class="h-5 w-5"
                     :class="
-                        isActive(item.route) ? 'text-rose-600' : 'text-gray-500'
+                        isActive(item.route)
+                            ? 'text-brand-600'
+                            : 'text-gray-500'
                     "
                 />
 
@@ -288,7 +290,7 @@ const navigateTo = (route: string) => router.get(route);
 
                 <div
                     v-if="isActive(item.route) && !item.badge"
-                    class="ml-auto h-2 w-2 rounded-full bg-rose-500"
+                    class="ml-auto h-2 w-2 rounded-full bg-brand-500"
                 ></div>
             </button>
         </nav>

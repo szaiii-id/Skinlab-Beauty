@@ -40,7 +40,7 @@ const setPasswordField = (
     >
         <div class="mb-6 sm:mb-8">
             <h1 class="text-xl font-light text-gray-900 sm:text-2xl">
-                Account <span class="font-bold text-rose-600">Settings</span>
+                Account <span class="font-bold text-brand-600">Settings</span>
             </h1>
             <p class="mt-1 text-xs text-gray-500 sm:text-sm">
                 Manage your account information, addresses, and security.

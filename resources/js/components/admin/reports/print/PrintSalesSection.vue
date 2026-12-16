@@ -22,10 +22,10 @@ defineProps<{
                 >
                     Net Revenue
                 </p>
-                <p class="font-serif text-3xl text-emerald-600">
+                <p class="font-serif text-3xl text-brand-600">
                     {{ formatIDR(data.summary?.net_revenue || 0) }}
                 </p>
-                <p class="mt-1 text-[10px] text-slate-400">*Excl. Shipping</p>
+                <p class="mt-1 text-xs text-slate-400">*Excl. Shipping</p>
             </div>
             <div
                 class="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"
@@ -102,7 +102,7 @@ defineProps<{
                             {{ prod.qty_sold }}
                         </td>
                         <td
-                            class="p-3 pr-4 text-right font-mono text-emerald-600"
+                            class="p-3 pr-4 text-right font-mono text-brand-600"
                         >
                             {{ formatIDR(prod.revenue) }}
                         </td>

@@ -29,7 +29,7 @@ defineEmits<{
     <div
         class="overflow-hidden rounded-xl border border-gray-100 bg-white shadow-xl shadow-gray-100/50"
     >
-        <table class="min-w-full divide-y divide-gray-100">
+        <table class="responsive-table min-w-full divide-y divide-gray-100">
             <thead class="bg-gray-50/50">
                 <tr>
                     <th
@@ -65,7 +65,7 @@ defineEmits<{
                     :key="req.id"
                     class="group transition-colors hover:bg-brand-50/30"
                 >
-                    <td class="px-6 py-4">
+                    <td data-label="Target User" class="px-6 py-4">
                         <div class="flex items-center gap-3">
                             <div
                                 class="flex h-10 w-10 items-center justify-center rounded-full border border-brand-100 bg-brand-100 font-bold text-brand-700"
@@ -85,7 +85,10 @@ defineEmits<{
                         </div>
                     </td>
 
-                    <td class="max-w-xs px-6 py-4">
+                    <td
+                        data-label="Reason & Description"
+                        class="max-w-xs px-6 py-4"
+                    >
                         <span
                             class="mb-1 inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-bold tracking-wider uppercase"
                             :class="{
@@ -109,7 +112,7 @@ defineEmits<{
                         </p>
                     </td>
 
-                    <td class="px-6 py-4">
+                    <td data-label="Requested By" class="px-6 py-4">
                         <div class="text-sm font-bold text-gray-900">
                             {{ req.requester?.name }}
                         </div>
@@ -117,7 +120,7 @@ defineEmits<{
                             class="mt-0.5 flex items-center gap-1 text-xs text-gray-500"
                         >
                             <span
-                                class="rounded bg-gray-100 px-1.5 py-0.5 text-[10px] font-bold text-gray-600 uppercase"
+                                class="rounded bg-gray-100 px-1.5 py-0.5 text-xs font-bold text-gray-600 uppercase"
                             >
                                 {{ req.requester?.role }}
                             </span>
@@ -125,7 +128,7 @@ defineEmits<{
                         </div>
                     </td>
 
-                    <td class="px-6 py-4">
+                    <td data-label="Status" class="px-6 py-4">
                         <span
                             v-if="req.status === 'pending'"
                             class="inline-flex items-center gap-1.5 rounded-full bg-yellow-100 px-3 py-1 text-xs font-bold text-yellow-700"

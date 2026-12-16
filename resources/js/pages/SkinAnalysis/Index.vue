@@ -45,9 +45,9 @@ const retakeTest = () => {
         cancelButtonText: 'Cancel',
         buttonsStyling: false,
         customClass: {
-            popup: 'rounded-2xl border border-rose-100 shadow-2xl p-6',
+            popup: 'rounded-2xl border border-brand-100 shadow-2xl p-6',
             confirmButton:
-                'bg-gradient-to-r from-rose-500 to-pink-600 text-white font-bold py-3 px-6 rounded-xl hover:shadow-lg hover:scale-105 transition-all duration-200 mx-2',
+                'bg-brand-600 text-white font-bold py-3 px-6 rounded-xl hover:shadow-lg hover:scale-105 transition-all duration-200 mx-2',
             cancelButton:
                 'bg-white text-gray-500 font-medium py-3 px-6 rounded-xl border border-gray-200 hover:bg-gray-50 hover:text-gray-700 transition-colors duration-200 mx-2',
         },
@@ -62,16 +62,14 @@ const retakeTest = () => {
 <template>
     <Head title="Skin Analysis" />
 
-    <div
-        class="min-h-screen bg-gradient-to-br from-rose-50 to-pink-50 py-6 pb-24 sm:py-8 sm:pb-8"
-    >
+    <div class="min-h-screen bg-brand-50 py-6 pb-24 sm:py-8 sm:pb-8">
         <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div class="mb-6 text-center sm:mb-8 sm:text-left">
                 <h1
                     class="mb-1 flex items-center justify-center gap-2 text-2xl font-light text-gray-900 sm:mb-2 sm:justify-start sm:text-3xl"
                 >
                     Skin Analysis
-                    <Sparkles class="h-5 w-5 text-rose-400 sm:hidden" />
+                    <Sparkles class="h-5 w-5 text-brand-400 sm:hidden" />
                 </h1>
                 <p class="text-sm text-gray-600 sm:text-base">
                     Discover your skin type and get personalized product
@@ -85,12 +83,12 @@ const retakeTest = () => {
                 >
                     <div class="relative mb-6">
                         <div
-                            class="absolute inset-0 rounded-full bg-rose-200 opacity-30 blur-xl"
+                            class="absolute inset-0 rounded-full bg-brand-200 opacity-30 blur-xl"
                         ></div>
                         <div
-                            class="relative inline-flex h-20 w-20 items-center justify-center rounded-full border border-rose-100 bg-gradient-to-br from-rose-50 to-white shadow-sm"
+                            class="relative inline-flex h-20 w-20 items-center justify-center rounded-full border border-brand-100 bg-brand-50 shadow-sm"
                         >
-                            <ScanFace class="h-10 w-10 text-rose-500" />
+                            <ScanFace class="h-10 w-10 text-brand-500" />
                         </div>
                     </div>
 
@@ -101,13 +99,13 @@ const retakeTest = () => {
                         class="mx-auto mb-8 max-w-xs text-sm leading-relaxed text-gray-500"
                     >
                         You haven't analyzed your skin yet. It only takes
-                        <span class="font-bold text-rose-500">2 minutes</span>
+                        <span class="font-bold text-brand-500">2 minutes</span>
                         to find your perfect match.
                     </p>
 
                     <button
                         @click="startQuiz"
-                        class="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 py-3.5 font-bold text-white transition-all duration-300 hover:shadow-lg hover:shadow-rose-200 active:scale-95"
+                        class="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 py-3.5 font-bold text-white transition-all duration-300 hover:shadow-lg hover:shadow-brand-200 active:scale-95"
                     >
                         Start Analysis <ChevronRight class="h-4 w-4" />
                     </button>
@@ -117,9 +115,9 @@ const retakeTest = () => {
                     class="animate-fade-in hidden rounded-2xl border border-gray-100 bg-white p-12 text-center shadow sm:block"
                 >
                     <div
-                        class="mb-6 inline-flex h-24 w-24 items-center justify-center rounded-full bg-rose-50"
+                        class="mb-6 inline-flex h-24 w-24 items-center justify-center rounded-full bg-brand-50"
                     >
-                        <ScanFace class="h-12 w-12 text-rose-500" />
+                        <ScanFace class="h-12 w-12 text-brand-500" />
                     </div>
                     <h3 class="mb-2 text-xl font-semibold text-gray-900">
                         No Skin Profile Yet
@@ -130,7 +128,7 @@ const retakeTest = () => {
                     </p>
                     <button
                         @click="startQuiz"
-                        class="inline-flex items-center rounded-lg bg-rose-600 px-6 py-3 font-semibold text-white shadow-lg shadow-rose-200 transition-colors hover:bg-rose-700"
+                        class="inline-flex items-center rounded-lg bg-brand-600 px-6 py-3 font-semibold text-white shadow-lg shadow-brand-200 transition-colors hover:bg-brand-700"
                     >
                         Start Analysis <ChevronRight class="ml-2 h-4 w-4" />
                     </button>

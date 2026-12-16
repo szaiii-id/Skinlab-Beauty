@@ -44,7 +44,7 @@ defineEmits<{
                     class="absolute inset-0 flex items-center justify-center bg-black/50"
                 >
                     <span
-                        class="text-[9px] font-bold tracking-wider text-white uppercase"
+                        class="text-xs font-bold tracking-wider text-white uppercase"
                         >Sold Out</span
                     >
                 </div>
@@ -53,10 +53,10 @@ defineEmits<{
             <div class="flex min-w-0 flex-1 flex-col justify-between">
                 <div>
                     <div class="mb-1 flex items-center gap-1">
-                        <Store class="h-3 w-3 text-rose-400" />
+                        <Store class="h-3 w-3 text-brand-400" />
                         <span
                             v-if="item.brand_name"
-                            class="truncate text-[9px] font-bold text-gray-400 uppercase"
+                            class="truncate text-xs font-bold text-gray-400 uppercase"
                             >{{ item.brand_name }}</span
                         >
                     </div>
@@ -71,7 +71,7 @@ defineEmits<{
                         {{ item.name }}
                     </h3>
                     <span
-                        class="inline-flex items-center rounded border border-gray-200 bg-gray-100 px-1.5 py-0.5 text-[9px] font-medium text-gray-600"
+                        class="inline-flex items-center rounded border border-gray-200 bg-gray-100 px-1.5 py-0.5 text-xs font-medium text-gray-600"
                     >
                         {{ item.volume }}
                     </span>
@@ -85,16 +85,15 @@ defineEmits<{
                         "
                     >
                         <div class="flex items-center gap-1">
+                            <span class="text-xs text-gray-400 line-through">{{
+                                formatIDR(item.price)
+                            }}</span>
                             <span
-                                class="text-[10px] text-gray-400 line-through"
-                                >{{ formatIDR(item.price) }}</span
-                            >
-                            <span
-                                class="rounded bg-rose-50 px-1 text-[9px] font-bold text-rose-600"
+                                class="rounded bg-brand-50 px-1 text-xs font-bold text-brand-600"
                                 >-{{ getDiscountPercent(item) }}%</span
                             >
                         </div>
-                        <div class="text-sm font-black text-rose-600">
+                        <div class="text-sm font-black text-brand-600">
                             {{ formatIDR(item.final_price) }}
                         </div>
                     </div>
@@ -110,7 +109,7 @@ defineEmits<{
         <div class="flex flex-col gap-3">
             <div class="flex items-center justify-between">
                 <div
-                    class="flex items-center gap-1 rounded border px-2 py-1 text-[9px] font-bold uppercase"
+                    class="flex items-center gap-1 rounded border px-2 py-1 text-xs font-bold uppercase"
                     :class="[
                         getStockStatus(item.stock).color,
                         getStockStatus(item.stock).bg,
@@ -140,7 +139,7 @@ defineEmits<{
                 <button
                     @click="$emit('move-to-cart', item)"
                     :disabled="item.stock <= 0"
-                    class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 text-xs font-bold text-white shadow-md shadow-rose-200 transition-all active:scale-95 disabled:from-gray-300 disabled:to-gray-400 disabled:shadow-none"
+                    class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-brand-600 text-xs font-bold text-white shadow-md shadow-brand-200 transition-all active:scale-95 disabled:from-gray-300 disabled:to-gray-400 disabled:shadow-none"
                 >
                     <ShoppingCart class="h-3.5 w-3.5" /> Move to Cart
                 </button>

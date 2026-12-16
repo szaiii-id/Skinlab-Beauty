@@ -25,7 +25,7 @@ defineEmits<{
         >
             <div class="mb-6 flex items-center gap-3">
                 <div
-                    class="flex h-12 w-12 items-center justify-center rounded-full border-2 border-red-200 bg-gradient-to-br from-red-100 to-rose-100"
+                    class="flex h-12 w-12 items-center justify-center rounded-full border-2 border-red-200 bg-gradient-to-br from-red-100 to-brand-100"
                 >
                     <Ban class="h-6 w-6 text-red-600" />
                 </div>
@@ -77,7 +77,7 @@ defineEmits<{
                 <button
                     @click="$emit('submit')"
                     :disabled="submitting || reason.length < 5"
-                    class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 py-3 text-sm font-bold text-white shadow-lg shadow-red-200 transition-all hover:from-red-700 hover:to-rose-700 disabled:cursor-not-allowed disabled:opacity-50"
+                    class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-red-600 to-brand-600 py-3 text-sm font-bold text-white shadow-lg shadow-red-200 transition-all hover:from-red-700 hover:to-brand-700 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                     <Loader2 v-if="submitting" class="h-4 w-4 animate-spin" />
                     {{

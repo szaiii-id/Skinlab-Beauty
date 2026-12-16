@@ -28,23 +28,23 @@ const modelValue = useVModel(props, 'modelValue', emits, {
       'flex h-10 w-full min-w-0 rounded-lg border bg-white px-4 py-2 text-base transition-all duration-200 outline-none',
       
       // Text & colors
-      'text-rose-700 placeholder-rose-400/50',
+      'text-brand-700 placeholder-brand-400/50',
       
       // Border - jelas tapi soft
-      'border-rose-200 focus:border-rose-400',
+      'border-brand-200 focus:border-brand-400',
       
       // Focus - sangat subtle
-      'focus:ring-1 focus:ring-rose-400/40',
+      'focus:ring-1 focus:ring-brand-400/40',
       
       // Shadow - minimal untuk separation
       'shadow-xs hover:shadow-sm',
       
       // States
-      'disabled:opacity-50 disabled:bg-rose-50',
+      'disabled:opacity-50 disabled:bg-brand-50',
       'aria-invalid:border-red-300 aria-invalid:bg-red-50/40',
       
       // File input
-      'file:text-rose-700 file:bg-transparent file:border-0',
+      'file:text-brand-700 file:bg-transparent file:border-0',
       
       props.class,
     )"

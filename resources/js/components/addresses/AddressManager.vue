@@ -105,12 +105,12 @@ onMounted(() => {
     <div>
         <div
             v-if="activeAddress"
-            class="group flex cursor-pointer flex-col items-start justify-between gap-4 rounded-xl border border-rose-200 bg-rose-50/40 p-4 shadow-sm transition-all hover:border-rose-300 hover:shadow-md sm:flex-row md:p-5"
+            class="group flex cursor-pointer flex-col items-start justify-between gap-4 rounded-xl border border-brand-200 bg-brand-50/40 p-4 shadow-sm transition-all hover:border-brand-300 hover:shadow-md sm:flex-row md:p-5"
             @click="isSelectorOpen = true"
         >
             <div class="flex w-full gap-3 md:gap-4">
                 <div
-                    class="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-rose-100 bg-white text-rose-500 shadow-sm md:h-10 md:w-10"
+                    class="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-brand-100 bg-white text-brand-500 shadow-sm md:h-10 md:w-10"
                 >
                     <MapPin class="h-4 w-4 md:h-5 md:w-5" />
                 </div>
@@ -122,11 +122,11 @@ onMounted(() => {
                         </p>
                         <span
                             v-if="activeAddress.is_default"
-                            class="rounded-full bg-rose-100 px-2 py-0.5 text-[9px] font-bold tracking-wide whitespace-nowrap text-rose-700 uppercase md:text-[10px]"
+                            class="rounded-full bg-brand-100 px-2 py-0.5 text-xs font-bold tracking-wide whitespace-nowrap text-brand-700 uppercase md:text-xs"
                             >Default</span
                         >
                         <span
-                            class="rounded-full bg-gray-100 px-2 py-0.5 text-[9px] font-bold tracking-wide whitespace-nowrap text-gray-600 uppercase md:text-[10px]"
+                            class="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-bold tracking-wide whitespace-nowrap text-gray-600 uppercase md:text-xs"
                             >{{ activeAddress.type }}</span
                         >
                     </div>
@@ -146,7 +146,7 @@ onMounted(() => {
             </div>
 
             <button
-                class="w-full rounded-lg border border-rose-200 bg-white px-4 py-2 text-center text-xs font-bold text-rose-600 shadow-sm transition-colors hover:bg-rose-50 sm:w-auto"
+                class="w-full rounded-lg border border-brand-200 bg-white px-4 py-2 text-center text-xs font-bold text-brand-600 shadow-sm transition-colors hover:bg-brand-50 sm:w-auto"
             >
                 Change
             </button>
@@ -154,14 +154,14 @@ onMounted(() => {
 
         <div
             v-else
-            class="group cursor-pointer rounded-xl border-2 border-dashed border-gray-300 bg-gray-50 p-6 text-center transition-all hover:border-rose-300 hover:bg-rose-50/30 md:p-8"
+            class="group cursor-pointer rounded-xl border-2 border-dashed border-gray-300 bg-gray-50 p-6 text-center transition-all hover:border-brand-300 hover:bg-brand-50/30 md:p-8"
             @click="openCreateForm"
         >
             <div
                 class="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-sm transition-transform group-hover:scale-110 md:h-12 md:w-12"
             >
                 <Plus
-                    class="h-5 w-5 text-gray-400 group-hover:text-rose-500 md:h-6 md:w-6"
+                    class="h-5 w-5 text-gray-400 group-hover:text-brand-500 md:h-6 md:w-6"
                 />
             </div>
             <p class="text-sm font-bold text-gray-900 md:text-base">
@@ -203,7 +203,7 @@ onMounted(() => {
                 >
                     <div v-if="isLoading" class="py-8 text-center">
                         <div
-                            class="mx-auto mb-2 h-8 w-8 animate-spin rounded-full border-b-2 border-rose-600"
+                            class="mx-auto mb-2 h-8 w-8 animate-spin rounded-full border-b-2 border-brand-600"
                         ></div>
                         <p class="text-xs text-gray-500">
                             Loading addresses...
@@ -217,14 +217,14 @@ onMounted(() => {
                         class="group relative cursor-pointer rounded-xl border-2 bg-white p-4 transition-all duration-200"
                         :class="
                             selectedId === addr.id
-                                ? 'border-rose-500 shadow-md ring-1 ring-rose-500'
-                                : 'border-transparent shadow-sm hover:border-rose-200 hover:shadow-md'
+                                ? 'border-brand-500 shadow-md ring-1 ring-brand-500'
+                                : 'border-transparent shadow-sm hover:border-brand-200 hover:shadow-md'
                         "
                         @click="selectAddress(addr.id)"
                     >
                         <div
                             v-if="selectedId === addr.id"
-                            class="absolute top-4 right-4 rounded-full bg-rose-100 p-1 text-rose-600"
+                            class="absolute top-4 right-4 rounded-full bg-brand-100 p-1 text-brand-600"
                         >
                             <Check class="h-4 w-4" />
                         </div>
@@ -254,12 +254,12 @@ onMounted(() => {
                                     {{ addr.receiver_name }}
                                 </p>
                                 <span
-                                    class="rounded bg-gray-100 px-2 py-0.5 text-[10px] font-bold text-gray-600 uppercase"
+                                    class="rounded bg-gray-100 px-2 py-0.5 text-xs font-bold text-gray-600 uppercase"
                                     >{{ addr.type }}</span
                                 >
                                 <span
                                     v-if="addr.is_default"
-                                    class="rounded bg-rose-100 px-2 py-0.5 text-[10px] font-bold text-rose-600 uppercase"
+                                    class="rounded bg-brand-100 px-2 py-0.5 text-xs font-bold text-brand-600 uppercase"
                                     >Default</span
                                 >
                             </div>
@@ -277,7 +277,7 @@ onMounted(() => {
 
                     <button
                         @click="openCreateForm"
-                        class="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border-2 border-dashed border-rose-200 py-4 font-bold text-rose-500 transition-all hover:border-rose-400 hover:bg-rose-50 active:scale-95"
+                        class="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border-2 border-dashed border-brand-200 py-4 font-bold text-brand-500 transition-all hover:border-brand-400 hover:bg-brand-50 active:scale-95"
                     >
                         <Plus class="h-5 w-5" /> Add New Address
                     </button>

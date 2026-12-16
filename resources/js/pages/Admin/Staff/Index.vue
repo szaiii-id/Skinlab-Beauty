@@ -205,7 +205,7 @@ const toggleStatus = (staff: StaffRow) => {
                             :class="
                                 staff.is_active
                                     ? 'text-slate-400 hover:text-amber-500'
-                                    : 'text-emerald-600 hover:text-emerald-700'
+                                    : 'text-brand-600 hover:text-brand-700'
                             "
                         >
                             <svg

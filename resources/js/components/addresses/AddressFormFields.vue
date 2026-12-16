@@ -44,7 +44,7 @@ defineEmits<{
 <template>
     <div class="space-y-4">
         <div class="flex items-center space-x-2">
-            <div class="h-2 w-2 rounded-full bg-rose-400"></div>
+            <div class="h-2 w-2 rounded-full bg-brand-400"></div>
             <h4 class="text-sm font-semibold text-gray-700">
                 Recipient Information
             </h4>
@@ -66,7 +66,7 @@ defineEmits<{
                     "
                     type="text"
                     required
-                    class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 transition-all duration-200 placeholder:text-gray-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-500 focus:outline-none"
+                    class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 transition-all duration-200 placeholder:text-gray-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                     placeholder="Enter full name"
                 />
             </div>
@@ -86,7 +86,7 @@ defineEmits<{
                     "
                     type="tel"
                     required
-                    class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 transition-all duration-200 placeholder:text-gray-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-500 focus:outline-none"
+                    class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 transition-all duration-200 placeholder:text-gray-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                     placeholder="0812..."
                 />
             </div>
@@ -95,7 +95,7 @@ defineEmits<{
 
     <div class="space-y-4">
         <div class="flex items-center space-x-2">
-            <div class="h-2 w-2 rounded-full bg-rose-400"></div>
+            <div class="h-2 w-2 rounded-full bg-brand-400"></div>
             <h4 class="text-sm font-semibold text-gray-700">Address Details</h4>
         </div>
 
@@ -117,7 +117,7 @@ defineEmits<{
                         }
                     "
                     required
-                    class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 focus:border-rose-500 focus:ring-rose-500"
+                    class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 focus:border-brand-500 focus:ring-brand-500"
                 >
                     <option value="" disabled>Select Province</option>
                     <option
@@ -148,7 +148,7 @@ defineEmits<{
                     "
                     :disabled="!form.province_code"
                     required
-                    class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 focus:border-rose-500 focus:ring-rose-500 disabled:bg-gray-50"
+                    class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 focus:border-brand-500 focus:ring-brand-500 disabled:bg-gray-50"
                 >
                     <option value="" disabled>Select City</option>
                     <option v-for="c in cities" :key="c.code" :value="c.code">
@@ -172,7 +172,7 @@ defineEmits<{
                     "
                     :disabled="!form.city_code"
                     required
-                    class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 focus:border-rose-500 focus:ring-rose-500 disabled:bg-gray-50"
+                    class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 focus:border-brand-500 focus:ring-brand-500 disabled:bg-gray-50"
                 >
                     <option value="" disabled>Select District</option>
                     <option
@@ -201,7 +201,7 @@ defineEmits<{
                 "
                 required
                 rows="3"
-                class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 focus:border-rose-500 focus:ring-rose-500"
+                class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 focus:border-brand-500 focus:ring-brand-500"
                 placeholder="Street name, No. House, RT/RW..."
             ></textarea>
         </div>
@@ -246,7 +246,7 @@ defineEmits<{
                         type="text"
                         maxlength="5"
                         required
-                        class="w-full rounded-xl border bg-white px-4 py-3 text-gray-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-500"
+                        class="w-full rounded-xl border bg-white px-4 py-3 text-gray-900 focus:border-brand-500 focus:ring-2 focus:ring-brand-500"
                         :class="
                             postalCodeEdited.value
                                 ? 'border-blue-300'
@@ -288,7 +288,7 @@ defineEmits<{
                             ($event.target as HTMLSelectElement).value,
                         )
                     "
-                    class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 focus:ring-rose-500"
+                    class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 focus:ring-brand-500"
                 >
                     <option value="home">Home</option>
                     <option value="office">Office</option>
@@ -299,7 +299,7 @@ defineEmits<{
     </div>
 
     <div
-        class="flex items-center space-x-3 rounded-xl border border-rose-100 bg-rose-50 p-4"
+        class="flex items-center space-x-3 rounded-xl border border-brand-100 bg-brand-50 p-4"
     >
         <input
             :checked="form.is_default"
@@ -312,7 +312,7 @@ defineEmits<{
             "
             type="checkbox"
             id="is_default"
-            class="h-5 w-5 cursor-pointer rounded border-gray-300 text-rose-600 focus:ring-rose-500"
+            class="h-5 w-5 cursor-pointer rounded border-gray-300 text-brand-600 focus:ring-brand-500"
         />
         <label
             for="is_default"

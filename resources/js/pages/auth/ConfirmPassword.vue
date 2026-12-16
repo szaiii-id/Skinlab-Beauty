@@ -64,7 +64,7 @@ const togglePasswordVisibility = () => {
                 <div class="grid gap-2">
                     <Label
                         for="password"
-                        class="text-base font-medium text-rose-700"
+                        class="text-base font-medium text-brand-700"
                     >
                         Password
                     </Label>
@@ -79,7 +79,7 @@ const togglePasswordVisibility = () => {
                                 'border-red-500 bg-red-50/10 focus:border-red-500 focus:ring-red-500':
                                     form.errors.password ||
                                     clientErrors.password,
-                                'border-gray-300 focus:border-rose-500 focus:ring-rose-500':
+                                'border-gray-300 focus:border-brand-500 focus:ring-brand-500':
                                     !form.errors.password &&
                                     !clientErrors.password,
                             }"
@@ -91,7 +91,7 @@ const togglePasswordVisibility = () => {
 
                         <button
                             type="button"
-                            class="absolute inset-y-0 right-0 flex items-center pr-3 text-rose-400 transition-colors duration-200 hover:text-rose-600 focus:outline-none"
+                            class="absolute inset-y-0 right-0 flex items-center pr-3 text-brand-400 transition-colors duration-200 hover:text-brand-600 focus:outline-none"
                             @click="togglePasswordVisibility"
                             tabindex="-1"
                         >
@@ -146,7 +146,7 @@ const togglePasswordVisibility = () => {
 
                 <div class="flex items-center">
                     <Button
-                        class="w-full transform rounded-xl border-0 bg-gradient-to-r from-rose-500 to-pink-500 px-4 py-3 font-medium text-white shadow-lg transition-all duration-300 hover:scale-[1.02] hover:from-rose-600 hover:to-pink-600 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-70"
+                        class="w-full transform rounded-xl border-0 bg-brand-600 px-4 py-3 font-medium text-white shadow-lg transition-all duration-300 hover:scale-[1.02] hover:bg-brand-700 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-70"
                         :disabled="form.processing"
                         type="submit"
                         data-test="confirm-password-button"

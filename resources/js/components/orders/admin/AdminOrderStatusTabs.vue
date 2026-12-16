@@ -41,7 +41,7 @@ const modelValue = defineModel<string>({ default: 'all' });
                     counts &&
                     counts[tab.id] > 0
                 "
-                class="ml-1.5 flex h-5 min-w-[20px] items-center justify-center rounded-full border border-white bg-brand-600 px-1.5 text-[10px] font-bold text-white shadow-sm"
+                class="ml-1.5 flex h-5 min-w-[20px] items-center justify-center rounded-full border border-white bg-brand-600 px-1.5 text-xs font-bold text-white shadow-sm"
             >
                 {{ counts[tab.id] }}
             </span>

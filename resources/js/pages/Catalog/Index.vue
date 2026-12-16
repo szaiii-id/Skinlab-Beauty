@@ -187,7 +187,7 @@ const isListEmpty = computed(() => (allProducts.value?.length || 0) === 0);
 <template>
     <Head :title="filterTitle || 'Product Catalog'" />
 
-    <div class="min-h-screen bg-rose-50">
+    <div class="min-h-screen bg-brand-50">
         <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 md:py-12 lg:px-8">
             <div class="mb-6 text-center md:mb-8">
                 <h1
@@ -206,7 +206,7 @@ const isListEmpty = computed(() => (allProducts.value?.length || 0) === 0);
                 </h3>
                 <Link
                     href="/"
-                    class="mt-4 inline-block rounded-full bg-rose-600 px-6 py-2 font-medium text-white"
+                    class="mt-4 inline-block rounded-full bg-brand-600 px-6 py-2 font-medium text-white"
                 >
                     Back to Home
                 </Link>
@@ -231,7 +231,7 @@ const isListEmpty = computed(() => (allProducts.value?.length || 0) === 0);
                     >
                         <div
                             v-if="isLoading"
-                            class="flex items-center space-x-2 text-rose-600"
+                            class="flex items-center space-x-2 text-brand-600"
                         >
                             <svg
                                 class="h-5 w-5 animate-spin"

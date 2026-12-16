@@ -16,7 +16,7 @@ defineProps<{
             >
                 <div class="animate-on-scroll p-6">
                     <div
-                        class="mb-2 text-4xl font-bold text-rose-600 lg:text-5xl"
+                        class="mb-2 text-4xl font-bold text-brand-600 lg:text-5xl"
                     >
                         {{ counters.products }}+
                     </div>
@@ -29,7 +29,7 @@ defineProps<{
                 </div>
                 <div class="animate-on-scroll p-6">
                     <div
-                        class="mb-2 text-4xl font-bold text-rose-600 lg:text-5xl"
+                        class="mb-2 text-4xl font-bold text-brand-600 lg:text-5xl"
                     >
                         {{ counters.customers.toLocaleString() }}+
                     </div>
@@ -40,7 +40,7 @@ defineProps<{
                 </div>
                 <div class="animate-on-scroll p-6">
                     <div
-                        class="mb-2 text-4xl font-bold text-rose-600 lg:text-5xl"
+                        class="mb-2 text-4xl font-bold text-brand-600 lg:text-5xl"
                     >
                         {{ counters.years }}+
                     </div>

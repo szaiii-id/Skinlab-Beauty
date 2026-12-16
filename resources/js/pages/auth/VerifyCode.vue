@@ -184,11 +184,11 @@ onMounted(() => {
                         pattern="[0-9]*"
                         autocomplete="one-time-code"
                         :disabled="isSubmitting"
-                        class="h-12 w-12 rounded-xl border text-center text-xl font-bold shadow-sm transition-all duration-200 focus:ring-4 focus:ring-rose-100 focus:outline-none sm:h-14 sm:w-14"
+                        class="h-12 w-12 rounded-xl border text-center text-xl font-bold shadow-sm transition-all duration-200 focus:ring-4 focus:ring-brand-100 focus:outline-none sm:h-14 sm:w-14"
                         :class="[
                             page.props.errors?.code || flashError
                                 ? 'border-red-300 bg-red-50 text-red-600 focus:border-red-500 focus:ring-red-100'
-                                : 'border-gray-300 text-gray-800 focus:border-rose-500',
+                                : 'border-gray-300 text-gray-800 focus:border-brand-500',
                         ]"
                         @input="(e) => handleInput(index, e)"
                         @keydown="(e) => handleKeyDown(index, e)"
@@ -220,7 +220,7 @@ onMounted(() => {
                 <Button
                     @click="submitCode"
                     :disabled="!isCodeComplete || isSubmitting"
-                    class="w-full transform rounded-xl border-0 bg-gradient-to-r from-rose-500 to-pink-500 px-4 py-3 text-base font-medium text-white shadow-lg transition-all duration-300 hover:scale-[1.02] hover:from-rose-600 hover:to-pink-600 hover:shadow-xl disabled:transform-none disabled:cursor-not-allowed disabled:opacity-70 disabled:shadow-none"
+                    class="w-full transform rounded-xl border-0 bg-brand-600 px-4 py-3 text-base font-medium text-white shadow-lg transition-all duration-300 hover:scale-[1.02] hover:bg-brand-700 hover:shadow-xl disabled:transform-none disabled:cursor-not-allowed disabled:opacity-70 disabled:shadow-none"
                     size="lg"
                 >
                     <Spinner v-if="isSubmitting" class="mr-2 h-5 w-5" />
@@ -235,7 +235,7 @@ onMounted(() => {
                     <button
                         @click="resendCode"
                         :disabled="isSubmitting"
-                        class="group mx-auto flex items-center justify-center gap-2 rounded-lg border border-rose-200 bg-white px-4 py-2 text-sm font-bold text-rose-600 transition-colors duration-200 hover:border-rose-300 hover:bg-rose-50 hover:text-rose-700 disabled:opacity-50"
+                        class="group mx-auto flex items-center justify-center gap-2 rounded-lg border border-brand-200 bg-white px-4 py-2 text-sm font-bold text-brand-600 transition-colors duration-200 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700 disabled:opacity-50"
                     >
                         <svg
                             class="h-4 w-4 transition-transform group-hover:rotate-180"

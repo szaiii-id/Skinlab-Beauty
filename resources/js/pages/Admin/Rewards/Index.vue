@@ -107,7 +107,7 @@ const getStockStatus = (stock: number) => {
         <div
             class="hidden overflow-hidden rounded-xl border border-gray-100 bg-white shadow-lg md:block"
         >
-            <table class="min-w-full divide-y divide-gray-200">
+            <table class="responsive-table min-w-full divide-y divide-gray-200">
                 <thead class="bg-gray-50">
                     <tr>
                         <th
@@ -149,6 +149,7 @@ const getStockStatus = (stock: number) => {
                         class="transition-colors hover:bg-brand-50/50"
                     >
                         <td
+                            data-label="Reward"
                             class="px-6 py-4 text-sm font-medium whitespace-nowrap text-gray-900"
                         >
                             <div class="flex items-center gap-3">
@@ -169,11 +170,13 @@ const getStockStatus = (stock: number) => {
                             </div>
                         </td>
                         <td
+                            data-label="Cost (Pts)"
                             class="px-6 py-4 text-sm font-bold whitespace-nowrap text-gray-700"
                         >
                             {{ formatNumber(reward.points_required) }}
                         </td>
                         <td
+                            data-label="Value"
                             class="px-6 py-4 text-sm whitespace-nowrap text-gray-700"
                         >
                             <span
@@ -187,7 +190,10 @@ const getStockStatus = (stock: number) => {
                                 {{ formatValue(reward) }}
                             </span>
                         </td>
-                        <td class="px-6 py-4 text-sm whitespace-nowrap">
+                        <td
+                            data-label="Stock"
+                            class="px-6 py-4 text-sm whitespace-nowrap"
+                        >
                             <span
                                 :class="[
                                     getStockStatus(reward.stock).bg,
@@ -198,7 +204,10 @@ const getStockStatus = (stock: number) => {
                                 {{ getStockStatus(reward.stock).text }}
                             </span>
                         </td>
-                        <td class="px-6 py-4 text-sm whitespace-nowrap">
+                        <td
+                            data-label="Status"
+                            class="px-6 py-4 text-sm whitespace-nowrap"
+                        >
                             <span
                                 :class="
                                     reward.is_active
@@ -210,7 +219,7 @@ const getStockStatus = (stock: number) => {
                                 {{ reward.is_active ? 'Active' : 'Disabled' }}
                             </span>
                             <p
-                                class="mt-1 flex items-center gap-1 text-[10px] text-gray-400"
+                                class="mt-1 flex items-center gap-1 text-xs text-gray-400"
                             >
                                 <Clock class="h-3 w-3" />
                                 {{ reward.validity_days }} days
@@ -267,7 +276,7 @@ const getStockStatus = (stock: number) => {
                                             ? 'border-emerald-100 bg-emerald-50 text-emerald-600'
                                             : 'border-gray-200 bg-gray-100 text-gray-500'
                                     "
-                                    class="rounded-md border px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase"
+                                    class="rounded-md border px-2 py-0.5 text-xs font-bold tracking-wider uppercase"
                                 >
                                     {{
                                         reward.is_active ? 'Active' : 'Disabled'
@@ -279,7 +288,7 @@ const getStockStatus = (stock: number) => {
                                             ? 'border-blue-100 bg-blue-50 text-blue-600'
                                             : 'border-brand-100 bg-brand-50 text-brand-700'
                                     "
-                                    class="rounded-md border px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase"
+                                    class="rounded-md border px-2 py-0.5 text-xs font-bold tracking-wider uppercase"
                                 >
                                     {{ formatValue(reward) }}
                                 </span>
@@ -292,9 +301,7 @@ const getStockStatus = (stock: number) => {
                     class="grid grid-cols-2 gap-3 rounded-xl border border-gray-100 bg-gray-50 p-3"
                 >
                     <div class="space-y-1">
-                        <p
-                            class="text-[10px] font-bold text-gray-400 uppercase"
-                        >
+                        <p class="text-xs font-bold text-gray-400 uppercase">
                             Points Cost
                         </p>
                         <p class="text-sm font-bold text-gray-900">
@@ -302,9 +309,7 @@ const getStockStatus = (stock: number) => {
                         </p>
                     </div>
                     <div class="space-y-1">
-                        <p
-                            class="text-[10px] font-bold text-gray-400 uppercase"
-                        >
+                        <p class="text-xs font-bold text-gray-400 uppercase">
                             Min Spend
                         </p>
                         <p class="text-sm font-bold text-gray-900">
@@ -312,9 +317,7 @@ const getStockStatus = (stock: number) => {
                         </p>
                     </div>
                     <div class="space-y-1">
-                        <p
-                            class="text-[10px] font-bold text-gray-400 uppercase"
-                        >
+                        <p class="text-xs font-bold text-gray-400 uppercase">
                             Validity
                         </p>
                         <div
@@ -325,9 +328,7 @@ const getStockStatus = (stock: number) => {
                         </div>
                     </div>
                     <div class="space-y-1">
-                        <p
-                            class="text-[10px] font-bold text-gray-400 uppercase"
-                        >
+                        <p class="text-xs font-bold text-gray-400 uppercase">
                             Stock
                         </p>
                         <span

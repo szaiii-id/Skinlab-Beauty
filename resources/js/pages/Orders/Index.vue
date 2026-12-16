@@ -92,7 +92,7 @@ const {
                 </p>
                 <Link
                     :href="route('products.index')"
-                    class="inline-flex items-center rounded-xl bg-rose-600 px-6 py-3 font-bold text-white shadow-lg shadow-rose-200 transition-colors hover:bg-rose-700"
+                    class="inline-flex items-center rounded-xl bg-brand-600 px-6 py-3 font-bold text-white shadow-lg shadow-brand-200 transition-colors hover:bg-brand-700"
                 >
                     Start Shopping
                 </Link>
@@ -118,7 +118,7 @@ const {
                         class="flex h-10 items-center justify-center"
                     >
                         <div
-                            class="h-6 w-6 animate-spin rounded-full border-2 border-gray-200 border-t-rose-600"
+                            class="h-6 w-6 animate-spin rounded-full border-2 border-gray-200 border-t-brand-600"
                         ></div>
                     </div>
                     <div

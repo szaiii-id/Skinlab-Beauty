@@ -26,14 +26,14 @@ defineEmits<{
         <div
             class="mb-5 flex items-center gap-3 border-b border-gray-100 pb-4 sm:mb-6"
         >
-            <div class="rounded-lg bg-rose-100 p-2 text-rose-600">
+            <div class="rounded-lg bg-brand-100 p-2 text-brand-600">
                 <Lock class="h-5 w-5" />
             </div>
             <div>
                 <h2 class="text-base font-bold text-gray-900 sm:text-lg">
                     Change Password
                 </h2>
-                <p class="text-[10px] text-gray-500 sm:text-xs">
+                <p class="text-xs text-gray-500 sm:text-xs">
                     Ensure your account is using a long, random password.
                 </p>
             </div>
@@ -59,7 +59,7 @@ defineEmits<{
                     :class="
                         form.errors.current_password
                             ? 'border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-200'
-                            : 'border-gray-200 focus:border-rose-500 focus:ring-2 focus:ring-rose-100'
+                            : 'border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-100'
                     "
                     placeholder="Enter current password"
                 />
@@ -90,7 +90,7 @@ defineEmits<{
                     :class="
                         form.errors.password
                             ? 'border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-200'
-                            : 'border-gray-200 focus:border-rose-500 focus:ring-2 focus:ring-rose-100'
+                            : 'border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-100'
                     "
                     placeholder="Enter new password"
                 />
@@ -121,7 +121,7 @@ defineEmits<{
                     :class="
                         form.errors.password_confirmation
                             ? 'border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-200'
-                            : 'border-gray-200 focus:border-rose-500 focus:ring-2 focus:ring-rose-100'
+                            : 'border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-100'
                     "
                     placeholder="Retype new password"
                 />

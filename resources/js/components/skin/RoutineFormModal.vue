@@ -72,7 +72,7 @@ const setFormField = (field: 'step_order' | 'note', value: number | string) => {
                 </div>
                 <button
                     @click="$emit('close')"
-                    class="rounded-full bg-gray-50 p-2.5 text-gray-400 transition-colors hover:bg-gray-100 hover:text-rose-500"
+                    class="rounded-full bg-gray-50 p-2.5 text-gray-400 transition-colors hover:bg-gray-100 hover:text-brand-500"
                 >
                     <X class="h-5 w-5" />
                 </button>
@@ -121,7 +121,7 @@ const setFormField = (field: 'step_order' | 'note', value: number | string) => {
                             form.processing ||
                             (!selectedStoreProduct && !searchQuery)
                         "
-                        class="flex-1 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-600 py-4 text-sm font-bold text-white transition-all hover:scale-[1.02] hover:shadow-lg hover:shadow-rose-500/30 active:scale-95 disabled:transform-none disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none"
+                        class="flex-1 rounded-2xl bg-brand-600 py-4 text-sm font-bold text-white transition-all hover:scale-[1.02] hover:shadow-lg hover:shadow-brand-500/30 active:scale-95 disabled:transform-none disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none"
                     >
                         <span v-if="form.processing">Saving...</span>
                         <span v-else>{{
@@ -207,7 +207,7 @@ const setFormField = (field: 'step_order' | 'note', value: number | string) => {
                             form.processing ||
                             (!selectedStoreProduct && !searchQuery)
                         "
-                        class="flex-1 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-600 py-4 text-base font-bold text-white shadow-lg shadow-rose-200 transition-all active:scale-95 disabled:opacity-50"
+                        class="flex-1 rounded-2xl bg-brand-600 py-4 text-base font-bold text-white shadow-lg shadow-brand-200 transition-all active:scale-95 disabled:opacity-50"
                     >
                         <span v-if="form.processing">Saving...</span>
                         <span v-else>{{

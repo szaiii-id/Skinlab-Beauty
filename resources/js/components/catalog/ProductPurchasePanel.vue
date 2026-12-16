@@ -60,7 +60,7 @@ defineEmits<{
                 <div class="flex items-center gap-3">
                     <span
                         v-if="product.brand"
-                        class="text-xs font-black tracking-[0.15em] text-rose-500 uppercase"
+                        class="text-xs font-black tracking-[0.15em] text-brand-500 uppercase"
                         >{{ product.brand.name }}</span
                     >
                     <span class="h-1 w-1 rounded-full bg-gray-300"></span>
@@ -72,7 +72,7 @@ defineEmits<{
                 </div>
                 <button
                     @click="$emit('share')"
-                    class="rounded-full p-2 text-gray-300 transition-colors hover:bg-rose-50 hover:text-rose-500"
+                    class="rounded-full p-2 text-gray-300 transition-colors hover:bg-brand-50 hover:text-brand-500"
                     title="Share"
                 >
                     <Share2 class="h-5 w-5" />
@@ -80,7 +80,7 @@ defineEmits<{
             </div>
 
             <h1
-                class="mb-4 font-serif text-3xl leading-tight font-black tracking-tight text-gray-900 md:text-5xl"
+                class="mb-4 font-serif text-2xl leading-tight font-black tracking-tight text-gray-900 md:text-3xl lg:text-4xl"
             >
                 {{ product.name }}
             </h1>
@@ -101,7 +101,7 @@ defineEmits<{
                     <span
                         v-for="tag in product.tags.slice(0, 3)"
                         :key="tag"
-                        class="rounded-full border border-gray-200 bg-white px-2.5 py-1 text-[10px] font-bold tracking-wide text-gray-500 uppercase"
+                        class="rounded-full border border-gray-200 bg-white px-2.5 py-1 text-xs font-bold tracking-wide text-gray-500 uppercase"
                         >{{ tag }}</span
                     >
                 </div>
@@ -111,17 +111,17 @@ defineEmits<{
         <div v-if="currentVariant" class="mb-6">
             <div class="flex items-end gap-3">
                 <p
-                    class="text-4xl leading-none font-black tracking-tighter text-gray-900 md:text-5xl"
+                    class="text-3xl leading-none font-black tracking-tighter text-gray-900 md:text-4xl"
                 >
                     {{ formatIDR(displayFinalPrice) }}
                 </p>
                 <div v-if="hasDiscount" class="mb-1 flex flex-col">
                     <span
-                        class="mb-0.5 w-fit rounded bg-rose-100 px-2 py-0.5 text-[10px] font-black text-rose-600"
+                        class="mb-0.5 w-fit rounded bg-brand-100 px-2 py-0.5 text-xs font-black text-brand-600"
                         >{{ discountLabel }}</span
                     >
                     <span
-                        class="text-lg font-medium text-gray-400 line-through decoration-rose-300 decoration-2"
+                        class="text-lg font-medium text-gray-400 line-through decoration-brand-300 decoration-2"
                         >{{ formatIDR(displayPrice) }}</span
                     >
                 </div>
@@ -130,7 +130,7 @@ defineEmits<{
 
         <div class="mb-8">
             <h3
-                class="mb-3 border-l-4 border-rose-500 pl-3 text-xs font-extrabold tracking-widest text-gray-900 uppercase"
+                class="mb-3 border-l-4 border-brand-500 pl-3 text-xs font-extrabold tracking-widest text-gray-900 uppercase"
             >
                 Details
             </h3>
@@ -148,7 +148,7 @@ defineEmits<{
                 <button
                     v-if="showReadMoreBtn"
                     @click="$emit('update:isDescExpanded', !isDescExpanded)"
-                    class="group mt-2 flex items-center gap-1 text-xs font-bold text-rose-600 transition-colors hover:text-rose-700"
+                    class="group mt-2 flex items-center gap-1 text-xs font-bold text-brand-600 transition-colors hover:text-brand-700"
                 >
                     {{ isDescExpanded ? 'Show Less' : 'Read More' }}
                     <component
@@ -164,11 +164,10 @@ defineEmits<{
                 >
                     <ShieldCheck class="h-5 w-5 text-emerald-500" />
                     <div class="flex flex-col">
-                        <span
-                            class="text-[10px] font-bold text-gray-900 uppercase"
+                        <span class="text-xs font-bold text-gray-900 uppercase"
                             >100% Original</span
                         >
-                        <span class="text-[9px] text-gray-400"
+                        <span class="text-xs text-gray-400"
                             >Money back guarantee</span
                         >
                     </div>
@@ -178,25 +177,21 @@ defineEmits<{
                 >
                     <PackageCheck class="h-5 w-5 text-blue-500" />
                     <div class="flex flex-col">
-                        <span
-                            class="text-[10px] font-bold text-gray-900 uppercase"
+                        <span class="text-xs font-bold text-gray-900 uppercase"
                             >BPOM Certified</span
                         >
-                        <span class="text-[9px] text-gray-400"
-                            >Safe for skin</span
-                        >
+                        <span class="text-xs text-gray-400">Safe for skin</span>
                     </div>
                 </div>
                 <div
                     class="flex items-center gap-2 rounded-xl border border-gray-100 bg-gray-50 p-3"
                 >
-                    <Truck class="h-5 w-5 text-rose-500" />
+                    <Truck class="h-5 w-5 text-brand-500" />
                     <div class="flex flex-col">
-                        <span
-                            class="text-[10px] font-bold text-gray-900 uppercase"
+                        <span class="text-xs font-bold text-gray-900 uppercase"
                             >Fast Delivery</span
                         >
-                        <span class="text-[9px] text-gray-400"
+                        <span class="text-xs text-gray-400"
                             >Nationwide shipping</span
                         >
                     </div>
@@ -225,7 +220,7 @@ defineEmits<{
                             "
                             :class="[
                                 variant.variant_id === selectedVariantId
-                                    ? 'border-transparent bg-rose-50 font-bold text-rose-600 shadow-sm ring-2 ring-rose-500'
+                                    ? 'border-transparent bg-brand-50 font-bold text-brand-600 shadow-sm ring-2 ring-brand-500'
                                     : 'border-gray-200 bg-white text-gray-600 hover:border-gray-400 hover:text-gray-900',
                                 variant.stock === 0
                                     ? 'decoration-line-through cursor-not-allowed border-dashed bg-gray-50 text-gray-400 opacity-50'
@@ -293,7 +288,7 @@ defineEmits<{
                     <button
                         @click="$emit('decrement')"
                         :disabled="quantity <= 1 || isOutOfStock"
-                        class="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-gray-100 bg-white text-gray-600 transition-all hover:border-rose-300 hover:text-rose-600 active:scale-95"
+                        class="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-gray-100 bg-white text-gray-600 transition-all hover:border-brand-300 hover:text-brand-600 active:scale-95"
                     >
                         <Minus class="h-4 w-4" />
                     </button>
@@ -310,7 +305,7 @@ defineEmits<{
                             quantity >= currentVariant.stock ||
                             isOutOfStock
                         "
-                        class="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-gray-100 bg-white text-gray-600 transition-all hover:border-rose-300 hover:text-rose-600 active:scale-95"
+                        class="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-gray-100 bg-white text-gray-600 transition-all hover:border-brand-300 hover:text-brand-600 active:scale-95"
                     >
                         <Plus class="h-4 w-4" />
                     </button>
@@ -346,7 +341,7 @@ defineEmits<{
                 <button
                     @click="$emit('buy-now')"
                     :disabled="isOutOfStock || isAddingToCart"
-                    class="group flex h-[56px] flex-1 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-600 text-sm font-bold text-white shadow-xl shadow-rose-200 transition-all duration-300 hover:shadow-2xl hover:shadow-rose-400/50 active:scale-95 disabled:cursor-not-allowed disabled:from-gray-300 disabled:to-gray-300 disabled:shadow-none"
+                    class="group flex h-[56px] flex-1 items-center justify-center gap-2 rounded-2xl bg-brand-600 text-sm font-bold text-white shadow-xl shadow-brand-200 transition-all duration-300 hover:shadow-2xl hover:shadow-brand-400/50 active:scale-95 disabled:cursor-not-allowed disabled:from-gray-300 disabled:to-gray-300 disabled:shadow-none"
                 >
                     <Zap
                         class="h-5 w-5 fill-white/20 group-hover:animate-pulse"
@@ -406,7 +401,7 @@ defineEmits<{
         <button
             @click="$emit('add-to-cart')"
             :disabled="isOutOfStock || isAddingToCart || showCartPopup"
-            class="flex h-12 w-14 items-center justify-center rounded-xl border border-rose-200 bg-white text-rose-600 transition-all hover:bg-rose-50 active:scale-95"
+            class="flex h-12 w-14 items-center justify-center rounded-xl border border-brand-200 bg-white text-brand-600 transition-all hover:bg-brand-50 active:scale-95"
             aria-label="Add to Cart"
             title="Add to Cart"
         >
@@ -416,7 +411,7 @@ defineEmits<{
         <button
             @click="$emit('buy-now')"
             :disabled="isOutOfStock || isAddingToCart"
-            class="flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-rose-600 text-sm font-bold text-white shadow-lg shadow-rose-200 transition-all active:scale-95 disabled:bg-gray-300"
+            class="flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-brand-600 text-sm font-bold text-white shadow-lg shadow-brand-200 transition-all active:scale-95 disabled:bg-gray-300"
         >
             {{ isOutOfStock ? 'Sold Out' : 'Buy Now' }}
         </button>

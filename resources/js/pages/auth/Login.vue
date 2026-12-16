@@ -98,7 +98,7 @@ const togglePasswordVisibility = () => {
             novalidate
         >
             <div class="grid gap-2">
-                <Label for="email" class="text-base font-medium text-rose-700">
+                <Label for="email" class="text-base font-medium text-brand-700">
                     Email Address
                 </Label>
                 <Input
@@ -113,7 +113,7 @@ const togglePasswordVisibility = () => {
                     :class="{
                         'border-red-500 bg-red-50/10 focus:border-red-500 focus:ring-red-500':
                             form.errors.email || clientErrors.email,
-                        'border-gray-300 focus:border-rose-500 focus:ring-rose-500':
+                        'border-gray-300 focus:border-brand-500 focus:ring-brand-500':
                             !form.errors.email && !clientErrors.email,
                     }"
                 />
@@ -127,7 +127,7 @@ const togglePasswordVisibility = () => {
                 <div class="flex items-center justify-between">
                     <Label
                         for="password"
-                        class="text-base font-medium text-rose-700"
+                        class="text-base font-medium text-brand-700"
                     >
                         Password
                     </Label>
@@ -135,7 +135,7 @@ const togglePasswordVisibility = () => {
                     <Link
                         v-if="canResetPassword"
                         :href="route('password.request')"
-                        class="text-sm font-medium text-rose-600 transition-colors hover:text-rose-800 hover:underline"
+                        class="hover:text-brand-800 text-sm font-medium text-brand-600 transition-colors hover:underline"
                         tabindex="5"
                     >
                         Forgot password?
@@ -154,14 +154,14 @@ const togglePasswordVisibility = () => {
                         :class="{
                             'border-red-500 bg-red-50/10 focus:border-red-500 focus:ring-red-500':
                                 form.errors.password || clientErrors.password,
-                            'border-gray-300 focus:border-rose-500 focus:ring-rose-500':
+                            'border-gray-300 focus:border-brand-500 focus:ring-brand-500':
                                 !form.errors.password && !clientErrors.password,
                         }"
                     />
 
                     <button
                         type="button"
-                        class="absolute inset-y-0 right-0 flex items-center pr-3 text-rose-400 transition-colors duration-200 hover:text-rose-600 focus:outline-none"
+                        class="absolute inset-y-0 right-0 flex items-center pr-3 text-brand-400 transition-colors duration-200 hover:text-brand-600 focus:outline-none"
                         @click="togglePasswordVisibility"
                         tabindex="-1"
                     >
@@ -214,14 +214,14 @@ const togglePasswordVisibility = () => {
             </div>
 
             <div
-                class="flex cursor-pointer items-center space-x-3 rounded-lg border border-transparent p-3 transition-colors hover:border-rose-100 hover:bg-rose-50/50"
+                class="flex cursor-pointer items-center space-x-3 rounded-lg border border-transparent p-3 transition-colors hover:border-brand-100 hover:bg-brand-50/50"
                 @click="form.remember = !form.remember"
             >
                 <Checkbox
                     id="remember"
                     v-model:checked="form.remember"
                     tabindex="3"
-                    class="border-gray-300 data-[state=checked]:bg-rose-600"
+                    class="border-gray-300 data-[state=checked]:bg-brand-600"
                 />
                 <Label
                     for="remember"
@@ -233,7 +233,7 @@ const togglePasswordVisibility = () => {
 
             <Button
                 type="submit"
-                class="mt-2 w-full transform rounded-xl border-0 bg-gradient-to-r from-rose-500 to-pink-500 py-3 text-base font-medium text-white shadow-lg transition-all duration-300 hover:scale-[1.02] hover:from-rose-600 hover:to-pink-600 disabled:transform-none disabled:cursor-not-allowed disabled:opacity-70"
+                class="mt-2 w-full transform rounded-xl border-0 bg-brand-600 py-3 text-base font-medium text-white shadow-lg transition-all duration-300 hover:scale-[1.02] hover:bg-brand-700 disabled:transform-none disabled:cursor-not-allowed disabled:opacity-70"
                 tabindex="4"
                 :disabled="form.processing"
             >
@@ -244,13 +244,13 @@ const togglePasswordVisibility = () => {
 
             <div
                 v-if="canRegister"
-                class="mt-2 border-t border-rose-100 pt-4 text-center text-sm text-gray-600"
+                class="mt-2 border-t border-brand-100 pt-4 text-center text-sm text-gray-600"
             >
                 Don't have an account?
                 <Link
                     :href="route('register')"
                     tabindex="5"
-                    class="ml-1 font-bold text-rose-600 transition-colors hover:text-rose-800 hover:underline"
+                    class="hover:text-brand-800 ml-1 font-bold text-brand-600 transition-colors hover:underline"
                 >
                     Create an account
                 </Link>

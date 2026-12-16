@@ -123,7 +123,7 @@ defineEmits<{
             v-if="canCancel"
             @click="$emit('cancel')"
             :disabled="isCancelling"
-            class="flex h-11 items-center gap-2 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 px-4 font-bold text-white shadow-sm transition-all hover:from-red-700 hover:to-rose-700 disabled:cursor-not-allowed disabled:opacity-50"
+            class="flex h-11 items-center gap-2 rounded-xl bg-gradient-to-r from-red-600 to-brand-600 px-4 font-bold text-white shadow-sm transition-all hover:from-red-700 hover:to-brand-700 disabled:cursor-not-allowed disabled:opacity-50"
             :title="`Cancel ${cancelCount} order`"
         >
             <Loader2 v-if="isCancelling" class="h-4 w-4 animate-spin" />

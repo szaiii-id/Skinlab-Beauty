@@ -104,7 +104,7 @@ defineEmits<{
                     v-if="isSuperAdmin && filter === 'banned'"
                     @click="$emit('unban')"
                     :disabled="isSubmittingUnban"
-                    class="flex h-9 items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 text-xs font-bold text-emerald-600 shadow-sm transition-all hover:bg-emerald-100"
+                    class="flex h-9 items-center gap-1.5 rounded-lg border border-brand-200 bg-brand-50 px-3 text-xs font-bold text-brand-600 shadow-sm transition-all hover:bg-brand-100"
                 >
                     <CheckCircle2 class="h-3.5 w-3.5" />
                     {{ isSubmittingUnban ? 'Processing...' : 'Reactivate' }}

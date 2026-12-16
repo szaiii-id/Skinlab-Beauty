@@ -53,15 +53,15 @@ const setFormField = (field: keyof AddressPayload, value: string | boolean) => {
             class="relative flex h-full w-full animate-in flex-col overflow-hidden rounded-none border border-gray-100 bg-white shadow-2xl duration-200 slide-in-from-bottom md:h-auto md:max-h-[95vh] md:max-w-4xl md:rounded-2xl md:zoom-in-95"
         >
             <div
-                class="pt-safe-top flex-shrink-0 border-b border-rose-100 bg-gradient-to-r from-rose-50 to-pink-50 px-6 py-4"
+                class="pt-safe-top flex-shrink-0 border-b border-brand-100 bg-brand-50 px-6 py-4"
             >
                 <div class="flex items-center justify-between">
                     <div class="flex items-center space-x-3">
                         <div
-                            class="flex h-8 w-8 items-center justify-center rounded-lg bg-rose-100"
+                            class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-100"
                         >
                             <svg
-                                class="h-4 w-4 text-rose-600"
+                                class="h-4 w-4 text-brand-600"
                                 fill="none"
                                 stroke="currentColor"
                                 viewBox="0 0 24 24"
@@ -86,10 +86,10 @@ const setFormField = (field: keyof AddressPayload, value: string | boolean) => {
                     </div>
                     <button
                         @click="close"
-                        class="group flex h-8 w-8 items-center justify-center rounded-lg border border-gray-200 bg-white transition-all duration-200 hover:border-rose-200 hover:bg-rose-50"
+                        class="group flex h-8 w-8 items-center justify-center rounded-lg border border-gray-200 bg-white transition-all duration-200 hover:border-brand-200 hover:bg-brand-50"
                     >
                         <svg
-                            class="h-4 w-4 text-gray-500 transition-colors group-hover:text-rose-600"
+                            class="h-4 w-4 text-gray-500 transition-colors group-hover:text-brand-600"
                             fill="none"
                             stroke="currentColor"
                             viewBox="0 0 24 24"
@@ -137,7 +137,7 @@ const setFormField = (field: keyof AddressPayload, value: string | boolean) => {
                     type="button"
                     @click="handleSubmit"
                     :disabled="isSubmitting.value || !isFormValid"
-                    class="flex flex-1 items-center justify-center space-x-2 rounded-xl bg-gradient-to-r from-rose-600 to-pink-600 px-6 py-3 font-medium text-white shadow-lg shadow-rose-200 transition-all hover:from-rose-700 hover:to-pink-700 disabled:cursor-not-allowed disabled:from-gray-400 disabled:to-gray-400"
+                    class="flex flex-1 items-center justify-center space-x-2 rounded-xl bg-brand-600 px-6 py-3 font-medium text-white shadow-lg shadow-brand-200 transition-all hover:bg-brand-700 disabled:cursor-not-allowed disabled:bg-gray-400"
                 >
                     <span v-if="isSubmitting.value">Saving...</span>
                     <span v-else>{{

@@ -61,7 +61,7 @@ const getFrequencyLabel = (freq?: number) => {
                     />
                     <div
                         v-else
-                        class="flex h-full w-full items-center justify-center text-[10px] font-bold text-gray-300"
+                        class="flex h-full w-full items-center justify-center text-xs font-bold text-gray-300"
                     >
                         IMG
                     </div>
@@ -73,18 +73,18 @@ const getFrequencyLabel = (freq?: number) => {
                     >
                         <span
                             v-if="group.brand_name"
-                            class="max-w-[120px] truncate text-[10px] font-extrabold tracking-widest text-rose-500 uppercase"
+                            class="max-w-[120px] truncate text-xs font-extrabold tracking-widest text-brand-500 uppercase"
                         >
                             {{ group.brand_name }}
                         </span>
                         <span
                             v-if="group.brand_name && group.category_name"
-                            class="hidden text-[10px] text-gray-300 sm:inline"
+                            class="hidden text-xs text-gray-300 sm:inline"
                             >•</span
                         >
                         <span
                             v-if="group.category_name"
-                            class="max-w-[100px] truncate text-[10px] font-bold tracking-wide text-gray-400 uppercase"
+                            class="max-w-[100px] truncate text-xs font-bold tracking-wide text-gray-400 uppercase"
                         >
                             {{ group.category_name }}
                         </span>
@@ -102,7 +102,7 @@ const getFrequencyLabel = (freq?: number) => {
                         >
                             <Repeat class="h-3 w-3" />
                             <span
-                                class="text-[9px] font-bold tracking-wide uppercase"
+                                class="text-xs font-bold tracking-wide uppercase"
                             >
                                 {{ getFrequencyLabel(group.repeat_frequency) }}
                             </span>
@@ -111,14 +111,14 @@ const getFrequencyLabel = (freq?: number) => {
                         <span
                             v-for="tag in (group.tags || []).slice(0, 2)"
                             :key="tag"
-                            class="rounded border border-gray-200 bg-gray-100 px-1.5 py-0.5 text-[9px] font-medium whitespace-nowrap text-gray-500"
+                            class="rounded border border-gray-200 bg-gray-100 px-1.5 py-0.5 text-xs font-medium whitespace-nowrap text-gray-500"
                         >
                             {{ tag }}
                         </span>
 
                         <span
                             v-if="group.is_manual"
-                            class="rounded border border-gray-200 bg-gray-100 px-1.5 py-0.5 text-[9px] font-bold whitespace-nowrap text-gray-500 uppercase"
+                            class="rounded border border-gray-200 bg-gray-100 px-1.5 py-0.5 text-xs font-bold whitespace-nowrap text-gray-500 uppercase"
                             >Manual</span
                         >
 
@@ -127,7 +127,7 @@ const getFrequencyLabel = (freq?: number) => {
                             class="flex max-w-[150px] items-center gap-1 truncate text-xs text-gray-500"
                         >
                             <span
-                                class="h-1 w-1 shrink-0 rounded-full bg-rose-400"
+                                class="h-1 w-1 shrink-0 rounded-full bg-brand-400"
                             ></span>
                             <span class="truncate italic">{{
                                 group.note
@@ -164,7 +164,7 @@ const getFrequencyLabel = (freq?: number) => {
                             :class="
                                 slot.is_completed_today
                                     ? 'border-emerald-500 bg-emerald-500'
-                                    : 'border-gray-300 bg-white group-hover/check:border-rose-400'
+                                    : 'border-gray-300 bg-white group-hover/check:border-brand-400'
                             "
                         >
                             <Check
@@ -223,12 +223,12 @@ const getFrequencyLabel = (freq?: number) => {
                     </div>
 
                     <span
-                        class="hidden text-[9px] font-bold tracking-wider uppercase opacity-0 transition-opacity group-hover/del:opacity-100 sm:block"
+                        class="hidden text-xs font-bold tracking-wider uppercase opacity-0 transition-opacity group-hover/del:opacity-100 sm:block"
                     >
                         Delete All
                     </span>
                     <span
-                        class="mt-1 text-[10px] font-bold text-red-500 uppercase sm:hidden"
+                        class="mt-1 text-xs font-bold text-red-500 uppercase sm:hidden"
                         >Delete All</span
                     >
                 </button>

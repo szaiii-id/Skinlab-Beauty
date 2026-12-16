@@ -101,7 +101,9 @@ const deleteProduct = (id: number) => {
             </div>
 
             <div class="overflow-x-auto">
-                <table class="w-full border-collapse text-left">
+                <table
+                    class="responsive-table w-full border-collapse text-left"
+                >
                     <thead>
                         <tr
                             class="bg-brand-50/30 text-xs font-extrabold tracking-wider text-gray-700 uppercase"
@@ -131,7 +133,9 @@ const deleteProduct = (id: number) => {
                                             v-if="product.thumbnail"
                                             :src="product.thumbnail"
                                             class="h-full w-full object-cover"
-                                            alt="Thumb"
+                                            :alt="product.name"
+                                            loading="lazy"
+                                            decoding="async"
                                         />
                                         <div
                                             v-else
@@ -167,10 +171,10 @@ const deleteProduct = (id: number) => {
                                 </div>
                             </td>
 
-                            <td class="px-6 py-4">
+                            <td class="px-6 py-4" data-label="Brand & Category">
                                 <div class="flex flex-col gap-1">
                                     <span
-                                        class="inline-flex w-fit items-center rounded border border-purple-100 bg-purple-50 px-2 py-0.5 text-[10px] font-bold text-purple-700"
+                                        class="inline-flex w-fit items-center rounded border border-purple-100 bg-purple-50 px-2 py-0.5 text-xs font-bold text-purple-700"
                                     >
                                         {{
                                             product.brand
@@ -179,7 +183,7 @@ const deleteProduct = (id: number) => {
                                         }}
                                     </span>
                                     <span
-                                        class="inline-flex w-fit items-center rounded border border-blue-100 bg-blue-50 px-2 py-0.5 text-[10px] font-bold text-blue-700"
+                                        class="inline-flex w-fit items-center rounded border border-blue-100 bg-blue-50 px-2 py-0.5 text-xs font-bold text-blue-700"
                                     >
                                         {{
                                             product.category
@@ -190,7 +194,10 @@ const deleteProduct = (id: number) => {
                                 </div>
                             </td>
 
-                            <td class="px-6 py-4 text-center">
+                            <td
+                                class="px-6 py-4 text-center"
+                                data-label="Variants"
+                            >
                                 <span class="text-sm font-bold text-gray-700">{{
                                     product.variants_count || 0
                                 }}</span>

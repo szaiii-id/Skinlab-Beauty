@@ -158,7 +158,7 @@ const formatDate = (date: string) =>
                         <button
                             @click="handleAction('approve')"
                             :disabled="isProcessing"
-                            class="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 py-3.5 font-bold text-white shadow-lg shadow-emerald-200 transition-all hover:bg-emerald-700 disabled:opacity-50"
+                            class="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 py-3.5 font-bold text-white shadow-lg shadow-brand-200 transition-all hover:bg-brand-700 disabled:opacity-50"
                         >
                             <CheckCircle class="h-5 w-5" /> Approve Request
                         </button>
@@ -197,7 +197,7 @@ const formatDate = (date: string) =>
                             </p>
                             <span
                                 v-if="returnRequest.status === 'approved'"
-                                class="rounded border bg-white px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase"
+                                class="rounded border bg-white px-2 py-0.5 text-xs font-bold tracking-wider uppercase"
                                 :class="
                                     returnRequest.is_restocked
                                         ? 'border-emerald-200 text-emerald-600'

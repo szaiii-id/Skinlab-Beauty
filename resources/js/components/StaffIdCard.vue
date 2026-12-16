@@ -85,23 +85,23 @@ const cardTheme = computed(() => {
             return {
                 // THEME: Soft Rose (Feminine & Sweet)
                 wrapper: 'bg-[#FFF5F8]',
-                gradient: 'from-rose-50 via-pink-50/40 to-rose-50/60',
+                gradient: 'from-brand-50 via-brand-50/40 to-brand-50/60',
 
-                textMain: 'text-rose-950',
-                textSub: 'text-rose-900/60',
-                textBrand: 'text-rose-800',
+                textMain: 'text-brand-950',
+                textSub: 'text-brand-900/60',
+                textBrand: 'text-brand-800',
 
-                border: 'border-rose-900/10',
+                border: 'border-brand-900/10',
 
                 icon: Sparkles,
-                iconColor: 'text-rose-500',
+                iconColor: 'text-brand-500',
 
-                labelBg: 'bg-rose-100/80 border border-rose-200',
-                labelText: 'text-rose-800',
+                labelBg: 'bg-brand-100/80 border border-brand-200',
+                labelText: 'text-brand-800',
                 roleName: 'CREATIVE',
 
-                glow: 'bg-rose-400/10',
-                divider: 'bg-rose-900/10',
+                glow: 'bg-brand-400/10',
+                divider: 'bg-brand-900/10',
             };
     }
 });
@@ -165,7 +165,7 @@ const cardTheme = computed(() => {
                                         :class="cardTheme.textBrand"
                                     />
                                     <span
-                                        class="text-[10px] font-bold tracking-[0.25em] uppercase"
+                                        class="text-xs font-bold tracking-[0.25em] uppercase"
                                         :class="cardTheme.textBrand"
                                         >SkinLab Beauty</span
                                     >
@@ -206,7 +206,7 @@ const cardTheme = computed(() => {
                                         :class="cardTheme.iconColor"
                                     />
                                     <span
-                                        class="text-[10px] font-bold tracking-[0.15em] uppercase"
+                                        class="text-xs font-bold tracking-[0.15em] uppercase"
                                         :class="cardTheme.labelText"
                                     >
                                         {{ cardTheme.roleName }}
@@ -237,7 +237,7 @@ const cardTheme = computed(() => {
                                 <div class="flex items-end justify-between">
                                     <div class="text-left">
                                         <p
-                                            class="mb-1 text-[8px] font-bold tracking-widest uppercase opacity-60"
+                                            class="mb-1 text-xs font-bold tracking-widest uppercase opacity-60"
                                             :class="cardTheme.textMain"
                                         >
                                             ID No.
@@ -273,7 +273,7 @@ const cardTheme = computed(() => {
                         class="group mt-8 flex items-center gap-3 rounded-full bg-white px-6 py-3 shadow-xl shadow-slate-200/50 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-2xl"
                     >
                         <div
-                            class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-50 text-slate-400 transition-colors group-hover:text-rose-500"
+                            class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-50 text-slate-400 transition-colors group-hover:text-brand-500"
                         >
                             <component
                                 :is="copied ? Check : Copy"

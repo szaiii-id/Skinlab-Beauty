@@ -107,7 +107,7 @@ defineEmits<{
                         >
                             {{ form.errors.reply }}
                         </p>
-                        <p v-else class="text-[10px] text-gray-400">
+                        <p v-else class="text-xs text-gray-400">
                             Please be polite.
                         </p>
                     </div>

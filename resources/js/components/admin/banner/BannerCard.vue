@@ -31,22 +31,22 @@ defineEmits<{
                 <div class="absolute top-3 left-3 z-10 flex gap-2">
                     <span
                         v-if="!banner.is_active"
-                        class="rounded-lg bg-gray-900/90 px-2.5 py-1 text-[10px] font-extrabold text-white uppercase shadow-sm backdrop-blur-md"
+                        class="rounded-lg bg-gray-900/90 px-2.5 py-1 text-xs font-extrabold text-white uppercase shadow-sm backdrop-blur-md"
                         >Disabled</span
                     >
                     <span
                         v-else-if="banner.status_label === 'LIVE NOW'"
-                        class="animate-pulse rounded-lg bg-gradient-to-r from-green-500 to-emerald-600 px-2.5 py-1 text-[10px] font-extrabold text-white uppercase shadow-sm"
+                        class="animate-pulse rounded-lg bg-gradient-to-r from-green-500 to-emerald-600 px-2.5 py-1 text-xs font-extrabold text-white uppercase shadow-sm"
                         >Live</span
                     >
                     <span
                         v-else-if="banner.status_label === 'EXPIRED'"
-                        class="rounded-lg bg-brand-600/90 px-2.5 py-1 text-[10px] font-extrabold text-white uppercase shadow-sm backdrop-blur-md"
+                        class="rounded-lg bg-brand-600/90 px-2.5 py-1 text-xs font-extrabold text-white uppercase shadow-sm backdrop-blur-md"
                         >Expired</span
                     >
                     <span
                         v-else
-                        class="rounded-lg bg-amber-500/90 px-2.5 py-1 text-[10px] font-extrabold text-white uppercase shadow-sm backdrop-blur-md"
+                        class="rounded-lg bg-amber-500/90 px-2.5 py-1 text-xs font-extrabold text-white uppercase shadow-sm backdrop-blur-md"
                         >Upcoming</span
                     >
                 </div>
@@ -127,7 +127,7 @@ defineEmits<{
                 </div>
 
                 <div
-                    class="flex items-center justify-between border-t border-gray-100 pt-3 text-[11px]"
+                    class="flex items-center justify-between border-t border-gray-100 pt-3 text-xs"
                 >
                     <div
                         class="flex items-center gap-1.5 font-bold text-gray-500"

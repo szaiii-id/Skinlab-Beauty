@@ -58,9 +58,7 @@ defineEmits<{
                     >
                         Upload Cover
                     </p>
-                    <p class="mt-1 text-[10px] text-gray-400">
-                        Max 2MB (PNG/JPG)
-                    </p>
+                    <p class="mt-1 text-xs text-gray-400">Max 2MB (PNG/JPG)</p>
                 </div>
                 <input
                     type="file"
@@ -71,7 +69,7 @@ defineEmits<{
             </div>
             <p
                 v-if="form.errors.thumbnail"
-                class="mt-2 text-center text-[10px] font-bold text-red-500"
+                class="mt-2 text-center text-xs font-bold text-red-500"
             >
                 {{ form.errors.thumbnail }}
             </p>

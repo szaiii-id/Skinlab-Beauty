@@ -18,15 +18,13 @@ defineEmits(['retake']);
             <div
                 class="relative overflow-hidden rounded-2xl border border-gray-100 bg-white shadow"
             >
-                <div
-                    class="bg-gradient-to-r from-rose-500 to-pink-600 p-8 text-white md:p-10"
-                >
+                <div class="bg-brand-600 p-8 text-white md:p-10">
                     <div
                         class="relative z-10 flex flex-col items-start justify-between gap-6 md:flex-row md:items-center"
                     >
                         <div>
                             <div
-                                class="mb-2 flex items-center gap-2 text-rose-100"
+                                class="mb-2 flex items-center gap-2 text-brand-100"
                             >
                                 <Sparkles class="h-5 w-5" />
                                 <span
@@ -34,7 +32,7 @@ defineEmits(['retake']);
                                     >Analysis Result</span
                                 >
                             </div>
-                            <h2 class="mb-4 text-4xl font-bold md:text-5xl">
+                            <h2 class="mb-4 text-3xl font-bold md:text-4xl">
                                 {{ profile?.skin_type }}
                             </h2>
                             <div class="flex flex-wrap gap-2">
@@ -60,7 +58,7 @@ defineEmits(['retake']);
                         class="absolute top-0 right-0 -mt-16 -mr-16 h-64 w-64 rounded-full bg-white opacity-10 blur-3xl"
                     ></div>
                     <div
-                        class="absolute bottom-0 left-0 h-32 w-32 rounded-full bg-rose-900 opacity-20 blur-2xl"
+                        class="bg-brand-900 absolute bottom-0 left-0 h-32 w-32 rounded-full opacity-20 blur-2xl"
                     ></div>
                 </div>
             </div>
@@ -69,7 +67,7 @@ defineEmits(['retake']);
                 <h3
                     class="flex items-center gap-2 text-2xl font-light text-gray-900"
                 >
-                    <ShoppingBag class="h-6 w-6 text-rose-600" /> Personalized
+                    <ShoppingBag class="h-6 w-6 text-brand-600" /> Personalized
                     Recommendations
                 </h3>
 
@@ -103,7 +101,7 @@ defineEmits(['retake']);
 
         <div class="space-y-6 md:hidden">
             <div
-                class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-rose-500 to-pink-600 p-6 text-white shadow-lg ring-1 ring-black/5"
+                class="relative overflow-hidden rounded-[2rem] bg-brand-600 p-6 text-white shadow-lg ring-1 ring-black/5"
             >
                 <div
                     class="absolute top-0 right-0 -mt-10 -mr-10 h-32 w-32 rounded-full bg-white opacity-10 blur-2xl"
@@ -113,7 +111,7 @@ defineEmits(['retake']);
                     class="relative z-10 flex flex-col items-center text-center"
                 >
                     <div
-                        class="mb-4 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/20 px-3 py-1 text-[10px] font-bold tracking-widest uppercase shadow-sm backdrop-blur-md"
+                        class="mb-4 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/20 px-3 py-1 text-xs font-bold tracking-widest uppercase shadow-sm backdrop-blur-md"
                     >
                         <Sparkles class="h-3 w-3" /> Result
                     </div>
@@ -128,7 +126,7 @@ defineEmits(['retake']);
                         <span
                             v-for="c in profile?.skin_concerns"
                             :key="c"
-                            class="rounded-lg border border-white/10 bg-black/10 px-3 py-1 text-[10px] font-bold backdrop-blur-sm"
+                            class="rounded-lg border border-white/10 bg-black/10 px-3 py-1 text-xs font-bold backdrop-blur-sm"
                         >
                             {{ c }}
                         </span>
@@ -136,7 +134,7 @@ defineEmits(['retake']);
 
                     <button
                         @click="$emit('retake')"
-                        class="flex w-full items-center justify-center gap-2 rounded-xl bg-white py-3 text-xs font-bold text-rose-600 shadow-sm transition-transform active:scale-95"
+                        class="flex w-full items-center justify-center gap-2 rounded-xl bg-white py-3 text-xs font-bold text-brand-600 shadow-sm transition-transform active:scale-95"
                     >
                         <RefreshCw class="h-3.5 w-3.5" /> Retake Analysis
                     </button>
@@ -147,7 +145,7 @@ defineEmits(['retake']);
                 <h3
                     class="flex items-center gap-2 px-1 text-lg font-bold text-gray-900"
                 >
-                    <ShoppingBag class="h-5 w-5 text-rose-500" />
+                    <ShoppingBag class="h-5 w-5 text-brand-500" />
                     Recommendations
                 </h3>
 

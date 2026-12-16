@@ -69,7 +69,7 @@ defineProps<{
                 </td>
                 <td class="border border-slate-300 px-3 py-2 text-center">
                     <span
-                        class="rounded-sm border px-2 py-0.5 text-[10px] font-bold uppercase"
+                        class="rounded-sm border px-2 py-0.5 text-xs font-bold uppercase"
                         :class="
                             ['cod', 'cash'].includes(order.payment_method)
                                 ? 'border-orange-200 bg-orange-100 text-orange-800'

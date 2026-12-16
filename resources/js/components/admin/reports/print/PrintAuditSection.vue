@@ -64,7 +64,7 @@ defineProps<{
                     </td>
                     <td class="p-3 text-center">
                         <span
-                            class="rounded border px-2 py-1 text-[10px] font-bold uppercase"
+                            class="rounded border px-2 py-1 text-xs font-bold uppercase"
                             :class="
                                 ban.status === 'approved'
                                     ? 'border-brand-100 bg-brand-100 text-brand-700'

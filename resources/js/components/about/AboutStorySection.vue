@@ -10,7 +10,7 @@
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="animate-on-scroll mb-10 text-center lg:mb-16">
                 <div
-                    class="mb-4 inline-flex items-center rounded-full bg-rose-100 px-4 py-2 text-sm font-medium text-rose-600"
+                    class="mb-4 inline-flex items-center rounded-full bg-brand-100 px-4 py-2 text-sm font-medium text-brand-600"
                 >
                     Our Promise
                 </div>
@@ -21,10 +21,10 @@
 
             <div class="grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8">
                 <div
-                    class="animate-on-scroll group cursor-pointer rounded-2xl bg-gradient-to-br from-rose-50 to-pink-50 p-6 transition-all duration-300 hover:from-rose-100 hover:to-pink-100 lg:p-8"
+                    class="animate-on-scroll group cursor-pointer rounded-2xl bg-brand-50 p-6 transition-all duration-300 hover:bg-brand-100 lg:p-8"
                 >
                     <div
-                        class="mb-6 flex h-12 w-12 items-center justify-center rounded-lg bg-rose-600 transition-transform duration-300 group-hover:scale-110"
+                        class="mb-6 flex h-12 w-12 items-center justify-center rounded-lg bg-brand-600 transition-transform duration-300 group-hover:scale-110"
                     >
                         <svg
                             class="h-6 w-6 text-white"
@@ -53,10 +53,10 @@
                 </div>
 
                 <div
-                    class="animate-on-scroll group cursor-pointer rounded-2xl bg-gradient-to-br from-rose-50 to-pink-50 p-6 transition-all duration-300 hover:from-rose-100 hover:to-pink-100 lg:p-8"
+                    class="animate-on-scroll group cursor-pointer rounded-2xl bg-brand-50 p-6 transition-all duration-300 hover:bg-brand-100 lg:p-8"
                 >
                     <div
-                        class="mb-6 flex h-12 w-12 items-center justify-center rounded-lg bg-rose-600 transition-transform duration-300 group-hover:scale-110"
+                        class="mb-6 flex h-12 w-12 items-center justify-center rounded-lg bg-brand-600 transition-transform duration-300 group-hover:scale-110"
                     >
                         <svg
                             class="h-6 w-6 text-white"
@@ -85,10 +85,10 @@
                 </div>
 
                 <div
-                    class="animate-on-scroll group cursor-pointer rounded-2xl bg-gradient-to-br from-rose-50 to-pink-50 p-6 transition-all duration-300 hover:from-rose-100 hover:to-pink-100 lg:p-8"
+                    class="animate-on-scroll group cursor-pointer rounded-2xl bg-brand-50 p-6 transition-all duration-300 hover:bg-brand-100 lg:p-8"
                 >
                     <div
-                        class="mb-6 flex h-12 w-12 items-center justify-center rounded-lg bg-rose-600 transition-transform duration-300 group-hover:scale-110"
+                        class="mb-6 flex h-12 w-12 items-center justify-center rounded-lg bg-brand-600 transition-transform duration-300 group-hover:scale-110"
                     >
                         <svg
                             class="h-6 w-6 text-white"

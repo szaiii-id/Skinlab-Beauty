@@ -35,7 +35,7 @@ defineEmits<{
                 <div
                     class="hidden rounded-xl border border-gray-200 bg-white p-3 shadow-sm md:block"
                 >
-                    <Package class="h-6 w-6 text-rose-600" />
+                    <Package class="h-6 w-6 text-brand-600" />
                 </div>
                 <div class="flex-1">
                     <div
@@ -46,7 +46,7 @@ defineEmits<{
                             >#{{ order.order_number }}</span
                         >
                         <span
-                            class="rounded-full border px-2.5 py-0.5 text-[10px] font-bold tracking-wide uppercase md:hidden"
+                            class="rounded-full border px-2.5 py-0.5 text-xs font-bold tracking-wide uppercase md:hidden"
                             :class="orderStatusClass(order.order_status)"
                         >
                             {{ orderStatusLabel(order.order_status) }}
@@ -135,7 +135,7 @@ defineEmits<{
                                     !item.is_reviewed
                                 "
                                 @click="$emit('review', item, order.id)"
-                                class="group/btn mt-2 flex items-center gap-1.5 rounded-lg border border-rose-200 bg-white px-3 py-1.5 text-xs font-bold text-rose-600 shadow-sm transition-all hover:border-rose-600 hover:bg-rose-600 hover:text-white"
+                                class="group/btn mt-2 flex items-center gap-1.5 rounded-lg border border-brand-200 bg-white px-3 py-1.5 text-xs font-bold text-brand-600 shadow-sm transition-all hover:border-brand-600 hover:bg-brand-600 hover:text-white"
                             >
                                 <Star
                                     class="h-3.5 w-3.5 group-hover/btn:fill-current"
@@ -201,7 +201,7 @@ defineEmits<{
                                     !item.is_reviewed
                                 "
                                 @click="$emit('review', item, order.id)"
-                                class="mt-2 flex w-full items-center justify-center gap-1 rounded-lg border border-rose-100 bg-rose-50 py-1.5 text-xs font-bold text-rose-600"
+                                class="mt-2 flex w-full items-center justify-center gap-1 rounded-lg border border-brand-100 bg-brand-50 py-1.5 text-xs font-bold text-brand-600"
                             >
                                 <Star class="h-3 w-3" /> Review
                             </button>
@@ -210,7 +210,7 @@ defineEmits<{
                                     order.order_status === 'completed' &&
                                     item.is_reviewed
                                 "
-                                class="mt-1 flex items-center gap-1 text-[10px] text-emerald-600"
+                                class="mt-1 flex items-center gap-1 text-xs text-emerald-600"
                             >
                                 <CheckCircle class="h-3 w-3" />
                                 Reviewed
@@ -239,7 +239,7 @@ defineEmits<{
                 <button
                     v-if="order.order_status === 'pending' && order.snap_token"
                     @click="$emit('pay', order.snap_token)"
-                    class="flex w-full items-center justify-center gap-2 rounded-xl bg-rose-600 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-rose-200 transition-all hover:bg-rose-700 md:w-auto"
+                    class="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-brand-200 transition-all hover:bg-brand-700 md:w-auto"
                 >
                     Pay Now
                 </button>

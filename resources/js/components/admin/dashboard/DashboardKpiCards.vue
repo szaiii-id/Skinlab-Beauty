@@ -28,11 +28,11 @@ defineProps<{
             <div
                 class="absolute top-0 right-0 p-6 opacity-5 transition-opacity group-hover:opacity-10"
             >
-                <TrendingUp class="h-24 w-24 text-emerald-600" />
+                <TrendingUp class="h-24 w-24 text-brand-600" />
             </div>
             <div>
                 <p
-                    class="text-[10px] font-bold tracking-widest text-slate-400 uppercase"
+                    class="text-xs font-bold tracking-widest text-slate-400 uppercase"
                 >
                     Total Revenue
                 </p>
@@ -60,7 +60,7 @@ defineProps<{
             </div>
             <div>
                 <p
-                    class="text-[10px] font-bold tracking-widest text-slate-400 uppercase"
+                    class="text-xs font-bold tracking-widest text-slate-400 uppercase"
                 >
                     Customer Base
                 </p>
@@ -88,7 +88,7 @@ defineProps<{
             </div>
             <div>
                 <p
-                    class="text-[10px] font-bold tracking-widest text-slate-400 uppercase"
+                    class="text-xs font-bold tracking-widest text-slate-400 uppercase"
                 >
                     Active Promos
                 </p>
@@ -112,7 +112,7 @@ defineProps<{
         >
             <div>
                 <p
-                    class="text-[10px] font-bold tracking-widest uppercase opacity-70"
+                    class="text-xs font-bold tracking-widest uppercase opacity-70"
                 >
                     Inventory Status
                 </p>

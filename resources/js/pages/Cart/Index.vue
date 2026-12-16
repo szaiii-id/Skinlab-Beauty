@@ -64,10 +64,10 @@ const {
                 class="rounded-[2.5rem] border border-gray-100 bg-white p-10 text-center shadow-sm sm:p-20"
             >
                 <div
-                    class="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-rose-50 sm:h-24 sm:w-24"
+                    class="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-brand-50 sm:h-24 sm:w-24"
                 >
                     <ShoppingCart
-                        class="h-8 w-8 text-rose-400 sm:h-10 sm:w-10"
+                        class="h-8 w-8 text-brand-400 sm:h-10 sm:w-10"
                     />
                 </div>
                 <h3 class="mb-2 text-xl font-bold text-gray-900 sm:text-2xl">
@@ -75,7 +75,7 @@ const {
                 </h3>
                 <button
                     @click="router.get('/catalog')"
-                    class="mt-6 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 px-6 py-3 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-rose-200 sm:px-8 sm:py-3.5 sm:text-base"
+                    class="mt-6 inline-flex items-center gap-2 rounded-xl bg-brand-600 px-6 py-3 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-brand-200 sm:px-8 sm:py-3.5 sm:text-base"
                 >
                     Start Shopping <ArrowRight class="h-4 w-4" />
                 </button>
@@ -127,7 +127,7 @@ const {
                     class="py-6 text-center sm:py-8"
                 >
                     <span
-                        class="inline-block animate-pulse rounded-full border border-gray-100 bg-white px-3 py-1 text-[10px] font-bold tracking-widest text-gray-400 uppercase shadow-sm sm:px-4 sm:py-1"
+                        class="inline-block animate-pulse rounded-full border border-gray-100 bg-white px-3 py-1 text-xs font-bold tracking-widest text-gray-400 uppercase shadow-sm sm:px-4 sm:py-1"
                         >Loading...</span
                     >
                 </div>

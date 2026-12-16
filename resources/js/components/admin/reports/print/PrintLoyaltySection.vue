@@ -72,9 +72,7 @@ defineProps<{
                     <td class="p-4 text-center font-bold text-slate-600">
                         {{ user.freq }}x Order
                     </td>
-                    <td
-                        class="p-4 text-right text-lg font-bold text-emerald-600"
-                    >
+                    <td class="p-4 text-right text-lg font-bold text-brand-600">
                         {{ formatIDR(user.total_spent) }}
                     </td>
                 </tr>

@@ -114,7 +114,9 @@ const {
 
             <!-- Table -->
             <div class="overflow-x-auto">
-                <table class="w-full border-collapse text-left">
+                <table
+                    class="responsive-table w-full border-collapse text-left"
+                >
                     <thead>
                         <tr
                             class="bg-brand-50/30 text-xs font-extrabold tracking-wider text-gray-700 uppercase"
@@ -133,21 +135,24 @@ const {
                             :key="brand.id"
                             class="group transition-colors hover:bg-brand-50/20"
                         >
-                            <td class="px-6 py-4">
+                            <td class="px-6 py-4" data-label="Brand Name">
                                 <span
                                     class="text-sm font-bold text-gray-900 transition-colors group-hover:text-brand-700"
                                 >
                                     {{ brand.name }}
                                 </span>
                             </td>
-                            <td class="px-6 py-4">
+                            <td class="px-6 py-4" data-label="Slug">
                                 <span
                                     class="inline-flex items-center rounded-md border border-gray-200 bg-gray-100 px-2.5 py-1 font-mono text-xs font-medium text-gray-600"
                                 >
                                     /{{ brand.slug }}
                                 </span>
                             </td>
-                            <td class="px-6 py-4 text-center">
+                            <td
+                                class="px-6 py-4 text-center"
+                                data-label="Products"
+                            >
                                 <span
                                     class="inline-flex items-center rounded-full border border-blue-100 bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-600"
                                 >

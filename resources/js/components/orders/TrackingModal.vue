@@ -48,7 +48,7 @@ const emit = defineEmits<{
                         >
                             Track Package
                             <span
-                                class="rounded-full border border-rose-100 bg-rose-50 px-2 py-0.5 text-[10px] font-bold tracking-wider text-rose-600 uppercase"
+                                class="rounded-full border border-brand-100 bg-brand-50 px-2 py-0.5 text-xs font-bold tracking-wider text-brand-600 uppercase"
                                 >Live</span
                             >
                         </h3>
@@ -70,7 +70,7 @@ const emit = defineEmits<{
                 </div>
 
                 <div
-                    class="flex items-center justify-between border-t border-gray-100 bg-white px-6 py-4 text-[10px] text-gray-400"
+                    class="flex items-center justify-between border-t border-gray-100 bg-white px-6 py-4 text-xs text-gray-400"
                 >
                     <p>Data updated in real-time (Simulation).</p>
                     <div class="flex items-center gap-1">

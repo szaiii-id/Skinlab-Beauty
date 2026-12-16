@@ -1,12 +1,12 @@
 # DESIGN.md — Visual Clinical Clean
 
-Status: **diterapkan bertahap mulai PR 4** (`refactor/design-clinical-clean`). Token brand/surface/ink/line, radius kartu, dan shadow token sudah aktif di `resources/css/app.css` dan dipakai permukaan toko (layout, navbar, bottom nav, Home, kartu produk, pemilihan pembayaran/pengiriman). Migrasi hex hardcoded di halaman admin adalah pekerjaan lanjutan — komponen baru dan yang disentuh wajib memakai token, jangan menambah hex baru.
+Status: **diterapkan bertahap mulai PR 4** (`refactor/design-clinical-clean`). Token brand/surface/ink/line, radius kartu, dan shadow token sudah aktif di `resources/css/app.css` dan dipakai permukaan toko (layout, navbar, bottom nav, Home, kartu produk, pemilihan pembayaran/pengiriman). Tema admin diselaraskan ke brand yang sama (bukan hijau terpisah) dan tabel admin menjadi kartu ringkas di mobile (bukan scroll horizontal) — lihat `docs/refactor/08-matrik-cakupan-test.md`. Komponen baru dan yang disentuh wajib memakai token, jangan menambah hex baru.
 
 Dokumen ini adalah kontrak desain agar redesign tidak mulai dari selera bebas.
 
 ## Arah
 
-Clinical clean: permukaan putih/putih kehijauan, sage green sebagai warna brand, netral hangat tipis, tipografi tegas, ruang napas lega, bayangan sangat tipis. Kesan yang dikejar: "klinik skincare yang rapi dan dapat dipercaya", kontras dengan marketplace ramai dan template AI pastel/gradien.
+Clinical clean: permukaan putih bersih, rose sebagai warna brand yang konsisten di storefront dan admin, netral hangat tipis, tipografi tegas, ruang napas lega, bayangan sangat tipis. Hijau hanya untuk status semantik sukses. Kesan yang dikejar: "klinik skincare yang rapi dan dapat dipercaya", kontras dengan marketplace ramai dan template AI pastel/gradien.
 
 Mode permukaan (skill impeccable): katalog & halaman produk = *Persuade* (foto produk asli mendominasi, CTA jelas); checkout, orders, dashboard, admin = *Operate* (scanability, konsistensi, hierarki tabel/form di atas dekorasi).
 
@@ -16,8 +16,8 @@ Nilai di bawah adalah titik awal brief; implementasi PR 4 wajib lolos kontras WC
 
 | Token | Nilai awal | Pemakaian |
 |---|---|---|
-| `--color-brand-600` | sage dalam, mis. `#4C7A5B` | CTA utama, link aktif, indikator terpilih |
-| `--color-brand-700` | `#3E6449` | Hover/pressed CTA |
+| `--color-brand-600` | rose dalam `#E11D48` | CTA utama, link aktif, indikator terpilih |
+| `--color-brand-700` | `#BE123C` | Hover/pressed CTA |
 | `--color-brand-50` | `#F2F7F2` | Latar seksi lembut, chip terpilih |
 | `--color-surface` | `#FFFFFF` | Kartu, panel |
 | `--color-surface-warm` | `#FAF9F6` | Latar halaman |

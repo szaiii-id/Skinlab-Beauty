@@ -30,7 +30,7 @@ defineEmits<{
     <div
         class="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-xl shadow-gray-100/50"
     >
-        <table class="min-w-full divide-y divide-gray-100">
+        <table class="responsive-table min-w-full divide-y divide-gray-100">
             <thead class="bg-gray-50/80">
                 <tr>
                     <th class="w-10 px-6 py-4 text-left">
@@ -85,7 +85,7 @@ defineEmits<{
                         />
                     </td>
 
-                    <td class="px-6 py-4">
+                    <td data-label="Customer Profile" class="px-6 py-4">
                         <div class="flex items-center gap-3">
                             <div
                                 class="flex h-10 w-10 items-center justify-center rounded-full border text-sm font-bold shadow-sm"
@@ -97,7 +97,7 @@ defineEmits<{
                             >
                                 {{ user.name?.charAt(0)?.toUpperCase() || 'U' }}
                             </div>
-                            <div class="space-y-1">
+                            <div class="min-w-0 space-y-1">
                                 <div class="flex items-center gap-2">
                                     <p
                                         class="max-w-[150px] truncate text-sm font-extrabold"
@@ -112,14 +112,14 @@ defineEmits<{
                                     </p>
                                     <span
                                         v-if="user.is_banned"
-                                        class="flex items-center gap-1 rounded-full border border-red-100 bg-red-50 px-2 py-0.5 text-[10px] font-extrabold tracking-wider text-red-600 uppercase"
+                                        class="flex items-center gap-1 rounded-full border border-red-100 bg-red-50 px-2 py-0.5 text-xs font-extrabold tracking-wider text-red-600 uppercase"
                                     >
                                         <ShieldAlert class="h-3 w-3" />
                                         BANNED
                                     </span>
                                     <span
                                         v-else
-                                        class="flex items-center gap-1 rounded-full border border-emerald-100 bg-emerald-50 px-2 py-0.5 text-[10px] font-extrabold tracking-wider text-emerald-600 uppercase"
+                                        class="flex items-center gap-1 rounded-full border border-emerald-100 bg-emerald-50 px-2 py-0.5 text-xs font-extrabold tracking-wider text-emerald-600 uppercase"
                                     >
                                         ACTIVE
                                     </span>
@@ -131,15 +131,16 @@ defineEmits<{
                                     <Mail class="h-3 w-3 text-gray-400" />
                                     {{ user.email }}
                                 </p>
-                                <p
-                                    class="text-[11px] font-medium text-gray-400"
-                                >
+                                <p class="text-xs font-medium text-gray-400">
                                     Joined {{ formatDate(user.created_at) }}
                                 </p>
                             </div>
                         </div>
                     </td>
-                    <td class="px-6 py-4">
+                    <td
+                        data-label="Activity & Orders"
+                        class="responsive-table-stack px-6 py-4"
+                    >
                         <div class="flex items-center gap-4 text-sm">
                             <div class="text-center">
                                 <span
@@ -153,7 +154,7 @@ defineEmits<{
                                     {{ user.orders_count || 0 }}
                                 </span>
                                 <span
-                                    class="text-[10px] font-bold text-gray-400 uppercase"
+                                    class="text-xs font-bold text-gray-400 uppercase"
                                     >Total</span
                                 >
                             </div>
@@ -166,7 +167,7 @@ defineEmits<{
                                     }}</span
                                 >
                                 <span
-                                    class="text-[10px] font-bold text-gray-400 uppercase"
+                                    class="text-xs font-bold text-gray-400 uppercase"
                                     >Completed</span
                                 >
                             </div>
@@ -176,13 +177,13 @@ defineEmits<{
                                     user.current_points || 0
                                 }}</span>
                                 <span
-                                    class="text-[10px] font-bold text-gray-400 uppercase"
+                                    class="text-xs font-bold text-gray-400 uppercase"
                                     >Points</span
                                 >
                             </div>
                         </div>
                     </td>
-                    <td class="px-6 py-4">
+                    <td data-label="Total Spend" class="px-6 py-4">
                         <span
                             class="inline-block rounded-lg border px-3 py-1.5 text-sm font-bold shadow-sm"
                             :class="{
@@ -211,7 +212,7 @@ defineEmits<{
                             /></span>
                         </span>
                     </td>
-                    <td class="px-6 py-4">
+                    <td data-label="Status" class="px-6 py-4">
                         <div v-if="user.is_banned" class="text-sm">
                             <div
                                 class="flex items-center gap-2 font-bold text-red-600"

@@ -54,12 +54,12 @@ const computedChartData = computed(() => ({
         {
             label: 'Revenue',
             data: props.chartData.data.map((v) => Number(v)),
-            borderColor: '#3b82f6', // Biru Utama
+            borderColor: '#e11d48', // Brand rose (selaras token --color-brand-600)
             backgroundColor: (context: ScriptableContext<'line'>) => {
                 const ctx = context.chart.ctx;
                 const gradient = ctx.createLinearGradient(0, 0, 0, 300);
-                gradient.addColorStop(0, 'rgba(59, 130, 246, 0.4)'); // Biru pekat di atas
-                gradient.addColorStop(1, 'rgba(59, 130, 246, 0.0)'); // Transparan di bawah
+                gradient.addColorStop(0, 'rgba(225, 29, 72, 0.35)'); // Rose pekat di atas
+                gradient.addColorStop(1, 'rgba(225, 29, 72, 0.0)'); // Transparan di bawah
                 return gradient;
             },
             borderWidth: 3,

@@ -109,7 +109,7 @@ const submitCancel = () => {
                         <p class="mt-1 text-xs font-medium text-gray-500">
                             Order
                             <span
-                                class="rounded bg-rose-50 px-1.5 py-0.5 font-mono text-rose-600"
+                                class="rounded bg-brand-50 px-1.5 py-0.5 font-mono text-brand-600"
                                 >#{{ order?.order_number }}</span
                             >
                         </p>
@@ -163,8 +163,8 @@ const submitCancel = () => {
                                 class="group relative flex cursor-pointer items-center justify-between rounded-xl border-2 p-4 transition-all duration-200"
                                 :class="
                                     selectedReason === option
-                                        ? 'border-rose-500 bg-rose-50/50'
-                                        : 'border-gray-200 hover:border-rose-200 hover:bg-gray-50'
+                                        ? 'border-brand-500 bg-brand-50/50'
+                                        : 'border-gray-200 hover:border-brand-200 hover:bg-gray-50'
                                 "
                             >
                                 <div class="flex items-center gap-3">
@@ -180,8 +180,8 @@ const submitCancel = () => {
                                         class="flex h-5 w-5 items-center justify-center rounded-full border-2 transition-colors"
                                         :class="
                                             selectedReason === option
-                                                ? 'border-rose-600 bg-rose-600'
-                                                : 'border-gray-300 group-hover:border-rose-400'
+                                                ? 'border-brand-600 bg-brand-600'
+                                                : 'border-gray-300 group-hover:border-brand-400'
                                         "
                                     >
                                         <div
@@ -194,7 +194,7 @@ const submitCancel = () => {
                                         class="text-sm font-medium transition-colors"
                                         :class="
                                             selectedReason === option
-                                                ? 'text-rose-900'
+                                                ? 'text-brand-900'
                                                 : 'text-gray-600'
                                         "
                                     >
@@ -204,7 +204,7 @@ const submitCancel = () => {
 
                                 <CheckCircle2
                                     v-if="selectedReason === option"
-                                    class="h-5 w-5 animate-in text-rose-600 fade-in zoom-in"
+                                    class="h-5 w-5 animate-in text-brand-600 fade-in zoom-in"
                                 />
                             </label>
                         </div>
@@ -225,7 +225,7 @@ const submitCancel = () => {
                             <textarea
                                 v-model="customReason"
                                 rows="3"
-                                class="w-full resize-none rounded-xl border border-gray-300 py-3 pr-4 pl-10 text-sm text-gray-900 placeholder-gray-400 shadow-sm transition-all focus:border-rose-500 focus:ring-4 focus:ring-rose-500/10"
+                                class="w-full resize-none rounded-xl border border-gray-300 py-3 pr-4 pl-10 text-sm text-gray-900 placeholder-gray-400 shadow-sm transition-all focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10"
                                 placeholder="Please explain the reason..."
                             ></textarea>
                         </div>
@@ -251,7 +251,7 @@ const submitCancel = () => {
                     <button
                         @click="submitCancel"
                         :disabled="form.processing"
-                        class="flex items-center gap-2 rounded-xl bg-gradient-to-r from-rose-600 to-pink-600 px-6 py-2.5 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-rose-200 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50"
+                        class="flex items-center gap-2 rounded-xl bg-brand-600 px-6 py-2.5 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand-200 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         <span v-if="form.processing" class="animate-spin"
                             >⏳</span
@@ -337,7 +337,7 @@ const submitCancel = () => {
                                 :key="index"
                                 class="flex items-center justify-between rounded-xl border border-gray-100 bg-white p-4 shadow-sm transition-transform active:scale-[0.98]"
                                 :class="{
-                                    'border-rose-500 ring-2 ring-rose-500':
+                                    'border-brand-500 ring-2 ring-brand-500':
                                         selectedReason === option,
                                 }"
                             >
@@ -353,12 +353,12 @@ const submitCancel = () => {
                                         class="flex h-5 w-5 items-center justify-center rounded-full border-2"
                                         :class="
                                             selectedReason === option
-                                                ? 'border-rose-600'
+                                                ? 'border-brand-600'
                                                 : 'border-gray-300'
                                         "
                                     >
                                         <div
-                                            class="h-2.5 w-2.5 rounded-full bg-rose-600"
+                                            class="h-2.5 w-2.5 rounded-full bg-brand-600"
                                             v-if="selectedReason === option"
                                         ></div>
                                     </div>
@@ -382,7 +382,7 @@ const submitCancel = () => {
                         <textarea
                             v-model="customReason"
                             rows="3"
-                            class="w-full rounded-xl border border-gray-200 bg-gray-50 p-3 text-sm text-gray-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-500"
+                            class="w-full rounded-xl border border-gray-200 bg-gray-50 p-3 text-sm text-gray-900 focus:border-brand-500 focus:ring-2 focus:ring-brand-500"
                             placeholder="Please explain why..."
                         ></textarea>
                         <p
@@ -398,7 +398,7 @@ const submitCancel = () => {
                     <button
                         @click="submitCancel"
                         :disabled="form.processing"
-                        class="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-rose-600 to-pink-600 py-3.5 font-bold text-white shadow-lg shadow-rose-200 transition-all active:scale-95 disabled:opacity-50 disabled:shadow-none"
+                        class="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 py-3.5 font-bold text-white shadow-lg shadow-brand-200 transition-all active:scale-95 disabled:opacity-50 disabled:shadow-none"
                     >
                         <span v-if="form.processing" class="animate-spin"
                             >⏳</span

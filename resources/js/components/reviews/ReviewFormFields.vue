@@ -39,10 +39,10 @@ const ratingText = computed(() => {
 
 <template>
     <div
-        class="mb-6 flex items-center gap-4 rounded-2xl border border-rose-100 bg-rose-50 p-3"
+        class="mb-6 flex items-center gap-4 rounded-2xl border border-brand-100 bg-brand-50 p-3"
     >
         <div
-            class="h-14 w-14 flex-shrink-0 rounded-xl border border-rose-100 bg-white p-1 shadow-sm"
+            class="h-14 w-14 flex-shrink-0 rounded-xl border border-brand-100 bg-white p-1 shadow-sm"
         >
             <img
                 :src="product?.image || '/images/placeholder.png'"
@@ -51,7 +51,7 @@ const ratingText = computed(() => {
         </div>
         <div>
             <p
-                class="mb-0.5 text-[10px] font-bold tracking-wider text-rose-500 uppercase"
+                class="mb-0.5 text-xs font-bold tracking-wider text-brand-500 uppercase"
             >
                 Purchased Item
             </p>
@@ -86,7 +86,7 @@ const ratingText = computed(() => {
         </div>
         <p
             class="h-6 text-sm font-bold transition-all duration-300"
-            :class="form.rating > 0 ? 'text-rose-600' : 'text-gray-300'"
+            :class="form.rating > 0 ? 'text-brand-600' : 'text-gray-300'"
         >
             {{ ratingText }}
         </p>
@@ -111,19 +111,19 @@ const ratingText = computed(() => {
                 class="absolute inset-0 z-10 h-full w-full cursor-pointer opacity-0"
             />
             <div
-                class="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-gray-300 bg-gray-50 p-5 transition-all group-hover:border-rose-400 group-hover:bg-rose-50"
+                class="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-gray-300 bg-gray-50 p-5 transition-all group-hover:border-brand-400 group-hover:bg-brand-50"
             >
                 <div
-                    class="mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-white text-gray-400 shadow-sm transition-all group-hover:scale-110 group-hover:text-rose-500"
+                    class="mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-white text-gray-400 shadow-sm transition-all group-hover:scale-110 group-hover:text-brand-500"
                 >
                     <Camera class="h-6 w-6" />
                 </div>
                 <p
-                    class="text-xs font-bold text-gray-600 group-hover:text-rose-600"
+                    class="text-xs font-bold text-gray-600 group-hover:text-brand-600"
                 >
                     Tap to upload photo
                 </p>
-                <p class="mt-1 text-[10px] text-gray-400">JPG, PNG (Max 2MB)</p>
+                <p class="mt-1 text-xs text-gray-400">JPG, PNG (Max 2MB)</p>
             </div>
         </div>
 
@@ -164,11 +164,11 @@ const ratingText = computed(() => {
                 )
             "
             rows="3"
-            class="w-full resize-none rounded-2xl border border-gray-300 bg-white p-4 text-sm text-gray-900 shadow-sm transition-all placeholder:text-gray-400 focus:border-rose-500 focus:ring-4 focus:ring-rose-500/10"
+            class="w-full resize-none rounded-2xl border border-gray-300 bg-white p-4 text-sm text-gray-900 shadow-sm transition-all placeholder:text-gray-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10"
             placeholder="What did you like? What could be better?"
         ></textarea>
         <div class="mt-1 flex justify-end px-1">
-            <span class="text-[10px] font-medium text-gray-400"
+            <span class="text-xs font-medium text-gray-400"
                 >{{ form.comment.length }} chars</span
             >
         </div>

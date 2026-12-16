@@ -75,7 +75,7 @@ const codeValue = computed<string>(() => code.value.join(''));
                                 v-model="code"
                                 type="number"
                                 otp
-                                class="text-rose-600"
+                                class="text-brand-600"
                             >
                                 <PinInputGroup>
                                     <PinInputSlot
@@ -84,7 +84,7 @@ const codeValue = computed<string>(() => code.value.join(''));
                                         :index="index"
                                         :disabled="processing"
                                         autofocus
-                                        class="border-gray-300 focus:border-rose-500 focus:ring-rose-500"
+                                        class="border-gray-300 focus:border-brand-500 focus:ring-brand-500"
                                     />
                                 </PinInputGroup>
                             </PinInput>
@@ -93,7 +93,7 @@ const codeValue = computed<string>(() => code.value.join(''));
                     </div>
                     <Button
                         type="submit"
-                        class="w-full transform rounded-lg bg-rose-600 px-4 py-3 font-medium text-white shadow-lg transition-all duration-300 hover:scale-105 hover:bg-rose-700"
+                        class="w-full transform rounded-lg bg-brand-600 px-4 py-3 font-medium text-white shadow-lg transition-all duration-300 hover:scale-105 hover:bg-brand-700"
                         :disabled="processing"
                     >
                         Continue
@@ -102,7 +102,7 @@ const codeValue = computed<string>(() => code.value.join(''));
                         <span>or you can </span>
                         <button
                             type="button"
-                            class="font-medium text-rose-600 underline hover:text-rose-700"
+                            class="font-medium text-brand-600 underline hover:text-brand-700"
                             @click="() => toggleRecoveryMode(clearErrors)"
                         >
                             {{ authConfigContent.toggleText }}
@@ -124,12 +124,12 @@ const codeValue = computed<string>(() => code.value.join(''));
                         placeholder="Enter recovery code"
                         :autofocus="showRecoveryInput"
                         required
-                        class="border-gray-300 focus:border-rose-500 focus:ring-rose-500"
+                        class="border-gray-300 focus:border-brand-500 focus:ring-brand-500"
                     />
                     <InputError :message="errors.recovery_code" />
                     <Button
                         type="submit"
-                        class="w-full transform rounded-lg bg-rose-600 px-4 py-3 font-medium text-white shadow-lg transition-all duration-300 hover:scale-105 hover:bg-rose-700"
+                        class="w-full transform rounded-lg bg-brand-600 px-4 py-3 font-medium text-white shadow-lg transition-all duration-300 hover:scale-105 hover:bg-brand-700"
                         :disabled="processing"
                     >
                         Continue
@@ -139,7 +139,7 @@ const codeValue = computed<string>(() => code.value.join(''));
                         <span>or you can </span>
                         <button
                             type="button"
-                            class="font-medium text-rose-600 underline hover:text-rose-700"
+                            class="font-medium text-brand-600 underline hover:text-brand-700"
                             @click="() => toggleRecoveryMode(clearErrors)"
                         >
                             {{ authConfigContent.toggleText }}

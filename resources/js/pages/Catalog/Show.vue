@@ -82,7 +82,7 @@ const {
     />
 
     <div
-        class="relative min-h-screen overflow-hidden bg-gradient-to-br from-rose-50 via-slate-50 to-rose-100 py-8 pb-32 md:py-16 md:pb-16"
+        class="relative min-h-screen overflow-hidden bg-brand-50 py-8 pb-32 md:py-16 md:pb-16"
     >
         <div
             class="pointer-events-none absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjEiIGZpbGw9IiM5OTkwOTkiIGZpbGwtb3BhY2l0eT0iMC4wNSIvPjwvc3ZnPg==')] opacity-50"
@@ -92,7 +92,7 @@ const {
             class="relative z-10 mx-auto max-w-7xl space-y-12 px-4 sm:px-6 lg:px-8"
         >
             <div
-                class="relative overflow-hidden rounded-[2.5rem] border border-white/60 bg-white/80 shadow-2xl shadow-rose-100/60 backdrop-blur-sm"
+                class="relative overflow-hidden rounded-[2.5rem] border border-white/60 bg-white/80 shadow-2xl shadow-brand-100/60 backdrop-blur-sm"
             >
                 <div class="gap-16 p-4 md:flex md:p-12">
                     <ProductGallery

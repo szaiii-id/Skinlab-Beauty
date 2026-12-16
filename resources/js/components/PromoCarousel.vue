@@ -78,7 +78,7 @@ onMounted(() => {
                     >
                         <div class="w-full max-w-2xl text-left md:text-center">
                             <h2
-                                class="mb-1 text-2xl leading-tight font-black text-white drop-shadow-lg sm:text-3xl md:mb-3 md:text-5xl"
+                                class="mb-1 text-2xl leading-tight font-black text-white drop-shadow-lg sm:text-3xl md:mb-3 md:text-4xl"
                             >
                                 {{ slide.title }}
                             </h2>
@@ -89,7 +89,7 @@ onMounted(() => {
                             </p>
 
                             <button
-                                class="hidden rounded-full bg-white px-5 py-2 text-xs font-bold tracking-widest text-rose-600 uppercase shadow-lg transition-all hover:scale-105 hover:bg-rose-50 sm:inline-block md:px-8 md:py-3 md:text-sm"
+                                class="hidden rounded-full bg-white px-5 py-2 text-xs font-bold tracking-widest text-brand-600 uppercase shadow-lg transition-all hover:scale-105 hover:bg-brand-50 sm:inline-block md:px-8 md:py-3 md:text-sm"
                             >
                                 Shop Collection
                             </button>

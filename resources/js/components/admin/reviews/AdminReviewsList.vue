@@ -49,7 +49,7 @@ defineEmits<{
         >
             <div
                 v-if="review.is_hidden"
-                class="absolute top-4 right-4 z-10 flex items-center gap-1 rounded-full border border-red-200 bg-red-100 px-3 py-1 text-[10px] font-black tracking-wider text-red-600 uppercase"
+                class="absolute top-4 right-4 z-10 flex items-center gap-1 rounded-full border border-red-200 bg-red-100 px-3 py-1 text-xs font-black tracking-wider text-red-600 uppercase"
             >
                 <EyeOff class="h-3 w-3" /> Hidden
             </div>
@@ -157,7 +157,7 @@ defineEmits<{
                         class="absolute -top-2 left-6 h-4 w-4 rotate-45 transform border-t border-l border-blue-100 bg-blue-50"
                     ></div>
                     <p
-                        class="mb-1 flex items-center gap-1 text-[10px] font-bold tracking-wide text-blue-600 uppercase"
+                        class="mb-1 flex items-center gap-1 text-xs font-bold tracking-wide text-blue-600 uppercase"
                     >
                         <Reply class="h-3 w-3" /> You Replied:
                     </p>
@@ -191,7 +191,7 @@ defineEmits<{
                         class="rounded-lg p-2 text-gray-400 transition-all hover:bg-white hover:shadow-sm"
                         :class="
                             review.is_hidden
-                                ? 'text-emerald-600 hover:text-emerald-700'
+                                ? 'text-brand-600 hover:text-brand-700'
                                 : 'hover:text-gray-600'
                         "
                         :title="

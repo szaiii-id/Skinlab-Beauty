@@ -47,7 +47,7 @@ const {
                     <h3
                         class="flex items-center gap-2 text-xl font-black text-gray-900"
                     >
-                        <MessageSquarePlus class="h-6 w-6 text-rose-600" />
+                        <MessageSquarePlus class="h-6 w-6 text-brand-600" />
                         Write a Review
                     </h3>
                     <button
@@ -82,7 +82,7 @@ const {
                     <button
                         @click="submitReview"
                         :disabled="form.processing || form.rating === 0"
-                        class="flex items-center gap-2 rounded-xl bg-gradient-to-r from-rose-600 to-pink-600 px-6 py-3 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-rose-200 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50"
+                        class="flex items-center gap-2 rounded-xl bg-brand-600 px-6 py-3 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand-200 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         <span v-if="form.processing" class="animate-spin"
                             >⏳</span
@@ -142,7 +142,7 @@ const {
                 <button
                     @click="submitReview"
                     :disabled="form.processing || form.rating === 0"
-                    class="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-rose-600 to-pink-600 py-3.5 font-bold text-white shadow-lg shadow-rose-200 transition-all active:scale-95 disabled:opacity-50 disabled:shadow-none"
+                    class="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 py-3.5 font-bold text-white shadow-lg shadow-brand-200 transition-all active:scale-95 disabled:opacity-50 disabled:shadow-none"
                 >
                     <span v-if="form.processing" class="animate-spin">⏳</span>
                     {{ form.processing ? 'Submitting...' : 'Submit Review' }}

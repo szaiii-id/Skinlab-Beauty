@@ -118,7 +118,7 @@ const displayTags = computed(() =>
             >
                 <div
                     v-if="isPerfectMatch"
-                    class="bg-opacity-95 flex animate-in items-center gap-1 rounded-full border border-emerald-400/50 bg-emerald-500 px-2 py-0.5 text-[11px] font-bold tracking-wide text-white uppercase shadow-md backdrop-blur-sm duration-300 fade-in zoom-in md:px-3 md:py-1 md:text-xs"
+                    class="bg-opacity-95 flex animate-in items-center gap-1 rounded-full border border-emerald-400/50 bg-emerald-500 px-2 py-0.5 text-xs font-bold tracking-wide text-white uppercase shadow-md backdrop-blur-sm duration-300 fade-in zoom-in md:px-3 md:py-1 md:text-xs"
                 >
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -137,7 +137,7 @@ const displayTags = computed(() =>
 
             <div
                 v-if="discountBadge && hasDiscount"
-                class="absolute top-2 right-2 z-10 rounded-full bg-ink px-2 py-0.5 text-[11px] font-bold tracking-wide text-white uppercase shadow-sm md:top-3 md:right-3 md:px-3 md:py-1"
+                class="absolute top-2 right-2 z-10 rounded-full bg-ink px-2 py-0.5 text-xs font-bold tracking-wide text-white uppercase shadow-sm md:top-3 md:right-3 md:px-3 md:py-1"
             >
                 {{
                     discountBadge.type === 'percent'
@@ -151,7 +151,7 @@ const displayTags = computed(() =>
                 class="absolute inset-0 z-20 flex items-center justify-center bg-white/50 backdrop-blur-[1px]"
             >
                 <span
-                    class="rounded-full border border-white/20 bg-black px-2 py-1 text-[11px] font-bold tracking-widest text-white uppercase md:px-3 md:py-1 md:text-xs"
+                    class="rounded-full border border-white/20 bg-black px-2 py-1 text-xs font-bold tracking-widest text-white uppercase md:px-3 md:py-1 md:text-xs"
                 >
                     Sold Out
                 </span>
@@ -161,12 +161,12 @@ const displayTags = computed(() =>
         <div class="relative flex flex-1 flex-col p-3 md:p-4">
             <div class="mb-1 flex items-center justify-between gap-1">
                 <span
-                    class="max-w-[60%] truncate text-[11px] font-extrabold tracking-widest text-gray-500 uppercase transition-colors hover:text-brand-700 md:text-xs"
+                    class="max-w-[60%] truncate text-xs font-extrabold tracking-widest text-gray-500 uppercase transition-colors hover:text-brand-700 md:text-xs"
                 >
                     {{ displayBrand }}
                 </span>
                 <span
-                    class="flex items-center gap-1 text-[11px] font-semibold md:text-xs"
+                    class="flex items-center gap-1 text-xs font-semibold md:text-xs"
                     :class="
                         totalStock > 0 ? 'text-emerald-700' : 'text-gray-300'
                     "
@@ -205,14 +205,10 @@ const displayTags = computed(() =>
                     />
                 </svg>
 
-                <span
-                    class="pt-0.5 text-xs font-bold text-gray-800 md:text-[11px]"
-                >
+                <span class="pt-0.5 text-xs font-bold text-gray-800 md:text-xs">
                     {{ ratingValue > 0 ? ratingValue.toFixed(1) : 'New' }}
                 </span>
-                <span
-                    class="ml-0.5 pt-0.5 text-[11px] text-gray-500 md:text-xs"
-                >
+                <span class="ml-0.5 pt-0.5 text-xs text-gray-500 md:text-xs">
                     ({{ reviewCount }})
                 </span>
             </div>
@@ -223,7 +219,7 @@ const displayTags = computed(() =>
                 <span
                     v-for="tag in displayTags"
                     :key="tag"
-                    class="rounded border border-gray-100 bg-gray-50 px-1.5 py-0.5 text-[11px] font-bold tracking-wider text-gray-500 uppercase md:text-[11px]"
+                    class="rounded border border-gray-100 bg-gray-50 px-1.5 py-0.5 text-xs font-bold tracking-wider text-gray-500 uppercase md:text-xs"
                 >
                     {{ tag }}
                 </span>

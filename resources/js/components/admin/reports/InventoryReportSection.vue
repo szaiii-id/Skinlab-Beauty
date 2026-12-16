@@ -19,7 +19,7 @@ defineProps<{
                 >
                     Total Asset Valuation (Warehouse)
                 </p>
-                <h2 class="mt-2 text-5xl font-black tracking-tight">
+                <h2 class="mt-2 text-2xl font-black tracking-tight md:text-3xl">
                     {{ formatIDR(data.assetValue || 0) }}
                 </h2>
                 <p class="mt-4 text-sm text-slate-500">
@@ -54,7 +54,7 @@ defineProps<{
                             <p class="text-sm font-bold text-slate-700">
                                 {{ item.name }}
                             </p>
-                            <p class="text-[10px] text-slate-400">
+                            <p class="text-xs text-slate-400">
                                 {{ item.sku }}
                             </p>
                         </div>
@@ -62,7 +62,7 @@ defineProps<{
                             <p class="text-sm font-bold">
                                 {{ item.stock }} pcs
                             </p>
-                            <p class="text-[10px] text-rose-500">
+                            <p class="text-xs text-rose-500">
                                 {{ formatIDR(item.value) }}
                             </p>
                         </div>
@@ -110,7 +110,7 @@ defineProps<{
                     Recent Stock Movements (Audit Trail)
                 </h3>
             </div>
-            <table class="w-full text-left text-sm">
+            <table class="responsive-table w-full text-left text-sm">
                 <thead
                     class="bg-slate-50 text-xs font-bold text-slate-500 uppercase"
                 >
@@ -129,19 +129,28 @@ defineProps<{
                         :key="i"
                         class="hover:bg-slate-50/50"
                     >
-                        <td class="px-6 py-4 font-mono text-slate-500">
+                        <td
+                            data-label="Date"
+                            class="px-6 py-4 font-mono text-slate-500"
+                        >
                             {{ log.date }}
                         </td>
-                        <td class="px-6 py-4 font-bold text-slate-700">
+                        <td
+                            data-label="SKU"
+                            class="px-6 py-4 font-bold text-slate-700"
+                        >
                             {{ log.ref }}
                         </td>
-                        <td class="px-6 py-4 text-slate-600">
+                        <td
+                            data-label="Product"
+                            class="px-6 py-4 text-slate-600"
+                        >
                             {{ log.item }}
                         </td>
 
-                        <td class="px-6 py-4">
+                        <td data-label="Type" class="px-6 py-4">
                             <span
-                                class="rounded-md border px-2.5 py-1 text-[10px] font-bold tracking-wide uppercase"
+                                class="rounded-md border px-2.5 py-1 text-xs font-bold tracking-wide uppercase"
                                 :class="{
                                     'border-emerald-200 bg-emerald-100 text-emerald-700':
                                         log.type === 'IN',
@@ -156,6 +165,7 @@ defineProps<{
                         </td>
 
                         <td
+                            data-label="Qty"
                             class="px-6 py-4 text-right font-mono font-bold"
                             :class="{
                                 'text-emerald-600': log.type === 'IN',
@@ -166,6 +176,7 @@ defineProps<{
                             {{ log.change }}
                         </td>
                         <td
+                            data-label="Current Stock"
                             class="px-6 py-4 text-right font-mono text-slate-500"
                         >
                             {{ log.current_stock }}
