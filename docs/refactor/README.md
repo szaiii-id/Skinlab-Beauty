@@ -9,7 +9,7 @@ Setiap keputusan yang sudah disepakati dicatat di sini supaya sesi berikutnya
 | Keputusan | Pilihan |
 |---|---|
 | Urutan mulai | Fondasi + bug kritis dulu (PR 1 & 2), baru modularisasi, desain, hardening |
-| Arah visual | **Clinical clean**: putih bersih, sage green, tipografi tegas, kesan dermatologis |
+| Arah visual | **Clinical clean**: putih bersih, rose sebagai satu-satunya warna brand, tipografi tegas, kesan dermatologis |
 | Strategi branch | Buat `main` (rilis) + `develop` (integrasi), PR antar-branch |
 | Kedalaman security | Perbaiki temuan kritis (High/Medium) + test regresi. Bukan full audit 6 fase |
 | Testing | Piramida 4 tingkat: unit, component, integration, E2E (+ WCAG/OWASP/a11y) |
@@ -28,6 +28,10 @@ Setiap keputusan yang sudah disepakati dicatat di sini supaya sesi berikutnya
 | `05-error-handling.md` | Pesan manusiawi, katalog `lang/id/errors.php`, anti-leak, 16 titik bocor | Rencana PR 2 + 5 |
 | `06-pemulihan-database.md` | Konteks kehilangan DB lama, hasil pemulihan, yang hilang permanen | Fakta (sudah terjadi) |
 | `07-github-workflow.md` | MCP GitHub, branch `main`/`develop`, issue/PR/review, templates | Rencana PR 1 |
+| `08-matrik-cakupan-test.md` | Ketertelusuran fitur/role/jalur ke test nyata, baseline coverage | Fakta + aturan pemeliharaan |
+| `09-audit-ui-ux.md` | Audit UI/UX berbasis bukti (74 pemindaian, axe, detektor, 536 screenshot), 10 keluhan + 8 blocker | Fakta (2026-12-16) |
+| `10-perbaikan-ui-ux.md` | Sistem desain, workstream A–G, PR 1–2, kriteria penerimaan, gate verifikasi | Rencana eksekusi |
+| `11-panduan-bahasa-ui.md` | Nada, glosarium, jargon terlarang, pemetaan status, pola pesan | Aturan wajib |
 | `../ARCHITECTURE.md` | Alur aplikasi saat ini (user, admin, eksternal) + blocker | Fakta (kondisi sekarang) |
 | `../../PRODUCT.md` | Konteks produk untuk pekerjaan desain | Fakta + target desain |
 | `../../DESIGN.md` | Brief visual clinical clean (target, belum diterapkan) | Target PR 4 |
