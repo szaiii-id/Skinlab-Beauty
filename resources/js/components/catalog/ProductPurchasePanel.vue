@@ -322,6 +322,7 @@ defineEmits<{
                     :class="wishlistButtonClasses"
                     class="flex h-[56px] w-[56px] shrink-0 items-center justify-center rounded-2xl border-2 transition-all hover:shadow-lg active:scale-95"
                     title="Wishlist"
+                    aria-label="Wishlist"
                 >
                     <Heart
                         class="h-6 w-6 transition-transform hover:scale-110"
@@ -335,6 +336,7 @@ defineEmits<{
                     :class="addToCartButtonClasses"
                     class="flex h-[56px] w-[56px] shrink-0 items-center justify-center rounded-2xl border-2 transition-all hover:shadow-lg active:scale-95 disabled:opacity-50"
                     title="Add to Cart"
+                    aria-label="Add to Cart"
                 >
                     <ShoppingCart
                         class="h-6 w-6 transition-transform hover:scale-110"
@@ -395,6 +397,8 @@ defineEmits<{
             :disabled="!currentVariant || isAdding || isRemoving"
             :class="wishlistButtonClasses"
             class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border transition-all active:scale-95"
+            aria-label="Wishlist"
+            title="Wishlist"
         >
             <Heart class="h-6 w-6" :class="isWished ? 'fill-current' : ''" />
         </button>
@@ -403,6 +407,8 @@ defineEmits<{
             @click="$emit('add-to-cart')"
             :disabled="isOutOfStock || isAddingToCart || showCartPopup"
             class="flex h-12 w-14 items-center justify-center rounded-xl border border-rose-200 bg-white text-rose-600 transition-all hover:bg-rose-50 active:scale-95"
+            aria-label="Add to Cart"
+            title="Add to Cart"
         >
             <ShoppingCart class="h-6 w-6" />
         </button>

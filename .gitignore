@@ -33,6 +33,7 @@ frankenphp
 frankenphp-worker.php
 
 # Local tooling / recovery working files
+/screenshots
 /coverage
 /.serena
 /test-results/
