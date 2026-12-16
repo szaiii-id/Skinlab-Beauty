@@ -49,7 +49,7 @@ onMounted(() => {
             class="h-full w-full"
         >
             <SwiperSlide
-                v-for="slide in slides"
+                v-for="(slide, index) in slides"
                 :key="slide.id"
                 class="relative"
             >
@@ -63,6 +63,8 @@ onMounted(() => {
                         <img
                             :src="slide.image ?? undefined"
                             :alt="slide.title ?? undefined"
+                            :loading="index === 0 ? 'eager' : 'lazy'"
+                            decoding="async"
                             class="absolute top-0 left-0 h-full w-full object-cover transition-transform duration-1000 group-hover:scale-105"
                         />
 

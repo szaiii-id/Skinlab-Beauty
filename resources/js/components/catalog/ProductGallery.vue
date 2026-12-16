@@ -60,6 +60,9 @@ const modules = [Pagination, Navigation, EffectFade];
                         <img
                             :src="img.src"
                             :alt="productName"
+                            :loading="index === 0 ? 'eager' : 'lazy'"
+                            :fetchpriority="index === 0 ? 'high' : 'auto'"
+                            decoding="async"
                             class="h-full w-auto max-w-full object-contain mix-blend-multiply drop-shadow-xl transition-transform duration-700 hover:scale-110"
                             :class="{
                                 'opacity-50 grayscale': isOutOfStock,
