@@ -132,8 +132,15 @@ class CatalogServicesTest extends TestCase
             'name' => 'Gentle Cleanser', 'description' => 'Sabun wajah lembut',
             'brand_id' => $brand->id, 'category_id' => $category->id,
         ]);
+        // Explicit brand/category: factory-generated lorem names can
+        // randomly contain a search term (e.g. the lorem word "labore"),
+        // which made the count assertions below order-dependent flakes
+        // that Infection's randomized initial run exposed.
+        $otherBrand = Brand::factory()->create(['name' => 'Zenora']);
+        $otherCategory = Category::factory()->create(['name' => 'Bath Series']);
         Product::factory()->create([
             'name' => 'Body Lotion', 'description' => 'Losion tubuh',
+            'brand_id' => $otherBrand->id, 'category_id' => $otherCategory->id,
         ]);
 
         $service = app(ProductService::class);
