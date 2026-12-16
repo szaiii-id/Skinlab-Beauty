@@ -33,7 +33,7 @@ Klaim yang **tidak** boleh dipakai karena tidak terbukti di produk: efektivitas 
 
 ## Arah visual yang disepakati pemilik proyek
 
-**Clinical clean**: putih bersih dengan hijau sage lembut, tipografi tegas, kesan klinik dermatologi yang terpercaya dan rapi — bukan pastel generik, bukan gradien ungu template AI. Detail token di `DESIGN.md`.
+**Clinical clean**: putih bersih dengan rose brand yang konsisten di semua permukaan (storefront dan admin), tipografi tegas, kesan klinik dermatologi yang terpercaya dan rapi — bukan pastel generik, bukan gradien ungu template AI. Warna hijau hanya dipakai semantik untuk status sukses. Detail token di `DESIGN.md`.
 
 ## Batasan nyata saat ini
 

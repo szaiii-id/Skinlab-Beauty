@@ -140,7 +140,7 @@ defineProps<{
                         </div>
                     </div>
                     <span
-                        class="rounded-md border border-emerald-100 bg-white px-2.5 py-1 text-[10px] font-bold tracking-wide text-emerald-700 uppercase shadow-sm"
+                        class="rounded-md border border-brand-200 bg-white px-2.5 py-1 text-xs font-bold tracking-wide text-brand-700 uppercase shadow-sm"
                     >
                         Completed
                     </span>

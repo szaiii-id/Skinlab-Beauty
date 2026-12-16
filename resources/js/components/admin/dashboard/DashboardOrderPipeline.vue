@@ -28,7 +28,7 @@ defineProps<{
                 {{ orderStats.processing }}
             </h4>
             <div
-                class="mt-1 flex items-center justify-center gap-1.5 text-[10px] font-bold tracking-wider text-blue-400 uppercase"
+                class="mt-1 flex items-center justify-center gap-1.5 text-xs font-bold tracking-wider text-blue-400 uppercase"
             >
                 <Loader2 class="h-3 w-3 animate-spin" />
                 Processing
@@ -49,7 +49,7 @@ defineProps<{
                 {{ orderStats.pickup }}
             </h4>
             <div
-                class="mt-1 flex items-center justify-center gap-1.5 text-[10px] font-bold tracking-wider text-amber-400 uppercase"
+                class="mt-1 flex items-center justify-center gap-1.5 text-xs font-bold tracking-wider text-amber-400 uppercase"
             >
                 <Package class="h-3 w-3" /> Ready Pickup
             </div>
@@ -61,15 +61,15 @@ defineProps<{
                     status: 'shipped',
                 })
             "
-            class="group cursor-pointer rounded-2xl border border-emerald-100 bg-emerald-50/50 p-4 text-center transition hover:bg-emerald-100"
+            class="group cursor-pointer rounded-2xl border border-brand-100 bg-brand-50/50 p-4 text-center transition hover:bg-brand-100"
         >
             <h4
-                class="text-2xl font-black text-emerald-700 transition-transform group-hover:scale-110"
+                class="text-2xl font-black text-brand-700 transition-transform group-hover:scale-110"
             >
                 {{ orderStats.shipped }}
             </h4>
             <div
-                class="mt-1 flex items-center justify-center gap-1.5 text-[10px] font-bold tracking-wider text-emerald-400 uppercase"
+                class="mt-1 flex items-center justify-center gap-1.5 text-xs font-bold tracking-wider text-brand-400 uppercase"
             >
                 <Truck class="h-3 w-3" /> Shipped
             </div>

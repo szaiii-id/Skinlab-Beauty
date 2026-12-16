@@ -35,10 +35,10 @@ const { isTrendingUp, trendColor, chartPoints, chartPath, areaPath } =
                 >
                     Net Revenue
                 </p>
-                <h3 class="mt-2 text-2xl font-black text-emerald-600">
+                <h3 class="mt-2 text-2xl font-black text-brand-600">
                     {{ formatIDR(data.summary?.net_revenue || 0) }}
                 </h3>
-                <p class="mt-1 text-[10px] text-slate-400">*Excl. Shipping</p>
+                <p class="mt-1 text-xs text-slate-400">*Excl. Shipping</p>
             </div>
             <div
                 class="rounded-3xl border border-slate-50 bg-white p-6 shadow-sm"
@@ -94,7 +94,7 @@ const { isTrendingUp, trendColor, chartPoints, chartPath, areaPath } =
                             </div>
                         </div>
                         <div class="text-right">
-                            <p class="font-bold text-emerald-600">
+                            <p class="font-bold text-brand-600">
                                 {{ formatIDR(prod.revenue) }}
                             </p>
                             <p class="text-xs text-slate-400">
@@ -245,7 +245,7 @@ const { isTrendingUp, trendColor, chartPoints, chartPath, areaPath } =
                                     class="flex flex-col items-center justify-center"
                                 >
                                     <div
-                                        class="z-50 rounded bg-slate-800 px-2 py-1 text-[10px] whitespace-nowrap text-white shadow-lg"
+                                        class="z-50 rounded bg-slate-800 px-2 py-1 text-xs whitespace-nowrap text-white shadow-lg"
                                     >
                                         <span
                                             class="block text-center font-bold"
