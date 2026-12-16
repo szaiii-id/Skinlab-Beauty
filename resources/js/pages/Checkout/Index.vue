@@ -21,6 +21,7 @@ const props = withDefaults(
         subtotal?: number;
         user_address?: UserAddressRow | null;
         midtrans_client_key?: string;
+        midtrans_snap_url?: string;
         available_vouchers?: CheckoutVoucher[];
     }>(),
     {
@@ -28,6 +29,7 @@ const props = withDefaults(
         subtotal: 0,
         user_address: null,
         midtrans_client_key: '',
+        midtrans_snap_url: '',
         available_vouchers: () => [],
     },
 );
@@ -155,20 +157,24 @@ const submitOrder = () => {
         preserveScroll: true,
         onSuccess: () => {
             if (form.payment_method === 'online_payment') {
-                const snapToken = (
-                    page.props.flash as { snap_token?: string } | undefined
-                )?.snap_token;
+                const flash = page.props.flash as
+                    | { snap_token?: string; order_id?: number }
+                    | undefined;
+                const snapToken = flash?.snap_token;
+                const paymentUrl = flash?.order_id
+                    ? `/checkout/payment/${flash.order_id}`
+                    : '/checkout/success';
                 if (snapToken && window.snap) {
                     window.snap.pay(snapToken, {
-                        onSuccess: () => router.visit('/checkout/success'),
-                        onPending: () => router.visit('/checkout/success'),
+                        onSuccess: () => router.visit(paymentUrl),
+                        onPending: () => router.visit(paymentUrl),
                         onError: () =>
                             Swal.fire(
                                 'Payment Failed',
                                 'Transaction could not be completed.',
                                 'error',
                             ),
-                        onClose: () => console.log('Popup closed'),
+                        onClose: () => router.visit(paymentUrl),
                     });
                 }
             } else {
@@ -184,7 +190,9 @@ const submitOrder = () => {
 
 onMounted(() => {
     const script = document.createElement('script');
-    script.src = 'https://app.sandbox.midtrans.com/snap/snap.js';
+    script.src =
+        props.midtrans_snap_url ||
+        'https://app.sandbox.midtrans.com/snap/snap.js';
     script.setAttribute('data-client-key', props.midtrans_client_key);
     document.head.appendChild(script);
 

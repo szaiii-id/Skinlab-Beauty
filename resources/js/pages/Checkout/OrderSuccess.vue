@@ -1,11 +1,18 @@
 <script setup lang="ts">
 import AppNavbarLayout from '@/layouts/app/AppNavbarLayout.vue';
-import { Head, Link, router } from '@inertiajs/vue3';
-import { onMounted, onUnmounted, ref } from 'vue';
+import { Head, Link, router, usePage } from '@inertiajs/vue3';
+import { computed, onMounted, onUnmounted, ref } from 'vue';
 
 defineOptions({
     layout: AppNavbarLayout,
 });
+
+const page = usePage();
+const orderId = computed(
+    () =>
+        (page.props.flash as { order_id?: number } | undefined)?.order_id ??
+        null,
+);
 
 // --- AUTO REDIRECT LOGIC ---
 const countdown = ref(5); // 5 Seconds delay
@@ -44,7 +51,7 @@ onUnmounted(() => {
             class="relative w-full max-w-md transform overflow-hidden rounded-2xl border border-brand-100 bg-white p-10 text-center shadow-xl transition-all"
         >
             <div
-                class="animate-bounce-slow mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-green-100"
+                class="animate-success-pop mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-green-100"
             >
                 <svg
                     class="h-12 w-12 text-green-600"
@@ -79,6 +86,14 @@ onUnmounted(() => {
             </p>
 
             <div class="space-y-4">
+                <Link
+                    v-if="orderId"
+                    :href="`/checkout/payment/${orderId}`"
+                    class="flex w-full items-center justify-center gap-2 rounded-xl border-2 border-brand-600 bg-white px-4 py-3.5 text-base font-bold text-brand-700 transition-all hover:bg-brand-50"
+                >
+                    Lihat Instruksi Pembayaran
+                </Link>
+
                 <button
                     @click="redirectToDashboard"
                     class="flex w-full items-center justify-center gap-2 rounded-xl border border-transparent bg-brand-600 px-4 py-3.5 text-base font-bold text-white shadow-lg shadow-brand-200 transition-all hover:bg-brand-700 hover:shadow-brand-300"
@@ -98,18 +113,16 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
-.animate-bounce-slow {
-    animation: bounce 2s infinite;
+.animate-success-pop {
+    animation: success-pop 2s ease-out infinite;
 }
-@keyframes bounce {
+@keyframes success-pop {
     0%,
     100% {
-        transform: translateY(-5%);
-        animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+        transform: translateY(0) scale(1);
     }
     50% {
-        transform: translateY(0);
-        animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+        transform: translateY(-4px) scale(1.03);
     }
 }
 </style>

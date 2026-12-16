@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Exceptions\DomainException;
+use App\Models\Order;
 use App\Models\ProductVariant;
 use App\Models\UserAddress;
 use App\Models\UserReward;
@@ -109,6 +110,7 @@ class CheckoutController extends Controller
             'isDirectPurchase' => ! $request->has('from_cart'),
             'user_address' => $defaultAddress,
             'midtrans_client_key' => config('midtrans.client_key'),
+            'midtrans_snap_url' => $this->midtransSnapUrl(),
             'available_vouchers' => $availableVouchers,
         ]);
     }
@@ -140,11 +142,15 @@ class CheckoutController extends Controller
 
             // 3. Check Midtrans Token (For Frontend Popup)
             if ($order->snap_token) {
-                return back()->with('snap_token', $order->snap_token);
+                return back()
+                    ->with('snap_token', $order->snap_token)
+                    ->with('order_id', $order->id);
             }
 
             // 4. Success (COD / Manual)
-            return to_route('checkout.success')->with('toast_success', 'Order placed successfully!');
+            return to_route('checkout.success')
+                ->with('toast_success', 'Order placed successfully!')
+                ->with('order_id', $order->id);
 
         } catch (DomainException $e) {
             return back()->with('toast_error', $e->getMessage());
@@ -164,5 +170,42 @@ class CheckoutController extends Controller
     public function success(): Response
     {
         return Inertia::render('Checkout/OrderSuccess');
+    }
+
+    /**
+     * Dedicated payment page for one order: gateway actions for online
+     * payment (re-open Snap with the stored token) and cash-on-delivery
+     * instructions. Scoped to the owner like order tracking — another
+     * user's order is a 404, not a 403.
+     */
+    public function payment(Order $order): Response
+    {
+        $order = Order::where('user_id', Auth::id())
+            ->findOrFail($order->id);
+
+        return Inertia::render('Checkout/Payment', [
+            'order' => [
+                'id' => $order->id,
+                'order_number' => $order->order_number,
+                'subtotal' => $order->subtotal,
+                'shipping_cost' => $order->shipping_cost,
+                'total_amount' => $order->total_amount,
+                'payment_method' => $order->payment_method,
+                'payment_status' => $order->payment_status,
+                'order_status' => $order->order_status,
+                'snap_token' => $order->payment_status === 'paid' ? null : $order->snap_token,
+                'items_count' => $order->items()->count(),
+                'created_at' => $order->created_at?->toDateTimeString(),
+            ],
+            'midtrans_client_key' => config('midtrans.client_key'),
+            'midtrans_snap_url' => $this->midtransSnapUrl(),
+        ]);
+    }
+
+    private function midtransSnapUrl(): string
+    {
+        return config('midtrans.is_production')
+            ? 'https://app.midtrans.com/snap/snap.js'
+            : 'https://app.sandbox.midtrans.com/snap/snap.js';
     }
 }
