@@ -24,7 +24,7 @@ defineProps<{
                         Potential Revenue Loss (Cancelled)
                     </p>
                     <h2
-                        class="text-4xl font-black tracking-tight text-rose-600"
+                        class="text-3xl font-black tracking-tight text-brand-600"
                     >
                         {{ formatIDR(data.potentialLoss || 0) }}
                     </h2>
@@ -92,7 +92,7 @@ defineProps<{
                 Recent Product Returns
             </h3>
             <div class="overflow-x-auto">
-                <table class="w-full text-left text-sm">
+                <table class="responsive-table w-full text-left text-sm">
                     <thead
                         class="border-b border-slate-100 bg-slate-50 text-xs font-bold text-slate-500 uppercase"
                     >
@@ -109,18 +109,30 @@ defineProps<{
                             :key="ret.id"
                             class="transition-colors hover:bg-slate-50"
                         >
-                            <td class="px-4 py-3 font-mono text-slate-600">
+                            <td
+                                data-label="Date"
+                                class="px-4 py-3 font-mono text-slate-600"
+                            >
                                 {{ formatDate(ret.created_at) }}
                             </td>
-                            <td class="px-4 py-3 font-bold text-slate-800">
+                            <td
+                                data-label="Customer"
+                                class="px-4 py-3 font-bold text-slate-800"
+                            >
                                 {{ ret.order?.user?.name || 'Guest' }}
                             </td>
-                            <td class="px-4 py-3 text-slate-700">
+                            <td
+                                data-label="Reason"
+                                class="px-4 py-3 text-slate-700"
+                            >
                                 {{ ret.reason }}
                             </td>
-                            <td class="px-4 py-3 text-center">
+                            <td
+                                data-label="Status"
+                                class="px-4 py-3 text-center"
+                            >
                                 <span
-                                    class="rounded border px-2 py-1 text-[10px] font-bold tracking-wide uppercase"
+                                    class="rounded border px-2 py-1 text-xs font-bold tracking-wide uppercase"
                                     :class="
                                         ret.status === 'approved'
                                             ? 'border-emerald-200 bg-emerald-100 text-emerald-700'

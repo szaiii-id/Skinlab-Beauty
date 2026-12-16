@@ -159,7 +159,7 @@ const rejectCancellation = () => {
                 >
                     <div>
                         <p
-                            class="text-[10px] font-bold tracking-wider text-gray-400 uppercase"
+                            class="text-xs font-bold tracking-wider text-gray-400 uppercase"
                         >
                             Order Number
                         </p>
@@ -171,7 +171,7 @@ const rejectCancellation = () => {
                     </div>
                     <div class="text-right">
                         <p
-                            class="text-[10px] font-bold tracking-wider text-gray-400 uppercase"
+                            class="text-xs font-bold tracking-wider text-gray-400 uppercase"
                         >
                             Customer
                         </p>
@@ -239,7 +239,7 @@ const rejectCancellation = () => {
                         >
                             {{ form.errors.admin_note }}
                         </p>
-                        <p v-else class="ml-auto text-[10px] text-gray-400">
+                        <p v-else class="ml-auto text-xs text-gray-400">
                             * Required only if rejecting
                         </p>
                     </div>
@@ -260,7 +260,7 @@ const rejectCancellation = () => {
                 <button
                     @click="approveCancellation"
                     :disabled="form.processing"
-                    class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 py-3 font-bold text-white transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-red-200 active:translate-y-0 disabled:opacity-50"
+                    class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-red-600 py-3 font-bold text-white transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-red-200 active:translate-y-0 disabled:opacity-50"
                 >
                     <span v-if="form.processing" class="animate-spin">⏳</span>
                     <CheckCircle v-else class="h-4 w-4" />

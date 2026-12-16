@@ -28,7 +28,7 @@ defineProps<{
         <div>
             <div class="mb-2 flex items-center gap-3">
                 <span
-                    class="rounded-sm px-2 py-1 text-[10px] font-bold tracking-[0.2em] uppercase"
+                    class="rounded-sm px-2 py-1 text-xs font-bold tracking-[0.2em] uppercase"
                     :class="
                         activeTab === 'inventory'
                             ? 'bg-slate-700 text-slate-300'

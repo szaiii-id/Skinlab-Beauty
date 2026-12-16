@@ -23,7 +23,7 @@ defineEmits<{
             class="flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-semibold transition-all duration-200 sm:px-4 sm:py-2.5 sm:text-sm"
             :class="
                 currentStatus === tab.id
-                    ? 'border-rose-600 bg-rose-600 text-white shadow-md'
+                    ? 'border-brand-600 bg-brand-600 text-white shadow-md'
                     : 'border-gray-200 bg-white text-gray-600 hover:border-gray-300 hover:bg-gray-50'
             "
         >
@@ -31,7 +31,7 @@ defineEmits<{
 
             <span
                 v-if="counts[tab.id] > 0"
-                class="min-w-[20px] rounded-full px-1.5 py-0.5 text-center text-[10px] font-bold"
+                class="min-w-[20px] rounded-full px-1.5 py-0.5 text-center text-xs font-bold"
                 :class="
                     currentStatus === tab.id
                         ? 'bg-white/20 text-white'

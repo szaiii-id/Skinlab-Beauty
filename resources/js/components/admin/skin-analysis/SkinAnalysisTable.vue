@@ -29,7 +29,9 @@ defineEmits<{
         class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
     >
         <div class="overflow-x-auto">
-            <table class="min-w-full divide-y divide-slate-100">
+            <table
+                class="responsive-table min-w-full divide-y divide-slate-100"
+            >
                 <thead class="bg-slate-50/80">
                     <tr>
                         <th class="w-10 px-6 py-4">
@@ -90,7 +92,7 @@ defineEmits<{
                             />
                         </td>
 
-                        <td class="px-6 py-4">
+                        <td data-label="Customer Profile" class="px-6 py-4">
                             <div class="flex items-center gap-3.5">
                                 <div
                                     class="flex h-10 w-10 items-center justify-center rounded-full border border-white bg-gradient-to-br from-slate-100 to-slate-200 text-sm font-bold text-slate-600 shadow-inner"
@@ -116,7 +118,7 @@ defineEmits<{
                             </div>
                         </td>
 
-                        <td class="px-6 py-4">
+                        <td data-label="Diagnosis" class="px-6 py-4">
                             <span
                                 class="inline-flex items-center rounded-full border px-3 py-1 text-xs font-bold"
                                 :class="getSkinTypeClass(profile.skin_type)"
@@ -125,20 +127,20 @@ defineEmits<{
                             </span>
                         </td>
 
-                        <td class="px-6 py-4">
+                        <td data-label="Primary Concerns" class="px-6 py-4">
                             <div class="flex flex-wrap gap-1.5">
                                 <span
                                     v-for="(
                                         concern, idx
                                     ) in profile.skin_concerns.slice(0, 2)"
                                     :key="idx"
-                                    class="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-600"
+                                    class="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs font-medium text-slate-600"
                                 >
                                     {{ concern }}
                                 </span>
                                 <span
                                     v-if="profile.skin_concerns.length > 2"
-                                    class="px-1 py-0.5 text-[10px] font-bold text-slate-400"
+                                    class="px-1 py-0.5 text-xs font-bold text-slate-400"
                                 >
                                     +{{ profile.skin_concerns.length - 2 }}
                                 </span>
@@ -146,6 +148,7 @@ defineEmits<{
                         </td>
 
                         <td
+                            data-label="Last Analysis"
                             class="px-6 py-4 text-sm font-medium text-slate-500"
                         >
                             {{ formatDate(profile.updated_at) }}

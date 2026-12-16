@@ -28,7 +28,7 @@ defineEmits<{
         <div class="custom-scrollbar flex-1 space-y-6 overflow-y-auto p-6">
             <div>
                 <p
-                    class="mb-3 text-[10px] font-bold tracking-wider text-gray-400 uppercase"
+                    class="mb-3 text-xs font-bold tracking-wider text-gray-400 uppercase"
                 >
                     Skin Type
                 </p>
@@ -61,7 +61,7 @@ defineEmits<{
 
             <div>
                 <p
-                    class="mb-3 text-[10px] font-bold tracking-wider text-gray-400 uppercase"
+                    class="mb-3 text-xs font-bold tracking-wider text-gray-400 uppercase"
                 >
                     Concerns
                 </p>

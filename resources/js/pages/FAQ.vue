@@ -46,16 +46,16 @@ const faqs = [
 <template>
     <Head title="FAQ" />
 
-    <div class="min-h-screen bg-rose-50/30 py-10 font-sans md:py-20">
+    <div class="min-h-screen bg-brand-50/30 py-10 font-sans md:py-20">
         <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
             <section class="mb-10 text-center md:mb-16">
                 <div
-                    class="mb-4 inline-flex items-center justify-center rounded-full bg-rose-100 p-3 text-rose-600"
+                    class="mb-4 inline-flex items-center justify-center rounded-full bg-brand-100 p-3 text-brand-600"
                 >
                     <HelpCircle class="h-6 w-6" />
                 </div>
                 <h1
-                    class="mb-3 text-3xl font-extrabold tracking-tight text-gray-900 md:text-5xl"
+                    class="mb-3 text-2xl font-extrabold tracking-tight text-gray-900 md:text-4xl"
                 >
                     Frequently Asked Questions
                 </h1>
@@ -68,12 +68,12 @@ const faqs = [
             </section>
 
             <section
-                class="overflow-hidden rounded-2xl border border-rose-100 bg-white shadow-xl shadow-rose-100/50 md:rounded-3xl"
+                class="overflow-hidden rounded-2xl border border-brand-100 bg-white shadow-xl shadow-brand-100/50 md:rounded-3xl"
             >
                 <Accordion
                     type="single"
                     collapsible
-                    class="w-full divide-y divide-rose-50"
+                    class="w-full divide-y divide-brand-50"
                 >
                     <AccordionItem
                         v-for="faq in faqs"
@@ -82,7 +82,7 @@ const faqs = [
                         class="border-b-0"
                     >
                         <AccordionTrigger
-                            class="px-5 py-4 text-left text-base font-bold text-gray-800 transition-colors hover:bg-rose-50/30 hover:text-rose-600 md:px-8 md:py-5 md:text-lg [&[data-state=open]]:text-rose-600"
+                            class="px-5 py-4 text-left text-base font-bold text-gray-800 transition-colors hover:bg-brand-50/30 hover:text-brand-600 md:px-8 md:py-5 md:text-lg [&[data-state=open]]:text-brand-600"
                         >
                             {{ faq.question }}
                         </AccordionTrigger>
@@ -98,10 +98,12 @@ const faqs = [
 
             <section class="mt-10 text-center md:mt-16">
                 <div
-                    class="inline-block rounded-2xl border border-dashed border-rose-200 bg-white p-6 shadow-sm"
+                    class="inline-block rounded-2xl border border-dashed border-brand-200 bg-white p-6 shadow-sm"
                 >
                     <div class="flex flex-col items-center gap-4 md:flex-row">
-                        <div class="rounded-full bg-rose-50 p-3 text-rose-600">
+                        <div
+                            class="rounded-full bg-brand-50 p-3 text-brand-600"
+                        >
                             <MessageCircle class="h-5 w-5" />
                         </div>
                         <div class="text-left">
@@ -115,7 +117,7 @@ const faqs = [
                         </div>
                         <Link
                             href="/contact"
-                            class="w-full rounded-xl bg-rose-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-rose-200 transition-colors hover:bg-rose-700 md:w-auto"
+                            class="w-full rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-brand-200 transition-colors hover:bg-brand-700 md:w-auto"
                         >
                             Contact Us
                         </Link>

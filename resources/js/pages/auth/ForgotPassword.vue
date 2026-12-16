@@ -75,7 +75,7 @@ const submit = () => {
 
         <form @submit.prevent="submit" class="space-y-6" novalidate>
             <div class="grid gap-2">
-                <Label for="email" class="text-base font-medium text-rose-700">
+                <Label for="email" class="text-base font-medium text-brand-700">
                     Email Address
                 </Label>
                 <Input
@@ -90,7 +90,7 @@ const submit = () => {
                     :class="{
                         'border-red-500 bg-red-50/10 focus:border-red-500 focus:ring-red-500':
                             form.errors.email || clientErrors.email,
-                        'border-gray-300 focus:border-rose-500 focus:ring-rose-500':
+                        'border-gray-300 focus:border-brand-500 focus:ring-brand-500':
                             !form.errors.email && !clientErrors.email,
                     }"
                 />
@@ -101,7 +101,7 @@ const submit = () => {
 
             <div class="flex items-center justify-center pt-2">
                 <Button
-                    class="w-full transform rounded-xl border-0 bg-gradient-to-r from-rose-500 to-pink-500 px-4 py-3 font-medium text-white shadow-lg transition-all duration-300 hover:scale-[1.02] hover:from-rose-600 hover:to-pink-600 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-70"
+                    class="w-full transform rounded-xl border-0 bg-brand-500 px-4 py-3 font-medium text-white shadow-lg transition-all duration-300 hover:scale-[1.02] hover:bg-brand-600 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-70"
                     :disabled="form.processing"
                     type="submit"
                 >
@@ -115,12 +115,12 @@ const submit = () => {
             </div>
 
             <div
-                class="border-t border-rose-100 pt-4 text-center text-sm text-gray-600"
+                class="border-t border-brand-100 pt-4 text-center text-sm text-gray-600"
             >
                 Remember your password?
                 <TextLink
                     href="/login"
-                    class="ml-1 font-bold text-rose-600 hover:text-rose-800 hover:underline"
+                    class="hover:text-brand-800 ml-1 font-bold text-brand-600 hover:underline"
                 >
                     Log in
                 </TextLink>

@@ -61,7 +61,7 @@ const {
                             SkinLab
                         </div>
                         <div
-                            class="mt-0.5 ml-0.5 text-[8px] font-bold tracking-[0.3em] text-brand-600 uppercase md:text-[9px]"
+                            class="mt-0.5 ml-0.5 text-xs font-bold tracking-[0.3em] text-brand-600 uppercase md:text-xs"
                         >
                             BEAUTY
                         </div>
@@ -193,7 +193,7 @@ const {
                             />
                             <span
                                 v-if="wishlistCount > 0"
-                                class="absolute top-0.5 right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-brand-600 text-[9px] font-bold text-white ring-2 ring-white"
+                                class="absolute top-0.5 right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-brand-600 text-xs font-bold text-white ring-2 ring-white"
                                 >{{ wishlistCount }}</span
                             >
                         </Link>
@@ -213,7 +213,7 @@ const {
                             />
                             <span
                                 v-if="cartCount > 0"
-                                class="absolute top-0.5 right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-brand-600 text-[9px] font-bold text-white ring-2 ring-white"
+                                class="absolute top-0.5 right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-brand-600 text-xs font-bold text-white ring-2 ring-white"
                                 >{{ cartCount }}</span
                             >
                         </Link>
@@ -242,7 +242,7 @@ const {
                             </div>
                             <span
                                 v-if="user && pendingOrdersCount > 0"
-                                class="absolute -top-1 right-0 flex h-4 w-4 animate-pulse items-center justify-center rounded-full bg-orange-500 text-[9px] font-bold text-white ring-2 ring-white"
+                                class="absolute -top-1 right-0 flex h-4 w-4 animate-pulse items-center justify-center rounded-full bg-orange-500 text-xs font-bold text-white ring-2 ring-white"
                                 >{{ pendingOrdersCount }}</span
                             >
                         </Link>

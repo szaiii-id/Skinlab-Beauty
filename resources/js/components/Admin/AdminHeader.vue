@@ -63,7 +63,7 @@ const greeting = computed(() => {
                         {{ user.name }}
                     </p>
                     <span
-                        class="inline-block rounded-full bg-brand-100 px-2 py-0.5 text-[10px] font-bold tracking-wider text-brand-700 uppercase"
+                        class="inline-block rounded-full bg-brand-100 px-2 py-0.5 text-xs font-bold tracking-wider text-brand-700 uppercase"
                     >
                         {{ user.role }}
                     </span>

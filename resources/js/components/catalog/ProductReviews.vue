@@ -80,7 +80,7 @@ const getInitials = (name?: string | null) =>
                         class="mb-1 flex items-end justify-center gap-2 md:justify-start"
                     >
                         <span
-                            class="text-5xl font-black tracking-tighter text-gray-900 md:text-6xl"
+                            class="text-4xl font-black tracking-tighter text-gray-900 md:text-5xl"
                             >{{ averageRating.toFixed(1) }}</span
                         >
                         <span
@@ -150,7 +150,7 @@ const getInitials = (name?: string | null) =>
                     <div class="flex gap-4">
                         <div class="shrink-0">
                             <div
-                                class="flex h-10 w-10 items-center justify-center rounded-full border border-white bg-gradient-to-br from-rose-100 to-pink-200 text-base font-black text-rose-700 shadow-sm ring-2 ring-rose-50 md:h-12 md:w-12 md:text-lg"
+                                class="flex h-10 w-10 items-center justify-center rounded-full border border-white bg-brand-100 text-base font-black text-brand-700 shadow-sm ring-2 ring-brand-50 md:h-12 md:w-12 md:text-lg"
                             >
                                 {{ getInitials(review.user?.name) }}
                             </div>
@@ -166,7 +166,7 @@ const getInitials = (name?: string | null) =>
                                     >
                                         {{ review.user?.name || 'Anonymous' }}
                                         <span
-                                            class="inline-flex items-center gap-0.5 rounded-full border border-emerald-100 bg-emerald-50 px-2 py-0.5 text-[10px] font-bold tracking-wider text-emerald-700 uppercase"
+                                            class="inline-flex items-center gap-0.5 rounded-full border border-emerald-100 bg-emerald-50 px-2 py-0.5 text-xs font-bold tracking-wider text-emerald-700 uppercase"
                                         >
                                             <ShieldCheck class="h-3 w-3" />
                                             Verified
@@ -232,7 +232,7 @@ const getInitials = (name?: string | null) =>
                                 >
                                     <div class="flex items-center gap-2">
                                         <div
-                                            class="flex h-5 w-5 items-center justify-center rounded-full bg-rose-600 text-white shadow-sm md:h-6 md:w-6"
+                                            class="flex h-5 w-5 items-center justify-center rounded-full bg-brand-600 text-white shadow-sm md:h-6 md:w-6"
                                         >
                                             <Store class="h-3 w-3" />
                                         </div>
@@ -241,12 +241,12 @@ const getInitials = (name?: string | null) =>
                                             >Skin Lab Beauty</span
                                         >
                                         <span
-                                            class="rounded bg-rose-100 px-1.5 py-0.5 text-[9px] font-bold text-rose-600 uppercase"
+                                            class="rounded bg-brand-100 px-1.5 py-0.5 text-xs font-bold text-brand-600 uppercase"
                                             >Seller</span
                                         >
                                     </div>
                                     <span
-                                        class="text-[10px] font-medium text-gray-400 md:text-xs"
+                                        class="text-xs font-medium text-gray-400 md:text-xs"
                                     >
                                         {{
                                             formatDate(

@@ -308,7 +308,7 @@ defineEmits<{
                                         {{ v.full_name }}
                                     </p>
                                     <p
-                                        class="text-[10px] font-medium text-gray-500"
+                                        class="text-xs font-medium text-gray-500"
                                     >
                                         {{ formatIDR(v.price) }}
                                     </p>
@@ -325,7 +325,7 @@ defineEmits<{
                                         v-model="
                                             getVariantForm(v.id).discount_type
                                         "
-                                        class="h-7 cursor-pointer rounded-md border-gray-300 bg-white py-1 pr-5 pl-1 text-[10px] font-bold text-gray-800 focus:ring-brand-600"
+                                        class="h-7 cursor-pointer rounded-md border-gray-300 bg-white py-1 pr-5 pl-1 text-xs font-bold text-gray-800 focus:ring-brand-600"
                                     >
                                         <option value="percent">%</option>
                                         <option value="fixed">Rp</option>
@@ -335,7 +335,7 @@ defineEmits<{
                                         v-model="
                                             getVariantForm(v.id).discount_value
                                         "
-                                        class="h-7 w-16 rounded-md border-gray-300 px-2 py-1 text-center text-[10px] font-bold text-brand-700 focus:ring-brand-600"
+                                        class="h-7 w-16 rounded-md border-gray-300 px-2 py-1 text-center text-xs font-bold text-brand-700 focus:ring-brand-600"
                                         placeholder="0"
                                     />
                                 </div>
@@ -343,7 +343,7 @@ defineEmits<{
                         </div>
                     </div>
                     <div
-                        class="border-t border-gray-200 bg-gray-50 px-4 py-2 text-right text-[10px] font-bold text-gray-600"
+                        class="border-t border-gray-200 bg-gray-50 px-4 py-2 text-right text-xs font-bold text-gray-600"
                     >
                         {{ form.variants.length }} variants selected.
                     </div>

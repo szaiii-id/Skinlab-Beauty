@@ -61,8 +61,8 @@ const setFormField = (
                         <h3
                             class="flex items-center gap-2 text-xl font-black tracking-tight text-gray-900"
                         >
-                            <span class="rounded-lg bg-rose-100 p-1.5"
-                                ><Ticket class="h-5 w-5 text-rose-600"
+                            <span class="rounded-lg bg-brand-100 p-1.5"
+                                ><Ticket class="h-5 w-5 text-brand-600"
                             /></span>
                             {{ isEdit ? 'Edit Reward' : 'Create New Reward' }}
                         </h3>
@@ -72,7 +72,7 @@ const setFormField = (
                     </div>
                     <button
                         @click="$emit('close')"
-                        class="rounded-full bg-gray-50 p-2 text-gray-400 transition-colors hover:bg-gray-100 hover:text-rose-500"
+                        class="rounded-full bg-gray-50 p-2 text-gray-400 transition-colors hover:bg-gray-100 hover:text-brand-500"
                     >
                         <X class="h-5 w-5" />
                     </button>
@@ -101,7 +101,7 @@ const setFormField = (
                         <button
                             type="submit"
                             :disabled="form.processing"
-                            class="flex-1 rounded-2xl bg-rose-600 py-4 text-sm font-bold text-white shadow-lg shadow-rose-200 transition-all hover:bg-rose-700 active:scale-[0.98] disabled:opacity-50"
+                            class="flex-1 rounded-2xl bg-brand-600 py-4 text-sm font-bold text-white shadow-lg shadow-brand-200 transition-all hover:bg-brand-700 active:scale-[0.98] disabled:opacity-50"
                         >
                             <span v-if="form.processing">Saving...</span>
                             <span v-else>{{
@@ -169,7 +169,7 @@ const setFormField = (
                 <button
                     @click="submit"
                     :disabled="form.processing"
-                    class="flex-1 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 py-3.5 font-bold text-white shadow-lg shadow-rose-200 transition-all active:scale-95"
+                    class="flex-1 rounded-xl bg-brand-600 py-3.5 font-bold text-white shadow-lg shadow-brand-200 transition-all active:scale-95"
                 >
                     <span v-if="form.processing">Saving...</span>
                     <span v-else>{{ isEdit ? 'Save Changes' : 'Create' }}</span>

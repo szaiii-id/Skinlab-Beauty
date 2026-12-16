@@ -48,9 +48,9 @@ const cardDesign = computed(() => {
             };
         default: // Bronze (Rose Gold - Theme Standard)
             return {
-                bg: 'bg-gradient-to-br from-rose-400 via-pink-500 to-rose-600',
+                bg: 'bg-brand-600',
                 text: 'text-white', // Teks putih
-                border: 'border-rose-300',
+                border: 'border-brand-300',
                 icon: Sparkles,
                 label: 'ROSE BRONZE',
                 shine: 'bg-white/10',
@@ -113,7 +113,7 @@ const cardDesign = computed(() => {
                                     SkinLab
                                 </h3>
                                 <p
-                                    class="text-[10px] font-medium tracking-[0.3em] uppercase opacity-75"
+                                    class="text-xs font-medium tracking-[0.3em] uppercase opacity-75"
                                 >
                                     Beauty Club
                                 </p>
@@ -124,7 +124,7 @@ const cardDesign = computed(() => {
                                     class="mb-1 h-8 w-8 opacity-90"
                                 />
                                 <span
-                                    class="border-b-2 border-current pb-0.5 text-[10px] font-black tracking-wider uppercase opacity-80"
+                                    class="border-b-2 border-current pb-0.5 text-xs font-black tracking-wider uppercase opacity-80"
                                 >
                                     {{ cardDesign.label }}
                                 </span>
@@ -161,7 +161,7 @@ const cardDesign = computed(() => {
                             <div class="flex items-end justify-between">
                                 <div>
                                     <p
-                                        class="mb-1 text-[9px] tracking-widest uppercase opacity-60"
+                                        class="mb-1 text-xs tracking-widest uppercase opacity-60"
                                     >
                                         Card Holder
                                     </p>
@@ -173,7 +173,7 @@ const cardDesign = computed(() => {
                                 </div>
                                 <div class="text-right">
                                     <p
-                                        class="mb-1 text-[9px] tracking-widest uppercase opacity-60"
+                                        class="mb-1 text-xs tracking-widest uppercase opacity-60"
                                     >
                                         Valid Thru
                                     </p>

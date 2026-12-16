@@ -75,7 +75,7 @@ const setFormField = (
             />
             <Button
                 type="submit"
-                class="mt-2 w-full transform rounded-xl border-0 bg-gradient-to-r from-rose-500 to-pink-500 px-4 py-3 text-base font-medium text-white shadow-lg transition-all duration-300 hover:scale-[1.02] hover:from-rose-600 hover:to-pink-600 hover:shadow-xl disabled:transform-none disabled:cursor-not-allowed disabled:opacity-70"
+                class="mt-2 w-full transform rounded-xl border-0 bg-brand-500 px-4 py-3 text-base font-medium text-white shadow-lg transition-all duration-300 hover:scale-[1.02] hover:bg-brand-600 hover:shadow-xl disabled:transform-none disabled:cursor-not-allowed disabled:opacity-70"
                 :disabled="form.processing"
                 size="lg"
             >
@@ -84,12 +84,12 @@ const setFormField = (
             </Button>
 
             <div
-                class="border-t border-rose-100 pt-4 text-center text-sm text-rose-600"
+                class="border-t border-brand-100 pt-4 text-center text-sm text-brand-600"
             >
                 Already have an account?
                 <TextLink
                     href="/login"
-                    class="ml-1 font-medium text-rose-500 underline transition-colors duration-200 hover:text-rose-700"
+                    class="ml-1 font-medium text-brand-500 underline transition-colors duration-200 hover:text-brand-700"
                 >
                     Log in here
                 </TextLink>

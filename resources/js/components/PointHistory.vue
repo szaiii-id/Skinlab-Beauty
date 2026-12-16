@@ -31,7 +31,7 @@ withDefaults(
                     :class="
                         log.is_positive
                             ? 'bg-emerald-100 text-emerald-600'
-                            : 'bg-rose-100 text-rose-600'
+                            : 'bg-brand-100 text-brand-600'
                     "
                     class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full shadow-sm"
                 >
@@ -45,7 +45,7 @@ withDefaults(
                         {{ log.description }}
                     </p>
                     <p
-                        class="flex w-fit items-center gap-1 rounded bg-gray-50 px-2 py-0.5 text-[11px] font-medium text-gray-400"
+                        class="flex w-fit items-center gap-1 rounded bg-gray-50 px-2 py-0.5 text-xs font-medium text-gray-400"
                     >
                         <Clock class="h-3 w-3" /> {{ log.date }}
                     </p>
@@ -53,7 +53,7 @@ withDefaults(
             </div>
 
             <span
-                :class="log.is_positive ? 'text-emerald-600' : 'text-rose-600'"
+                :class="log.is_positive ? 'text-emerald-600' : 'text-brand-600'"
                 class="text-lg font-black tracking-tight"
             >
                 {{ log.is_positive ? '+' : '' }}{{ log.amount }}

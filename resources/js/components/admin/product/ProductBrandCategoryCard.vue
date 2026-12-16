@@ -58,7 +58,7 @@ defineEmits<{
                 </select>
                 <p
                     v-if="form.errors.brand_id"
-                    class="mt-1 text-[10px] font-bold text-red-500"
+                    class="mt-1 text-xs font-bold text-red-500"
                 >
                     {{ form.errors.brand_id }}
                 </p>
@@ -89,7 +89,7 @@ defineEmits<{
                 </select>
                 <p
                     v-if="form.errors.category_id"
-                    class="mt-1 text-[10px] font-bold text-red-500"
+                    class="mt-1 text-xs font-bold text-red-500"
                 >
                     {{ form.errors.category_id }}
                 </p>

@@ -144,13 +144,13 @@ const secondaryMenus = [
                                 <component :is="item.icon" class="h-7 w-7" />
                                 <div
                                     v-if="item.badge"
-                                    class="absolute -top-1 -right-1 flex h-[20px] min-w-[20px] items-center justify-center rounded-full border-2 border-white bg-brand-600 text-[10px] font-black text-white shadow-sm"
+                                    class="absolute -top-1 -right-1 flex h-[20px] min-w-[20px] items-center justify-center rounded-full border-2 border-white bg-brand-600 text-xs font-black text-white shadow-sm"
                                 >
                                     {{ item.badge }}
                                 </div>
                             </div>
                             <span
-                                class="text-[11px] font-bold tracking-tight text-gray-500 uppercase"
+                                class="text-xs font-bold tracking-tight text-gray-500 uppercase"
                                 >{{ item.label }}</span
                             >
                         </Link>
@@ -201,18 +201,18 @@ const secondaryMenus = [
                             v-if="
                                 typeof item.badge === 'number' && item.badge > 0
                             "
-                            class="bg-brand-500 absolute -top-1 -right-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full border-2 border-white text-[9px] font-black text-white shadow-sm"
+                            class="absolute -top-1 -right-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full border-2 border-white bg-brand-500 text-xs font-black text-white shadow-sm"
                         >
                             {{ item.badge }}
                         </div>
                         <div
                             v-else-if="item.badge === '!'"
-                            class="bg-brand-500 absolute top-0 right-0 h-3 w-3 rounded-full border-2 border-white"
+                            class="absolute top-0 right-0 h-3 w-3 rounded-full border-2 border-white bg-brand-500"
                         ></div>
                     </div>
 
                     <span
-                        class="mt-1.5 text-[10px] font-black tracking-tighter uppercase transition-colors"
+                        class="mt-1.5 text-xs font-black tracking-tighter uppercase transition-colors"
                         :class="
                             isActive(item.route)
                                 ? 'text-brand-700'
@@ -238,7 +238,7 @@ const secondaryMenus = [
                         <MenuIcon class="h-6 w-6" />
                     </div>
                     <span
-                        class="mt-1.5 text-[10px] font-black tracking-tighter uppercase transition-colors"
+                        class="mt-1.5 text-xs font-black tracking-tighter uppercase transition-colors"
                         :class="isMenuOpen ? 'text-gray-900' : 'text-gray-400'"
                     >
                         Menu

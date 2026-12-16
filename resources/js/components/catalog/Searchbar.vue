@@ -105,18 +105,18 @@ const hasResults = computed(() => searchResults.value.length > 0);
                 @focus="isDropdownOpen = true"
                 @keyup.enter="handleViewAllResults"
                 placeholder="Search products..."
-                class="w-full rounded-full border border-gray-200 bg-gray-100/50 py-2 pr-10 pl-10 text-sm text-gray-700 placeholder-gray-400 shadow-sm transition-all duration-300 focus:border-rose-500 focus:bg-white focus:ring-2 focus:ring-rose-500/10 focus:outline-none"
+                class="w-full rounded-full border border-gray-200 bg-gray-100/50 py-2 pr-10 pl-10 text-sm text-gray-700 placeholder-gray-400 shadow-sm transition-all duration-300 focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/10 focus:outline-none"
             />
 
             <div
-                class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-gray-400 transition-colors group-focus-within:text-rose-500"
+                class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-gray-400 transition-colors group-focus-within:text-brand-500"
             >
                 <Search class="h-4 w-4" />
             </div>
 
             <div class="absolute inset-y-0 right-0 flex items-center pr-3">
                 <div v-if="isLoading">
-                    <Loader2 class="h-4 w-4 animate-spin text-rose-500" />
+                    <Loader2 class="h-4 w-4 animate-spin text-brand-500" />
                 </div>
                 <button
                     v-else-if="query"
@@ -173,7 +173,7 @@ const hasResults = computed(() => searchResults.value.length > 0);
 
                     <div v-else>
                         <p
-                            class="sticky top-0 z-10 border-b border-gray-100 bg-gray-50/80 px-4 py-2.5 text-[10px] font-bold tracking-wider text-gray-400 uppercase backdrop-blur-md"
+                            class="sticky top-0 z-10 border-b border-gray-100 bg-gray-50/80 px-4 py-2.5 text-xs font-bold tracking-wider text-gray-400 uppercase backdrop-blur-md"
                         >
                             Suggestions
                         </p>
@@ -182,7 +182,7 @@ const hasResults = computed(() => searchResults.value.length > 0);
                             v-for="product in searchResults"
                             :key="product.id"
                             :href="`/products/${product.slug}/${product.id}`"
-                            class="group flex items-center gap-3 border-b border-gray-50 px-4 py-3 transition-colors last:border-0 hover:bg-rose-50/50"
+                            class="group flex items-center gap-3 border-b border-gray-50 px-4 py-3 transition-colors last:border-0 hover:bg-brand-50/50"
                             @click="resetSearch"
                         >
                             <div class="relative shrink-0">
@@ -192,17 +192,17 @@ const hasResults = computed(() => searchResults.value.length > 0);
                                         '/images/placeholder.png'
                                     "
                                     :alt="product.name"
-                                    class="h-10 w-10 rounded-lg border border-gray-100 object-cover transition-colors group-hover:border-rose-200"
+                                    class="h-10 w-10 rounded-lg border border-gray-100 object-cover transition-colors group-hover:border-brand-200"
                                 />
                             </div>
                             <div class="min-w-0 flex-1">
                                 <p
-                                    class="truncate text-sm font-medium text-gray-800 transition-colors group-hover:text-rose-600"
+                                    class="truncate text-sm font-medium text-gray-800 transition-colors group-hover:text-brand-600"
                                 >
                                     {{ product.name }}
                                 </p>
                                 <p
-                                    class="mt-0.5 text-xs font-bold text-rose-600"
+                                    class="mt-0.5 text-xs font-bold text-brand-600"
                                 >
                                     {{
                                         formatIDR(
@@ -223,7 +223,7 @@ const hasResults = computed(() => searchResults.value.length > 0);
                 >
                     <button
                         @click="handleViewAllResults"
-                        class="flex w-full items-center justify-center gap-2 rounded-xl bg-rose-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition-all hover:bg-rose-700 hover:shadow-md"
+                        class="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition-all hover:bg-brand-700 hover:shadow-md"
                     >
                         <span>View All {{ searchResults.length }} Results</span>
                         <ArrowRight class="h-3.5 w-3.5" />

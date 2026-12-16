@@ -42,7 +42,7 @@ const terms = [
         summary:
             'If you have any questions about these Terms, please feel free to contact us.',
         details:
-            'If you have any questions about these Terms, please contact us at our <a href="/contact" class="text-rose-600 font-bold hover:underline">contact page</a> or email us directly at legal@skinlab.beauty.',
+            'If you have any questions about these Terms, please contact us at our <a href="/contact" class="text-brand-600 font-bold hover:underline">contact page</a> or email us directly at legal@skinlab.beauty.',
     },
 ];
 </script>
@@ -50,16 +50,16 @@ const terms = [
 <template>
     <Head title="Terms of Service" />
 
-    <div class="min-h-screen bg-rose-50/30 py-10 font-sans md:py-20">
+    <div class="min-h-screen bg-brand-50/30 py-10 font-sans md:py-20">
         <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <section class="mb-10 text-center md:mb-16">
                 <div
-                    class="mb-5 inline-flex items-center justify-center rounded-2xl border border-rose-100 bg-white p-3 text-rose-600 shadow-sm"
+                    class="mb-5 inline-flex items-center justify-center rounded-2xl border border-brand-100 bg-white p-3 text-brand-600 shadow-sm"
                 >
                     <FileText class="h-8 w-8" />
                 </div>
                 <h1
-                    class="mb-4 text-3xl font-extrabold tracking-tight text-gray-900 md:text-5xl"
+                    class="mb-4 text-2xl font-extrabold tracking-tight text-gray-900 md:text-4xl"
                 >
                     Terms of Service
                 </h1>
@@ -78,7 +78,7 @@ const terms = [
             </section>
 
             <section
-                class="overflow-hidden rounded-2xl border border-rose-100 bg-white shadow-xl shadow-rose-100/50 md:rounded-3xl"
+                class="overflow-hidden rounded-2xl border border-brand-100 bg-white shadow-xl shadow-brand-100/50 md:rounded-3xl"
             >
                 <div class="divide-y divide-gray-100">
                     <div v-for="term in terms" :key="term.value" class="group">
@@ -90,7 +90,7 @@ const terms = [
                             class="flex w-full items-center justify-between px-6 py-5 text-left transition-all duration-300 hover:bg-gray-50 focus:outline-none md:px-8 md:py-6"
                             :class="
                                 openItem === term.value
-                                    ? 'bg-rose-50/30'
+                                    ? 'bg-brand-50/30'
                                     : 'bg-white'
                             "
                         >
@@ -98,8 +98,8 @@ const terms = [
                                 class="text-lg font-bold transition-colors duration-300 md:text-xl"
                                 :class="
                                     openItem === term.value
-                                        ? 'text-rose-600'
-                                        : 'text-gray-800 group-hover:text-rose-600'
+                                        ? 'text-brand-600'
+                                        : 'text-gray-800 group-hover:text-brand-600'
                                 "
                             >
                                 {{ term.title }}
@@ -109,8 +109,8 @@ const terms = [
                                 class="ml-4 rounded-full p-2 transition-all duration-300"
                                 :class="
                                     openItem === term.value
-                                        ? 'rotate-180 bg-rose-100 text-rose-600'
-                                        : 'bg-gray-100 text-gray-400 group-hover:bg-rose-50 group-hover:text-rose-500'
+                                        ? 'rotate-180 bg-brand-100 text-brand-600'
+                                        : 'bg-gray-100 text-gray-400 group-hover:bg-brand-50 group-hover:text-brand-500'
                                 "
                             >
                                 <ChevronDown class="h-5 w-5" />
@@ -131,11 +131,11 @@ const terms = [
                             >
                                 <div class="px-6 pt-0 pb-6 md:px-8 md:pb-8">
                                     <div
-                                        class="mb-4 rounded-xl border border-rose-100 bg-rose-50 p-4 md:p-5"
+                                        class="mb-4 rounded-xl border border-brand-100 bg-brand-50 p-4 md:p-5"
                                     >
                                         <div class="flex gap-3">
                                             <Info
-                                                class="mt-0.5 h-5 w-5 shrink-0 text-rose-500"
+                                                class="mt-0.5 h-5 w-5 shrink-0 text-brand-500"
                                             />
                                             <p
                                                 class="text-sm leading-snug font-medium text-gray-800 italic md:text-base"
@@ -161,7 +161,7 @@ const terms = [
                     Still have questions regarding our terms?
                     <Link
                         href="/contact"
-                        class="font-semibold text-rose-600 decoration-2 hover:underline"
+                        class="font-semibold text-brand-600 decoration-2 hover:underline"
                         >Contact Support</Link
                     >.
                 </p>

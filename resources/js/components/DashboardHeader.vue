@@ -19,7 +19,7 @@ onMounted(() => {
 
 <template>
     <header
-        class="sticky top-0 z-30 h-16 w-full shrink-0 border-b border-rose-100 bg-white/80 shadow-sm backdrop-blur-md transition-all duration-300 sm:h-20"
+        class="sticky top-0 z-30 h-16 w-full shrink-0 border-b border-brand-100 bg-white/80 shadow-sm backdrop-blur-md transition-all duration-300 sm:h-20"
     >
         <div
             class="flex h-full w-full items-center justify-between px-4 sm:px-6"
@@ -30,11 +30,11 @@ onMounted(() => {
                     class="group/logo flex flex-col items-start leading-none transition-opacity hover:opacity-80"
                 >
                     <span
-                        class="text-lg font-black tracking-tight text-rose-600 sm:text-xl"
+                        class="text-lg font-black tracking-tight text-brand-600 sm:text-xl"
                         >SkinLab</span
                     >
                     <span
-                        class="text-[0.55rem] font-bold tracking-[0.3em] text-rose-400 uppercase sm:text-[0.65rem]"
+                        class="text-[0.55rem] font-bold tracking-[0.3em] text-brand-400 uppercase sm:text-[0.65rem]"
                         >Beauty</span
                     >
                 </Link>
@@ -47,13 +47,13 @@ onMounted(() => {
                 >
                     <div class="flex items-center gap-2">
                         <div
-                            class="hidden rounded-lg bg-rose-50 p-1.5 shadow-sm transition-colors group-hover:bg-rose-100 sm:block"
+                            class="hidden rounded-lg bg-brand-50 p-1.5 shadow-sm transition-colors group-hover:bg-brand-100 sm:block"
                         >
-                            <Sparkles class="h-4 w-4 text-rose-500" />
+                            <Sparkles class="h-4 w-4 text-brand-500" />
                         </div>
                     </div>
                     <p
-                        class="mt-0.5 ml-0 hidden text-[11px] font-medium text-gray-500 sm:ml-8 sm:block"
+                        class="mt-0.5 ml-0 hidden text-xs font-medium text-gray-500 sm:ml-8 sm:block"
                     >
                         Manage your beauty journey
                     </p>
@@ -63,7 +63,7 @@ onMounted(() => {
             <div class="flex items-center gap-2 sm:gap-3">
                 <Link
                     href="/"
-                    class="rounded-full p-2 text-gray-500 transition-all hover:bg-rose-50 hover:text-rose-600"
+                    class="rounded-full p-2 text-gray-500 transition-all hover:bg-brand-50 hover:text-brand-600"
                     title="Go to Homepage"
                 >
                     <Home class="h-5 w-5 sm:h-5.5 sm:w-5.5" />
@@ -77,7 +77,7 @@ onMounted(() => {
 
                 <button
                     @click="logout"
-                    class="group ml-1 flex items-center gap-2 rounded-full border border-rose-100 bg-white px-3 py-2 text-xs font-bold tracking-wide text-rose-600 uppercase shadow-sm transition-all hover:border-rose-600 hover:bg-rose-600 hover:text-white hover:shadow-md sm:px-4"
+                    class="group ml-1 flex items-center gap-2 rounded-full border border-brand-100 bg-white px-3 py-2 text-xs font-bold tracking-wide text-brand-600 uppercase shadow-sm transition-all hover:border-brand-600 hover:bg-brand-600 hover:text-white hover:shadow-md sm:px-4"
                 >
                     <span class="hidden sm:inline">Logout</span>
                     <LogOut

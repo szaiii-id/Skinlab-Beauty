@@ -125,7 +125,7 @@ onUnmounted(() => document.removeEventListener('click', handleClickOutside));
                 <div class="flex min-w-0 flex-1 flex-col justify-center">
                     <span
                         v-if="item.brand"
-                        class="mb-0.5 text-[10px] font-bold tracking-wider text-gray-400 uppercase"
+                        class="mb-0.5 text-xs font-bold tracking-wider text-gray-400 uppercase"
                     >
                         {{ item.brand }}
                     </span>
@@ -186,7 +186,7 @@ onUnmounted(() => document.removeEventListener('click', handleClickOutside));
                         <p class="text-xs font-bold text-amber-700">
                             Min. spend not met
                         </p>
-                        <p class="text-[10px] text-amber-600">Add more items</p>
+                        <p class="text-xs text-amber-600">Add more items</p>
                     </div>
                 </div>
                 <button
@@ -201,9 +201,10 @@ onUnmounted(() => document.removeEventListener('click', handleClickOutside));
             <div v-else class="relative">
                 <div
                     @click="toggleDropdown"
-                    class="flex w-full cursor-pointer items-center justify-between rounded-lg border border-gray-300 bg-gray-50 px-4 py-2.5 text-sm text-gray-700 transition-all duration-200 hover:border-rose-400 hover:bg-white"
+                    class="flex w-full cursor-pointer items-center justify-between rounded-lg border border-gray-300 bg-gray-50 px-4 py-2.5 text-sm text-gray-700 transition-all duration-200 hover:border-brand-400 hover:bg-white"
                     :class="{
-                        'border-rose-400 ring-2 ring-rose-100': isDropdownOpen,
+                        'border-brand-400 ring-2 ring-brand-100':
+                            isDropdownOpen,
                     }"
                 >
                     <span v-if="availableVouchers.length > 0"
@@ -308,7 +309,7 @@ onUnmounted(() => document.removeEventListener('click', handleClickOutside));
                     >Total Payment</span
                 >
                 <span
-                    class="text-2xl font-black tracking-tight text-rose-600"
+                    class="text-2xl font-black tracking-tight text-brand-600"
                     >{{ formatIDR(finalTotal) }}</span
                 >
             </div>
@@ -318,7 +319,7 @@ onUnmounted(() => document.removeEventListener('click', handleClickOutside));
             <button
                 @click="$emit('submit-order')"
                 :disabled="isProcessing || !canSubmit"
-                class="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 py-4 font-bold text-white shadow-md transition-all hover:scale-[1.02] hover:shadow-lg active:scale-95 disabled:scale-100 disabled:cursor-not-allowed disabled:from-gray-300 disabled:to-gray-400 disabled:shadow-none"
+                class="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 py-4 font-bold text-white shadow-md transition-all hover:scale-[1.02] hover:shadow-lg active:scale-95 disabled:scale-100 disabled:cursor-not-allowed disabled:from-gray-300 disabled:to-gray-400 disabled:shadow-none"
             >
                 <Loader2 v-if="isProcessing" class="h-5 w-5 animate-spin" />
                 <span v-else>Pay Now</span>

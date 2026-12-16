@@ -36,7 +36,7 @@ defineEmits<{
                 >
                     Product Variants
                 </h3>
-                <p class="mt-0.5 text-[10px] text-gray-500">
+                <p class="mt-0.5 text-xs text-gray-500">
                     Add sizes, prices, and stock levels.
                 </p>
             </div>
@@ -50,7 +50,9 @@ defineEmits<{
         </div>
 
         <div class="overflow-x-auto">
-            <table class="w-full min-w-[800px] border-collapse text-left">
+            <table
+                class="responsive-table responsive-table-form w-full border-collapse text-left"
+            >
                 <thead>
                     <tr
                         class="border-b border-gray-200 bg-gray-50 text-xs font-extrabold tracking-wider text-gray-500 uppercase"
@@ -116,7 +118,10 @@ defineEmits<{
                             </div>
                         </td>
 
-                        <td class="px-4 py-3 align-middle">
+                        <td
+                            data-label="Size / Volume"
+                            class="px-4 py-3 align-middle"
+                        >
                             <div
                                 class="flex h-10 w-full overflow-hidden rounded-lg border border-gray-300 shadow-sm transition-all focus-within:border-brand-600 focus-within:ring-2 focus-within:ring-brand-600"
                             >
@@ -182,13 +187,16 @@ defineEmits<{
                             </div>
                             <p
                                 v-if="form.errors[`variants.${index}.volume`]"
-                                class="mt-1 text-[10px] font-bold text-red-500"
+                                class="mt-1 text-xs font-bold text-red-500"
                             >
                                 Required
                             </p>
                         </td>
 
-                        <td class="px-4 py-3 align-middle">
+                        <td
+                            data-label="Price (Rp)"
+                            class="px-4 py-3 align-middle"
+                        >
                             <input
                                 :value="variant.price"
                                 @input="
@@ -206,7 +214,7 @@ defineEmits<{
                             />
                         </td>
 
-                        <td class="px-4 py-3 align-middle">
+                        <td data-label="Stock" class="px-4 py-3 align-middle">
                             <input
                                 :value="variant.stock"
                                 @input="
@@ -224,7 +232,10 @@ defineEmits<{
                             />
                         </td>
 
-                        <td class="px-4 py-3 align-middle">
+                        <td
+                            data-label="SKU Code"
+                            class="px-4 py-3 align-middle"
+                        >
                             <input
                                 :value="variant.sku"
                                 @input="

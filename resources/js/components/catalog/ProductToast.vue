@@ -20,9 +20,9 @@ const variantClasses = {
         iconColor: 'text-emerald-600',
     },
     rose: {
-        border: 'border-rose-100 border-l-rose-500',
-        iconBg: 'bg-rose-100',
-        iconColor: 'text-rose-600',
+        border: 'border-brand-100 border-l-brand-500',
+        iconBg: 'bg-brand-100',
+        iconColor: 'text-brand-600',
     },
     blue: {
         border: 'border-blue-100 border-l-blue-500',

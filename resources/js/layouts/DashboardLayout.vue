@@ -17,9 +17,7 @@ defineOptions({
 <template>
     <Head :title="title" />
 
-    <div
-        class="flex min-h-screen bg-gradient-to-br from-rose-50 to-pink-50 pb-24 lg:pb-0"
-    >
+    <div class="flex min-h-screen bg-brand-50 pb-24 lg:pb-0">
         <div class="hidden lg:block">
             <DashboardSidebar />
         </div>

@@ -35,14 +35,14 @@ withDefaults(
                     </div>
                     <span
                         v-if="stats.skin_type"
-                        class="rounded-full bg-blue-100 px-2.5 py-1 text-[10px] font-bold tracking-wide text-blue-700 uppercase"
+                        class="rounded-full bg-blue-100 px-2.5 py-1 text-xs font-bold tracking-wide text-blue-700 uppercase"
                     >
                         Detected
                     </span>
                 </div>
                 <div>
                     <p
-                        class="mb-1 text-[10px] font-bold tracking-wider text-gray-400 uppercase md:text-xs"
+                        class="mb-1 text-xs font-bold tracking-wider text-gray-400 uppercase md:text-xs"
                     >
                         Skin Condition
                     </p>
@@ -83,7 +83,7 @@ withDefaults(
                 </div>
                 <div>
                     <p
-                        class="mb-2 text-[10px] font-bold tracking-wider text-gray-400 uppercase md:text-xs"
+                        class="mb-2 text-xs font-bold tracking-wider text-gray-400 uppercase md:text-xs"
                     >
                         Daily Progress
                     </p>
@@ -118,14 +118,14 @@ withDefaults(
                         <Ticket class="h-6 w-6" />
                     </div>
                     <span
-                        class="rounded-full bg-purple-100 px-2.5 py-1 text-[10px] font-bold tracking-wide text-purple-700 uppercase"
+                        class="rounded-full bg-purple-100 px-2.5 py-1 text-xs font-bold tracking-wide text-purple-700 uppercase"
                     >
                         {{ stats.voucher_count }} Active
                     </span>
                 </div>
                 <div>
                     <p
-                        class="mb-1 text-[10px] font-bold tracking-wider text-gray-400 uppercase md:text-xs"
+                        class="mb-1 text-xs font-bold tracking-wider text-gray-400 uppercase md:text-xs"
                     >
                         Voucher Wallet
                     </p>

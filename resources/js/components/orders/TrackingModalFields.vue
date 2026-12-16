@@ -62,10 +62,10 @@ defineProps<{
     >
         <div class="relative">
             <div
-                class="h-14 w-14 animate-spin rounded-full border-4 border-rose-100 border-t-rose-600"
+                class="h-14 w-14 animate-spin rounded-full border-4 border-brand-100 border-t-brand-600"
             ></div>
             <div class="absolute inset-0 flex items-center justify-center">
-                <Truck class="h-5 w-5 animate-pulse text-rose-600" />
+                <Truck class="h-5 w-5 animate-pulse text-brand-600" />
             </div>
         </div>
         <p class="animate-pulse text-sm font-medium text-gray-500">
@@ -93,14 +93,14 @@ defineProps<{
                 class="absolute top-0 right-0 p-4 opacity-10 transition-opacity group-hover:opacity-20"
             >
                 <Truck
-                    class="h-24 w-24 translate-x-4 -translate-y-4 -rotate-12 transform text-rose-600"
+                    class="h-24 w-24 translate-x-4 -translate-y-4 -rotate-12 transform text-brand-600"
                 />
             </div>
 
             <div class="relative z-10 grid grid-cols-2 gap-6">
                 <div>
                     <p
-                        class="mb-1 text-[11px] font-bold tracking-wider text-gray-400 uppercase"
+                        class="mb-1 text-xs font-bold tracking-wider text-gray-400 uppercase"
                     >
                         Courier
                     </p>
@@ -117,7 +117,7 @@ defineProps<{
                 </div>
                 <div>
                     <p
-                        class="mb-1 text-[11px] font-bold tracking-wider text-gray-400 uppercase"
+                        class="mb-1 text-xs font-bold tracking-wider text-gray-400 uppercase"
                     >
                         Waybill Number
                     </p>
@@ -126,12 +126,12 @@ defineProps<{
                         @click="copyResi(data.waybill ?? '')"
                     >
                         <p
-                            class="font-mono text-lg font-bold tracking-tight text-rose-600"
+                            class="font-mono text-lg font-bold tracking-tight text-brand-600"
                         >
                             {{ data.waybill }}
                         </p>
                         <Copy
-                            class="h-3.5 w-3.5 text-gray-400 transition-colors group-hover/copy:text-rose-600"
+                            class="h-3.5 w-3.5 text-gray-400 transition-colors group-hover/copy:text-brand-600"
                         />
                     </div>
                 </div>
@@ -154,8 +154,8 @@ defineProps<{
                             class="flex h-14 w-14 items-center justify-center rounded-2xl border-[3px] shadow-sm transition-all duration-300"
                             :class="
                                 index === 0
-                                    ? 'scale-110 border-white bg-rose-600 text-white shadow-rose-200'
-                                    : 'border-gray-100 bg-white text-gray-400 group-hover:border-rose-100 group-hover:text-rose-400'
+                                    ? 'scale-110 border-white bg-brand-600 text-white shadow-brand-200'
+                                    : 'border-gray-100 bg-white text-gray-400 group-hover:border-brand-100 group-hover:text-brand-400'
                             "
                         >
                             <component
@@ -176,7 +176,7 @@ defineProps<{
                         <div
                             :class="
                                 index === 0
-                                    ? 'rounded-xl border border-rose-100 bg-white p-4 shadow-sm'
+                                    ? 'rounded-xl border border-brand-100 bg-white p-4 shadow-sm'
                                     : ''
                             "
                         >
@@ -186,7 +186,7 @@ defineProps<{
                                 <p
                                     class="text-sm leading-snug font-bold text-gray-900"
                                     :class="{
-                                        'text-base text-rose-700': index === 0,
+                                        'text-base text-brand-700': index === 0,
                                     }"
                                 >
                                     {{ log.description }}

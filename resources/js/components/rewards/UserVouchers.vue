@@ -68,11 +68,11 @@ const copyCode = (code: string, id: number) => {
                 class="mt-4 flex w-full flex-row items-center justify-between border-gray-100 pl-0 sm:mt-0 sm:ml-4 sm:w-auto sm:flex-col sm:justify-center sm:border-l sm:pl-4 sm:text-right"
             >
                 <span
-                    class="mb-0 inline-block rounded-full border border-green-200 bg-green-100 px-2.5 py-1 text-[10px] font-bold tracking-wide text-green-700 uppercase sm:mb-2"
+                    class="mb-0 inline-block rounded-full border border-green-200 bg-green-100 px-2.5 py-1 text-xs font-bold tracking-wide text-green-700 uppercase sm:mb-2"
                     >Active</span
                 >
                 <p
-                    class="flex items-center gap-1 rounded bg-gray-50 px-2 py-1 text-[10px] font-medium text-gray-400"
+                    class="flex items-center gap-1 rounded bg-gray-50 px-2 py-1 text-xs font-medium text-gray-400"
                 >
                     <Clock class="h-3 w-3" />
                     {{ formatDate(voucher.expires_at) }}

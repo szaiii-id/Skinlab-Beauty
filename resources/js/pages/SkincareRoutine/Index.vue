@@ -90,12 +90,12 @@ const handleDelete = () => {
 
     <div class="mx-auto max-w-5xl px-4 py-8 pb-32 sm:px-6 lg:px-8">
         <div
-            class="relative mb-8 overflow-hidden rounded-3xl bg-gradient-to-r from-rose-500 to-pink-600 p-6 text-white shadow-lg sm:p-8"
+            class="relative mb-8 overflow-hidden rounded-3xl bg-brand-600 p-6 text-white shadow-lg sm:p-8"
         >
             <div class="relative z-10 flex items-center justify-between">
                 <div>
                     <h1 class="text-2xl font-bold sm:text-3xl">My Routine</h1>
-                    <p class="mt-1 text-sm text-rose-100 sm:text-base">
+                    <p class="mt-1 text-sm text-brand-100 sm:text-base">
                         Consistency = Glowing Skin ✨
                     </p>
                 </div>
@@ -106,7 +106,7 @@ const handleDelete = () => {
                         >{{ progress }}%</span
                     >
                     <span
-                        class="text-[10px] font-bold tracking-wider uppercase opacity-90 sm:text-xs"
+                        class="text-xs font-bold tracking-wider uppercase opacity-90 sm:text-xs"
                         >Today</span
                     >
                 </div>
@@ -115,16 +115,16 @@ const handleDelete = () => {
                 class="pointer-events-none absolute top-0 right-0 -mt-10 -mr-10 h-48 w-48 rounded-full bg-white opacity-10 blur-3xl"
             ></div>
             <div
-                class="pointer-events-none absolute bottom-0 left-0 -mb-10 -ml-10 h-32 w-32 rounded-full bg-rose-900 opacity-20 blur-2xl"
+                class="bg-brand-900 pointer-events-none absolute bottom-0 left-0 -mb-10 -ml-10 h-32 w-32 rounded-full opacity-20 blur-2xl"
             ></div>
         </div>
 
         <button
             @click="openAdd"
-            class="group mb-8 flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-rose-300 bg-white py-4 font-bold text-rose-600 transition-all hover:border-rose-400 hover:bg-rose-50 hover:shadow-md sm:py-5"
+            class="group mb-8 flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-brand-300 bg-white py-4 font-bold text-brand-600 transition-all hover:border-brand-400 hover:bg-brand-50 hover:shadow-md sm:py-5"
         >
             <div
-                class="rounded-full bg-rose-100 p-1.5 transition-colors group-hover:bg-rose-200"
+                class="rounded-full bg-brand-100 p-1.5 transition-colors group-hover:bg-brand-200"
             >
                 <Plus class="h-5 w-5" />
             </div>

@@ -27,7 +27,7 @@ defineEmits<{
     <div
         class="relative block overflow-hidden rounded-2xl border border-gray-100 bg-white p-4 shadow-sm transition-all hover:shadow-md sm:hidden"
         :class="{
-            'bg-rose-50/10 ring-1 ring-rose-200': selected,
+            'bg-brand-50/10 ring-1 ring-brand-200': selected,
         }"
     >
         <div class="flex gap-3">
@@ -43,7 +43,7 @@ defineEmits<{
                         class="flex h-6 w-6 items-center justify-center rounded-full border-2 border-gray-300 shadow-sm transition-all"
                         :class="
                             selected
-                                ? 'border-rose-500 bg-rose-500'
+                                ? 'border-brand-500 bg-brand-500'
                                 : 'bg-white'
                         "
                     >
@@ -68,7 +68,7 @@ defineEmits<{
                     class="absolute inset-0 flex items-center justify-center bg-white/80 backdrop-blur-[1px]"
                 >
                     <span
-                        class="rounded bg-gray-900 px-2 py-1 text-[9px] font-bold text-white uppercase"
+                        class="rounded bg-gray-900 px-2 py-1 text-xs font-bold text-white uppercase"
                         >Habis</span
                     >
                 </div>
@@ -77,16 +77,16 @@ defineEmits<{
             <div class="flex min-w-0 flex-1 flex-col justify-between">
                 <div>
                     <div class="mb-1 flex items-center gap-1">
-                        <Store class="h-3 w-3 text-rose-400" />
+                        <Store class="h-3 w-3 text-brand-400" />
                         <span
                             v-if="item.brand_name"
-                            class="truncate text-[9px] font-bold text-gray-400 uppercase"
+                            class="truncate text-xs font-bold text-gray-400 uppercase"
                             >{{ item.brand_name }}</span
                         >
                     </div>
                     <Link
                         :href="`/products/${item.product_slug}/${item.product_id}`"
-                        class="line-clamp-2 text-sm leading-tight font-bold text-gray-900 hover:text-rose-600"
+                        class="line-clamp-2 text-sm leading-tight font-bold text-gray-900 hover:text-brand-600"
                     >
                         {{ item.name }}
                     </Link>
@@ -100,16 +100,15 @@ defineEmits<{
                         "
                     >
                         <div class="flex items-center gap-1">
+                            <span class="text-xs text-gray-400 line-through">{{
+                                formatIDR(item.price)
+                            }}</span>
                             <span
-                                class="text-[10px] text-gray-400 line-through"
-                                >{{ formatIDR(item.price) }}</span
-                            >
-                            <span
-                                class="rounded bg-rose-50 px-1 text-[9px] font-bold text-rose-600"
+                                class="rounded bg-brand-50 px-1 text-xs font-bold text-brand-600"
                                 >-{{ getDiscountPercent(item) }}%</span
                             >
                         </div>
-                        <div class="text-sm font-black text-rose-600">
+                        <div class="text-sm font-black text-brand-600">
                             {{ formatIDR(item.final_price) }}
                         </div>
                     </div>
@@ -124,7 +123,7 @@ defineEmits<{
 
         <div class="flex items-center justify-between">
             <div
-                class="flex items-center gap-1 rounded border px-2 py-1 text-[9px] font-bold uppercase"
+                class="flex items-center gap-1 rounded border px-2 py-1 text-xs font-bold uppercase"
                 :class="[
                     getStockStatus(item.stock).color,
                     getStockStatus(item.stock).bg,

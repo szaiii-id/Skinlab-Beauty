@@ -41,7 +41,7 @@ defineEmits<{
 <template>
     <div class="grid gap-6">
         <div class="grid gap-2">
-            <Label for="name" class="text-base font-medium text-rose-700">
+            <Label for="name" class="text-base font-medium text-brand-700">
                 Full Name
             </Label>
             <Input
@@ -56,7 +56,7 @@ defineEmits<{
                 :class="{
                     'border-red-500 bg-red-50/10 focus:border-red-500 focus:ring-red-500':
                         form.errors.name || clientErrors.name,
-                    'border-gray-300 focus:border-rose-500 focus:ring-rose-500':
+                    'border-gray-300 focus:border-brand-500 focus:ring-brand-500':
                         !form.errors.name && !clientErrors.name,
                 }"
             />
@@ -64,7 +64,7 @@ defineEmits<{
         </div>
 
         <div class="grid gap-2">
-            <Label for="email" class="text-base font-medium text-rose-700">
+            <Label for="email" class="text-base font-medium text-brand-700">
                 Email Address
             </Label>
             <Input
@@ -78,7 +78,7 @@ defineEmits<{
                 :class="{
                     'border-red-500 bg-red-50/10 focus:border-red-500 focus:ring-red-500':
                         form.errors.email || clientErrors.email,
-                    'border-gray-300 focus:border-rose-500 focus:ring-rose-500':
+                    'border-gray-300 focus:border-brand-500 focus:ring-brand-500':
                         !form.errors.email && !clientErrors.email,
                 }"
             />
@@ -86,7 +86,7 @@ defineEmits<{
         </div>
 
         <div class="grid gap-2">
-            <Label for="password" class="text-base font-medium text-rose-700">
+            <Label for="password" class="text-base font-medium text-brand-700">
                 Password
             </Label>
             <div class="relative">
@@ -103,13 +103,13 @@ defineEmits<{
                     :class="{
                         'border-red-500 bg-red-50/10 focus:border-red-500 focus:ring-red-500':
                             form.errors.password || clientErrors.password,
-                        'border-gray-300 focus:border-rose-500 focus:ring-rose-500':
+                        'border-gray-300 focus:border-brand-500 focus:ring-brand-500':
                             !form.errors.password && !clientErrors.password,
                     }"
                 />
                 <button
                     type="button"
-                    class="absolute inset-y-0 right-0 flex items-center pr-3 text-rose-400 transition-colors duration-200 hover:text-rose-600 focus:outline-none"
+                    class="absolute inset-y-0 right-0 flex items-center pr-3 text-brand-400 transition-colors duration-200 hover:text-brand-600 focus:outline-none"
                     @click="$emit('toggle-password')"
                     tabindex="-1"
                 >
@@ -160,7 +160,7 @@ defineEmits<{
                 :class="
                     form.errors.password || clientErrors.password
                         ? 'font-medium text-red-500'
-                        : 'text-rose-600/80'
+                        : 'text-brand-600/80'
                 "
             >
                 Password must be at least 8 characters long
@@ -170,7 +170,7 @@ defineEmits<{
         <div class="grid gap-2">
             <Label
                 for="password_confirmation"
-                class="text-base font-medium text-rose-700"
+                class="text-base font-medium text-brand-700"
             >
                 Confirm Password
             </Label>
@@ -189,14 +189,14 @@ defineEmits<{
                         'border-red-500 bg-red-50/10 focus:border-red-500 focus:ring-red-500':
                             form.errors.password_confirmation ||
                             clientErrors.password_confirmation,
-                        'border-gray-300 focus:border-rose-500 focus:ring-rose-500':
+                        'border-gray-300 focus:border-brand-500 focus:ring-brand-500':
                             !form.errors.password_confirmation &&
                             !clientErrors.password_confirmation,
                     }"
                 />
                 <button
                     type="button"
-                    class="absolute inset-y-0 right-0 flex items-center pr-3 text-rose-400 transition-colors duration-200 hover:text-rose-600 focus:outline-none"
+                    class="absolute inset-y-0 right-0 flex items-center pr-3 text-brand-400 transition-colors duration-200 hover:text-brand-600 focus:outline-none"
                     @click="$emit('toggle-confirm-password')"
                     tabindex="-1"
                 >
@@ -257,7 +257,7 @@ defineEmits<{
                 :class="{
                     'border-red-300 bg-red-50':
                         form.errors.terms || clientErrors.terms,
-                    'border-rose-200 bg-rose-50/50 hover:border-rose-300':
+                    'border-brand-200 bg-brand-50/50 hover:border-brand-300':
                         !form.errors.terms && !clientErrors.terms,
                 }"
             >
@@ -265,7 +265,7 @@ defineEmits<{
                     <input
                         id="terms"
                         type="checkbox"
-                        class="h-5 w-5 cursor-pointer rounded border-rose-300 text-rose-500 transition-colors duration-200 focus:ring-rose-400"
+                        class="h-5 w-5 cursor-pointer rounded border-brand-300 text-brand-500 transition-colors duration-200 focus:ring-brand-400"
                         :checked="form.terms"
                         @change="
                             $emit(
@@ -279,15 +279,15 @@ defineEmits<{
                 <div class="min-w-0 flex-1">
                     <Label
                         for="terms"
-                        class="mb-1 block cursor-pointer text-sm leading-relaxed font-medium text-rose-700"
+                        class="mb-1 block cursor-pointer text-sm leading-relaxed font-medium text-brand-700"
                     >
                         Agreement to Terms & Policies
                     </Label>
-                    <p class="text-xs leading-snug text-rose-600">
+                    <p class="text-xs leading-snug text-brand-600">
                         By creating an account, you agree to our
                         <a
                             href="/terms-of-service"
-                            class="font-medium text-rose-500 underline transition-colors duration-200 hover:text-rose-700"
+                            class="font-medium text-brand-500 underline transition-colors duration-200 hover:text-brand-700"
                             target="_blank"
                         >
                             Terms of Service
@@ -295,7 +295,7 @@ defineEmits<{
                         and acknowledge you have read our
                         <a
                             href="/privacy-policy"
-                            class="font-medium text-rose-500 underline transition-colors duration-200 hover:text-rose-700"
+                            class="font-medium text-brand-500 underline transition-colors duration-200 hover:text-brand-700"
                             target="_blank"
                         >
                             Privacy Policy </a

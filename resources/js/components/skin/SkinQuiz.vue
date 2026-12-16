@@ -84,7 +84,7 @@ const submit = () => {
         >
             <div class="h-2 w-full bg-gray-50">
                 <div
-                    class="h-2 bg-rose-500 transition-all duration-500 ease-out"
+                    class="h-2 bg-brand-500 transition-all duration-500 ease-out"
                     :style="{
                         width: `${(currentStep / (questions.length + 1)) * 100}%`,
                     }"
@@ -94,7 +94,7 @@ const submit = () => {
             <div class="p-8 md:p-10">
                 <div v-if="currentStep < questions.length">
                     <span
-                        class="mb-3 block text-xs font-bold tracking-wider text-rose-600 uppercase"
+                        class="mb-3 block text-xs font-bold tracking-wider text-brand-600 uppercase"
                     >
                         Question {{ currentStep + 1 }} of {{ questions.length }}
                     </span>
@@ -113,8 +113,8 @@ const submit = () => {
                             :class="
                                 form.answers[questions[currentStep].id] ===
                                 opt.val
-                                    ? 'border-rose-500 bg-rose-50 text-rose-700 ring-1 ring-rose-500'
-                                    : 'border-gray-200 text-gray-600 hover:border-rose-300 hover:bg-gray-50'
+                                    ? 'border-brand-500 bg-brand-50 text-brand-700 ring-1 ring-brand-500'
+                                    : 'border-gray-200 text-gray-600 hover:border-brand-300 hover:bg-gray-50'
                             "
                         >
                             <span class="text-lg">{{ opt.label }}</span>
@@ -123,7 +123,7 @@ const submit = () => {
                                     form.answers[questions[currentStep].id] ===
                                     opt.val
                                 "
-                                class="h-4 w-4 text-rose-600"
+                                class="h-4 w-4 text-brand-600"
                             />
                         </button>
                     </div>
@@ -162,7 +162,7 @@ const submit = () => {
                                 class="peer sr-only"
                             />
                             <div
-                                class="rounded-xl border border-gray-200 p-4 text-center font-medium text-gray-600 transition-all peer-checked:border-rose-500 peer-checked:bg-rose-50 peer-checked:text-rose-700 peer-checked:ring-1 peer-checked:ring-rose-500 hover:bg-gray-50"
+                                class="rounded-xl border border-gray-200 p-4 text-center font-medium text-gray-600 transition-all peer-checked:border-brand-500 peer-checked:bg-brand-50 peer-checked:text-brand-700 peer-checked:ring-1 peer-checked:ring-brand-500 hover:bg-gray-50"
                             >
                                 {{ concern }}
                             </div>
@@ -177,7 +177,7 @@ const submit = () => {
                         <textarea
                             v-model="form.custom_concern"
                             rows="2"
-                            class="w-full rounded-xl border-gray-200 p-3 text-sm shadow-sm focus:border-rose-500 focus:ring-rose-500"
+                            class="w-full rounded-xl border-gray-200 p-3 text-sm shadow-sm focus:border-brand-500 focus:ring-brand-500"
                             placeholder="Example: I feel bumpiness on my forehead..."
                         ></textarea>
                         <p class="mt-1 text-xs text-gray-400">
@@ -201,7 +201,7 @@ const submit = () => {
                                 (form.concerns.length === 0 &&
                                     !form.custom_concern)
                             "
-                            class="inline-flex items-center rounded-lg bg-rose-600 px-8 py-3 font-semibold text-white transition-colors hover:bg-rose-700 disabled:opacity-50"
+                            class="inline-flex items-center rounded-lg bg-brand-600 px-8 py-3 font-semibold text-white transition-colors hover:bg-brand-700 disabled:opacity-50"
                         >
                             See Results
                         </button>
@@ -215,7 +215,7 @@ const submit = () => {
         >
             <div class="h-1.5 w-full bg-gray-100">
                 <div
-                    class="h-1.5 bg-rose-500 transition-all duration-300 ease-linear"
+                    class="h-1.5 bg-brand-500 transition-all duration-300 ease-linear"
                     :style="{
                         width: `${(currentStep / (questions.length + 1)) * 100}%`,
                     }"
@@ -228,7 +228,7 @@ const submit = () => {
                     class="mb-4 flex items-center justify-between"
                 >
                     <span
-                        class="rounded-full bg-rose-50 px-2 py-1 text-[10px] font-bold tracking-widest text-rose-600 uppercase"
+                        class="rounded-full bg-brand-50 px-2 py-1 text-xs font-bold tracking-widest text-brand-600 uppercase"
                     >
                         Step {{ currentStep + 1 }} / {{ questions.length + 1 }}
                     </span>
@@ -264,7 +264,7 @@ const submit = () => {
                             :class="
                                 form.answers[questions[currentStep].id] ===
                                 opt.val
-                                    ? 'border-rose-500 bg-rose-50 text-rose-800 shadow-sm'
+                                    ? 'text-brand-800 border-brand-500 bg-brand-50 shadow-sm'
                                     : 'border-gray-100 bg-white text-gray-600 hover:bg-gray-50'
                             "
                         >
@@ -276,7 +276,7 @@ const submit = () => {
                                 :class="
                                     form.answers[questions[currentStep].id] ===
                                     opt.val
-                                        ? 'border-rose-500 bg-rose-500'
+                                        ? 'border-brand-500 bg-brand-500'
                                         : 'border-gray-300'
                                 "
                             >
@@ -314,7 +314,7 @@ const submit = () => {
                                 class="peer sr-only"
                             />
                             <div
-                                class="rounded-xl border border-gray-200 bg-white p-3 text-center text-xs font-bold text-gray-600 shadow-sm transition-all peer-checked:border-rose-500 peer-checked:bg-rose-50 peer-checked:text-rose-700 active:scale-95"
+                                class="rounded-xl border border-gray-200 bg-white p-3 text-center text-xs font-bold text-gray-600 shadow-sm transition-all peer-checked:border-brand-500 peer-checked:bg-brand-50 peer-checked:text-brand-700 active:scale-95"
                             >
                                 {{ concern }}
                             </div>
@@ -329,7 +329,7 @@ const submit = () => {
                         <textarea
                             v-model="form.custom_concern"
                             rows="2"
-                            class="w-full rounded-xl border-gray-200 bg-gray-50 p-3 text-sm transition-colors focus:border-rose-500 focus:bg-white focus:ring-rose-500"
+                            class="w-full rounded-xl border-gray-200 bg-gray-50 p-3 text-sm transition-colors focus:border-brand-500 focus:bg-white focus:ring-brand-500"
                             placeholder="Type here..."
                         ></textarea>
                     </div>
@@ -348,7 +348,7 @@ const submit = () => {
                                 (form.concerns.length === 0 &&
                                     !form.custom_concern)
                             "
-                            class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 py-3 font-bold text-white shadow-lg shadow-rose-200 transition-all active:scale-95 disabled:opacity-50 disabled:shadow-none"
+                            class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-brand-600 py-3 font-bold text-white shadow-lg shadow-brand-200 transition-all active:scale-95 disabled:opacity-50 disabled:shadow-none"
                         >
                             Analyze Now <ChevronRight class="h-4 w-4" />
                         </button>

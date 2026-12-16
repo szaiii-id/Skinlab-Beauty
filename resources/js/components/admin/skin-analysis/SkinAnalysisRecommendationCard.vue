@@ -158,7 +158,7 @@ defineEmits<{
                                             {{ formatIDR(prod.price) }}
                                         </p>
                                         <span
-                                            class="rounded border border-slate-200 bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-500"
+                                            class="rounded border border-slate-200 bg-slate-100 px-1.5 py-0.5 text-xs font-bold text-slate-500"
                                         >
                                             Stock: {{ prod.stock }}
                                         </span>
@@ -206,7 +206,7 @@ defineEmits<{
                         placeholder="Write your personal message here...&#10;Ex: 'Hi, based on your oily skin profile, I recommend this toner for night routine...'"
                     ></textarea>
                     <div
-                        class="absolute right-3 bottom-3 rounded-md bg-white/80 px-2 py-0.5 text-[10px] font-bold text-slate-400"
+                        class="absolute right-3 bottom-3 rounded-md bg-white/80 px-2 py-0.5 text-xs font-bold text-slate-400"
                     >
                         {{ form.message.length }}/500
                     </div>

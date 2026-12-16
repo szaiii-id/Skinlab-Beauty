@@ -54,10 +54,10 @@ defineEmits<{
 
         <div
             v-if="selectedStoreProduct"
-            class="group relative flex items-center gap-4 rounded-2xl border border-rose-200 bg-rose-50/50 p-3 shadow-sm"
+            class="group relative flex items-center gap-4 rounded-2xl border border-brand-200 bg-brand-50/50 p-3 shadow-sm"
         >
             <div
-                class="h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-rose-100 bg-white"
+                class="h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-brand-100 bg-white"
             >
                 <img
                     v-if="selectedStoreProduct.image_url"
@@ -71,7 +71,7 @@ defineEmits<{
             </div>
             <div class="min-w-0 flex-1">
                 <p
-                    class="text-[10px] font-black tracking-wide text-rose-500 uppercase"
+                    class="text-xs font-black tracking-wide text-brand-500 uppercase"
                 >
                     {{ selectedStoreProduct.brand_name || 'Brand' }}
                 </p>
@@ -90,7 +90,7 @@ defineEmits<{
 
         <div v-else class="group relative">
             <Search
-                class="absolute top-3.5 left-4 z-10 h-5 w-5 text-gray-400 transition-colors group-focus-within:text-rose-500"
+                class="absolute top-3.5 left-4 z-10 h-5 w-5 text-gray-400 transition-colors group-focus-within:text-brand-500"
             />
 
             <input
@@ -104,7 +104,7 @@ defineEmits<{
                 @focus="$emit('update:dropdown-open', true)"
                 type="text"
                 placeholder="Type product name..."
-                class="w-full rounded-2xl border border-gray-200 bg-gray-50 py-3.5 pr-4 pl-12 font-medium text-gray-900 placeholder-gray-400 shadow-sm transition-all focus:border-rose-500 focus:bg-white focus:ring-2 focus:ring-rose-500/20"
+                class="w-full rounded-2xl border border-gray-200 bg-gray-50 py-3.5 pr-4 pl-12 font-medium text-gray-900 placeholder-gray-400 shadow-sm transition-all focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/20"
             />
 
             <div
@@ -117,7 +117,7 @@ defineEmits<{
                     v-for="p in filteredProducts"
                     :key="p.id"
                     @click="$emit('select-product', p)"
-                    class="flex w-full items-center gap-3 border-b border-gray-50 p-3 text-left transition-colors last:border-0 hover:bg-rose-50"
+                    class="flex w-full items-center gap-3 border-b border-gray-50 p-3 text-left transition-colors last:border-0 hover:bg-brand-50"
                 >
                     <div
                         class="h-10 w-10 flex-shrink-0 overflow-hidden rounded-lg border border-gray-100 bg-gray-100"
@@ -133,9 +133,7 @@ defineEmits<{
                         />
                     </div>
                     <div class="min-w-0 flex-1">
-                        <p
-                            class="text-[10px] font-bold text-rose-500 uppercase"
-                        >
+                        <p class="text-xs font-bold text-brand-500 uppercase">
                             {{ p.brand_name }}
                         </p>
                         <p class="truncate text-xs font-bold text-gray-900">
@@ -147,7 +145,7 @@ defineEmits<{
 
             <div
                 v-if="searchQuery && !selectedStoreProduct"
-                class="mt-2 flex items-center gap-2 rounded-xl border border-rose-100 bg-rose-50 p-3 text-xs text-rose-600"
+                class="mt-2 flex items-center gap-2 rounded-xl border border-brand-100 bg-brand-50 p-3 text-xs text-brand-600"
             >
                 <PenTool class="h-3.5 w-3.5" /> Use manual name:
                 <b class="text-gray-900">"{{ searchQuery }}"</b>
@@ -167,7 +165,7 @@ defineEmits<{
                 class="flex items-center justify-center gap-2 rounded-xl border-2 px-4 py-3 text-sm font-bold transition-all"
                 :class="
                     !isCustomRepeat
-                        ? 'border-rose-500 bg-rose-50 text-rose-600'
+                        ? 'border-brand-500 bg-brand-50 text-brand-600'
                         : 'border-gray-200 bg-gray-50 text-gray-500 hover:border-gray-300 hover:bg-gray-100'
                 "
             >
@@ -179,7 +177,7 @@ defineEmits<{
                 class="flex items-center justify-center gap-2 rounded-xl border-2 px-4 py-3 text-sm font-bold transition-all"
                 :class="
                     isCustomRepeat
-                        ? 'border-rose-500 bg-rose-50 text-rose-600'
+                        ? 'border-brand-500 bg-brand-50 text-brand-600'
                         : 'border-gray-200 bg-gray-50 text-gray-500 hover:border-gray-300 hover:bg-gray-100'
                 "
             >
@@ -189,7 +187,7 @@ defineEmits<{
 
         <div
             v-if="isCustomRepeat"
-            class="animate-in rounded-xl border border-rose-100 bg-rose-50/50 p-4 shadow-sm slide-in-from-top-2"
+            class="animate-in rounded-xl border border-brand-100 bg-brand-50/50 p-4 shadow-sm slide-in-from-top-2"
         >
             <div class="flex items-center gap-3">
                 <span class="text-sm font-bold text-gray-700">Every</span>
@@ -203,11 +201,11 @@ defineEmits<{
                     "
                     type="number"
                     min="2"
-                    class="w-20 rounded-lg border border-gray-300 bg-white text-center text-lg font-bold text-gray-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20"
+                    class="w-20 rounded-lg border border-gray-300 bg-white text-center text-lg font-bold text-gray-900 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
                 />
                 <span class="text-sm font-bold text-gray-700">Days</span>
             </div>
-            <p class="mt-2 text-[10px] font-medium text-gray-500">
+            <p class="mt-2 text-xs font-medium text-gray-500">
                 Example: 2 = Every other day (Skin Cycling)
             </p>
         </div>
@@ -241,7 +239,7 @@ defineEmits<{
                             )
                         "
                         type="time"
-                        class="w-full cursor-pointer rounded-xl border border-gray-200 bg-gray-50 py-3 pr-4 pl-12 font-bold text-gray-900 shadow-sm transition-all focus:border-rose-500 focus:bg-white focus:ring-2 focus:ring-rose-500/20"
+                        class="w-full cursor-pointer rounded-xl border border-gray-200 bg-gray-50 py-3 pr-4 pl-12 font-bold text-gray-900 shadow-sm transition-all focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/20"
                     />
                 </div>
 
@@ -258,10 +256,10 @@ defineEmits<{
             <button
                 @click="$emit('add-time')"
                 type="button"
-                class="group mt-2 flex w-full items-center justify-center gap-2 rounded-xl border-2 border-dashed border-gray-300 py-3 text-xs font-bold text-gray-500 transition-all hover:border-rose-400 hover:bg-rose-50 hover:text-rose-500"
+                class="group mt-2 flex w-full items-center justify-center gap-2 rounded-xl border-2 border-dashed border-gray-300 py-3 text-xs font-bold text-gray-500 transition-all hover:border-brand-400 hover:bg-brand-50 hover:text-brand-500"
             >
                 <span
-                    class="rounded-md bg-gray-200 p-1 text-gray-600 transition-colors group-hover:bg-rose-100 group-hover:text-rose-600"
+                    class="rounded-md bg-gray-200 p-1 text-gray-600 transition-colors group-hover:bg-brand-100 group-hover:text-brand-600"
                     ><Plus class="h-3 w-3"
                 /></span>
                 Add Another Time
@@ -272,7 +270,7 @@ defineEmits<{
     <div class="grid grid-cols-3 gap-4">
         <div class="col-span-1">
             <label
-                class="mb-2 ml-1 block text-[10px] font-extrabold text-gray-500 uppercase"
+                class="mb-2 ml-1 block text-xs font-extrabold text-gray-500 uppercase"
                 >Step</label
             >
             <input
@@ -286,12 +284,12 @@ defineEmits<{
                 "
                 type="number"
                 min="1"
-                class="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-center text-lg font-bold text-gray-900 shadow-sm focus:bg-white focus:ring-2 focus:ring-rose-500/20"
+                class="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-center text-lg font-bold text-gray-900 shadow-sm focus:bg-white focus:ring-2 focus:ring-brand-500/20"
             />
         </div>
         <div class="col-span-2">
             <label
-                class="mb-2 ml-1 block text-[10px] font-extrabold text-gray-500 uppercase"
+                class="mb-2 ml-1 block text-xs font-extrabold text-gray-500 uppercase"
                 >Note</label
             >
             <input
@@ -305,7 +303,7 @@ defineEmits<{
                 "
                 type="text"
                 placeholder="e.g. 2 pumps"
-                class="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 font-medium text-gray-900 placeholder-gray-400 shadow-sm focus:bg-white focus:ring-2 focus:ring-rose-500/20"
+                class="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 font-medium text-gray-900 placeholder-gray-400 shadow-sm focus:bg-white focus:ring-2 focus:ring-brand-500/20"
             />
         </div>
     </div>

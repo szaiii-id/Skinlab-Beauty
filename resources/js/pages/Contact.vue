@@ -24,16 +24,16 @@ const submitContactForm = () => {
 <template>
     <Head title="Contact Us" />
 
-    <div class="min-h-screen bg-rose-50/30 py-10 font-sans md:py-20">
+    <div class="min-h-screen bg-brand-50/30 py-10 font-sans md:py-20">
         <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <section class="mb-12 text-center md:mb-16">
                 <span
-                    class="mb-2 block text-xs font-bold tracking-widest text-rose-600 uppercase md:text-sm"
+                    class="mb-2 block text-xs font-bold tracking-widest text-brand-600 uppercase md:text-sm"
                 >
                     We're here for you
                 </span>
                 <h1
-                    class="mb-4 text-3xl font-extrabold tracking-tight text-gray-900 md:text-5xl"
+                    class="mb-4 text-2xl font-extrabold tracking-tight text-gray-900 md:text-4xl"
                 >
                     Get in Touch
                 </h1>
@@ -48,10 +48,10 @@ const submitContactForm = () => {
             <section class="mb-12 md:mb-20">
                 <div class="grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8">
                     <div
-                        class="rounded-2xl border border-rose-100 bg-white p-6 text-center shadow-sm transition-shadow hover:shadow-md md:p-8"
+                        class="rounded-2xl border border-brand-100 bg-white p-6 text-center shadow-sm transition-shadow hover:shadow-md md:p-8"
                     >
                         <div
-                            class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-rose-50 text-rose-600"
+                            class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-brand-50 text-brand-600"
                         >
                             <Mail class="h-6 w-6" />
                         </div>
@@ -63,17 +63,17 @@ const submitContactForm = () => {
                         </p>
                         <a
                             href="mailto:support@skinlab.test"
-                            class="font-medium break-all text-rose-600 hover:underline"
+                            class="font-medium break-all text-brand-600 hover:underline"
                         >
                             support@skinlab.test
                         </a>
                     </div>
 
                     <div
-                        class="rounded-2xl border border-rose-100 bg-white p-6 text-center shadow-sm transition-shadow hover:shadow-md md:p-8"
+                        class="rounded-2xl border border-brand-100 bg-white p-6 text-center shadow-sm transition-shadow hover:shadow-md md:p-8"
                     >
                         <div
-                            class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-rose-50 text-rose-600"
+                            class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-brand-50 text-brand-600"
                         >
                             <Phone class="h-6 w-6" />
                         </div>
@@ -83,17 +83,17 @@ const submitContactForm = () => {
                         </p>
                         <a
                             href="tel:+62123456789"
-                            class="mt-2 block font-medium text-rose-600 hover:underline"
+                            class="mt-2 block font-medium text-brand-600 hover:underline"
                         >
                             +62 123 456 789
                         </a>
                     </div>
 
                     <div
-                        class="rounded-2xl border border-rose-100 bg-white p-6 text-center shadow-sm transition-shadow hover:shadow-md md:p-8"
+                        class="rounded-2xl border border-brand-100 bg-white p-6 text-center shadow-sm transition-shadow hover:shadow-md md:p-8"
                     >
                         <div
-                            class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-rose-50 text-rose-600"
+                            class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-brand-50 text-brand-600"
                         >
                             <MapPin class="h-6 w-6" />
                         </div>
@@ -112,7 +112,7 @@ const submitContactForm = () => {
 
             <section class="mx-auto max-w-3xl">
                 <div
-                    class="overflow-hidden rounded-2xl border border-rose-100 bg-white shadow-xl shadow-rose-100/50 md:rounded-3xl"
+                    class="overflow-hidden rounded-2xl border border-brand-100 bg-white shadow-xl shadow-brand-100/50 md:rounded-3xl"
                 >
                     <div class="p-6 md:p-10">
                         <div class="mb-8 text-center">
@@ -143,7 +143,7 @@ const submitContactForm = () => {
                                         id="name"
                                         required
                                         placeholder="John Doe"
-                                        class="block w-full rounded-xl border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 shadow-sm transition-all focus:border-rose-500 focus:bg-white focus:ring-rose-500"
+                                        class="block w-full rounded-xl border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 shadow-sm transition-all focus:border-brand-500 focus:bg-white focus:ring-brand-500"
                                     />
                                 </div>
                                 <div>
@@ -158,7 +158,7 @@ const submitContactForm = () => {
                                         id="email"
                                         required
                                         placeholder="john@example.com"
-                                        class="block w-full rounded-xl border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 shadow-sm transition-all focus:border-rose-500 focus:bg-white focus:ring-rose-500"
+                                        class="block w-full rounded-xl border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 shadow-sm transition-all focus:border-brand-500 focus:bg-white focus:ring-brand-500"
                                     />
                                 </div>
                             </div>
@@ -175,14 +175,14 @@ const submitContactForm = () => {
                                     rows="5"
                                     required
                                     placeholder="How can we help you today?"
-                                    class="block w-full resize-none rounded-xl border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 shadow-sm transition-all focus:border-rose-500 focus:bg-white focus:ring-rose-500"
+                                    class="block w-full resize-none rounded-xl border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 shadow-sm transition-all focus:border-brand-500 focus:bg-white focus:ring-brand-500"
                                 ></textarea>
                             </div>
 
                             <div>
                                 <button
                                     type="submit"
-                                    class="flex w-full transform items-center justify-center gap-2 rounded-xl bg-rose-600 px-6 py-3.5 font-bold text-white shadow-lg shadow-rose-200 transition-all duration-300 hover:bg-rose-700 hover:shadow-xl active:scale-95"
+                                    class="flex w-full transform items-center justify-center gap-2 rounded-xl bg-brand-600 px-6 py-3.5 font-bold text-white shadow-lg shadow-brand-200 transition-all duration-300 hover:bg-brand-700 hover:shadow-xl active:scale-95"
                                 >
                                     <span>Send Message</span>
                                     <Send class="h-4 w-4" />

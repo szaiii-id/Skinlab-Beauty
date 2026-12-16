@@ -104,7 +104,7 @@ onMounted(() => {
             class="mb-6 flex flex-col items-start justify-between gap-4 border-b border-gray-100 pb-4 sm:flex-row sm:items-center"
         >
             <div class="flex items-center gap-3">
-                <div class="rounded-lg bg-rose-100 p-2 text-rose-600">
+                <div class="rounded-lg bg-brand-100 p-2 text-brand-600">
                     <MapPin class="h-5 w-5" />
                 </div>
                 <div>
@@ -118,7 +118,7 @@ onMounted(() => {
             </div>
             <button
                 @click="openCreateForm"
-                class="flex w-full items-center justify-center gap-2 rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-bold text-white shadow-md transition hover:bg-rose-700 hover:shadow-lg active:scale-95 sm:w-auto sm:active:scale-100"
+                class="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-bold text-white shadow-md transition hover:bg-brand-700 hover:shadow-lg active:scale-95 sm:w-auto sm:active:scale-100"
             >
                 <Plus class="h-4 w-4" />
                 <span>Add Address</span>
@@ -127,7 +127,7 @@ onMounted(() => {
 
         <div v-if="loading" class="py-12 text-center">
             <div
-                class="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-b-2 border-rose-600"
+                class="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-b-2 border-brand-600"
             ></div>
             <p class="text-sm text-gray-500">Loading addresses...</p>
         </div>
@@ -147,7 +147,7 @@ onMounted(() => {
             </p>
             <button
                 @click="openCreateForm"
-                class="text-sm font-bold text-rose-600 hover:underline"
+                class="text-sm font-bold text-brand-600 hover:underline"
             >
                 Add Address Now
             </button>
@@ -156,19 +156,19 @@ onMounted(() => {
         <div v-else class="space-y-6">
             <div
                 v-if="defaultAddress"
-                class="relative rounded-2xl border border-rose-200 bg-rose-50/30 p-5 transition-all hover:shadow-md"
+                class="relative rounded-2xl border border-brand-200 bg-brand-50/30 p-5 transition-all hover:shadow-md"
             >
                 <div class="absolute top-4 right-4">
                     <span
-                        class="flex items-center gap-1 rounded-full bg-rose-100 px-2 py-1 text-[10px] font-bold tracking-wide text-rose-700 uppercase"
+                        class="flex items-center gap-1 rounded-full bg-brand-100 px-2 py-1 text-xs font-bold tracking-wide text-brand-700 uppercase"
                     >
-                        <Star class="h-3 w-3 fill-rose-700" /> Default
+                        <Star class="h-3 w-3 fill-brand-700" /> Default
                     </span>
                 </div>
 
                 <div class="flex items-start gap-4">
                     <div
-                        class="mt-1 shrink-0 rounded-full border border-rose-100 bg-white p-2 text-rose-600 shadow-sm"
+                        class="mt-1 shrink-0 rounded-full border border-brand-100 bg-white p-2 text-brand-600 shadow-sm"
                     >
                         <Home
                             v-if="defaultAddress.type === 'home'"
@@ -184,7 +184,7 @@ onMounted(() => {
                     <div class="min-w-0 flex-1 pr-16">
                         <div class="mb-1 flex items-center gap-2">
                             <span
-                                class="rounded border border-gray-200 bg-white px-2 py-0.5 text-[10px] font-bold tracking-wider text-gray-500 uppercase"
+                                class="rounded border border-gray-200 bg-white px-2 py-0.5 text-xs font-bold tracking-wider text-gray-500 uppercase"
                             >
                                 {{ defaultAddress.type }}
                             </span>
@@ -211,10 +211,10 @@ onMounted(() => {
                     </div>
                 </div>
 
-                <div class="mt-4 border-t border-rose-100 pt-4">
+                <div class="mt-4 border-t border-brand-100 pt-4">
                     <button
                         @click="openEditForm(defaultAddress)"
-                        class="flex w-full items-center justify-center gap-2 rounded-xl border border-rose-200 bg-white py-2.5 text-sm font-bold text-rose-600 shadow-sm transition hover:bg-rose-50 active:scale-95 sm:hidden"
+                        class="flex w-full items-center justify-center gap-2 rounded-xl border border-brand-200 bg-white py-2.5 text-sm font-bold text-brand-600 shadow-sm transition hover:bg-brand-50 active:scale-95 sm:hidden"
                     >
                         <Pencil class="h-4 w-4" /> Edit Address
                     </button>
@@ -273,7 +273,7 @@ onMounted(() => {
                             <div class="min-w-0 flex-1">
                                 <div class="mb-1 flex items-center gap-2">
                                     <span
-                                        class="rounded border border-gray-200 bg-gray-100 px-2 py-0.5 text-[10px] font-bold tracking-wider text-gray-500 uppercase"
+                                        class="rounded border border-gray-200 bg-gray-100 px-2 py-0.5 text-xs font-bold tracking-wider text-gray-500 uppercase"
                                     >
                                         {{ address.type }}
                                     </span>
@@ -307,7 +307,7 @@ onMounted(() => {
                                     class="col-span-1 flex flex-col items-center justify-center gap-1 rounded-lg border border-gray-200 bg-gray-50 py-2 text-gray-600 transition hover:bg-gray-100 active:scale-95"
                                 >
                                     <Star class="h-4 w-4" />
-                                    <span class="text-[10px] font-bold"
+                                    <span class="text-xs font-bold"
                                         >Default</span
                                     >
                                 </button>
@@ -316,16 +316,14 @@ onMounted(() => {
                                     class="col-span-1 flex flex-col items-center justify-center gap-1 rounded-lg border border-blue-100 bg-blue-50 py-2 text-blue-600 transition hover:bg-blue-100 active:scale-95"
                                 >
                                     <Pencil class="h-4 w-4" />
-                                    <span class="text-[10px] font-bold"
-                                        >Edit</span
-                                    >
+                                    <span class="text-xs font-bold">Edit</span>
                                 </button>
                                 <button
                                     @click="openDeleteModal(address)"
                                     class="col-span-1 flex flex-col items-center justify-center gap-1 rounded-lg border border-red-100 bg-red-50 py-2 text-red-600 transition hover:bg-red-100 active:scale-95"
                                 >
                                     <Trash2 class="h-4 w-4" />
-                                    <span class="text-[10px] font-bold"
+                                    <span class="text-xs font-bold"
                                         >Delete</span
                                     >
                                 </button>
@@ -336,7 +334,7 @@ onMounted(() => {
                             >
                                 <button
                                     @click="handleSetDefault(address.id)"
-                                    class="mr-auto flex items-center gap-1 text-xs font-bold tracking-wide text-gray-400 uppercase transition-colors hover:text-rose-600"
+                                    class="mr-auto flex items-center gap-1 text-xs font-bold tracking-wide text-gray-400 uppercase transition-colors hover:text-brand-600"
                                 >
                                     <Star class="h-3 w-3" /> Set Default
                                 </button>

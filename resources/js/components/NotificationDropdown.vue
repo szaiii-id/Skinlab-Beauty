@@ -130,12 +130,12 @@ onMounted(() => {
         <button
             @click="isOpen = !isOpen"
             aria-label="Notifikasi"
-            class="relative rounded-full p-2 text-gray-500 transition-all hover:bg-rose-50 hover:text-rose-600"
+            class="relative rounded-full p-2 text-gray-500 transition-all hover:bg-brand-50 hover:text-brand-600"
         >
             <Bell class="h-6 w-6" />
             <span
                 v-if="unreadCount > 0"
-                class="absolute top-1 right-1 flex h-4 w-4 animate-bounce items-center justify-center rounded-full bg-red-500 text-[10px] font-bold text-white ring-2 ring-white"
+                class="absolute top-1 right-1 flex h-4 w-4 animate-bounce items-center justify-center rounded-full bg-red-500 text-xs font-bold text-white ring-2 ring-white"
             >
                 {{ unreadCount }}
             </span>
@@ -159,7 +159,7 @@ onMounted(() => {
                     <button
                         v-if="unreadCount > 0"
                         @click="markAllRead"
-                        class="flex items-center gap-1 text-[10px] font-bold text-rose-600 hover:underline"
+                        class="flex items-center gap-1 text-xs font-bold text-brand-600 hover:underline"
                         title="Mark all as read"
                     >
                         <Check class="h-3 w-3" /> Read All
@@ -167,7 +167,7 @@ onMounted(() => {
                     <button
                         v-if="notifications.length > 0"
                         @click="clearAllNotifications"
-                        class="flex items-center gap-1 text-[10px] font-bold text-gray-400 transition-colors hover:text-red-500"
+                        class="flex items-center gap-1 text-xs font-bold text-gray-400 transition-colors hover:text-red-500"
                         title="Delete history"
                     >
                         <Trash2 class="h-3 w-3" /> Clear
@@ -192,7 +192,7 @@ onMounted(() => {
                         v-for="notif in notifications"
                         :key="notif.id"
                         @click="markRead(notif)"
-                        class="flex cursor-pointer gap-4 border-b border-gray-50 px-5 py-4 transition-colors hover:bg-rose-50/30"
+                        class="flex cursor-pointer gap-4 border-b border-gray-50 px-5 py-4 transition-colors hover:bg-brand-50/30"
                         :class="{
                             'bg-white': notif.read_at,
                             'bg-blue-50/30': !notif.read_at,
@@ -203,7 +203,7 @@ onMounted(() => {
                                 class="flex h-10 w-10 items-center justify-center rounded-full shadow-sm"
                                 :class="
                                     notif.data.type === 'gift'
-                                        ? 'bg-rose-100 text-rose-600'
+                                        ? 'bg-brand-100 text-brand-600'
                                         : 'bg-gray-100 text-gray-500'
                                 "
                             >
@@ -222,7 +222,7 @@ onMounted(() => {
                                     {{ notif.data.title }}
                                 </p>
                                 <span
-                                    class="text-[10px] whitespace-nowrap text-gray-400"
+                                    class="text-xs whitespace-nowrap text-gray-400"
                                     >{{ notif.data.time || 'Just now' }}</span
                                 >
                             </div>
@@ -233,7 +233,9 @@ onMounted(() => {
                             </p>
                         </div>
                         <div v-if="!notif.read_at" class="shrink-0 self-center">
-                            <div class="h-2 w-2 rounded-full bg-rose-500"></div>
+                            <div
+                                class="h-2 w-2 rounded-full bg-brand-500"
+                            ></div>
                         </div>
                     </div>
                 </div>
@@ -243,7 +245,7 @@ onMounted(() => {
                 <Link
                     href="/rewards"
                     @click="isOpen = false"
-                    class="flex w-full items-center justify-center gap-2 py-3 text-xs font-bold text-rose-600 transition-colors hover:bg-rose-100"
+                    class="flex w-full items-center justify-center gap-2 py-3 text-xs font-bold text-brand-600 transition-colors hover:bg-brand-100"
                 >
                     View Reward Catalog <ArrowRight class="h-3 w-3" />
                 </Link>
@@ -261,15 +263,15 @@ onMounted(() => {
             >
                 <div
                     v-if="showToast"
-                    class="ring-opacity-5 pointer-events-auto fixed top-24 right-6 z-[9999] w-full max-w-sm overflow-hidden rounded-2xl border border-rose-100 bg-white shadow-2xl ring-1 ring-black"
+                    class="ring-opacity-5 pointer-events-auto fixed top-24 right-6 z-[9999] w-full max-w-sm overflow-hidden rounded-2xl border border-brand-100 bg-white shadow-2xl ring-1 ring-black"
                 >
                     <div class="p-4">
                         <div class="flex items-start gap-3">
                             <div class="flex-shrink-0">
                                 <div
-                                    class="flex h-10 w-10 animate-pulse items-center justify-center rounded-full bg-rose-100"
+                                    class="flex h-10 w-10 animate-pulse items-center justify-center rounded-full bg-brand-100"
                                 >
-                                    <Gift class="h-5 w-5 text-rose-600" />
+                                    <Gift class="h-5 w-5 text-brand-600" />
                                 </div>
                             </div>
                             <div class="flex-1 pt-0.5">
@@ -291,7 +293,7 @@ onMounted(() => {
                         </div>
                     </div>
                     <div
-                        class="animate-shrink h-1 bg-gradient-to-r from-rose-400 to-pink-600"
+                        class="animate-shrink h-1 bg-brand-500"
                         style="animation-duration: 5s"
                     ></div>
                 </div>

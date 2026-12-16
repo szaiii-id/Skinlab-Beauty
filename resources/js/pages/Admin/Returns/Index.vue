@@ -132,7 +132,7 @@ const tabs = [
         <div
             class="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-xl shadow-gray-100/50"
         >
-            <table class="min-w-full divide-y divide-gray-100">
+            <table class="responsive-table min-w-full divide-y divide-gray-100">
                 <thead class="bg-gray-50/50">
                     <tr>
                         <th
@@ -168,7 +168,7 @@ const tabs = [
                         :key="ret.id"
                         class="transition-colors hover:bg-gray-50"
                     >
-                        <td class="px-6 py-4">
+                        <td data-label="Order" class="px-6 py-4">
                             <span class="font-mono font-bold text-gray-900"
                                 >#{{ ret.order?.order_number }}</span
                             >
@@ -176,7 +176,7 @@ const tabs = [
                                 {{ formatDate(ret.created_at) }}
                             </p>
                         </td>
-                        <td class="px-6 py-4">
+                        <td data-label="Customer" class="px-6 py-4">
                             <p class="text-sm font-bold text-gray-900">
                                 {{ ret.order?.user?.name }}
                             </p>
@@ -184,7 +184,7 @@ const tabs = [
                                 {{ ret.order?.user?.email }}
                             </p>
                         </td>
-                        <td class="px-6 py-4">
+                        <td data-label="Reason & Solution" class="px-6 py-4">
                             <div class="flex flex-col gap-1">
                                 <span
                                     class="text-sm font-medium text-gray-900"
@@ -202,7 +202,7 @@ const tabs = [
                                 </span>
                             </div>
                         </td>
-                        <td class="px-6 py-4">
+                        <td data-label="Status" class="px-6 py-4">
                             <span
                                 class="flex w-fit items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold tracking-wide uppercase"
                                 :class="getStatusColor(ret.status)"

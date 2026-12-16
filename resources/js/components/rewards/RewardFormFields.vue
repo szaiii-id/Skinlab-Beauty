@@ -61,7 +61,7 @@ defineEmits<{
                     "
                     type="text"
                     placeholder="e.g. 10k Discount Voucher"
-                    class="h-12 w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-900 shadow-sm transition-all focus:border-rose-500 focus:ring-rose-500"
+                    class="h-12 w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-900 shadow-sm transition-all focus:border-brand-500 focus:ring-brand-500"
                 />
                 <p v-if="form.errors.name" class="mt-1 text-xs text-red-500">
                     {{ form.errors.name }}
@@ -82,7 +82,7 @@ defineEmits<{
                         )
                     "
                     placeholder="Short description..."
-                    class="min-h-[80px] w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 shadow-sm focus:border-rose-500 focus:ring-rose-500"
+                    class="min-h-[80px] w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 shadow-sm focus:border-brand-500 focus:ring-brand-500"
                 ></textarea>
             </div>
         </div>
@@ -120,7 +120,7 @@ defineEmits<{
         <h4
             class="flex items-center gap-2 border-b border-gray-100 pb-3 text-lg font-bold text-gray-900"
         >
-            <DollarSign class="h-5 w-5 text-rose-500" /> Pricing & Value
+            <DollarSign class="h-5 w-5 text-brand-500" /> Pricing & Value
         </h4>
 
         <div class="grid gap-6 md:grid-cols-3">
@@ -172,7 +172,7 @@ defineEmits<{
                             ($event.target as HTMLSelectElement).value,
                         )
                     "
-                    class="h-12 w-full cursor-pointer appearance-none rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm font-medium text-gray-900 shadow-sm focus:border-rose-500 focus:ring-rose-500"
+                    class="h-12 w-full cursor-pointer appearance-none rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm font-medium text-gray-900 shadow-sm focus:border-brand-500 focus:ring-brand-500"
                 >
                     <option value="percent">Percentage (%)</option>
                     <option value="fixed">Fixed Amount (IDR)</option>
@@ -203,7 +203,7 @@ defineEmits<{
                         "
                         type="number"
                         min="0"
-                        class="h-12 w-full rounded-xl border border-gray-200 py-3 pr-4 pl-10 text-lg font-bold text-gray-900 shadow-sm focus:border-rose-500 focus:ring-rose-500"
+                        class="h-12 w-full rounded-xl border border-gray-200 py-3 pr-4 pl-10 text-lg font-bold text-gray-900 shadow-sm focus:border-brand-500 focus:ring-brand-500"
                     />
                 </div>
                 <p v-if="form.errors.value" class="mt-1 text-xs text-red-500">
@@ -233,7 +233,7 @@ defineEmits<{
                     "
                     type="number"
                     min="0"
-                    class="h-12 w-full rounded-xl border border-gray-200 py-3 pr-4 pl-10 text-lg font-bold text-gray-900 shadow-sm focus:border-rose-500 focus:ring-rose-500"
+                    class="h-12 w-full rounded-xl border border-gray-200 py-3 pr-4 pl-10 text-lg font-bold text-gray-900 shadow-sm focus:border-brand-500 focus:ring-brand-500"
                 />
             </div>
             <p class="mt-1 text-xs font-medium text-gray-400">
@@ -268,7 +268,7 @@ defineEmits<{
                     "
                     type="number"
                     min="1"
-                    class="h-12 w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-center text-lg font-bold text-gray-900 shadow-sm focus:border-rose-500 focus:ring-rose-500"
+                    class="h-12 w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-center text-lg font-bold text-gray-900 shadow-sm focus:border-brand-500 focus:ring-brand-500"
                 />
             </div>
 
@@ -289,7 +289,7 @@ defineEmits<{
                     type="number"
                     min="0"
                     placeholder="0 = Unlimited"
-                    class="h-12 w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-center text-lg font-bold text-gray-900 shadow-sm focus:border-rose-500 focus:ring-rose-500"
+                    class="h-12 w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-center text-lg font-bold text-gray-900 shadow-sm focus:border-brand-500 focus:ring-brand-500"
                 />
             </div>
 
@@ -312,7 +312,7 @@ defineEmits<{
                         "
                         type="number"
                         min="1"
-                        class="h-12 w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-center text-lg font-bold text-gray-900 shadow-sm focus:border-rose-500 focus:ring-rose-500"
+                        class="h-12 w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-center text-lg font-bold text-gray-900 shadow-sm focus:border-brand-500 focus:ring-brand-500"
                     />
                     <span
                         class="absolute top-1/2 right-3 -translate-y-1/2 text-xs font-bold text-gray-400"
@@ -328,7 +328,7 @@ defineEmits<{
             <label
                 class="flex cursor-pointer items-center gap-2 text-sm font-bold text-gray-800"
             >
-                <Target class="h-4 w-4 text-rose-500" />
+                <Target class="h-4 w-4 text-brand-500" />
                 Redemption Mode
             </label>
 
@@ -346,7 +346,7 @@ defineEmits<{
                     class="peer sr-only"
                 />
                 <div
-                    class="peer h-6 w-11 rounded-full bg-gray-200 shadow-inner peer-checked:bg-rose-600 peer-focus:outline-none after:absolute after:top-[2px] after:left-[2px] after:h-5 after:w-5 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:after:translate-x-full peer-checked:after:border-white"
+                    class="peer h-6 w-11 rounded-full bg-gray-200 shadow-inner peer-checked:bg-brand-600 peer-focus:outline-none after:absolute after:top-[2px] after:left-[2px] after:h-5 after:w-5 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:after:translate-x-full peer-checked:after:border-white"
                 ></div>
                 <span class="ml-3 text-sm font-medium text-gray-700"
                     >Gift/Claim Only</span

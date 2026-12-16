@@ -36,7 +36,7 @@ defineProps<{
                     class="h-6 w-6"
                     :class="isActive('/') ? 'fill-brand-100' : ''"
                 />
-                <span class="text-[10px] font-medium">Home</span>
+                <span class="text-xs font-medium">Home</span>
             </Link>
 
             <Link
@@ -52,7 +52,7 @@ defineProps<{
                     class="h-6 w-6"
                     :class="isActive('/catalog') ? 'fill-brand-100' : ''"
                 />
-                <span class="text-[10px] font-medium">Shop</span>
+                <span class="text-xs font-medium">Shop</span>
             </Link>
 
             <Link
@@ -71,12 +71,12 @@ defineProps<{
                     />
                     <span
                         v-if="cartCount > 0"
-                        class="absolute -top-2 -right-2 flex h-4 w-4 animate-in items-center justify-center rounded-full bg-brand-600 text-[9px] font-bold text-white ring-2 ring-white zoom-in"
+                        class="absolute -top-2 -right-2 flex h-4 w-4 animate-in items-center justify-center rounded-full bg-brand-600 text-xs font-bold text-white ring-2 ring-white zoom-in"
                     >
                         {{ cartCount }}
                     </span>
                 </div>
-                <span class="text-[10px] font-medium">Cart</span>
+                <span class="text-xs font-medium">Cart</span>
             </Link>
 
             <Link
@@ -99,12 +99,12 @@ defineProps<{
                     />
                     <span
                         v-if="wishlistCount > 0"
-                        class="absolute -top-2 -right-2 flex h-4 w-4 items-center justify-center rounded-full bg-brand-600 text-[9px] font-bold text-white ring-2 ring-white"
+                        class="absolute -top-2 -right-2 flex h-4 w-4 items-center justify-center rounded-full bg-brand-600 text-xs font-bold text-white ring-2 ring-white"
                     >
                         {{ wishlistCount }}
                     </span>
                 </div>
-                <span class="text-[10px] font-medium">Saved</span>
+                <span class="text-xs font-medium">Saved</span>
             </Link>
 
             <Link
@@ -124,7 +124,7 @@ defineProps<{
                     {{ user.name.charAt(0).toUpperCase() }}
                 </div>
                 <User v-else class="h-6 w-6" />
-                <span class="text-[10px] font-medium">{{
+                <span class="text-xs font-medium">{{
                     user ? 'Account' : 'Login'
                 }}</span>
             </Link>

@@ -172,7 +172,9 @@ const finishOpname = () => {
                 <div
                     class="overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm"
                 >
-                    <table class="w-full text-left">
+                    <table
+                        class="responsive-table responsive-table-form w-full text-left"
+                    >
                         <thead
                             class="sticky top-0 z-10 border-b border-slate-100 bg-slate-50/50 backdrop-blur-sm"
                         >
@@ -217,7 +219,7 @@ const finishOpname = () => {
                                             />
                                             <div
                                                 v-else
-                                                class="flex h-full w-full items-center justify-center text-[10px] font-bold text-slate-400 uppercase"
+                                                class="flex h-full w-full items-center justify-center text-xs font-bold text-slate-400 uppercase"
                                             >
                                                 No Img
                                             </div>
@@ -250,7 +252,10 @@ const finishOpname = () => {
                                     </div>
                                 </td>
 
-                                <td class="px-6 py-4 text-center">
+                                <td
+                                    data-label="System"
+                                    class="px-6 py-4 text-center"
+                                >
                                     <span
                                         class="rounded-lg border border-slate-100 bg-slate-100/80 px-4 py-1.5 text-sm font-bold text-slate-500"
                                     >
@@ -258,7 +263,7 @@ const finishOpname = () => {
                                     </span>
                                 </td>
 
-                                <td class="px-6 py-4">
+                                <td data-label="Physical" class="px-6 py-4">
                                     <input
                                         v-if="
                                             props.opname.status !== 'completed'
@@ -276,7 +281,10 @@ const finishOpname = () => {
                                     </span>
                                 </td>
 
-                                <td class="px-6 py-4 text-center">
+                                <td
+                                    data-label="Variance"
+                                    class="px-6 py-4 text-center"
+                                >
                                     <template
                                         v-if="
                                             props.opname.status !== 'completed'

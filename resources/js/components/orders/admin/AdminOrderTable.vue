@@ -127,14 +127,14 @@ defineEmits<{
                                 <div class="flex items-center gap-1">
                                     <Package class="h-3 w-3 text-blue-500" />
                                     <span
-                                        class="rounded bg-blue-50 px-2 py-0.5 font-mono text-[10px] text-blue-600"
+                                        class="rounded bg-blue-50 px-2 py-0.5 font-mono text-xs text-blue-600"
                                     >
                                         {{ order.shipping_tracking_number }}
                                     </span>
                                 </div>
                                 <span
                                     v-if="order.shipping_courier"
-                                    class="text-[10px] text-gray-600"
+                                    class="text-xs text-gray-600"
                                 >
                                     {{ order.shipping_courier }}
                                 </span>
@@ -143,7 +143,7 @@ defineEmits<{
                             <!-- AWB dari Schedule Pickup -->
                             <div v-if="order.resi_number" class="mt-1">
                                 <div
-                                    class="rounded border border-green-200 bg-green-50 px-2 py-0.5 text-[10px] text-green-600"
+                                    class="rounded border border-green-200 bg-green-50 px-2 py-0.5 text-xs text-green-600"
                                 >
                                     🚚 AWB: {{ order.resi_number }}
                                 </div>
@@ -156,13 +156,13 @@ defineEmits<{
                             >
                                 <div
                                     v-if="!order.shipping_tracking_number"
-                                    class="rounded border border-amber-200 bg-amber-50 px-2 py-0.5 text-[10px] text-amber-600"
+                                    class="rounded border border-amber-200 bg-amber-50 px-2 py-0.5 text-xs text-amber-600"
                                 >
                                     ⚠️ Need Order Number
                                 </div>
                                 <div
                                     v-else
-                                    class="rounded border border-blue-200 bg-blue-50 px-2 py-0.5 text-[10px] text-blue-600"
+                                    class="rounded border border-blue-200 bg-blue-50 px-2 py-0.5 text-xs text-blue-600"
                                 >
                                     ✓ Ready for Schedule Pickup
                                 </div>
@@ -173,14 +173,14 @@ defineEmits<{
                                     normalizeOrderStatus(order.order_status) ===
                                     'pickup_scheduled'
                                 "
-                                class="mt-2 rounded border border-brand-100 bg-brand-50 px-2 py-0.5 text-[10px] text-brand-700"
+                                class="mt-2 rounded border border-brand-100 bg-brand-50 px-2 py-0.5 text-xs text-brand-700"
                             >
                                 📅 Ready for Print Label
                             </div>
 
                             <div
                                 v-if="order.order_status === 'shipped'"
-                                class="mt-2 rounded border border-purple-200 bg-purple-50 px-2 py-0.5 text-[10px] text-purple-600"
+                                class="mt-2 rounded border border-purple-200 bg-purple-50 px-2 py-0.5 text-xs text-purple-600"
                             >
                                 🚚 Ready for Mark as Completed
                             </div>
@@ -230,7 +230,7 @@ defineEmits<{
                     </td>
                     <td class="px-6 py-4">
                         <span
-                            class="inline-flex w-fit items-center gap-1.5 rounded-full border-2 px-3 py-1 text-[10px] font-bold tracking-wider whitespace-nowrap uppercase sm:text-xs"
+                            class="inline-flex w-fit items-center gap-1.5 rounded-full border-2 px-3 py-1 text-xs font-bold tracking-wider whitespace-nowrap uppercase sm:text-xs"
                             :class="orderStatusClass(order.order_status)"
                         >
                             <span

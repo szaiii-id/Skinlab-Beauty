@@ -47,7 +47,7 @@ defineEmits(['redeem']);
             <div class="mt-auto border-t border-dashed border-gray-100 pt-4">
                 <div class="mb-4 flex items-center justify-between">
                     <span
-                        class="text-[10px] font-bold tracking-wider text-gray-400 uppercase"
+                        class="text-xs font-bold tracking-wider text-gray-400 uppercase"
                         >Cost</span
                     >
                     <span class="text-lg font-black text-amber-600"

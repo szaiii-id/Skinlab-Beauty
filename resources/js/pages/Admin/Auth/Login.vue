@@ -77,7 +77,7 @@ const submit = () => {
                     ></div>
 
                     <span
-                        class="relative z-0 inline-block bg-brand-600 px-5 py-1.5 text-[10px] font-bold tracking-[0.3em] text-white uppercase"
+                        class="relative z-0 inline-block bg-brand-600 px-5 py-1.5 text-xs font-bold tracking-[0.3em] text-white uppercase"
                     >
                         Center
                     </span>
@@ -243,7 +243,7 @@ const submit = () => {
                 "
             >
                 <p
-                    class="text-[10px] font-medium tracking-wider text-gray-500 uppercase"
+                    class="text-xs font-medium tracking-wider text-gray-500 uppercase"
                 >
                     Restricted Area &bullet; Authorized Access Only
                 </p>

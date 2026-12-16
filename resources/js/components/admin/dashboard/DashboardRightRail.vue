@@ -23,7 +23,7 @@ defineProps<{
                     Activity
                 </h3>
                 <span
-                    class="rounded bg-slate-100 px-2 py-1 text-[10px] font-bold text-slate-500"
+                    class="rounded bg-slate-100 px-2 py-1 text-xs font-bold text-slate-500"
                     >REALTIME</span
                 >
             </div>
@@ -49,7 +49,7 @@ defineProps<{
                                 log.type === 'MATCH',
                         }"
                     >
-                        <span class="text-[10px] font-black">{{
+                        <span class="text-xs font-black">{{
                             log.type === 'MATCH'
                                 ? '='
                                 : log.type === 'IN'
@@ -59,7 +59,7 @@ defineProps<{
                     </div>
 
                     <div>
-                        <p class="font-mono text-[10px] text-slate-400">
+                        <p class="font-mono text-xs text-slate-400">
                             {{ log.time }}
                         </p>
                         <p
@@ -68,7 +68,7 @@ defineProps<{
                             {{ log.item }}
                         </p>
                         <p
-                            class="mt-1 text-[10px] font-bold tracking-wide uppercase"
+                            class="mt-1 text-xs font-bold tracking-wide uppercase"
                             :class="{
                                 'text-emerald-600': log.type === 'IN',
                                 'text-brand-700': log.type === 'OUT',
@@ -99,11 +99,11 @@ defineProps<{
             <div class="flex items-start justify-between">
                 <div>
                     <p
-                        class="text-[10px] font-bold tracking-widest uppercase opacity-60"
+                        class="text-xs font-bold tracking-widest uppercase opacity-60"
                     >
                         Global Rating
                     </p>
-                    <h3 class="mt-2 text-4xl font-black">
+                    <h3 class="mt-2 text-3xl font-black">
                         {{ summary.avg_rating }}
                     </h3>
                     <div class="mt-2 flex gap-1 text-yellow-400">

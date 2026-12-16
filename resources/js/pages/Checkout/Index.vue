@@ -196,16 +196,16 @@ onMounted(() => {
     <Head title="Checkout - SkinLab Beauty" />
 
     <div
-        class="min-h-screen bg-rose-50 py-4 pb-32 text-gray-900 md:py-8 lg:pb-8"
+        class="min-h-screen bg-brand-50 py-4 pb-32 text-gray-900 md:py-8 lg:pb-8"
     >
         <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div class="mb-4 md:mb-6">
                 <button
                     @click="goBack"
-                    class="group inline-flex items-center gap-2 text-sm font-medium text-gray-500 transition-all duration-200 hover:text-rose-600"
+                    class="group inline-flex items-center gap-2 text-sm font-medium text-gray-500 transition-all duration-200 hover:text-brand-600"
                 >
                     <div
-                        class="rounded-full border border-gray-100 bg-white p-1 shadow-sm transition-colors group-hover:bg-rose-100"
+                        class="rounded-full border border-gray-100 bg-white p-1 shadow-sm transition-colors group-hover:bg-brand-100"
                     >
                         <ArrowLeft class="h-4 w-4" />
                     </div>
@@ -231,7 +231,7 @@ onMounted(() => {
                             class="mb-4 flex items-center gap-2 text-base font-semibold text-gray-900 md:text-lg"
                         >
                             <span
-                                class="flex h-6 w-6 items-center justify-center rounded-full bg-rose-100 text-xs font-bold text-rose-600"
+                                class="flex h-6 w-6 items-center justify-center rounded-full bg-brand-100 text-xs font-bold text-brand-600"
                                 >1</span
                             >
                             Shipping Address
@@ -257,7 +257,7 @@ onMounted(() => {
                             class="mb-4 flex items-center gap-2 text-base font-semibold text-gray-900 md:text-lg"
                         >
                             <span
-                                class="flex h-6 w-6 items-center justify-center rounded-full bg-rose-100 text-xs font-bold text-rose-600"
+                                class="flex h-6 w-6 items-center justify-center rounded-full bg-brand-100 text-xs font-bold text-brand-600"
                                 >2</span
                             >
                             Payment Method
@@ -272,7 +272,7 @@ onMounted(() => {
                             class="mb-4 flex items-center gap-2 text-base font-semibold text-gray-900 md:text-lg"
                         >
                             <span
-                                class="flex h-6 w-6 items-center justify-center rounded-full bg-rose-100 text-xs font-bold text-rose-600"
+                                class="flex h-6 w-6 items-center justify-center rounded-full bg-brand-100 text-xs font-bold text-brand-600"
                                 >3</span
                             >
                             Notes
@@ -283,7 +283,7 @@ onMounted(() => {
                         <textarea
                             v-model="form.notes"
                             placeholder="Example: Please pack carefully..."
-                            class="w-full resize-none rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 transition-all focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20"
+                            class="w-full resize-none rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 transition-all focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
                             rows="2"
                         ></textarea>
                     </div>

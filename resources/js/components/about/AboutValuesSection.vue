@@ -14,7 +14,7 @@
                 <div class="animate-on-scroll">
                     <div class="space-y-6 text-center lg:text-left">
                         <div
-                            class="mb-4 inline-flex items-center rounded-full bg-rose-100 px-4 py-2 text-sm font-medium text-rose-600"
+                            class="mb-4 inline-flex items-center rounded-full bg-brand-100 px-4 py-2 text-sm font-medium text-brand-600"
                         >
                             Our Journey
                         </div>
@@ -48,7 +48,7 @@
                                     class="flex items-center space-x-1 rounded-lg bg-white px-3 py-1.5 shadow-sm"
                                 >
                                     <svg
-                                        class="h-4 w-4 text-rose-500"
+                                        class="h-4 w-4 text-brand-500"
                                         fill="currentColor"
                                         viewBox="0 0 20 20"
                                     >
@@ -64,7 +64,7 @@
                                     class="flex items-center space-x-1 rounded-lg bg-white px-3 py-1.5 shadow-sm"
                                 >
                                     <svg
-                                        class="h-4 w-4 text-rose-500"
+                                        class="h-4 w-4 text-brand-500"
                                         fill="currentColor"
                                         viewBox="0 0 20 20"
                                     >
@@ -80,7 +80,7 @@
                                     class="flex items-center space-x-1 rounded-lg bg-white px-3 py-1.5 shadow-sm"
                                 >
                                     <svg
-                                        class="h-4 w-4 text-rose-500"
+                                        class="h-4 w-4 text-brand-500"
                                         fill="currentColor"
                                         viewBox="0 0 20 20"
                                     >

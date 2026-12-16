@@ -27,7 +27,7 @@ onUnmounted(() => {
             v-if="isVisible"
             @click="scrollToTop"
             aria-label="Scroll to top"
-            class="/* --- POSISI --- */ /* Mobile: Lebih tinggi (biar gak ketutup Bottom Nav) */ /* Desktop: Posisi standar di pojok bawah */ /* --- UKURAN --- */ /* Mobile: Padding agak kecil */ /* Desktop: Padding normal */ /* --- STYLE --- */ /* --- INTERAKSI --- */ fixed right-4 bottom-20 z-40 rounded-full border border-white/20 bg-rose-600/90 p-2.5 text-white shadow-lg shadow-rose-200/50 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:bg-rose-700 hover:shadow-xl focus:ring-2 focus:ring-rose-400 focus:ring-offset-2 focus:outline-none md:right-8 md:bottom-8 md:p-3"
+            class="/* --- POSISI --- */ /* Mobile: Lebih tinggi (biar gak ketutup Bottom Nav) */ /* Desktop: Posisi standar di pojok bawah */ /* --- UKURAN --- */ /* Mobile: Padding agak kecil */ /* Desktop: Padding normal */ /* --- STYLE --- */ /* --- INTERAKSI --- */ fixed right-4 bottom-20 z-40 rounded-full border border-white/20 bg-brand-600/90 p-2.5 text-white shadow-lg shadow-brand-200/50 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:bg-brand-700 hover:shadow-xl focus:ring-2 focus:ring-brand-400 focus:ring-offset-2 focus:outline-none md:right-8 md:bottom-8 md:p-3"
         >
             <ArrowUp class="h-5 w-5 md:h-6 md:w-6" stroke-width="2.5" />
         </button>

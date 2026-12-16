@@ -48,7 +48,7 @@ const clearFilters = () => {
         >
             <div>
                 <h1
-                    class="flex items-center gap-3 text-4xl font-black tracking-tight text-gray-900"
+                    class="flex items-center gap-3 text-2xl font-black tracking-tight text-gray-900 md:text-3xl"
                 >
                     <span class="bg-brand-600 bg-clip-text text-transparent"
                         >User Reviews</span

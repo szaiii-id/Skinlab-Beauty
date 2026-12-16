@@ -33,7 +33,7 @@ withDefaults(
         <span class="flex-1">{{ label }}</span>
         <span
             v-if="badge"
-            class="ml-auto rounded-full bg-brand-600 px-2 py-0.5 text-[10px] font-bold text-white shadow-sm"
+            class="ml-auto rounded-full bg-brand-600 px-2 py-0.5 text-xs font-bold text-white shadow-sm"
         >
             {{ badge }}
         </span>

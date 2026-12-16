@@ -93,7 +93,7 @@
                         type="button"
                         @click="confirmDelete"
                         :disabled="deleting"
-                        class="flex-1 rounded-xl bg-gradient-to-r from-red-600 to-orange-600 px-6 py-3 font-medium text-white shadow-lg shadow-red-200 transition-all duration-200 hover:from-red-700 hover:to-orange-700 active:scale-95 disabled:cursor-not-allowed disabled:from-gray-400 disabled:to-gray-400"
+                        class="flex-1 rounded-xl bg-gradient-to-r from-red-600 to-orange-600 px-6 py-3 font-medium text-white shadow-lg shadow-red-200 transition-all duration-200 hover:from-red-700 hover:to-orange-700 active:scale-95 disabled:cursor-not-allowed disabled:bg-gray-400"
                     >
                         <div class="flex items-center justify-center space-x-2">
                             <svg

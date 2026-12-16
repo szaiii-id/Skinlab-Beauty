@@ -63,7 +63,7 @@ defineProps<{
                                 </td>
                             </tr>
                         </table>
-                        <p class="mt-2 text-center text-[10px] text-slate-400">
+                        <p class="mt-2 text-center text-xs text-slate-400">
                             Recommended Action: Discount / Bundle
                         </p>
                     </div>
@@ -91,7 +91,7 @@ defineProps<{
                             <span
                                 v-for="item in data.lowStockItems"
                                 :key="item.sku"
-                                class="rounded border border-brand-100 bg-white px-2 py-1 text-[10px] font-bold text-brand-700 shadow-sm"
+                                class="rounded border border-brand-100 bg-white px-2 py-1 text-xs font-bold text-brand-700 shadow-sm"
                             >
                                 {{ item.name }} ({{ item.stock }})
                             </span>

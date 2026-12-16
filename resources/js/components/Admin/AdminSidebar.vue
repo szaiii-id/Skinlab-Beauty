@@ -21,7 +21,7 @@ const { counts, can, sidebarNav, handleScroll, isActive } = useAdminSidebar();
                 <div class="mt-1.5 flex items-center justify-center gap-2">
                     <span class="h-px w-3 bg-gray-200"></span>
                     <span
-                        class="text-[10px] font-bold tracking-[0.3em] text-gray-400 uppercase"
+                        class="text-xs font-bold tracking-[0.3em] text-gray-400 uppercase"
                     >
                         Control Center
                     </span>
@@ -37,7 +37,7 @@ const { counts, can, sidebarNav, handleScroll, isActive } = useAdminSidebar();
         >
             <div>
                 <p
-                    class="mb-3 px-4 text-[10px] font-extrabold tracking-widest text-gray-400 uppercase"
+                    class="mb-3 px-4 text-xs font-extrabold tracking-widest text-gray-400 uppercase"
                 >
                     Overview
                 </p>
@@ -71,7 +71,7 @@ const { counts, can, sidebarNav, handleScroll, isActive } = useAdminSidebar();
 
             <div v-if="can(['super_admin', 'warehouse'])">
                 <p
-                    class="mb-3 px-4 text-[10px] font-extrabold tracking-widest text-gray-400 uppercase"
+                    class="mb-3 px-4 text-xs font-extrabold tracking-widest text-gray-400 uppercase"
                 >
                     Catalog & Stock
                 </p>
@@ -181,7 +181,7 @@ const { counts, can, sidebarNav, handleScroll, isActive } = useAdminSidebar();
 
             <div v-if="can(['super_admin', 'warehouse'])">
                 <p
-                    class="mb-3 px-4 text-[10px] font-extrabold tracking-widest text-gray-400 uppercase"
+                    class="mb-3 px-4 text-xs font-extrabold tracking-widest text-gray-400 uppercase"
                 >
                     Sales
                 </p>
@@ -241,7 +241,7 @@ const { counts, can, sidebarNav, handleScroll, isActive } = useAdminSidebar();
 
             <div v-if="can(['super_admin', 'marketing'])">
                 <p
-                    class="mb-3 px-4 text-[10px] font-extrabold tracking-widest text-gray-400 uppercase"
+                    class="mb-3 px-4 text-xs font-extrabold tracking-widest text-gray-400 uppercase"
                 >
                     Marketing
                 </p>
@@ -350,7 +350,7 @@ const { counts, can, sidebarNav, handleScroll, isActive } = useAdminSidebar();
 
             <div v-if="can(['super_admin', 'marketing'])">
                 <p
-                    class="mb-3 px-4 text-[10px] font-extrabold tracking-widest text-gray-400 uppercase"
+                    class="mb-3 px-4 text-xs font-extrabold tracking-widest text-gray-400 uppercase"
                 >
                     Analytics
                 </p>
@@ -384,7 +384,7 @@ const { counts, can, sidebarNav, handleScroll, isActive } = useAdminSidebar();
 
             <div v-if="can(['super_admin', 'marketing'])">
                 <p
-                    class="mb-3 px-4 text-[10px] font-extrabold tracking-widest text-gray-400 uppercase"
+                    class="mb-3 px-4 text-xs font-extrabold tracking-widest text-gray-400 uppercase"
                 >
                     People
                 </p>

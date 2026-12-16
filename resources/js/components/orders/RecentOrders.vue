@@ -40,7 +40,7 @@ defineEmits<{
             </div>
             <Link
                 href="/orders"
-                class="flex items-center rounded-lg px-3 py-2 text-xs font-bold text-rose-600 transition-colors hover:bg-rose-50 md:text-sm"
+                class="flex items-center rounded-lg px-3 py-2 text-xs font-bold text-brand-600 transition-colors hover:bg-brand-50 md:text-sm"
             >
                 View All <ChevronRight class="ml-1 h-3 w-3 md:hidden" />
             </Link>
@@ -56,7 +56,7 @@ defineEmits<{
                     <div class="flex items-start justify-between">
                         <div>
                             <p
-                                class="text-[10px] font-bold tracking-wider text-gray-400 uppercase"
+                                class="text-xs font-bold tracking-wider text-gray-400 uppercase"
                             >
                                 Order ID
                             </p>
@@ -67,7 +67,7 @@ defineEmits<{
                         </div>
                         <span
                             :class="orderStatusClass(order.order_status)"
-                            class="rounded-lg border px-2.5 py-1 text-[10px] font-bold tracking-wide uppercase"
+                            class="rounded-lg border px-2.5 py-1 text-xs font-bold tracking-wide uppercase"
                         >
                             {{ orderStatusLabel(order.order_status) }}
                         </span>
@@ -81,7 +81,7 @@ defineEmits<{
                                 class="mb-1 flex items-center gap-1.5 text-gray-400"
                             >
                                 <Calendar class="h-3 w-3" />
-                                <span class="text-[10px] font-bold uppercase"
+                                <span class="text-xs font-bold uppercase"
                                     >Date</span
                                 >
                             </div>
@@ -94,7 +94,7 @@ defineEmits<{
                                 class="mb-1 flex items-center gap-1.5 text-gray-400"
                             >
                                 <ShoppingBag class="h-3 w-3" />
-                                <span class="text-[10px] font-bold uppercase"
+                                <span class="text-xs font-bold uppercase"
                                     >Total</span
                                 >
                             </div>
@@ -130,7 +130,7 @@ defineEmits<{
                                 order.snap_token
                             "
                             @click="$emit('pay', order.snap_token)"
-                            class="flex w-full items-center justify-center gap-2 rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-bold text-white shadow-md shadow-rose-200 transition-all hover:bg-rose-700 active:scale-[0.98]"
+                            class="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-bold text-white shadow-md shadow-brand-200 transition-all hover:bg-brand-700 active:scale-[0.98]"
                         >
                             <CreditCard class="h-4 w-4" /> Pay Now
                         </button>
@@ -157,11 +157,11 @@ defineEmits<{
                         <tr
                             v-for="order in orders"
                             :key="order.id"
-                            class="group transition-colors hover:bg-rose-50/20"
+                            class="group transition-colors hover:bg-brand-50/20"
                         >
                             <td class="px-6 py-4">
                                 <span
-                                    class="font-mono font-bold text-gray-700 transition-colors group-hover:text-rose-600"
+                                    class="font-mono font-bold text-gray-700 transition-colors group-hover:text-brand-600"
                                     >#{{ order.order_number }}</span
                                 >
                             </td>
@@ -178,7 +178,7 @@ defineEmits<{
                                     :class="
                                         orderStatusClass(order.order_status)
                                     "
-                                    class="rounded-full border px-3 py-1 text-[10px] font-bold tracking-wide uppercase"
+                                    class="rounded-full border px-3 py-1 text-xs font-bold tracking-wide uppercase"
                                 >
                                     {{ orderStatusLabel(order.order_status) }}
                                 </span>
@@ -191,7 +191,7 @@ defineEmits<{
                                         )
                                     "
                                     @click="$emit('track', order)"
-                                    class="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-xs font-bold text-gray-700 shadow-sm transition-all hover:border-rose-200 hover:bg-gray-50 hover:text-rose-600"
+                                    class="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-xs font-bold text-gray-700 shadow-sm transition-all hover:border-brand-200 hover:bg-gray-50 hover:text-brand-600"
                                 >
                                     <Truck class="h-3.5 w-3.5" /> Track
                                 </button>
@@ -204,7 +204,7 @@ defineEmits<{
                                         order.snap_token
                                     "
                                     @click="$emit('pay', order.snap_token)"
-                                    class="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm shadow-rose-200 transition-all hover:bg-rose-700"
+                                    class="inline-flex items-center gap-1.5 rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm shadow-brand-200 transition-all hover:bg-brand-700"
                                 >
                                     <CreditCard class="h-3.5 w-3.5" /> Pay Now
                                 </button>
@@ -233,7 +233,7 @@ defineEmits<{
             </p>
             <Link
                 href="/catalog"
-                class="font-bold text-rose-600 hover:underline"
+                class="font-bold text-brand-600 hover:underline"
                 >Start Shopping</Link
             >
         </div>

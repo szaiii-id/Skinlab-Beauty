@@ -29,8 +29,8 @@ const themeClasses = computed(() => {
     } else {
         // Default (Bronze / Classic)
         return {
-            bg: 'from-orange-400 via-rose-400 to-rose-500',
-            shadow: 'shadow-rose-200',
+            bg: 'from-orange-400 via-brand-400 to-brand-500',
+            shadow: 'shadow-brand-200',
             icon: 'text-orange-100',
             badge: 'bg-white/20 border-white/20 text-white',
         };
@@ -46,7 +46,7 @@ const themeClasses = computed(() => {
         <div class="relative z-10">
             <div class="mb-2 flex items-center justify-between">
                 <p
-                    class="text-[10px] font-bold tracking-widest uppercase opacity-90"
+                    class="text-xs font-bold tracking-widest uppercase opacity-90"
                 >
                     Total Balance
                 </p>
@@ -54,7 +54,7 @@ const themeClasses = computed(() => {
             </div>
 
             <h1
-                class="flex items-baseline gap-2 text-5xl font-black tracking-tighter drop-shadow-sm md:text-7xl"
+                class="flex items-baseline gap-2 text-4xl font-black tracking-tighter drop-shadow-sm md:text-5xl"
             >
                 {{ formatNumber(points) }}
                 <span class="text-2xl font-bold opacity-70">pts</span>
