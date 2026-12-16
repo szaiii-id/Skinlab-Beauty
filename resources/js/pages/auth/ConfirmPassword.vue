@@ -146,7 +146,7 @@ const togglePasswordVisibility = () => {
 
                 <div class="flex items-center">
                     <Button
-                        class="w-full transform rounded-xl border-0 bg-brand-500 px-4 py-3 font-medium text-white shadow-lg transition-all duration-300 hover:scale-[1.02] hover:bg-brand-600 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-70"
+                        class="w-full transform rounded-xl border-0 bg-brand-600 px-4 py-3 font-medium text-white shadow-lg transition-all duration-300 hover:scale-[1.02] hover:bg-brand-700 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-70"
                         :disabled="form.processing"
                         type="submit"
                         data-test="confirm-password-button"

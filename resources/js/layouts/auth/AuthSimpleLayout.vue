@@ -38,7 +38,7 @@ defineProps<{
                                 SkinLab
                             </div>
                             <div
-                                class="letter-spacing-2 text-lg font-semibold tracking-widest text-brand-600/80 uppercase"
+                                class="letter-spacing-2 text-lg font-semibold tracking-widest text-brand-700 uppercase"
                             >
                                 B E A U T Y
                             </div>
@@ -55,7 +55,7 @@ defineProps<{
                             {{ title }}
                         </h1>
                         <p
-                            class="mx-auto max-w-md text-lg leading-relaxed text-brand-600/80"
+                            class="mx-auto max-w-md text-lg leading-relaxed text-brand-700"
                         >
                             {{ description }}
                         </p>

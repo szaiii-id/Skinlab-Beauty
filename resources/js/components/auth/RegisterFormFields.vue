@@ -160,7 +160,7 @@ defineEmits<{
                 :class="
                     form.errors.password || clientErrors.password
                         ? 'font-medium text-red-500'
-                        : 'text-brand-600/80'
+                        : 'text-brand-700'
                 "
             >
                 Password must be at least 8 characters long
