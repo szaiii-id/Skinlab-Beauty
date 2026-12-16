@@ -4,14 +4,15 @@ use App\Http\Controllers\AboutController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\AdminOrderController;
 use App\Http\Controllers\Admin\AdminReturnController;
-// Controllers User
 use App\Http\Controllers\Admin\AdminReviewController;
+// Controllers User
 use App\Http\Controllers\Admin\AdminSkinAnalysisController;
 use App\Http\Controllers\Admin\Auth\LoginController as AdminLoginController;
 use App\Http\Controllers\Admin\BannerController;
 use App\Http\Controllers\Admin\BanRequestController;
 use App\Http\Controllers\Admin\BrandController;
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\ContactMessageController;
 use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\ProductController;
@@ -26,7 +27,9 @@ use App\Http\Controllers\Auth\VerificationController;
 use App\Http\Controllers\CartController;
 // Controllers Admin
 use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\FaqController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\OrderController;
@@ -54,8 +57,11 @@ use Inertia\Inertia;
 // =========================================================================
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/about', AboutController::class)->name('about');
-Route::get('/contact', fn () => Inertia::render('Contact'))->name('contact');
-Route::get('/faq', fn () => Inertia::render('FAQ'))->name('faq');
+Route::get('/contact', [ContactController::class, 'index'])->name('contact');
+Route::post('/contact', [ContactController::class, 'store'])
+    ->middleware('throttle:5,60')
+    ->name('contact.store');
+Route::get('/faq', FaqController::class)->name('faq');
 Route::get('/terms-of-service', fn () => Inertia::render('TermsOfService'))->name('terms');
 Route::get('/privacy-policy', fn () => Inertia::render('PrivacyPolicy'))->name('privacy');
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
@@ -184,6 +190,11 @@ Route::prefix('skinlab-center')->name('admin.')->group(function () {
         Route::middleware('role:super_admin')->group(function () {
             Route::resource('staff', AdminController::class)->except(['show']);
             Route::patch('staff/{id}/toggle', [AdminController::class, 'toggleStatus'])->name('staff.toggle');
+
+            // Kotak masuk pesan kontak publik (super admin saja)
+            Route::get('/messages', [ContactMessageController::class, 'index'])->name('messages.index');
+            Route::get('/messages/{message}', [ContactMessageController::class, 'show'])->name('messages.show');
+            Route::patch('/messages/{message}/status', [ContactMessageController::class, 'updateStatus'])->name('messages.status');
         });
 
         // 3.3 WAREHOUSE AREA (Super Admin + Warehouse)
