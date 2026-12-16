@@ -101,6 +101,8 @@ const displayTags = computed(() =>
                 v-if="displayImage"
                 :src="displayImage"
                 :alt="product.name"
+                loading="lazy"
+                decoding="async"
                 class="h-full w-full rounded-lg object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
                 :class="{ 'opacity-70 grayscale': totalStock === 0 }"
             />
