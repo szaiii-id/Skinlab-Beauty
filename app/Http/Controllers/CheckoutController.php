@@ -181,7 +181,6 @@ class CheckoutController extends Controller
     public function payment(Order $order): Response
     {
         $order = Order::where('user_id', Auth::id())
-            ->withCount('items')
             ->findOrFail($order->id);
 
         return Inertia::render('Checkout/Payment', [
@@ -195,7 +194,7 @@ class CheckoutController extends Controller
                 'payment_status' => $order->payment_status,
                 'order_status' => $order->order_status,
                 'snap_token' => $order->payment_status === 'paid' ? null : $order->snap_token,
-                'items_count' => $order->items_count,
+                'items_count' => $order->items()->count(),
                 'created_at' => $order->created_at?->toDateTimeString(),
             ],
             'midtrans_client_key' => config('midtrans.client_key'),
