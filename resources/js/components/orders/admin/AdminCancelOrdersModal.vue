@@ -18,14 +18,14 @@ defineEmits<{
 <template>
     <div
         v-if="show"
-        class="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+        class="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4"
     >
         <div
             class="w-full max-w-md animate-in rounded-2xl border-2 border-red-200 bg-white p-6 shadow-2xl zoom-in-95"
         >
             <div class="mb-6 flex items-center gap-3">
                 <div
-                    class="flex h-12 w-12 items-center justify-center rounded-full border-2 border-red-200 bg-gradient-to-br from-red-100 to-brand-100"
+                    class="flex h-12 w-12 items-center justify-center rounded-full border-2 border-red-200 bg-red-100"
                 >
                     <Ban class="h-6 w-6 text-red-600" />
                 </div>
@@ -58,7 +58,7 @@ defineEmits<{
                         class="text-xs"
                         :class="
                             reason.length >= 5
-                                ? 'text-green-600'
+                                ? 'text-emerald-600'
                                 : 'text-red-600'
                         "
                     >
@@ -77,7 +77,7 @@ defineEmits<{
                 <button
                     @click="$emit('submit')"
                     :disabled="submitting || reason.length < 5"
-                    class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-red-600 to-brand-600 py-3 text-sm font-bold text-white shadow-lg shadow-red-200 transition-all hover:from-red-700 hover:to-brand-700 disabled:cursor-not-allowed disabled:opacity-50"
+                    class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-red-600 py-3 text-sm font-bold text-white shadow-lg shadow-red-200 transition-all disabled:cursor-not-allowed disabled:opacity-50"
                 >
                     <Loader2 v-if="submitting" class="h-4 w-4 animate-spin" />
                     {{

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AlertTriangle, Loader2 } from 'lucide-vue-next';
+import { AlertTriangle, Loader2, X } from 'lucide-vue-next';
 
 /**
  * Ban-request modal (super admins ban immediately, other
@@ -28,7 +28,7 @@ defineEmits<{
 <template>
     <div
         v-if="show"
-        class="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+        class="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4"
     >
         <div
             class="w-full max-w-md animate-in rounded-2xl bg-white p-6 shadow-2xl fade-in zoom-in"
@@ -61,7 +61,7 @@ defineEmits<{
                     @click="$emit('close')"
                     class="text-gray-400 hover:text-gray-600"
                 >
-                    ✕
+                    <X class="h-5 w-5" />
                 </button>
             </div>
 
@@ -168,12 +168,12 @@ defineEmits<{
                 </div>
 
                 <div
-                    class="rounded-lg border border-yellow-200 bg-yellow-50 p-3"
+                    class="rounded-lg border border-amber-200 bg-amber-50 p-3"
                     v-if="!isSuperAdmin"
                 >
-                    <p class="text-sm font-medium text-yellow-800">
-                        ⚠️ Note: Ban requests require approval from super admin.
-                        Users will only be banned after review.
+                    <p class="text-sm font-medium text-amber-800">
+                        Catatan: permintaan blokir memerlukan persetujuan super
+                        admin. Users will only be banned after review.
                     </p>
                 </div>
             </div>
@@ -193,7 +193,7 @@ defineEmits<{
                         !banDescription.trim() ||
                         banDescription.trim().length < 5
                     "
-                    class="flex flex-1 items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-red-500 to-rose-600 py-2.5 font-medium text-white transition-all hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-50"
+                    class="flex flex-1 items-center justify-center gap-2 rounded-lg bg-red-500 py-2.5 font-medium text-white transition-all hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-50"
                 >
                     <Loader2
                         v-if="isSubmittingBan"

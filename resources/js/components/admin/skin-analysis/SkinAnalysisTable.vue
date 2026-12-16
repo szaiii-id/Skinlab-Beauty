@@ -26,13 +26,11 @@ defineEmits<{
 
 <template>
     <div
-        class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+        class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm"
     >
         <div class="overflow-x-auto">
-            <table
-                class="responsive-table min-w-full divide-y divide-slate-100"
-            >
-                <thead class="bg-slate-50/80">
+            <table class="responsive-table min-w-full divide-y divide-gray-100">
+                <thead class="bg-gray-50/80">
                     <tr>
                         <th class="w-10 px-6 py-4">
                             <input
@@ -42,37 +40,37 @@ defineEmits<{
                                     profiles.data.length > 0
                                 "
                                 @change="$emit('toggle-all')"
-                                class="h-4 w-4 cursor-pointer rounded border-slate-300 text-brand-700 focus:ring-brand-600"
+                                class="h-4 w-4 cursor-pointer rounded border-gray-300 text-brand-700 focus:ring-brand-600"
                             />
                         </th>
                         <th
-                            class="px-6 py-4 text-left text-xs font-bold tracking-wider text-slate-400 uppercase"
+                            class="px-6 py-4 text-left text-xs font-bold tracking-wider text-gray-400 uppercase"
                         >
                             Customer Profile
                         </th>
                         <th
-                            class="px-6 py-4 text-left text-xs font-bold tracking-wider text-slate-400 uppercase"
+                            class="px-6 py-4 text-left text-xs font-bold tracking-wider text-gray-400 uppercase"
                         >
                             Diagnosis
                         </th>
                         <th
-                            class="px-6 py-4 text-left text-xs font-bold tracking-wider text-slate-400 uppercase"
+                            class="px-6 py-4 text-left text-xs font-bold tracking-wider text-gray-400 uppercase"
                         >
                             Primary Concerns
                         </th>
                         <th
-                            class="px-6 py-4 text-left text-xs font-bold tracking-wider text-slate-400 uppercase"
+                            class="px-6 py-4 text-left text-xs font-bold tracking-wider text-gray-400 uppercase"
                         >
                             Last Analysis
                         </th>
                         <th
-                            class="px-6 py-4 text-right text-xs font-bold tracking-wider text-slate-400 uppercase"
+                            class="px-6 py-4 text-right text-xs font-bold tracking-wider text-gray-400 uppercase"
                         >
                             Action
                         </th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-100 bg-white">
+                <tbody class="divide-y divide-gray-100 bg-white">
                     <tr
                         v-for="profile in profiles.data"
                         :key="profile.id"
@@ -80,7 +78,7 @@ defineEmits<{
                         :class="
                             selectedIds.has(profile.id)
                                 ? 'bg-brand-50/30'
-                                : 'hover:bg-slate-50/50'
+                                : 'hover:bg-gray-50/50'
                         "
                     >
                         <td class="px-6 py-4">
@@ -88,14 +86,14 @@ defineEmits<{
                                 type="checkbox"
                                 :checked="selectedIds.has(profile.id)"
                                 @change="$emit('toggle', profile.id)"
-                                class="h-4 w-4 cursor-pointer rounded border-slate-300 text-brand-700 focus:ring-brand-600"
+                                class="h-4 w-4 cursor-pointer rounded border-gray-300 text-brand-700 focus:ring-brand-600"
                             />
                         </td>
 
                         <td data-label="Customer Profile" class="px-6 py-4">
                             <div class="flex items-center gap-3.5">
                                 <div
-                                    class="flex h-10 w-10 items-center justify-center rounded-full border border-white bg-gradient-to-br from-slate-100 to-slate-200 text-sm font-bold text-slate-600 shadow-inner"
+                                    class="flex h-10 w-10 items-center justify-center rounded-full border border-white bg-gray-100 text-sm font-bold text-gray-600 shadow-inner"
                                 >
                                     {{
                                         profile.user?.name
@@ -105,12 +103,12 @@ defineEmits<{
                                 </div>
                                 <div>
                                     <p
-                                        class="text-sm font-bold text-slate-800 transition-colors group-hover:text-brand-700"
+                                        class="text-sm font-bold text-gray-800 transition-colors group-hover:text-brand-700"
                                     >
                                         {{ profile.user?.name }}
                                     </p>
                                     <p
-                                        class="text-xs font-medium text-slate-500"
+                                        class="text-xs font-medium text-gray-500"
                                     >
                                         {{ profile.user?.email }}
                                     </p>
@@ -134,13 +132,13 @@ defineEmits<{
                                         concern, idx
                                     ) in profile.skin_concerns.slice(0, 2)"
                                     :key="idx"
-                                    class="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs font-medium text-slate-600"
+                                    class="rounded-md border border-gray-200 bg-gray-50 px-2 py-0.5 text-xs font-medium text-gray-600"
                                 >
                                     {{ concern }}
                                 </span>
                                 <span
                                     v-if="profile.skin_concerns.length > 2"
-                                    class="px-1 py-0.5 text-xs font-bold text-slate-400"
+                                    class="px-1 py-0.5 text-xs font-bold text-gray-400"
                                 >
                                     +{{ profile.skin_concerns.length - 2 }}
                                 </span>
@@ -149,7 +147,7 @@ defineEmits<{
 
                         <td
                             data-label="Last Analysis"
-                            class="px-6 py-4 text-sm font-medium text-slate-500"
+                            class="px-6 py-4 text-sm font-medium text-gray-500"
                         >
                             {{ formatDate(profile.updated_at) }}
                         </td>
@@ -162,11 +160,11 @@ defineEmits<{
                                         profile.id,
                                     )
                                 "
-                                class="group/btn inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-600 transition-all hover:border-brand-100 hover:text-brand-700 hover:shadow-sm"
+                                class="group/btn inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3.5 py-2 text-xs font-bold text-gray-600 transition-all hover:border-brand-100 hover:text-brand-700 hover:shadow-sm"
                             >
                                 Analyze
                                 <ChevronRight
-                                    class="h-3.5 w-3.5 text-slate-400 transition-colors group-hover/btn:text-brand-600"
+                                    class="h-3.5 w-3.5 text-gray-400 transition-colors group-hover/btn:text-brand-600"
                                 />
                             </Link>
                         </td>
@@ -175,14 +173,14 @@ defineEmits<{
                     <tr v-if="profiles.data.length === 0">
                         <td colspan="6" class="px-6 py-16 text-center">
                             <div
-                                class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full border border-slate-100 bg-slate-50"
+                                class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full border border-gray-100 bg-gray-50"
                             >
-                                <Search class="h-8 w-8 text-slate-300" />
+                                <Search class="h-8 w-8 text-gray-300" />
                             </div>
-                            <h3 class="text-sm font-bold text-slate-900">
+                            <h3 class="text-sm font-bold text-gray-900">
                                 No Profiles Found
                             </h3>
-                            <p class="mt-1 text-xs text-slate-500">
+                            <p class="mt-1 text-xs text-gray-500">
                                 Try adjusting your search or filters.
                             </p>
                         </td>
@@ -193,14 +191,14 @@ defineEmits<{
 
         <div
             v-if="profiles.links.length > 3"
-            class="flex justify-center border-t border-slate-100 bg-slate-50/30 px-6 py-4"
+            class="flex justify-center border-t border-gray-100 bg-gray-50/30 px-6 py-4"
         >
             <div class="flex gap-1">
                 <PaginationLinks
                     :links="profiles.links"
                     item-class="inline-flex min-h-11 items-center rounded-lg px-3 py-1.5 text-xs font-bold transition-all"
                     active-class="bg-brand-600 text-white shadow-md shadow-brand-100"
-                    inactive-class="text-slate-500 hover:bg-white hover:text-slate-700"
+                    inactive-class="text-gray-500 hover:bg-white hover:text-gray-700"
                 />
             </div>
         </div>

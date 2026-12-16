@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { AdminSummaryUser, BanRequestRow } from '@/lib/admin-types';
-import { CheckCircle2, Loader2, XCircle } from 'lucide-vue-next';
+import { CheckCircle2, Loader2, X, XCircle } from 'lucide-vue-next';
 
 /**
  * Ban request detail modal (target user, evidence, notes,
@@ -26,7 +26,7 @@ defineEmits<{
 <template>
     <div
         v-if="show"
-        class="fixed inset-0 z-50 flex animate-in items-center justify-center bg-black/60 p-4 backdrop-blur-sm fade-in"
+        class="fixed inset-0 z-50 flex animate-in items-center justify-center bg-black/60 p-4 fade-in"
     >
         <div
             class="w-full max-w-2xl animate-in overflow-hidden rounded-2xl bg-white shadow-2xl duration-200 zoom-in-95"
@@ -41,7 +41,7 @@ defineEmits<{
                     @click="$emit('close')"
                     class="text-gray-400 hover:text-gray-600"
                 >
-                    ✕
+                    <X class="h-5 w-5" />
                 </button>
             </div>
 
@@ -193,7 +193,7 @@ defineEmits<{
                 </button>
                 <button
                     @click="$emit('approve', request)"
-                    class="flex items-center gap-2 rounded-lg bg-brand-600 px-4 py-2 text-sm font-bold text-white shadow-md transition-all hover:scale-105 hover:shadow-lg"
+                    class="flex items-center gap-2 rounded-lg bg-brand-600 px-4 py-2 text-sm font-bold text-white shadow-sm transition-colors hover:bg-brand-700"
                 >
                     <span v-if="isProcessing" class="flex items-center gap-2">
                         <Loader2 class="h-4 w-4 animate-spin" /> Processing...

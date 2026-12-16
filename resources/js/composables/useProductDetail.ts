@@ -56,7 +56,7 @@ export function useProductDetail(
             });
         }
         if (images.length === 0)
-            images.push({ src: '/images/default-product.png', id: 'default' });
+            images.push({ src: '/images/placeholder.svg', id: 'default' });
         return images;
     });
 
@@ -193,7 +193,14 @@ export function useProductDetail(
                     showSharePopup.value = false;
                 }, 2500);
             } catch {
-                alert('Unable to copy link.');
+                Swal.fire({
+                    toast: true,
+                    position: 'top',
+                    icon: 'error',
+                    title: 'Gagal menyalin tautan',
+                    showConfirmButton: false,
+                    timer: 2500,
+                });
             }
         }
     };
@@ -207,7 +214,13 @@ export function useProductDetail(
                     showCartPopup.value = false;
                 }, 2500);
             },
-            onError: () => alert('Error adding to cart'),
+            onError: () =>
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Gagal menambahkan ke keranjang',
+                    text: 'Coba lagi beberapa saat lagi. Jika masalah berlanjut, muat ulang halaman ini.',
+                    confirmButtonText: 'Mengerti',
+                }),
         });
     };
 

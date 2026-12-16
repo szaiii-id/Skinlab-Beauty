@@ -62,7 +62,7 @@ export function useAdminSkinAnalysisList(
     const submitBulkRecommend = () => {
         Swal.fire({
             title: `Auto-Recommend to ${selectedIds.value.size} Users?`,
-            html: `<p class="text-sm text-slate-600">The system will automatically select the <b>Best Product</b> matching each user's Skin Type and send a notification.</p>`,
+            html: `<p class="text-sm text-gray-600">The system will automatically select the <b>Best Product</b> matching each user's Skin Type and send a notification.</p>`,
             icon: 'question',
             showCancelButton: true,
             confirmButtonText: 'Yes, Run AI!',
@@ -104,13 +104,13 @@ export function useAdminSkinAnalysisList(
             case 'Oily Skin':
                 return 'bg-amber-50 text-amber-700 border-amber-100 ring-1 ring-amber-500/10';
             case 'Dry Skin':
-                return 'bg-sky-50 text-sky-700 border-sky-100 ring-1 ring-sky-500/10';
+                return 'bg-brand-50 text-brand-700 border-brand-100 ring-1 ring-brand-500/10';
             case 'Combination Skin':
-                return 'bg-violet-50 text-violet-700 border-violet-100 ring-1 ring-violet-500/10';
+                return 'bg-brand-50 text-brand-700 border-brand-100 ring-1 ring-brand-500/10';
             case 'Normal Skin':
                 return 'bg-emerald-50 text-emerald-700 border-emerald-100 ring-1 ring-emerald-500/10';
             default:
-                return 'bg-slate-50 text-slate-600 border-slate-100 ring-1 ring-slate-500/10';
+                return 'bg-gray-50 text-gray-600 border-gray-100 ring-1 ring-gray-500/10';
         }
     };
 

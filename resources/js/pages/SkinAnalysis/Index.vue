@@ -47,7 +47,7 @@ const retakeTest = () => {
         customClass: {
             popup: 'rounded-2xl border border-brand-100 shadow-2xl p-6',
             confirmButton:
-                'bg-brand-600 text-white font-bold py-3 px-6 rounded-xl hover:shadow-lg hover:scale-105 transition-all duration-200 mx-2',
+                'bg-brand-600 text-white font-bold py-3 px-6 rounded-xl hover:shadow-lg transition-all duration-200 mx-2',
             cancelButton:
                 'bg-white text-gray-500 font-medium py-3 px-6 rounded-xl border border-gray-200 hover:bg-gray-50 hover:text-gray-700 transition-colors duration-200 mx-2',
         },
@@ -79,7 +79,7 @@ const retakeTest = () => {
 
             <div v-if="mode === 'welcome'">
                 <div
-                    class="animate-fade-in block flex min-h-[50vh] flex-col items-center justify-center rounded-[2rem] border border-gray-100 bg-white p-8 text-center shadow-sm sm:hidden"
+                    class="animate-fade-in block flex min-h-[50vh] flex-col items-center justify-center rounded-2xl border border-gray-100 bg-white p-8 text-center shadow-sm sm:hidden"
                 >
                     <div class="relative mb-6">
                         <div

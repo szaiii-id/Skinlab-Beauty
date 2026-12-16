@@ -9,6 +9,7 @@ import {
     Loader2,
     Package,
     Sparkles,
+    X,
 } from 'lucide-vue-next';
 import Swal from 'sweetalert2';
 import { computed, ref } from 'vue';
@@ -126,12 +127,12 @@ const submitGift = () => {
         class="fixed inset-0 z-[100] flex items-center justify-center p-4"
     >
         <div
-            class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity"
+            class="fixed inset-0 bg-gray-900/60 transition-opacity"
             @click="$emit('close')"
         ></div>
 
         <div
-            class="relative w-full max-w-lg animate-in overflow-hidden rounded-3xl bg-white shadow-2xl duration-300 zoom-in-95"
+            class="relative w-full max-w-lg animate-in overflow-hidden rounded-2xl bg-white shadow-2xl duration-300 zoom-in-95"
         >
             <div
                 class="flex items-center justify-between border-b border-brand-100 bg-brand-50 px-8 py-6"
@@ -151,24 +152,24 @@ const submitGift = () => {
                     @click="$emit('close')"
                     class="flex h-8 w-8 items-center justify-center rounded-full bg-white/50 text-brand-400 shadow-sm transition-all hover:bg-white hover:text-brand-600"
                 >
-                    ✕
+                    <X class="h-4 w-4" />
                 </button>
             </div>
 
             <div class="space-y-6 p-8">
                 <div
                     v-if="!rewards || rewards.length === 0"
-                    class="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50 py-8 text-center"
+                    class="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-gray-200 bg-gray-50 py-8 text-center"
                 >
                     <div
                         class="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-brand-100 text-brand-500"
                     >
                         <AlertTriangle class="h-6 w-6" />
                     </div>
-                    <h4 class="font-bold text-slate-900">
+                    <h4 class="font-bold text-gray-900">
                         No Rewards Available
                     </h4>
-                    <p class="mt-1 max-w-xs text-xs text-slate-500">
+                    <p class="mt-1 max-w-xs text-xs text-gray-500">
                         Please create a 'Claim Only' reward in the Marketing
                         menu first.
                     </p>
@@ -177,13 +178,13 @@ const submitGift = () => {
                 <div v-else>
                     <div class="relative">
                         <label
-                            class="mb-2 ml-1 block text-xs font-bold tracking-wider text-slate-400 uppercase"
+                            class="mb-2 ml-1 block text-xs font-bold tracking-wider text-gray-400 uppercase"
                             >Select Reward</label
                         >
 
                         <button
                             @click="isDropdownOpen = !isDropdownOpen"
-                            class="flex w-full items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-left shadow-sm transition-all hover:border-slate-300 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10"
+                            class="flex w-full items-center justify-between rounded-xl border border-gray-200 bg-white px-4 py-3.5 text-left shadow-sm transition-all hover:border-gray-300 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10"
                         >
                             <span
                                 v-if="selectedReward"
@@ -195,46 +196,46 @@ const submitGift = () => {
                                     <Gift class="h-4 w-4" />
                                 </div>
                                 <span
-                                    class="block text-sm font-bold text-slate-800"
+                                    class="block text-sm font-bold text-gray-800"
                                     >{{ selectedReward.name }}</span
                                 >
                             </span>
                             <span
                                 v-else
-                                class="flex items-center gap-2 text-sm font-medium text-slate-400"
+                                class="flex items-center gap-2 text-sm font-medium text-gray-400"
                             >
                                 <Package class="h-4 w-4" /> Choose a gift...
                             </span>
                             <ChevronDown
-                                class="h-4 w-4 text-slate-400 transition-transform duration-200"
+                                class="h-4 w-4 text-gray-400 duration-200"
                                 :class="{ 'rotate-180': isDropdownOpen }"
                             />
                         </button>
 
                         <div
                             v-if="isDropdownOpen"
-                            class="custom-scrollbar absolute z-50 mt-2 max-h-60 w-full animate-in overflow-hidden overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-xl duration-100 zoom-in-95 fade-in"
+                            class="custom-scrollbar absolute z-50 mt-2 max-h-60 w-full animate-in overflow-hidden overflow-y-auto rounded-xl border border-gray-200 bg-white shadow-xl duration-100 zoom-in-95 fade-in"
                         >
                             <div
                                 v-for="reward in rewards"
                                 :key="reward.id"
                                 @click="selectReward(reward.id)"
-                                class="group flex cursor-pointer items-center justify-between border-b border-slate-50 px-4 py-3 transition-colors last:border-0 hover:bg-brand-50"
+                                class="group flex cursor-pointer items-center justify-between border-b border-gray-50 px-4 py-3 transition-colors last:border-0 hover:bg-brand-50"
                             >
                                 <div class="flex items-center gap-3">
                                     <div
-                                        class="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-500 transition-colors group-hover:bg-white group-hover:text-brand-500"
+                                        class="flex h-8 w-8 items-center justify-center rounded-lg bg-gray-100 text-gray-500 transition-colors group-hover:bg-white group-hover:text-brand-500"
                                     >
                                         <Gift class="h-4 w-4" />
                                     </div>
                                     <div>
                                         <p
-                                            class="text-sm font-bold text-slate-800 group-hover:text-brand-700"
+                                            class="text-sm font-bold text-gray-800 group-hover:text-brand-700"
                                         >
                                             {{ reward.name }}
                                         </p>
                                         <p
-                                            class="text-xs font-medium text-slate-400"
+                                            class="text-xs font-medium text-gray-400"
                                         >
                                             Stock: {{ reward.stock }} available
                                         </p>
@@ -256,19 +257,19 @@ const submitGift = () => {
 
                     <div
                         v-if="selectedReward"
-                        class="mt-4 flex animate-in gap-3 rounded-xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-4 fade-in slide-in-from-top-1"
+                        class="mt-4 flex animate-in gap-3 rounded-xl border border-gray-200 bg-gray-50 p-4 fade-in slide-in-from-top-1"
                     >
                         <Sparkles
-                            class="mt-0.5 h-5 w-5 shrink-0 text-yellow-500"
+                            class="mt-0.5 h-5 w-5 shrink-0 text-amber-500"
                         />
                         <div>
                             <p
-                                class="mb-1 text-xs font-bold tracking-wide text-slate-700 uppercase"
+                                class="mb-1 text-xs font-bold tracking-wide text-gray-700 uppercase"
                             >
                                 Gift Description
                             </p>
                             <p
-                                class="text-sm leading-relaxed text-slate-600 italic"
+                                class="text-sm leading-relaxed text-gray-600 italic"
                             >
                                 "{{
                                     selectedReward.description ||
@@ -280,11 +281,11 @@ const submitGift = () => {
                 </div>
 
                 <div
-                    class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+                    class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm"
                 >
                     <div class="mb-4 flex items-center justify-between">
                         <span
-                            class="text-xs font-bold tracking-wider text-slate-400 uppercase"
+                            class="text-xs font-bold tracking-wider text-gray-400 uppercase"
                             >Recipients List</span
                         >
                         <span
@@ -299,13 +300,13 @@ const submitGift = () => {
                             <div
                                 v-for="uid in Array.from(users).slice(0, 5)"
                                 :key="uid"
-                                class="flex inline-flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-slate-100 to-slate-200 text-xs font-black text-slate-600 shadow-md ring-2 ring-white"
+                                class="flex inline-flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 text-xs font-black text-gray-600 shadow-md ring-2 ring-white"
                             >
                                 U{{ uid }}
                             </div>
                             <div
                                 v-if="users.size > 5"
-                                class="z-10 flex inline-flex h-10 w-10 items-center justify-center rounded-full bg-slate-800 shadow-md ring-2 ring-white"
+                                class="z-10 flex inline-flex h-10 w-10 items-center justify-center rounded-full bg-gray-800 shadow-md ring-2 ring-white"
                             >
                                 <span class="text-xs font-bold text-white"
                                     >+{{ users.size - 5 }}</span
@@ -313,11 +314,11 @@ const submitGift = () => {
                             </div>
                         </div>
 
-                        <div class="h-8 w-px bg-slate-200"></div>
+                        <div class="h-8 w-px bg-gray-200"></div>
 
-                        <p class="text-xs leading-tight text-slate-500">
+                        <p class="text-xs leading-tight text-gray-500">
                             Sending to
-                            <strong class="text-slate-800"
+                            <strong class="text-gray-800"
                                 >{{ users.size }} people</strong
                             >. <br />
                             They will be notified instantly.
@@ -327,11 +328,11 @@ const submitGift = () => {
             </div>
 
             <div
-                class="flex gap-3 border-t border-slate-100 bg-slate-50 px-8 py-5"
+                class="flex gap-3 border-t border-gray-100 bg-gray-50 px-8 py-5"
             >
                 <button
                     @click="$emit('close')"
-                    class="flex-1 rounded-xl border border-slate-200 bg-white py-3 text-sm font-bold text-slate-600 transition-all hover:bg-slate-100 hover:text-slate-800"
+                    class="flex-1 rounded-xl border border-gray-200 bg-white py-3 text-sm font-bold text-gray-600 transition-all hover:bg-gray-100 hover:text-gray-800"
                 >
                     Cancel
                 </button>

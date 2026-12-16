@@ -41,7 +41,7 @@ const deleteStaff = (id: number, name: string) => {
         cancelButtonColor: '#94a3b8',
         confirmButtonText: 'Yes, Remove',
         cancelButtonText: 'Cancel',
-        customClass: { popup: 'rounded-3xl font-sans' },
+        customClass: { popup: 'rounded-2xl font-sans' },
     }).then((result) => {
         if (result.isConfirmed) {
             router.delete(route('admin.staff.destroy', id));
@@ -78,24 +78,22 @@ const toggleStatus = (staff: StaffRow) => {
 
 <template>
     <AdminLayout title="Staff Management">
-        <div class="space-y-8 font-sans text-slate-600">
+        <div class="space-y-8 font-sans text-gray-600">
             <div
                 class="flex flex-col items-center justify-between gap-6 md:flex-row"
             >
                 <div>
-                    <h1
-                        class="text-3xl font-bold tracking-tight text-slate-800"
-                    >
+                    <h1 class="text-3xl font-bold tracking-tight text-gray-800">
                         Staff & Roles
                     </h1>
-                    <p class="mt-2 text-lg font-light text-slate-500">
+                    <p class="mt-2 text-lg font-light text-gray-500">
                         Manage team access and permissions.
                     </p>
                 </div>
 
                 <Link
                     :href="route('admin.staff.create')"
-                    class="group relative transform rounded-full bg-brand-600 px-8 py-3 font-bold text-white shadow-lg shadow-brand-100 transition-all hover:-translate-y-1 hover:shadow-brand-100"
+                    class="group relative rounded-full bg-brand-600 px-8 py-3 font-bold text-white shadow-lg shadow-brand-100 transition-all hover:-translate-y-1 hover:shadow-brand-100"
                 >
                     <span class="flex items-center gap-2">
                         <svg
@@ -122,10 +120,10 @@ const toggleStatus = (staff: StaffRow) => {
                     @keyup.enter="handleSearch"
                     type="text"
                     placeholder="Search by name or email..."
-                    class="w-full rounded-2xl border border-slate-100 bg-white py-3 pr-4 pl-12 font-medium text-slate-800 placeholder-slate-400 shadow-sm transition-all focus:border-brand-600 focus:ring-2 focus:ring-brand-100"
+                    class="w-full rounded-2xl border border-gray-100 bg-white py-3 pr-4 pl-12 font-medium text-gray-800 placeholder-gray-400 shadow-sm transition-all focus:border-brand-600 focus:ring-2 focus:ring-brand-100"
                 />
                 <span
-                    class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400"
+                    class="absolute inset-y-0 left-0 flex items-center pl-4 text-gray-400"
                 >
                     <svg
                         class="h-5 w-5"
@@ -147,7 +145,7 @@ const toggleStatus = (staff: StaffRow) => {
                 <div
                     v-for="staff in staffs"
                     :key="staff.id"
-                    class="group relative rounded-3xl border border-slate-50 bg-white p-6 shadow-sm transition-all duration-300 hover:shadow-lg hover:shadow-brand-100"
+                    class="group relative rounded-2xl border border-gray-50 bg-white p-6 shadow-sm transition-all duration-300 hover:shadow-lg hover:shadow-brand-100"
                     :class="{ 'opacity-75 grayscale': !staff.is_active }"
                 >
                     <div class="absolute top-6 right-6 flex items-center gap-2">
@@ -156,24 +154,24 @@ const toggleStatus = (staff: StaffRow) => {
                             :class="
                                 staff.is_active
                                     ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]'
-                                    : 'bg-slate-300'
+                                    : 'bg-gray-300'
                             "
                         ></span>
                     </div>
 
                     <div class="mb-5 flex items-center gap-4">
                         <div
-                            class="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-slate-100 to-slate-200 text-2xl font-bold text-slate-500 shadow-inner"
+                            class="flex h-16 w-16 items-center justify-center rounded-2xl bg-gray-100 text-2xl font-bold text-gray-500 shadow-inner"
                         >
                             {{ staff.name.charAt(0).toUpperCase() }}
                         </div>
                         <div>
                             <h3
-                                class="line-clamp-1 text-lg leading-tight font-bold text-slate-800"
+                                class="line-clamp-1 text-lg leading-tight font-bold text-gray-800"
                             >
                                 {{ staff.name }}
                             </h3>
-                            <p class="mt-1 line-clamp-1 text-sm text-slate-400">
+                            <p class="mt-1 line-clamp-1 text-sm text-gray-400">
                                 {{ staff.email }}
                             </p>
                         </div>
@@ -187,7 +185,7 @@ const toggleStatus = (staff: StaffRow) => {
                                     staff.role === 'super_admin',
                                 'border-amber-100 bg-amber-50 text-amber-600':
                                     staff.role === 'warehouse',
-                                'border-indigo-100 bg-indigo-50 text-indigo-600':
+                                'border-brand-100 bg-brand-50 text-brand-600':
                                     staff.role === 'marketing',
                             }"
                         >
@@ -196,7 +194,7 @@ const toggleStatus = (staff: StaffRow) => {
                     </div>
 
                     <div
-                        class="flex items-center justify-between border-t border-slate-50 pt-4"
+                        class="flex items-center justify-between border-t border-gray-50 pt-4"
                     >
                         <button
                             v-if="staff.id !== $page.props.auth.user.id"
@@ -204,7 +202,7 @@ const toggleStatus = (staff: StaffRow) => {
                             class="flex items-center gap-2 text-xs font-bold tracking-wide uppercase transition-colors"
                             :class="
                                 staff.is_active
-                                    ? 'text-slate-400 hover:text-amber-500'
+                                    ? 'text-gray-400 hover:text-amber-500'
                                     : 'text-brand-600 hover:text-brand-700'
                             "
                         >
@@ -240,14 +238,14 @@ const toggleStatus = (staff: StaffRow) => {
                         </button>
                         <span
                             v-else
-                            class="text-xs font-medium text-slate-300 italic"
+                            class="text-xs font-medium text-gray-300 italic"
                             >You</span
                         >
 
                         <div class="flex gap-2">
                             <button
                                 @click="openIdCard(staff)"
-                                class="rounded-xl p-2 text-slate-400 transition hover:bg-indigo-50 hover:text-indigo-500"
+                                class="rounded-xl p-2 text-gray-400 transition hover:bg-brand-50 hover:text-brand-500"
                                 title="View ID Card"
                             >
                                 <svg
@@ -267,7 +265,7 @@ const toggleStatus = (staff: StaffRow) => {
 
                             <Link
                                 :href="route('admin.staff.edit', staff.id)"
-                                class="rounded-xl p-2 text-slate-400 transition hover:bg-brand-50 hover:text-brand-600"
+                                class="rounded-xl p-2 text-gray-400 transition hover:bg-brand-50 hover:text-brand-600"
                             >
                                 <svg
                                     class="h-5 w-5"
@@ -287,7 +285,7 @@ const toggleStatus = (staff: StaffRow) => {
                             <button
                                 v-if="staff.id !== $page.props.auth.user.id"
                                 @click="deleteStaff(staff.id, staff.name)"
-                                class="rounded-xl p-2 text-slate-400 transition hover:bg-brand-50 hover:text-brand-600"
+                                class="rounded-xl p-2 text-gray-400 transition hover:bg-brand-50 hover:text-brand-600"
                             >
                                 <svg
                                     class="h-5 w-5"
@@ -309,7 +307,7 @@ const toggleStatus = (staff: StaffRow) => {
             </div>
 
             <div v-if="staffs.length === 0" class="py-16 text-center">
-                <p class="text-slate-400">
+                <p class="text-gray-400">
                     No staff members found matching your search.
                 </p>
             </div>

@@ -72,8 +72,8 @@ const getStockStatus = (stock: number) => {
     if (stock < 20)
         return {
             text: `LOW (${stock})`,
-            color: 'text-orange-500',
-            bg: 'bg-orange-50',
+            color: 'text-amber-500',
+            bg: 'bg-amber-50',
         };
     return { text: 'AVAIL', color: 'text-emerald-500', bg: 'bg-emerald-50' };
 };
@@ -182,7 +182,7 @@ const getStockStatus = (stock: number) => {
                             <span
                                 :class="
                                     reward.type === 'percent'
-                                        ? 'bg-blue-100 text-blue-600'
+                                        ? 'bg-brand-100 text-brand-600'
                                         : 'bg-brand-100 text-brand-700'
                                 "
                                 class="rounded-full px-2 py-0.5 text-xs font-bold uppercase"
@@ -231,7 +231,7 @@ const getStockStatus = (stock: number) => {
                             <div class="flex justify-end gap-2">
                                 <button
                                     @click="openForm(reward)"
-                                    class="rounded-full p-2 text-blue-600 transition-colors hover:bg-blue-50 hover:text-blue-900"
+                                    class="hover:text-brand-900 rounded-full p-2 text-brand-600 transition-colors hover:bg-brand-50"
                                     title="Edit"
                                 >
                                     <Edit3 class="h-4 w-4" />
@@ -285,7 +285,7 @@ const getStockStatus = (stock: number) => {
                                 <span
                                     :class="
                                         reward.type === 'percent'
-                                            ? 'border-blue-100 bg-blue-50 text-blue-600'
+                                            ? 'border-brand-100 bg-brand-50 text-brand-600'
                                             : 'border-brand-100 bg-brand-50 text-brand-700'
                                     "
                                     class="rounded-md border px-2 py-0.5 text-xs font-bold tracking-wider uppercase"

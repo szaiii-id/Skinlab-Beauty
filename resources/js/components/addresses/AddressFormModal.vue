@@ -45,9 +45,7 @@ const setFormField = (field: keyof AddressPayload, value: string | boolean) => {
         class="fixed inset-0 z-[9999] flex items-end justify-center p-0 md:items-center md:p-4"
         @click.self="close"
     >
-        <div
-            class="absolute inset-0 bg-white/80 backdrop-blur-sm transition-opacity"
-        ></div>
+        <div class="absolute inset-0 bg-white/80 transition-opacity"></div>
 
         <div
             class="relative flex h-full w-full animate-in flex-col overflow-hidden rounded-none border border-gray-100 bg-white shadow-2xl duration-200 slide-in-from-bottom md:h-auto md:max-h-[95vh] md:max-w-4xl md:rounded-2xl md:zoom-in-95"

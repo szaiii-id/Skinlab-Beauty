@@ -47,7 +47,7 @@ const setFormField = (field: 'step_order' | 'note', value: number | string) => {
 
 <template>
     <div
-        class="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm transition-opacity"
+        class="fixed inset-0 z-[100] bg-black/60 transition-opacity"
         @click="$emit('close')"
     ></div>
 
@@ -55,7 +55,7 @@ const setFormField = (field: 'step_order' | 'note', value: number | string) => {
         class="pointer-events-none fixed inset-0 z-[101] hidden items-center justify-center p-4 md:flex"
     >
         <div
-            class="pointer-events-auto flex max-h-[90vh] w-full max-w-md animate-in flex-col overflow-hidden rounded-[2rem] border border-white/20 bg-white shadow-2xl duration-300 fade-in zoom-in"
+            class="pointer-events-auto flex max-h-[90vh] w-full max-w-md animate-in flex-col overflow-hidden rounded-2xl border border-white/20 bg-white shadow-2xl duration-300 fade-in zoom-in"
         >
             <div
                 class="flex shrink-0 items-center justify-between border-b border-gray-100 bg-white p-6"
@@ -121,7 +121,7 @@ const setFormField = (field: 'step_order' | 'note', value: number | string) => {
                             form.processing ||
                             (!selectedStoreProduct && !searchQuery)
                         "
-                        class="flex-1 rounded-2xl bg-brand-600 py-4 text-sm font-bold text-white transition-all hover:scale-[1.02] hover:shadow-lg hover:shadow-brand-500/30 active:scale-95 disabled:transform-none disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none"
+                        class="flex-1 rounded-2xl bg-brand-600 py-4 text-sm font-bold text-white transition-all hover:shadow-lg hover:shadow-brand-500/30 active:scale-95 disabled:transform-none disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none"
                     >
                         <span v-if="form.processing">Saving...</span>
                         <span v-else>{{

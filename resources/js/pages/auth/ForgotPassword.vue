@@ -7,6 +7,7 @@ import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import AuthLayout from '@/layouts/AuthLayout.vue';
 import { Head, useForm } from '@inertiajs/vue3';
+import { Mail } from 'lucide-vue-next';
 import { ref } from 'vue';
 
 defineProps<{
@@ -64,9 +65,9 @@ const submit = () => {
 
         <div
             v-if="status"
-            class="mb-6 flex items-start gap-3 rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-700 shadow-sm"
+            class="mb-6 flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-700 shadow-sm"
         >
-            <span class="text-lg">✉️</span>
+            <Mail class="h-5 w-5 shrink-0" />
             <div>
                 <p class="font-bold">Email Sent!</p>
                 <p>{{ status }}</p>
@@ -101,7 +102,7 @@ const submit = () => {
 
             <div class="flex items-center justify-center pt-2">
                 <Button
-                    class="w-full transform rounded-xl border-0 bg-brand-600 px-4 py-3 font-medium text-white shadow-lg transition-all duration-300 hover:scale-[1.02] hover:bg-brand-700 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-70"
+                    class="w-full rounded-xl border-0 bg-brand-600 px-4 py-3 font-medium text-white shadow-lg transition-all duration-300 hover:bg-brand-700 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-70"
                     :disabled="form.processing"
                     type="submit"
                 >

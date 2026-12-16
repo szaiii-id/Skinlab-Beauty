@@ -1,6 +1,6 @@
 # DESIGN.md — Visual Clinical Clean
 
-Status: **diterapkan bertahap mulai PR 4** (`refactor/design-clinical-clean`). Token brand/surface/ink/line, radius kartu, dan shadow token sudah aktif di `resources/css/app.css` dan dipakai permukaan toko (layout, navbar, bottom nav, Home, kartu produk, pemilihan pembayaran/pengiriman). Tema admin diselaraskan ke brand yang sama (bukan hijau terpisah) dan tabel admin menjadi kartu ringkas di mobile (bukan scroll horizontal) — lihat `docs/refactor/08-matrik-cakupan-test.md`. Komponen baru dan yang disentuh wajib memakai token, jangan menambah hex baru.
+Status: **aktif di seluruh aplikasi** (batch polish `polish/ui-shell-design-system` menyapu token, shell admin, tabel, dan warna dekoratif). Token brand/surface/ink/line, radius kartu, dan shadow token aktif di `resources/css/app.css` dan dipakai permukaan toko maupun admin. Tabel admin menjadi kartu ringkas di mobile via `.responsive-table` + `data-label` (bukan scroll horizontal). Komponen baru dan yang disentuh wajib memakai token, jangan menambah hex baru. Rencana & audit: `docs/refactor/09-audit-ui-ux.md`, `10-perbaikan-ui-ux.md`, `11-panduan-bahasa-ui.md`.
 
 Dokumen ini adalah kontrak desain agar redesign tidak mulai dari selera bebas.
 
@@ -18,14 +18,15 @@ Nilai di bawah adalah titik awal brief; implementasi PR 4 wajib lolos kontras WC
 |---|---|---|
 | `--color-brand-600` | rose dalam `#E11D48` | CTA utama, link aktif, indikator terpilih |
 | `--color-brand-700` | `#BE123C` | Hover/pressed CTA |
-| `--color-brand-50` | `#F2F7F2` | Latar seksi lembut, chip terpilih |
+| `--color-brand-50` | `#FFF1F2` | Latar seksi lembut, chip terpilih |
 | `--color-surface` | `#FFFFFF` | Kartu, panel |
 | `--color-surface-warm` | `#FAF9F6` | Latar halaman |
 | `--color-ink` | `#1C2420` | Teks utama |
 | `--color-ink-soft` | `#5B6660` | Teks sekunder (wajib lolos 4.5:1 di atas surface) |
 | `--color-line` | `#E3E8E3` | Border tipis |
-| `--color-success/warning/danger/info` | Hijau/kuning/merah/biru token, selalu + ikon + label | Status order/payment/retur (tidak pernah warna sendirian) |
-| `--font-display` | Sans tegas (mulai dari Instrument Sans yang sudah dipakai, naikkan bobot hierarki) | Judul katalog/detail |
+| Semantik status | `emerald-*` sukses · `amber-*` menunggu/peringatan · `red-*` gagal/danger (selalu + ikon + label) | Status order/payment/retur (tidak pernah warna sendirian). Warna dekoratif di luar brand + semantik dilarang (`violet/purple/indigo/blue/sky/cyan/teal/orange`) |
+| `--font-display` | Instrument Sans | Judul aplikasi (admin & customer) |
+| `--font-serif` | Instrument Serif | Hanya heading marketing: Home, About, FAQ, legal |
 | `--font-sans` | Instrument Sans (existing) | Body/UI |
 | `--radius-*` | 0.5rem dasar existing, kartu 0.75rem | Konsisten, tidak campur rounded ekstrem |
 | Shadow | Satu shadow tipis + satu menengah | Hilangkan `shadow-2xl` dekoratif |

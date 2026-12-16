@@ -65,7 +65,7 @@ defineEmits<{
                 />
                 <div
                     v-if="item.stock <= 0"
-                    class="absolute inset-0 flex items-center justify-center bg-white/80 backdrop-blur-[1px]"
+                    class="absolute inset-0 flex items-center justify-center bg-white/80"
                 >
                     <span
                         class="rounded bg-gray-900 px-2 py-1 text-xs font-bold text-white uppercase"

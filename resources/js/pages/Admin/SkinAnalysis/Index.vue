@@ -42,7 +42,7 @@ const {
         >
             <div>
                 <h1
-                    class="flex items-center gap-3 text-3xl font-bold tracking-tight text-slate-800"
+                    class="flex items-center gap-3 text-3xl font-bold tracking-tight text-gray-800"
                 >
                     <div
                         class="rounded-xl border border-brand-100 bg-brand-50 p-2"
@@ -51,7 +51,7 @@ const {
                     </div>
                     Skin Analysis Database
                 </h1>
-                <p class="mt-2 ml-14 max-w-2xl text-sm text-slate-500">
+                <p class="mt-2 ml-14 max-w-2xl text-sm text-gray-500">
                     Monitor skin profiles, track diagnostics, and provide expert
                     consultations.
                 </p>
@@ -72,7 +72,7 @@ const {
                     <Gift class="h-4 w-4" /> Send Gift
                 </button>
 
-                <div class="h-6 w-px bg-slate-200"></div>
+                <div class="h-6 w-px bg-gray-200"></div>
 
                 <button
                     @click="submitBulkRecommend"
@@ -83,7 +83,7 @@ const {
                         v-if="isProcessingBulk"
                         class="h-4 w-4 animate-spin"
                     />
-                    <Sparkles v-else class="h-4 w-4 text-yellow-200" />
+                    <Sparkles v-else class="h-4 w-4 text-amber-200" />
                     {{
                         isProcessingBulk
                             ? 'Processing...'
@@ -100,23 +100,23 @@ const {
         >
             <div class="group relative w-full sm:w-80">
                 <Search
-                    class="absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400 transition-colors group-focus-within:text-brand-600"
+                    class="absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-gray-400 transition-colors group-focus-within:text-brand-600"
                 />
                 <input
                     v-model="search"
                     type="text"
                     placeholder="Search by name or email..."
-                    class="w-full rounded-xl border border-slate-200 bg-white py-2.5 pr-4 pl-10 text-sm font-medium text-slate-700 placeholder-slate-400 shadow-sm transition-all focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20"
+                    class="w-full rounded-xl border border-gray-200 bg-white py-2.5 pr-4 pl-10 text-sm font-medium text-gray-700 placeholder-gray-400 shadow-sm transition-all focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20"
                 />
             </div>
 
             <div class="group relative w-full sm:w-56">
                 <Filter
-                    class="absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400 transition-colors group-focus-within:text-brand-600"
+                    class="absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-gray-400 transition-colors group-focus-within:text-brand-600"
                 />
                 <select
                     v-model="typeFilter"
-                    class="w-full cursor-pointer appearance-none rounded-xl border border-slate-200 bg-white py-2.5 pr-10 pl-10 text-sm font-medium text-slate-700 shadow-sm transition-all hover:border-slate-300 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20"
+                    class="w-full cursor-pointer appearance-none rounded-xl border border-gray-200 bg-white py-2.5 pr-10 pl-10 text-sm font-medium text-gray-700 shadow-sm transition-all hover:border-gray-300 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20"
                 >
                     <option value="all">All Skin Types</option>
                     <option value="Oily Skin">Oily Skin</option>
@@ -128,7 +128,7 @@ const {
                     class="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2"
                 >
                     <svg
-                        class="h-4 w-4 text-slate-400"
+                        class="h-4 w-4 text-gray-400"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"

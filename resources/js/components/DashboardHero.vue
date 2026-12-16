@@ -13,49 +13,46 @@ withDefaults(
 </script>
 
 <template>
-    <div
-        class="relative mb-6 overflow-hidden rounded-2xl bg-brand-600 p-5 text-white shadow-xl shadow-brand-200/50 transition-all duration-300 md:mb-8 md:rounded-3xl md:p-8"
+    <section
+        class="mb-6 rounded-2xl bg-brand-600 p-5 text-white md:mb-8 md:p-7"
+        aria-labelledby="dashboard-greeting"
     >
         <div
-            class="relative z-10 flex flex-col items-start justify-between gap-5 md:flex-row md:items-center md:gap-6"
+            class="flex flex-col items-start justify-between gap-5 md:flex-row md:items-center"
         >
-            <div class="w-full md:w-auto">
-                <p class="mb-1 text-sm font-medium text-brand-100 md:text-base">
-                    Welcome Back,
-                </p>
+            <div class="w-full min-w-0 md:w-auto">
+                <p class="mb-1 text-sm text-white">Selamat datang kembali,</p>
                 <h1
-                    class="text-2xl leading-tight font-bold tracking-tight sm:text-3xl md:text-4xl"
+                    id="dashboard-greeting"
+                    class="truncate text-2xl font-semibold tracking-tight sm:text-3xl"
                 >
-                    {{ user?.name }}! 👋
+                    {{ user?.name }}
                 </h1>
-                <p
-                    class="mt-2 max-w-md text-xs leading-relaxed font-light text-brand-100 opacity-95 sm:text-sm"
-                >
-                    Don't forget to check your skincare routine today to keep
-                    your skin glowing.
+                <p class="mt-2 max-w-md text-sm leading-relaxed text-white">
+                    Cek rutinitas kulitmu hari ini agar hasilnya tetap terjaga.
                 </p>
             </div>
 
             <div
-                class="group flex w-full items-center justify-between gap-4 rounded-xl border border-white/20 bg-white/10 p-3 shadow-lg ring-1 ring-white/10 backdrop-blur-md transition-colors hover:bg-white/15 sm:p-4 md:w-auto md:rounded-2xl"
+                class="flex w-full items-center justify-between gap-4 rounded-xl border border-white/25 bg-brand-700 p-3 sm:p-4 md:w-auto"
             >
                 <div class="flex items-center gap-3">
                     <div
-                        class="shrink-0 rounded-full bg-gradient-to-br from-amber-300 to-amber-500 p-2 shadow-lg sm:p-2.5"
+                        class="shrink-0 rounded-full bg-brand-50 p-2 text-brand-700 sm:p-2.5"
                     >
                         <Star
-                            class="h-5 w-5 fill-white text-white sm:h-6 sm:w-6"
+                            class="h-5 w-5 fill-brand-600 text-brand-600 sm:h-6 sm:w-6"
                         />
                     </div>
 
                     <div class="flex flex-col">
                         <p
-                            class="text-xs font-bold tracking-widest text-brand-100 uppercase sm:text-xs"
+                            class="text-xs font-semibold tracking-wide text-brand-100 uppercase"
                         >
-                            Beauty Points
+                            Poin Beauty
                         </p>
                         <p
-                            class="mt-0.5 text-xl leading-none font-bold sm:text-2xl"
+                            class="mt-0.5 text-xl leading-none font-semibold text-white tabular-nums sm:text-2xl"
                         >
                             {{ points }}
                         </p>
@@ -64,18 +61,11 @@ withDefaults(
 
                 <Link
                     href="/rewards"
-                    class="rounded-full bg-white px-4 py-2 text-xs font-bold whitespace-nowrap text-brand-600 transition-all duration-200 hover:bg-brand-50 hover:shadow-md active:scale-95 sm:text-xs"
+                    class="rounded-full bg-white px-4 py-2 text-xs font-semibold whitespace-nowrap text-brand-700 transition-colors hover:bg-brand-50"
                 >
-                    Redeem
+                    Tukar poin
                 </Link>
             </div>
         </div>
-
-        <div
-            class="pointer-events-none absolute -right-24 -bottom-24 h-48 w-48 rounded-full bg-white opacity-10 blur-3xl md:h-64 md:w-64"
-        ></div>
-        <div
-            class="pointer-events-none absolute -top-24 -left-24 h-32 w-32 rounded-full bg-brand-400 opacity-30 blur-2xl md:h-40 md:w-40"
-        ></div>
-    </div>
+    </section>
 </template>

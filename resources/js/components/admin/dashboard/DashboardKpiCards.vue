@@ -3,8 +3,8 @@ import type { DashboardActions, DashboardSummary } from '@/lib/admin-types';
 import { formatIDR } from '@/lib/format';
 import { Link } from '@inertiajs/vue3';
 import {
+    AlertTriangle,
     ArrowRight,
-    CheckCircle2,
     Megaphone,
     TrendingUp,
     Users,
@@ -21,120 +21,123 @@ defineProps<{
 </script>
 
 <template>
-    <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-        <div
-            class="group relative overflow-hidden rounded-[2rem] border border-slate-100 bg-white p-6 shadow-sm transition-all duration-300 hover:scale-[1.02] hover:shadow-md"
-        >
-            <div
-                class="absolute top-0 right-0 p-6 opacity-5 transition-opacity group-hover:opacity-10"
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div class="rounded-2xl border border-line bg-surface p-5">
+            <div class="flex items-start justify-between gap-3">
+                <p
+                    class="text-xs font-semibold tracking-wide text-ink-soft uppercase"
+                >
+                    Total Pendapatan
+                </p>
+                <span
+                    class="rounded-lg bg-brand-50 p-1.5 text-brand-700"
+                    aria-hidden="true"
+                >
+                    <TrendingUp class="h-4 w-4" />
+                </span>
+            </div>
+            <p class="mt-3 text-2xl font-semibold text-ink tabular-nums">
+                {{ formatIDR(summary.revenue_total) }}
+            </p>
+            <p class="mt-1 text-xs text-ink-soft">
+                {{ summary.orders_total }} pesanan selesai
+            </p>
+        </div>
+
+        <div class="rounded-2xl border border-line bg-surface p-5">
+            <div class="flex items-start justify-between gap-3">
+                <p
+                    class="text-xs font-semibold tracking-wide text-ink-soft uppercase"
+                >
+                    Pelanggan
+                </p>
+                <span
+                    class="rounded-lg bg-brand-50 p-1.5 text-brand-700"
+                    aria-hidden="true"
+                >
+                    <Users class="h-4 w-4" />
+                </span>
+            </div>
+            <p class="mt-3 text-2xl font-semibold text-ink tabular-nums">
+                {{ summary.total_customers }}
+            </p>
+            <Link
+                :href="route('admin.customers.index')"
+                class="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-brand-700 hover:text-brand-600"
             >
-                <TrendingUp class="h-24 w-24 text-brand-600" />
-            </div>
-            <div>
+                Kelola pelanggan
+                <ArrowRight class="h-3 w-3" />
+            </Link>
+        </div>
+
+        <div class="rounded-2xl border border-line bg-surface p-5">
+            <div class="flex items-start justify-between gap-3">
                 <p
-                    class="text-xs font-bold tracking-widest text-slate-400 uppercase"
+                    class="text-xs font-semibold tracking-wide text-ink-soft uppercase"
                 >
-                    Total Revenue
+                    Promo Aktif
                 </p>
-                <h3
-                    class="mt-2 text-3xl font-black tracking-tight text-slate-800"
+                <span
+                    class="rounded-lg bg-brand-50 p-1.5 text-brand-700"
+                    aria-hidden="true"
                 >
-                    {{ formatIDR(summary.revenue_total) }}
-                </h3>
-                <p
-                    class="mt-2 flex items-center gap-1 text-xs font-bold text-emerald-600"
-                >
-                    <CheckCircle2 class="h-3 w-3" />
-                    {{ summary.orders_total }} Orders Completed
-                </p>
+                    <Megaphone class="h-4 w-4" />
+                </span>
             </div>
+            <p class="mt-3 text-2xl font-semibold text-ink tabular-nums">
+                {{ summary.total_campaigns }}
+            </p>
+            <Link
+                :href="route('admin.banners.index')"
+                class="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-brand-700 hover:text-brand-600"
+            >
+                Lihat banner
+                <ArrowRight class="h-3 w-3" />
+            </Link>
         </div>
 
         <div
-            class="group relative overflow-hidden rounded-[2rem] border border-slate-100 bg-white p-6 shadow-sm transition-all duration-300 hover:scale-[1.02] hover:shadow-md"
+            class="rounded-2xl border p-5"
+            :class="
+                actions.low_stock > 0
+                    ? 'border-amber-200 bg-amber-50'
+                    : 'border-line bg-surface'
+            "
         >
-            <div
-                class="absolute top-0 right-0 p-6 opacity-5 transition-opacity group-hover:opacity-10"
-            >
-                <Users class="h-24 w-24 text-blue-600" />
-            </div>
-            <div>
+            <div class="flex items-start justify-between gap-3">
                 <p
-                    class="text-xs font-bold tracking-widest text-slate-400 uppercase"
+                    class="text-xs font-semibold tracking-wide text-ink-soft uppercase"
                 >
-                    Customer Base
+                    Status Stok
                 </p>
-                <h3
-                    class="mt-2 text-3xl font-black tracking-tight text-slate-800"
-                >
-                    {{ summary.total_customers }}
-                </h3>
-                <Link
-                    :href="route('admin.customers.index')"
-                    class="mt-2 block text-xs font-bold text-blue-600 hover:underline"
-                >
-                    Manage Users &rarr;
-                </Link>
-            </div>
-        </div>
-
-        <div
-            class="group relative overflow-hidden rounded-[2rem] border border-slate-100 bg-white p-6 shadow-sm transition-all duration-300 hover:scale-[1.02] hover:shadow-md"
-        >
-            <div
-                class="absolute top-0 right-0 p-6 opacity-5 transition-opacity group-hover:opacity-10"
-            >
-                <Megaphone class="h-24 w-24 text-purple-600" />
-            </div>
-            <div>
-                <p
-                    class="text-xs font-bold tracking-widest text-slate-400 uppercase"
-                >
-                    Active Promos
-                </p>
-                <h3
-                    class="mt-2 text-3xl font-black tracking-tight text-slate-800"
-                >
-                    {{ summary.total_campaigns }}
-                </h3>
-                <Link
-                    :href="route('admin.banners.index')"
-                    class="mt-2 block text-xs font-bold text-purple-600 hover:underline"
-                >
-                    View Banners &rarr;
-                </Link>
-            </div>
-        </div>
-
-        <div
-            class="relative overflow-hidden rounded-[2rem] p-6 text-white shadow-sm transition-all duration-300 hover:scale-[1.02] hover:shadow-md"
-            :class="actions.low_stock > 0 ? 'bg-brand-600' : 'bg-slate-800'"
-        >
-            <div>
-                <p
-                    class="text-xs font-bold tracking-widest uppercase opacity-70"
-                >
-                    Inventory Status
-                </p>
-                <h3 class="mt-2 text-3xl font-black tracking-tight">
-                    {{ actions.low_stock }}
-                    <span class="text-lg font-medium opacity-80"
-                        >Low Items</span
-                    >
-                </h3>
-                <p class="mt-2 text-xs opacity-80">
-                    {{
+                <span
+                    class="rounded-lg p-1.5"
+                    :class="
                         actions.low_stock > 0
-                            ? 'Requires immediate restocking.'
-                            : 'Stock levels are healthy.'
-                    }}
-                </p>
+                            ? 'bg-amber-100 text-amber-700'
+                            : 'bg-brand-50 text-brand-700'
+                    "
+                    aria-hidden="true"
+                >
+                    <AlertTriangle class="h-4 w-4" />
+                </span>
             </div>
+            <p class="mt-3 text-2xl font-semibold text-ink tabular-nums">
+                {{ actions.low_stock }}
+            </p>
+            <p class="mt-1 text-xs text-ink-soft">
+                {{
+                    actions.low_stock > 0
+                        ? 'Produk perlu segera diisi ulang.'
+                        : 'Stok dalam kondisi aman.'
+                }}
+            </p>
             <Link
                 :href="route('admin.reports.index', { tab: 'inventory' })"
-                class="absolute right-6 bottom-6 rounded-full bg-white/20 p-2 backdrop-blur-sm transition hover:bg-white/30"
+                class="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-brand-700 hover:text-brand-600"
             >
-                <ArrowRight class="h-4 w-4 text-white" />
+                Lihat laporan stok
+                <ArrowRight class="h-3 w-3" />
             </Link>
         </div>
     </div>

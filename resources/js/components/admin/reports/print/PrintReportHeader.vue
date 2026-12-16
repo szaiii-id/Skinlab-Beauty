@@ -21,7 +21,7 @@ defineProps<{
         class="flex items-center justify-between border-b border-brand-100 px-12 py-10"
         :class="
             activeTab === 'inventory'
-                ? 'bg-slate-900 text-white'
+                ? 'bg-gray-900 text-white'
                 : 'bg-[#FFF0F5]'
         "
     >
@@ -31,7 +31,7 @@ defineProps<{
                     class="rounded-sm px-2 py-1 text-xs font-bold tracking-[0.2em] uppercase"
                     :class="
                         activeTab === 'inventory'
-                            ? 'bg-slate-700 text-slate-300'
+                            ? 'bg-gray-700 text-gray-300'
                             : 'bg-brand-600 text-white'
                     "
                 >
@@ -62,10 +62,10 @@ defineProps<{
             </div>
         </div>
         <div
-            class="border-opacity-20 rounded-2xl border-2 bg-white/40 p-2 shadow-sm backdrop-blur-sm"
+            class="border-opacity-20 rounded-2xl border-2 bg-white/40 p-2 shadow-sm"
             :class="
                 activeTab === 'inventory'
-                    ? 'border-slate-500'
+                    ? 'border-gray-500'
                     : 'border-brand-700'
             "
         >

@@ -31,7 +31,7 @@ const {
 <template>
     <div v-if="show">
         <div
-            class="fixed inset-0 z-[100] bg-gray-900/60 backdrop-blur-sm transition-opacity"
+            class="fixed inset-0 z-[100] bg-gray-900/60 transition-opacity"
             @click="$emit('close')"
         ></div>
 
@@ -39,7 +39,7 @@ const {
             class="pointer-events-none fixed inset-0 z-[101] hidden items-center justify-center p-4 md:flex"
         >
             <div
-                class="pointer-events-auto flex max-h-[85vh] w-full max-w-lg animate-in flex-col overflow-hidden rounded-3xl bg-white shadow-2xl ring-1 ring-white/20 duration-200 zoom-in-95"
+                class="pointer-events-auto flex max-h-[85vh] w-full max-w-lg animate-in flex-col overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-white/20 duration-200 zoom-in-95"
             >
                 <div
                     class="z-10 flex shrink-0 items-center justify-between border-b border-gray-100 bg-white px-6 py-4 shadow-sm"
@@ -119,6 +119,7 @@ const {
                     <p class="text-xs text-gray-500">Share your experience</p>
                 </div>
                 <button
+                    aria-label="Tutup"
                     @click="$emit('close')"
                     class="rounded-full bg-gray-100 p-2 text-gray-500"
                 >

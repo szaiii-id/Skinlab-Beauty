@@ -14,24 +14,24 @@ const themeClasses = computed(() => {
 
     if (tier.includes('gold')) {
         return {
-            bg: 'from-yellow-400 via-amber-500 to-yellow-600',
+            bg: 'bg-amber-600',
             shadow: 'shadow-amber-200',
-            icon: 'text-yellow-100',
-            badge: 'bg-yellow-900/20 border-yellow-200/30 text-white',
+            icon: 'text-amber-100',
+            badge: 'bg-amber-900/20 border-amber-200/30 text-white',
         };
     } else if (tier.includes('silver')) {
         return {
-            bg: 'from-slate-300 via-slate-400 to-slate-500',
-            shadow: 'shadow-slate-200',
-            icon: 'text-slate-100',
-            badge: 'bg-slate-800/20 border-slate-200/30 text-white',
+            bg: 'bg-gray-600',
+            shadow: 'shadow-gray-200',
+            icon: 'text-gray-100',
+            badge: 'bg-gray-800/20 border-gray-200/30 text-white',
         };
     } else {
         // Default (Bronze / Classic)
         return {
-            bg: 'from-orange-400 via-brand-400 to-brand-500',
+            bg: 'bg-brand-700',
             shadow: 'shadow-brand-200',
-            icon: 'text-orange-100',
+            icon: 'text-amber-100',
             badge: 'bg-white/20 border-white/20 text-white',
         };
     }
@@ -40,7 +40,7 @@ const themeClasses = computed(() => {
 
 <template>
     <div
-        class="group relative mb-10 overflow-hidden rounded-3xl bg-gradient-to-br p-8 text-white shadow-xl transition-all duration-500 md:p-10"
+        class="group relative mb-10 overflow-hidden rounded-2xl p-8 text-white shadow-sm md:p-10"
         :class="[themeClasses.bg, themeClasses.shadow]"
     >
         <div class="relative z-10">
@@ -62,7 +62,7 @@ const themeClasses = computed(() => {
 
             <div class="mt-8 flex flex-wrap items-center gap-4">
                 <span
-                    class="flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-bold tracking-wider uppercase shadow-sm backdrop-blur-md"
+                    class="flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-bold tracking-wider uppercase shadow-sm"
                     :class="themeClasses.badge"
                 >
                     <Trophy class="h-3.5 w-3.5" :class="themeClasses.icon" />
@@ -86,7 +86,7 @@ const themeClasses = computed(() => {
         ></div>
 
         <Star
-            class="absolute -right-6 -bottom-6 h-56 w-56 rotate-12 text-white opacity-10 transition-all duration-1000 ease-in-out group-hover:scale-110 group-hover:rotate-45"
+            class="absolute -right-6 -bottom-6 h-56 w-56 rotate-12 text-white opacity-10 transition-all duration-1000 ease-in-out"
         />
 
         <div

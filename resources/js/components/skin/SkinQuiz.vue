@@ -211,7 +211,7 @@ const submit = () => {
         </div>
 
         <div
-            class="flex min-h-[60vh] animate-in flex-col overflow-hidden rounded-[2rem] border border-gray-100 bg-white shadow-sm duration-300 slide-in-from-bottom md:hidden"
+            class="flex min-h-[60vh] animate-in flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm duration-300 slide-in-from-bottom md:hidden"
         >
             <div class="h-1.5 w-full bg-gray-100">
                 <div

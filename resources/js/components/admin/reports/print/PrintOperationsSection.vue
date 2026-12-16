@@ -33,12 +33,12 @@ defineProps<{
         </div>
 
         <h3
-            class="mb-4 border-b pb-2 font-bold tracking-widest text-slate-800 uppercase"
+            class="mb-4 border-b pb-2 font-bold tracking-widest text-gray-800 uppercase"
         >
             Cancellation Reasons
         </h3>
-        <table class="mb-8 w-full border border-slate-200 text-sm">
-            <thead class="bg-slate-50">
+        <table class="mb-8 w-full border border-gray-200 text-sm">
+            <thead class="bg-gray-50">
                 <tr>
                     <th class="p-3 text-left">Reason</th>
                     <th class="p-3 text-right">Occurrence</th>
@@ -48,9 +48,9 @@ defineProps<{
                 <tr
                     v-for="c in data.cancellations"
                     :key="c.reason"
-                    class="border-b border-slate-100"
+                    class="border-b border-gray-100"
                 >
-                    <td class="p-3 font-medium text-slate-700 capitalize">
+                    <td class="p-3 font-medium text-gray-700 capitalize">
                         {{
                             c.reason ? c.reason.replace(/_/g, ' ') : 'No Reason'
                         }}
@@ -61,12 +61,12 @@ defineProps<{
         </table>
 
         <h3
-            class="mb-4 border-b pb-2 font-bold tracking-widest text-slate-800 uppercase"
+            class="mb-4 border-b pb-2 font-bold tracking-widest text-gray-800 uppercase"
         >
             Product Returns
         </h3>
-        <table class="w-full border border-slate-200 text-sm">
-            <thead class="bg-slate-50">
+        <table class="w-full border border-gray-200 text-sm">
+            <thead class="bg-gray-50">
                 <tr>
                     <th class="p-3 text-left">Date</th>
                     <th class="p-3 text-left">Customer</th>
@@ -78,9 +78,9 @@ defineProps<{
                 <tr
                     v-for="ret in data.returns"
                     :key="ret.id"
-                    class="border-b border-slate-100"
+                    class="border-b border-gray-100"
                 >
-                    <td class="p-3 text-slate-500">
+                    <td class="p-3 text-gray-500">
                         {{ formatDate(ret.created_at) }}
                     </td>
                     <td class="p-3 font-bold">
@@ -94,7 +94,7 @@ defineProps<{
                 <tr v-if="!data.returns || data.returns.length === 0">
                     <td
                         colspan="4"
-                        class="p-4 text-center text-slate-400 italic"
+                        class="p-4 text-center text-gray-400 italic"
                     >
                         No returns in this period.
                     </td>

@@ -210,7 +210,7 @@ defineEmits<{
     <div class="space-y-4">
         <div class="flex items-center justify-between">
             <div class="flex items-center space-x-2">
-                <div class="h-2 w-2 rounded-full bg-blue-400"></div>
+                <div class="h-2 w-2 rounded-full bg-brand-400"></div>
                 <h4 class="text-sm font-semibold text-gray-700">
                     Map & Postal Code
                 </h4>
@@ -249,7 +249,7 @@ defineEmits<{
                         class="w-full rounded-xl border bg-white px-4 py-3 text-gray-900 focus:border-brand-500 focus:ring-2 focus:ring-brand-500"
                         :class="
                             postalCodeEdited.value
-                                ? 'border-blue-300'
+                                ? 'border-brand-300'
                                 : 'border-gray-300'
                         "
                         placeholder="Auto-filled"
@@ -259,7 +259,7 @@ defineEmits<{
                         class="absolute top-3 right-3"
                     >
                         <svg
-                            class="h-5 w-5 text-green-500"
+                            class="h-5 w-5 text-emerald-500"
                             fill="none"
                             stroke="currentColor"
                             viewBox="0 0 24 24"

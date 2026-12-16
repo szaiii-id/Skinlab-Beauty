@@ -16,10 +16,10 @@ defineProps<{
 <template>
     <div class="space-y-6 xl:col-span-2">
         <div
-            class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+            class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm"
         >
             <div
-                class="flex items-center gap-5 border-b border-slate-100 bg-gradient-to-r from-slate-50 to-white px-8 py-6"
+                class="flex items-center gap-5 border-b border-gray-100 bg-gray-50 px-8 py-6"
             >
                 <div
                     class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 border-brand-50 bg-white text-2xl font-bold text-brand-600 shadow-md"
@@ -27,19 +27,19 @@ defineProps<{
                     {{ profile.user.name.charAt(0).toUpperCase() }}
                 </div>
                 <div>
-                    <h2 class="text-2xl font-bold text-slate-800">
+                    <h2 class="text-2xl font-bold text-gray-800">
                         {{ profile.user.name }}
                     </h2>
                     <div
-                        class="mt-1 flex flex-wrap items-center gap-4 text-sm font-medium text-slate-500"
+                        class="mt-1 flex flex-wrap items-center gap-4 text-sm font-medium text-gray-500"
                     >
                         <span class="flex items-center gap-1.5">
-                            <User class="h-3.5 w-3.5 text-slate-400" />
+                            <User class="h-3.5 w-3.5 text-gray-400" />
                             Member since
                             {{ formatDate(profile.user.created_at) }}
                         </span>
                         <span class="flex items-center gap-1.5">
-                            <Calendar class="h-3.5 w-3.5 text-slate-400" />
+                            <Calendar class="h-3.5 w-3.5 text-gray-400" />
                             Analyzed:
                             {{ formatDate(profile.updated_at) }}
                         </span>
@@ -52,7 +52,7 @@ defineProps<{
                     <div class="rounded-lg bg-brand-100 p-2 text-brand-700">
                         <Activity class="h-5 w-5" />
                     </div>
-                    <h3 class="text-lg font-bold text-slate-800">
+                    <h3 class="text-lg font-bold text-gray-800">
                         Skin Diagnosis
                     </h3>
                 </div>
@@ -76,23 +76,23 @@ defineProps<{
                     </div>
 
                     <div
-                        class="rounded-2xl border border-slate-100 bg-slate-50 p-6"
+                        class="rounded-2xl border border-gray-100 bg-gray-50 p-6"
                     >
                         <span
-                            class="mb-3 block text-xs font-bold tracking-wider text-slate-400 uppercase"
+                            class="mb-3 block text-xs font-bold tracking-wider text-gray-400 uppercase"
                             >Identified Concerns</span
                         >
                         <div class="flex flex-wrap gap-2">
                             <span
                                 v-for="concern in profile.skin_concerns"
                                 :key="concern"
-                                class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 shadow-sm"
+                                class="rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-xs font-bold text-gray-700 shadow-sm"
                             >
                                 {{ concern }}
                             </span>
                             <span
                                 v-if="!profile.skin_concerns.length"
-                                class="text-sm text-slate-400 italic"
+                                class="text-sm text-gray-400 italic"
                                 >No specific concerns identified.</span
                             >
                         </div>
@@ -101,16 +101,16 @@ defineProps<{
             </div>
         </div>
 
-        <div class="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+        <div class="rounded-2xl border border-gray-200 bg-white p-8 shadow-sm">
             <div class="mb-6 flex items-center justify-between">
                 <h3
-                    class="flex items-center gap-2 text-lg font-bold text-slate-800"
+                    class="flex items-center gap-2 text-lg font-bold text-gray-800"
                 >
-                    <ShoppingBag class="h-5 w-5 text-slate-400" />
+                    <ShoppingBag class="h-5 w-5 text-gray-400" />
                     Purchase History
                 </h3>
                 <span
-                    class="rounded bg-slate-50 px-2 py-1 text-xs font-bold text-slate-400"
+                    class="rounded bg-gray-50 px-2 py-1 text-xs font-bold text-gray-400"
                     >Last 5 Orders</span
                 >
             </div>
@@ -122,19 +122,19 @@ defineProps<{
                 <div
                     v-for="order in profile.user.orders"
                     :key="order.id"
-                    class="flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50/50 p-4 transition-colors hover:border-slate-200"
+                    class="flex items-center justify-between rounded-xl border border-gray-100 bg-gray-50/50 p-4 transition-colors hover:border-gray-200"
                 >
                     <div class="flex items-center gap-4">
                         <div
-                            class="flex h-10 w-10 items-center justify-center rounded-full border border-slate-100 bg-white text-xs font-bold text-slate-400"
+                            class="flex h-10 w-10 items-center justify-center rounded-full border border-gray-100 bg-white text-xs font-bold text-gray-400"
                         >
                             #{{ order.id }}
                         </div>
                         <div>
-                            <p class="text-sm font-bold text-slate-800">
+                            <p class="text-sm font-bold text-gray-800">
                                 Order #{{ order.order_number }}
                             </p>
-                            <p class="mt-0.5 text-xs text-slate-500">
+                            <p class="mt-0.5 text-xs text-gray-500">
                                 {{ formatDate(order.created_at) }}
                             </p>
                         </div>
@@ -149,13 +149,13 @@ defineProps<{
 
             <div
                 v-else
-                class="rounded-xl border border-dashed border-slate-200 bg-slate-50 py-10 text-center"
+                class="rounded-xl border border-dashed border-gray-200 bg-gray-50 py-10 text-center"
             >
-                <ShoppingBag class="mx-auto mb-2 h-8 w-8 text-slate-300" />
-                <p class="text-sm font-medium text-slate-500">
+                <ShoppingBag class="mx-auto mb-2 h-8 w-8 text-gray-300" />
+                <p class="text-sm font-medium text-gray-500">
                     No completed orders found.
                 </p>
-                <p class="mt-1 text-xs text-slate-400">
+                <p class="mt-1 text-xs text-gray-400">
                     This might be a new potential customer.
                 </p>
             </div>

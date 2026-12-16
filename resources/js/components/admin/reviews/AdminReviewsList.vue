@@ -40,7 +40,7 @@ defineEmits<{
         <div
             v-for="review in reviews.data"
             :key="review.id"
-            class="group relative flex flex-col rounded-3xl border bg-white transition-all duration-300"
+            class="group relative flex flex-col rounded-2xl border bg-white transition-all duration-300"
             :class="[
                 review.is_hidden
                     ? 'border-red-100 bg-red-50/30'
@@ -57,7 +57,7 @@ defineEmits<{
             <div class="mb-3 flex items-center justify-between px-6 pt-6">
                 <div class="flex items-center gap-3">
                     <div
-                        class="flex h-10 w-10 items-center justify-center rounded-full border border-white bg-gradient-to-br from-gray-100 to-gray-200 font-bold text-gray-500 shadow-sm"
+                        class="flex h-10 w-10 items-center justify-center rounded-full border border-white bg-gray-100 font-bold text-gray-500 shadow-sm"
                     >
                         <span v-if="review.user?.name">{{
                             review.user.name.charAt(0)
@@ -102,7 +102,7 @@ defineEmits<{
                     >
                         <img
                             :src="`/storage/${review.image}`"
-                            class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                            class="h-full w-full object-cover"
                         />
                         <div
                             class="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors group-hover:bg-black/10"
@@ -116,7 +116,7 @@ defineEmits<{
 
                 <div class="relative mb-4">
                     <MessageSquare
-                        class="absolute -top-1 -left-1 h-4 w-4 -scale-x-100 transform text-gray-200"
+                        class="absolute -top-1 -left-1 h-4 w-4 -scale-x-100 text-gray-200"
                     />
                     <p
                         class="relative z-10 pl-5 text-sm leading-relaxed font-medium text-gray-700 italic"
@@ -136,7 +136,7 @@ defineEmits<{
                         <img
                             :src="
                                 review.product?.image_url ||
-                                '/images/placeholder.png'
+                                '/images/placeholder.svg'
                             "
                             class="h-full w-full rounded-md object-cover"
                         />
@@ -151,18 +151,18 @@ defineEmits<{
 
             <div v-if="review.admin_reply" class="mt-4 px-6">
                 <div
-                    class="relative rounded-xl border border-blue-100 bg-blue-50/80 p-3"
+                    class="relative rounded-xl border border-brand-100 bg-brand-50/80 p-3"
                 >
                     <div
-                        class="absolute -top-2 left-6 h-4 w-4 rotate-45 transform border-t border-l border-blue-100 bg-blue-50"
+                        class="absolute -top-2 left-6 h-4 w-4 rotate-45 border-t border-l border-brand-100 bg-brand-50"
                     ></div>
                     <p
-                        class="mb-1 flex items-center gap-1 text-xs font-bold tracking-wide text-blue-600 uppercase"
+                        class="mb-1 flex items-center gap-1 text-xs font-bold tracking-wide text-brand-600 uppercase"
                     >
                         <Reply class="h-3 w-3" /> You Replied:
                     </p>
                     <p
-                        class="text-xs leading-relaxed font-medium text-blue-800"
+                        class="text-brand-800 text-xs leading-relaxed font-medium"
                     >
                         {{ review.admin_reply }}
                     </p>
@@ -177,7 +177,7 @@ defineEmits<{
                     class="flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold transition-all"
                     :class="
                         review.admin_reply
-                            ? 'text-blue-600 hover:bg-blue-50'
+                            ? 'text-brand-600 hover:bg-brand-50'
                             : 'text-gray-600 hover:bg-white hover:text-brand-700 hover:shadow-sm'
                     "
                 >
@@ -218,7 +218,7 @@ defineEmits<{
 
     <div
         v-else
-        class="flex flex-col items-center justify-center rounded-3xl border border-dashed border-gray-300 bg-white py-20"
+        class="flex flex-col items-center justify-center rounded-2xl border border-dashed border-gray-300 bg-white py-20"
     >
         <div
             class="mb-4 flex h-24 w-24 items-center justify-center rounded-full bg-gray-50"

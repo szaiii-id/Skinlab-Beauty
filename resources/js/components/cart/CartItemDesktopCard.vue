@@ -34,7 +34,7 @@ defineEmits<{
 
 <template>
     <div
-        class="group relative hidden flex-row gap-6 overflow-hidden rounded-[2rem] border border-gray-100 bg-white p-5 shadow-sm transition-all duration-300 hover:shadow-lg sm:flex"
+        class="group relative hidden flex-row gap-6 overflow-hidden rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition-all duration-300 hover:shadow-lg sm:flex"
         :class="{
             'bg-brand-50/20 ring-2 ring-brand-100': selected,
         }"
@@ -49,7 +49,7 @@ defineEmits<{
             />
             <div
                 v-if="item.stock <= 0"
-                class="absolute inset-0 flex items-center justify-center bg-white/80 backdrop-blur-[1px]"
+                class="absolute inset-0 flex items-center justify-center bg-white/80"
             >
                 <span
                     class="rounded bg-gray-900 px-2 py-1 text-xs font-bold text-white uppercase"
@@ -89,7 +89,7 @@ defineEmits<{
                             <span
                                 v-for="tag in (item.tags || []).slice(0, 2)"
                                 :key="tag"
-                                class="flex items-center gap-1 rounded border border-indigo-100 bg-indigo-50 px-2 py-0.5 text-xs font-bold text-indigo-600 uppercase"
+                                class="flex items-center gap-1 rounded border border-brand-100 bg-brand-50 px-2 py-0.5 text-xs font-bold text-brand-600 uppercase"
                             >
                                 <Tag class="h-3 w-3" />
                                 {{ tag }}
@@ -113,7 +113,7 @@ defineEmits<{
                     >
                         <span
                             v-if="item.discount_type === 'fixed'"
-                            class="mb-1 rounded bg-blue-600 px-2 py-0.5 text-xs font-bold text-white shadow-sm"
+                            class="mb-1 rounded bg-brand-600 px-2 py-0.5 text-xs font-semibold text-white"
                         >
                             SAVE
                             {{
@@ -122,7 +122,7 @@ defineEmits<{
                         </span>
                         <span
                             v-else-if="getDiscountPercent(item) > 0"
-                            class="mb-1 animate-pulse rounded bg-brand-500 px-2 py-0.5 text-xs font-bold text-white shadow-sm"
+                            class="mb-1 rounded bg-brand-600 px-2 py-0.5 text-xs font-semibold text-white"
                         >
                             {{ getDiscountPercent(item) }}% OFF
                         </span>
@@ -156,7 +156,7 @@ defineEmits<{
                 :class="[
                     getStockStatus(item.stock).color,
                     getStockStatus(item.stock).bg,
-                    getStockStatus(item.stock).animate ? 'animate-pulse' : '',
+                    ,
                 ]"
             >
                 <component
@@ -199,7 +199,7 @@ defineEmits<{
             <div class="flex justify-end gap-2">
                 <Link
                     :href="`/products/${item.product_slug}/${item.product_id}`"
-                    class="flex flex-1 items-center justify-center rounded-xl border border-gray-200 bg-white p-2.5 text-gray-400 shadow-sm transition-all hover:border-blue-200 hover:bg-blue-50 hover:text-blue-600"
+                    class="flex flex-1 items-center justify-center rounded-xl border border-gray-200 bg-white p-2.5 text-gray-400 shadow-sm transition-all hover:border-brand-200 hover:bg-brand-50 hover:text-brand-600"
                     title="View Details"
                 >
                     <Eye class="h-4 w-4" />

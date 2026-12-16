@@ -93,7 +93,7 @@ const codeValue = computed<string>(() => code.value.join(''));
                     </div>
                     <Button
                         type="submit"
-                        class="w-full transform rounded-lg bg-brand-600 px-4 py-3 font-medium text-white shadow-lg transition-all duration-300 hover:scale-105 hover:bg-brand-700"
+                        class="w-full rounded-lg bg-brand-600 px-4 py-3 font-medium text-white shadow-lg transition-all duration-300 hover:bg-brand-700"
                         :disabled="processing"
                     >
                         Continue
@@ -129,7 +129,7 @@ const codeValue = computed<string>(() => code.value.join(''));
                     <InputError :message="errors.recovery_code" />
                     <Button
                         type="submit"
-                        class="w-full transform rounded-lg bg-brand-600 px-4 py-3 font-medium text-white shadow-lg transition-all duration-300 hover:scale-105 hover:bg-brand-700"
+                        class="w-full rounded-lg bg-brand-600 px-4 py-3 font-medium text-white shadow-lg transition-all duration-300 hover:bg-brand-700"
                         :disabled="processing"
                     >
                         Continue

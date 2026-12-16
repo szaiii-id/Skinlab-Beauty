@@ -76,7 +76,7 @@ defineEmits(['redeem']);
                     }}
                     <ArrowRight
                         v-if="userPoints >= reward.points_required"
-                        class="h-3 w-3 transition-transform group-hover/btn:translate-x-1"
+                        class="h-3 w-3 group-hover/btn:translate-x-1"
                     />
                 </button>
             </div>
@@ -85,7 +85,7 @@ defineEmits(['redeem']);
 
     <div
         v-else
-        class="rounded-3xl border-2 border-dashed border-gray-200 bg-gray-50/50 py-20 text-center"
+        class="rounded-2xl border-2 border-dashed border-gray-200 bg-gray-50/50 py-20 text-center"
     >
         <div
             class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-white shadow-sm"

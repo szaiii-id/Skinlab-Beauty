@@ -106,7 +106,7 @@ class AppServiceProvider extends ServiceProvider
         Category::observe(CategoryObserver::class);
 
         // =================================================================
-        // 🔥 LOGIKA OTOMATIS: LOCALHOST vs NGROK 🔥
+        // LOGIKA OTOMATIS: LOCALHOST vs NGROK
         // =================================================================
         if (! app()->runningInConsole()) {
             $request = request();

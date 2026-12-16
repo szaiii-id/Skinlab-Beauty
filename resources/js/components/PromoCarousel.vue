@@ -65,7 +65,7 @@ onMounted(() => {
                             :alt="slide.title ?? undefined"
                             :loading="index === 0 ? 'eager' : 'lazy'"
                             decoding="async"
-                            class="absolute top-0 left-0 h-full w-full object-cover transition-transform duration-1000 group-hover:scale-105"
+                            class="absolute top-0 left-0 h-full w-full object-cover"
                         />
 
                         <div
@@ -89,7 +89,7 @@ onMounted(() => {
                             </p>
 
                             <button
-                                class="hidden rounded-full bg-white px-5 py-2 text-xs font-bold tracking-widest text-brand-600 uppercase shadow-lg transition-all hover:scale-105 hover:bg-brand-50 sm:inline-block md:px-8 md:py-3 md:text-sm"
+                                class="hidden rounded-full bg-white px-5 py-2 text-xs font-bold tracking-widest text-brand-600 uppercase shadow-lg transition-all hover:bg-brand-50 sm:inline-block md:px-8 md:py-3 md:text-sm"
                             >
                                 Shop Collection
                             </button>

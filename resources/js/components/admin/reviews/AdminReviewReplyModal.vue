@@ -27,11 +27,11 @@ defineEmits<{
         class="fixed inset-0 z-[100] flex items-center justify-center px-4 sm:px-0"
     >
         <div
-            class="fixed inset-0 bg-gray-900/60 backdrop-blur-sm transition-opacity"
+            class="fixed inset-0 bg-gray-900/60 transition-opacity"
             @click="$emit('close')"
         ></div>
         <div
-            class="relative w-full max-w-lg transform animate-in overflow-hidden rounded-3xl bg-white shadow-2xl ring-1 ring-gray-100 transition-all duration-300 zoom-in-95"
+            class="relative w-full max-w-lg animate-in overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-gray-100 transition-all duration-300 zoom-in-95"
         >
             <div
                 class="flex items-center justify-between border-b border-gray-100 bg-white px-8 py-5"

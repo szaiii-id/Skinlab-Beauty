@@ -79,7 +79,7 @@ const secondaryMenus = [
         label: 'Analysis',
         icon: Scan,
         route: '/skin-analysis',
-        color: 'text-violet-600 bg-violet-50 border-violet-100',
+        color: 'text-brand-600 bg-brand-50 border-brand-100',
         badge: !badges.value.has_skin_analysis ? '!' : null,
     },
     {
@@ -107,7 +107,7 @@ const secondaryMenus = [
                 class="fixed inset-0 z-[60] flex flex-col justify-end lg:hidden"
             >
                 <div
-                    class="absolute inset-0 bg-black/40 backdrop-blur-sm"
+                    class="absolute inset-0 bg-black/40"
                     @click="isMenuOpen = false"
                 ></div>
 
@@ -139,7 +139,7 @@ const secondaryMenus = [
                             class="group flex flex-col items-center gap-3"
                         >
                             <div
-                                :class="`relative flex h-16 w-16 items-center justify-center rounded-[1.5rem] border shadow-sm transition-all group-active:scale-90 ${item.color}`"
+                                :class="`relative flex h-16 w-16 items-center justify-center rounded-xl border shadow-sm transition-all group-active:scale-90 ${item.color}`"
                             >
                                 <component :is="item.icon" class="h-7 w-7" />
                                 <div
@@ -161,7 +161,7 @@ const secondaryMenus = [
                             href="/logout"
                             method="post"
                             as="button"
-                            class="flex w-full items-center justify-center gap-3 rounded-2xl bg-brand-50 py-4 font-black text-brand-700 transition-transform active:scale-[0.98]"
+                            class="flex w-full items-center justify-center gap-3 rounded-2xl bg-brand-50 py-4 font-black text-brand-700 active:scale-[0.98]"
                         >
                             <LogOut class="h-5 w-5" /> SIGN OUT
                         </Link>
@@ -171,7 +171,7 @@ const secondaryMenus = [
         </Transition>
 
         <nav
-            class="pb-safe fixed bottom-0 left-0 z-50 w-full border-t border-gray-100 bg-white/90 px-4 shadow-[0_-5px_25px_-10px_rgba(0,0,0,0.1)] backdrop-blur-lg lg:hidden"
+            class="pb-safe fixed bottom-0 left-0 z-50 w-full border-t border-gray-100 bg-white/90 px-4 shadow-[0_-5px_25px_-10px_rgba(0,0,0,0.1)] lg:hidden"
         >
             <div
                 class="mx-auto flex h-[75px] max-w-md items-center justify-between"

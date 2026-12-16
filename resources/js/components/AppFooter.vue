@@ -1,12 +1,20 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
 import { Facebook, Instagram, Twitter, Youtube } from 'lucide-vue-next';
+import Swal from 'sweetalert2';
 import { ref } from 'vue';
 
 const email = ref('');
 
 const handleNewsletterSubmit = () => {
-    alert(`Thank you for subscribing with ${email.value}!`);
+    // No newsletter endpoint exists yet; say so honestly instead of
+    // pretending the address was stored.
+    Swal.fire({
+        icon: 'info',
+        title: 'Buletin belum tersedia',
+        text: 'Fitur pendaftaran buletin sedang kami siapkan. Untuk info promo terbaru, pantau katalog dan halaman depan kami.',
+        confirmButtonText: 'Mengerti',
+    });
     email.value = '';
 };
 </script>
@@ -175,7 +183,7 @@ const handleNewsletterSubmit = () => {
                     <a
                         href="https://instagram.com/skinlabbeauty"
                         target="_blank"
-                        class="p-1 text-gray-400 transition-all hover:scale-110 hover:text-brand-700"
+                        class="p-1 text-gray-400 transition-colors hover:text-brand-700"
                     >
                         <span class="sr-only">Instagram</span>
                         <Instagram class="h-5 w-5" />
@@ -183,7 +191,7 @@ const handleNewsletterSubmit = () => {
                     <a
                         href="https://facebook.com/skinlabbeauty"
                         target="_blank"
-                        class="p-1 text-gray-400 transition-all hover:scale-110 hover:text-brand-700"
+                        class="p-1 text-gray-400 transition-colors hover:text-brand-700"
                     >
                         <span class="sr-only">Facebook</span>
                         <Facebook class="h-5 w-5" />
@@ -191,7 +199,7 @@ const handleNewsletterSubmit = () => {
                     <a
                         href="https://twitter.com/skinlabbeauty"
                         target="_blank"
-                        class="p-1 text-gray-400 transition-all hover:scale-110 hover:text-brand-700"
+                        class="p-1 text-gray-400 transition-colors hover:text-brand-700"
                     >
                         <span class="sr-only">Twitter</span>
                         <Twitter class="h-5 w-5" />
@@ -199,7 +207,7 @@ const handleNewsletterSubmit = () => {
                     <a
                         href="https://youtube.com/skinlabbeauty"
                         target="_blank"
-                        class="p-1 text-gray-400 transition-all hover:scale-110 hover:text-brand-700"
+                        class="p-1 text-gray-400 transition-colors hover:text-brand-700"
                     >
                         <span class="sr-only">YouTube</span>
                         <Youtube class="h-5 w-5" />

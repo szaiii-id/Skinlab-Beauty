@@ -94,7 +94,7 @@ defineEmits<{
                             :class="{
                                 'border-red-100 bg-red-50 text-red-700':
                                     req.reason === 'fraud',
-                                'border-orange-100 bg-orange-50 text-orange-700':
+                                'border-amber-100 bg-amber-50 text-amber-700':
                                     req.reason === 'return_abuse',
                                 'border-gray-100 bg-gray-50 text-gray-700': ![
                                     'fraud',
@@ -131,7 +131,7 @@ defineEmits<{
                     <td data-label="Status" class="px-6 py-4">
                         <span
                             v-if="req.status === 'pending'"
-                            class="inline-flex items-center gap-1.5 rounded-full bg-yellow-100 px-3 py-1 text-xs font-bold text-yellow-700"
+                            class="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-700"
                         >
                             <Clock class="h-3 w-3" /> Pending
                         </span>

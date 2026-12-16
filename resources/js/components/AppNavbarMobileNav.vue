@@ -66,7 +66,7 @@ defineProps<{
             >
                 <div class="relative">
                     <ShoppingCart
-                        class="h-6 w-6 transition-transform group-active:scale-90"
+                        class="h-6 w-6 group-active:scale-90"
                         :class="isActive('/cart') ? 'fill-brand-100' : ''"
                     />
                     <span
@@ -90,7 +90,7 @@ defineProps<{
             >
                 <div class="relative">
                     <Heart
-                        class="h-6 w-6 transition-transform group-active:scale-90"
+                        class="h-6 w-6 group-active:scale-90"
                         :class="
                             isActive('/wishlist')
                                 ? 'fill-brand-600 text-brand-700'

@@ -40,15 +40,15 @@ const LABELS: Record<OrderStatus, string> = {
  */
 const CLASSES: Record<OrderStatus, string> = {
     pending: 'bg-amber-100 text-amber-800 border-amber-200',
-    paid: 'bg-blue-100 text-blue-800 border-blue-200',
-    processing: 'bg-blue-100 text-blue-800 border-blue-200',
-    pickup_scheduled: 'bg-pink-100 text-pink-800 border-pink-200',
-    shipped: 'bg-purple-100 text-purple-800 border-purple-200',
+    paid: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+    processing: 'bg-brand-100 text-brand-800 border-brand-200',
+    pickup_scheduled: 'bg-brand-100 text-brand-800 border-brand-200',
+    shipped: 'bg-brand-50 text-brand-700 border-brand-200',
     completed: 'bg-emerald-100 text-emerald-800 border-emerald-200',
     cancelled: 'bg-red-100 text-red-800 border-red-200',
-    cancellation_requested: 'bg-orange-100 text-orange-800 border-orange-200',
-    return_requested: 'bg-rose-100 text-rose-800 border-rose-200',
-    returned: 'bg-orange-100 text-orange-800 border-orange-200',
+    cancellation_requested: 'bg-amber-50 text-amber-800 border-amber-200',
+    return_requested: 'bg-amber-50 text-amber-800 border-amber-200',
+    returned: 'bg-red-50 text-red-700 border-red-200',
 };
 
 const FALLBACK_CLASS = 'bg-gray-100 text-gray-800 border-gray-200';
@@ -99,6 +99,51 @@ export function orderStatusClass(status: string | null | undefined): string {
     const normalized = normalizeOrderStatus(status);
 
     return isKnown(normalized) ? CLASSES[normalized] : FALLBACK_CLASS;
+}
+
+const PAYMENT_LABELS: Record<string, string> = {
+    paid: 'Lunas',
+    unpaid: 'Belum dibayar',
+    pending: 'Menunggu pembayaran',
+    expired: 'Kedaluwarsa',
+    failed: 'Gagal',
+    refunded: 'Dana dikembalikan',
+    cancelled: 'Dibatalkan',
+};
+
+const PAYMENT_CLASSES: Record<string, string> = {
+    paid: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+    unpaid: 'bg-amber-100 text-amber-800 border-amber-200',
+    pending: 'bg-amber-50 text-amber-800 border-amber-200',
+    expired: 'bg-red-100 text-red-800 border-red-200',
+    failed: 'bg-red-100 text-red-800 border-red-200',
+    refunded: 'bg-gray-100 text-gray-700 border-gray-200',
+    cancelled: 'bg-gray-100 text-gray-700 border-gray-200',
+};
+
+/** Human-readable Indonesian payment status label. */
+export function paymentStatusLabel(status: string | null | undefined): string {
+    const normalized = (status || '').trim().toLowerCase();
+
+    if (Object.prototype.hasOwnProperty.call(PAYMENT_LABELS, normalized)) {
+        return PAYMENT_LABELS[normalized];
+    }
+
+    return normalized
+        ? normalized
+              .replace(/_/g, ' ')
+              .replace(/\b\w/g, (letter) => letter.toUpperCase())
+        : 'Belum dibayar';
+}
+
+/** Tailwind badge classes for a payment status. */
+export function paymentStatusClass(status: string | null | undefined): string {
+    const normalized = (status || '').trim().toLowerCase();
+
+    return (
+        PAYMENT_CLASSES[normalized] ??
+        'bg-gray-100 text-gray-700 border-gray-200'
+    );
 }
 
 /** Statuses after which an order no longer moves on its own. */

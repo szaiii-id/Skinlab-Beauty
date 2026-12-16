@@ -83,7 +83,7 @@ const downloadExcel = () => {
 </script>
 <template>
     <div
-        class="min-h-screen bg-gray-100 font-sans text-slate-800 print:min-h-0 print:bg-white"
+        class="min-h-screen bg-gray-100 font-sans text-gray-800 print:min-h-0 print:bg-white"
     >
         <div
             class="fixed top-0 right-0 left-0 z-50 flex items-center justify-between bg-brand-600 px-6 py-3 text-white shadow-lg print:hidden"
@@ -162,15 +162,15 @@ const downloadExcel = () => {
                     />
 
                     <div
-                        class="mt-auto flex justify-end gap-16 pt-16 text-slate-600 print:flex"
+                        class="mt-auto flex justify-end gap-16 pt-16 text-gray-600 print:flex"
                     >
                         <div class="w-48 text-center">
                             <p
-                                class="mb-16 text-xs tracking-widest text-slate-400 uppercase"
+                                class="mb-16 text-xs tracking-widest text-gray-400 uppercase"
                             >
                                 Approved By
                             </p>
-                            <div class="border-t border-slate-300 pt-2">
+                            <div class="border-t border-gray-300 pt-2">
                                 <p class="text-sm font-bold uppercase">
                                     Operations Manager
                                 </p>
@@ -190,11 +190,11 @@ const downloadExcel = () => {
                 class="page-section px-12 py-10 print:min-h-screen"
             >
                 <div
-                    class="mb-6 flex items-end justify-between border-b-2 border-slate-800 pb-4"
+                    class="mb-6 flex items-end justify-between border-b-2 border-gray-800 pb-4"
                 >
                     <div>
                         <h2
-                            class="text-2xl font-bold tracking-tight text-slate-800 uppercase"
+                            class="text-2xl font-bold tracking-tight text-gray-800 uppercase"
                         >
                             {{
                                 activeTab === 'sales'
@@ -202,12 +202,12 @@ const downloadExcel = () => {
                                     : 'Stock Mutation Log'
                             }}
                         </h2>
-                        <p class="mt-1 text-xs text-slate-500">
+                        <p class="mt-1 text-xs text-gray-500">
                             Detailed chronological record for audit purposes.
                         </p>
                     </div>
                     <div class="text-right">
-                        <p class="font-mono text-xs text-slate-500">Page 2</p>
+                        <p class="font-mono text-xs text-gray-500">Page 2</p>
                     </div>
                 </div>
 
@@ -221,7 +221,7 @@ const downloadExcel = () => {
                     :data="data"
                 />
 
-                <div class="mt-4 text-xs text-slate-400 italic">
+                <div class="mt-4 text-xs text-gray-400 italic">
                     * System generated report based on real-time database.
                 </div>
             </div>

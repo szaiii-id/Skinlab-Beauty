@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import type { RevenueChartData } from '@/lib/admin-types';
+import { chartPalette, withAlpha } from '@/lib/design-tokens';
 import { formatIDR } from '@/lib/format';
 import { router } from '@inertiajs/vue3';
-import type { ChartOptions, ScriptableContext, TooltipItem } from 'chart.js';
+import type { ChartOptions, TooltipItem } from 'chart.js';
 import {
     CategoryScale,
     Chart as ChartJS,
@@ -36,42 +37,37 @@ const props = withDefaults(
     { chartData: () => ({ labels: [], data: [], range: '1w' }) },
 );
 
-// Fungsi Ganti Filter (Tanpa Refresh Halaman Penuh)
+const palette = chartPalette();
+
+// Fungsi ganti rentang (tanpa refresh halaman penuh)
 const updateRange = (range: string) => {
     router.visit(route('admin.dashboard'), {
         method: 'get',
         data: { range: range },
         preserveState: true,
         preserveScroll: true,
-        only: ['revenueChart'], // Hanya update chart, bagian lain diam
+        only: ['revenueChart'],
     });
 };
 
-// Konfigurasi Data & Warna
 const computedChartData = computed(() => ({
     labels: props.chartData.labels,
     datasets: [
         {
-            label: 'Revenue',
+            label: 'Pendapatan',
             data: props.chartData.data.map((v) => Number(v)),
-            borderColor: '#e11d48', // Brand rose (selaras token --color-brand-600)
-            backgroundColor: (context: ScriptableContext<'line'>) => {
-                const ctx = context.chart.ctx;
-                const gradient = ctx.createLinearGradient(0, 0, 0, 300);
-                gradient.addColorStop(0, 'rgba(225, 29, 72, 0.35)'); // Rose pekat di atas
-                gradient.addColorStop(1, 'rgba(225, 29, 72, 0.0)'); // Transparan di bawah
-                return gradient;
-            },
-            borderWidth: 3,
-            tension: 0.4, // Garis melengkung halus
-            pointRadius: props.chartData.range === '1d' ? 4 : 0, // Titik muncul cuma di mode 1 Hari
+            borderColor: palette.brand,
+            backgroundColor: withAlpha(palette.brand, 0.08),
+            borderWidth: 2,
+            tension: 0.35,
+            pointRadius: props.chartData.range === '1d' ? 4 : 0,
             pointHoverRadius: 6,
+            pointBackgroundColor: palette.brand,
             fill: true,
         },
     ],
 }));
 
-// Opsi Tampilan Grafik (Hilangkan Grid Kasar)
 const chartOptions: ChartOptions<'line'> = {
     responsive: true,
     maintainAspectRatio: false,
@@ -80,10 +76,10 @@ const chartOptions: ChartOptions<'line'> = {
         tooltip: {
             mode: 'index',
             intersect: false,
-            backgroundColor: 'rgba(255, 255, 255, 0.95)',
-            titleColor: '#1e293b',
-            bodyColor: '#1e293b',
-            borderColor: '#e2e8f0',
+            backgroundColor: palette.surface,
+            titleColor: palette.ink,
+            bodyColor: palette.ink,
+            borderColor: palette.line,
             borderWidth: 1,
             padding: 12,
             displayColors: false,
@@ -96,13 +92,17 @@ const chartOptions: ChartOptions<'line'> = {
     scales: {
         x: {
             grid: { display: false },
-            ticks: { color: '#94a3b8', font: { size: 10 }, maxTicksLimit: 8 },
+            ticks: {
+                color: palette.inkSoft,
+                font: { size: 10 },
+                maxTicksLimit: 8,
+            },
         },
         y: {
             border: { display: false },
-            grid: { color: '#f1f5f9' },
+            grid: { color: palette.line },
             ticks: {
-                color: '#94a3b8',
+                color: palette.inkSoft,
                 font: { size: 10 },
                 callback: (v: string | number) =>
                     Number(v) >= 1000 ? `${Number(v) / 1000}k` : v,
@@ -112,61 +112,64 @@ const chartOptions: ChartOptions<'line'> = {
     interaction: { mode: 'nearest', axis: 'x', intersect: false },
 };
 
-// Daftar Tombol Filter
 const filters = [
-    { id: '1d', label: '1 Day' },
-    { id: '1w', label: '1 Week' },
-    { id: '1m', label: '1 Month' },
-    { id: '1y', label: '1 Year' },
+    { id: '1d', label: '1 Hari' },
+    { id: '1w', label: '1 Minggu' },
+    { id: '1m', label: '1 Bulan' },
+    { id: '1y', label: '1 Tahun' },
 ];
 </script>
 
 <template>
-    <div
-        class="w-full rounded-[2rem] border border-slate-50 bg-white p-6 shadow-sm transition-all hover:shadow-md"
-    >
+    <div class="w-full rounded-2xl border border-line bg-surface p-4 sm:p-6">
         <div
-            class="mb-6 flex flex-col items-center justify-between gap-4 sm:flex-row"
+            class="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
         >
-            <div class="flex rounded-xl bg-slate-100 p-1.5">
+            <div>
+                <h3 class="text-sm font-semibold text-ink">Tren Pendapatan</h3>
+                <p class="text-xs text-ink-soft">
+                    Total penjualan pada rentang waktu terpilih.
+                </p>
+            </div>
+
+            <div
+                class="flex w-fit rounded-xl border border-line bg-surface-warm p-1"
+                role="group"
+                aria-label="Rentang waktu laporan"
+            >
                 <button
                     v-for="filter in filters"
                     :key="filter.id"
-                    @click="updateRange(filter.id)"
-                    class="rounded-lg px-4 py-1.5 text-xs font-bold transition-all duration-300"
+                    type="button"
+                    class="rounded-lg px-3 py-1.5 text-xs font-medium transition-colors"
                     :class="
                         props.chartData.range === filter.id
-                            ? 'scale-105 bg-white text-blue-600 shadow-sm'
-                            : 'text-slate-400 hover:text-slate-600'
+                            ? 'bg-brand-600 text-white'
+                            : 'text-ink-soft hover:text-brand-700'
                     "
+                    @click="updateRange(filter.id)"
                 >
                     {{ filter.label }}
                 </button>
             </div>
-
-            <div class="flex items-center gap-2">
-                <div
-                    class="h-2 w-2 animate-pulse rounded-full bg-blue-500"
-                ></div>
-                <h3
-                    class="text-xs font-bold tracking-widest text-slate-500 uppercase"
-                >
-                    Revenue Trend
-                </h3>
-            </div>
         </div>
 
-        <div class="relative h-[320px] w-full">
+        <div class="relative h-[280px] w-full sm:h-[320px]">
             <div
                 v-if="props.chartData.data.length === 0"
-                class="absolute inset-0 flex flex-col items-center justify-center text-slate-400"
+                class="absolute inset-0 flex flex-col items-center justify-center text-center text-ink-soft"
             >
-                <p class="text-sm font-medium">No sales data found.</p>
-                <p class="mt-1 text-xs opacity-70">
-                    Try selecting a wider date range.
+                <p class="text-sm font-medium">Belum ada data penjualan.</p>
+                <p class="mt-1 text-xs">
+                    Coba pilih rentang waktu yang lebih panjang.
                 </p>
             </div>
-            <Line v-else :data="computedChartData" :options="chartOptions" />
+            <Line
+                v-else
+                :data="computedChartData"
+                :options="chartOptions"
+                aria-label="Grafik tren pendapatan penjualan pada rentang waktu terpilih"
+            />
         </div>
     </div>
 </template>

@@ -87,7 +87,7 @@ const togglePasswordVisibility = () => {
 
         <div
             v-if="status"
-            class="mb-6 rounded-xl border border-green-200 bg-green-50 p-4 text-sm font-medium text-green-700 shadow-sm"
+            class="mb-6 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-medium text-emerald-700 shadow-sm"
         >
             {{ status }}
         </div>
@@ -233,7 +233,7 @@ const togglePasswordVisibility = () => {
 
             <Button
                 type="submit"
-                class="mt-2 w-full transform rounded-xl border-0 bg-brand-600 py-3 text-base font-medium text-white shadow-lg transition-all duration-300 hover:scale-[1.02] hover:bg-brand-700 disabled:transform-none disabled:cursor-not-allowed disabled:opacity-70"
+                class="mt-2 w-full rounded-xl border-0 bg-brand-600 py-3 text-base font-medium text-white shadow-lg transition-all duration-300 hover:bg-brand-700 disabled:transform-none disabled:cursor-not-allowed disabled:opacity-70"
                 tabindex="4"
                 :disabled="form.processing"
             >

@@ -24,40 +24,40 @@ defineEmits<{
             <div class="relative aspect-[21/9] bg-gray-100">
                 <img
                     :src="banner.image ?? undefined"
-                    class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    class="h-full w-full object-cover duration-700"
                 />
 
                 <!-- STATUS BADGES -->
                 <div class="absolute top-3 left-3 z-10 flex gap-2">
                     <span
                         v-if="!banner.is_active"
-                        class="rounded-lg bg-gray-900/90 px-2.5 py-1 text-xs font-extrabold text-white uppercase shadow-sm backdrop-blur-md"
+                        class="rounded-lg bg-gray-900/90 px-2.5 py-1 text-xs font-extrabold text-white uppercase shadow-sm"
                         >Disabled</span
                     >
                     <span
                         v-else-if="banner.status_label === 'LIVE NOW'"
-                        class="animate-pulse rounded-lg bg-gradient-to-r from-green-500 to-emerald-600 px-2.5 py-1 text-xs font-extrabold text-white uppercase shadow-sm"
+                        class="rounded-lg bg-emerald-500 px-2.5 py-1 text-xs font-extrabold text-white uppercase shadow-sm"
                         >Live</span
                     >
                     <span
                         v-else-if="banner.status_label === 'EXPIRED'"
-                        class="rounded-lg bg-brand-600/90 px-2.5 py-1 text-xs font-extrabold text-white uppercase shadow-sm backdrop-blur-md"
+                        class="rounded-lg bg-brand-600/90 px-2.5 py-1 text-xs font-extrabold text-white uppercase shadow-sm"
                         >Expired</span
                     >
                     <span
                         v-else
-                        class="rounded-lg bg-amber-500/90 px-2.5 py-1 text-xs font-extrabold text-white uppercase shadow-sm backdrop-blur-md"
+                        class="rounded-lg bg-amber-500/90 px-2.5 py-1 text-xs font-extrabold text-white uppercase shadow-sm"
                         >Upcoming</span
                     >
                 </div>
 
                 <!-- HOVER ACTIONS -->
                 <div
-                    class="absolute inset-0 z-20 flex items-center justify-center gap-3 bg-black/40 opacity-0 backdrop-blur-[2px] transition-opacity group-hover:opacity-100"
+                    class="absolute inset-0 z-20 flex items-center justify-center gap-3 bg-black/40 opacity-0 transition-opacity group-hover:opacity-100"
                 >
                     <button
                         @click="$emit('edit', banner)"
-                        class="rounded-full bg-white p-2.5 text-gray-800 shadow-lg transition-all hover:scale-110 hover:text-brand-700"
+                        class="rounded-full bg-white p-2.5 text-gray-800 shadow-lg transition-all hover:text-brand-700"
                         title="Edit"
                     >
                         <svg
@@ -76,7 +76,7 @@ defineEmits<{
                     </button>
                     <button
                         @click="$emit('delete', banner.id)"
-                        class="rounded-full bg-white p-2.5 text-gray-800 shadow-lg transition-all hover:scale-110 hover:text-brand-700"
+                        class="rounded-full bg-white p-2.5 text-gray-800 shadow-lg transition-all hover:text-brand-700"
                         title="Delete"
                     >
                         <svg
@@ -121,7 +121,7 @@ defineEmits<{
                                     ? 'translate-x-5'
                                     : 'translate-x-1'
                             "
-                            class="absolute top-1 left-0 h-4 w-4 rounded-full bg-white shadow-sm transition-transform duration-300"
+                            class="absolute top-1 left-0 h-4 w-4 rounded-full bg-white shadow-sm duration-300"
                         ></span>
                     </button>
                 </div>
@@ -147,7 +147,7 @@ defineEmits<{
                         </svg>
                         <span
                             :class="{
-                                'text-green-600':
+                                'text-emerald-600':
                                     banner.status_label === 'LIVE NOW',
                                 'text-red-500':
                                     banner.status_label === 'EXPIRED',

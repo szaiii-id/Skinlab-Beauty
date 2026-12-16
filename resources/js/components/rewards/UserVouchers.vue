@@ -31,10 +31,10 @@ const copyCode = (code: string, id: number) => {
         <div
             v-for="voucher in vouchers"
             :key="voucher.id"
-            class="group relative flex flex-col items-center justify-between overflow-hidden rounded-2xl border border-gray-200 bg-white p-5 transition-all hover:border-green-400 hover:shadow-md sm:flex-row"
+            class="group relative flex flex-col items-center justify-between overflow-hidden rounded-2xl border border-gray-200 bg-white p-5 transition-all hover:border-emerald-400 hover:shadow-md sm:flex-row"
         >
             <div
-                class="absolute top-0 bottom-0 left-0 w-1.5 bg-green-500"
+                class="absolute top-0 bottom-0 left-0 w-1.5 bg-emerald-500"
             ></div>
 
             <div class="w-full flex-1 pl-4 text-center sm:text-left">
@@ -47,18 +47,18 @@ const copyCode = (code: string, id: number) => {
 
                 <button
                     @click="copyCode(voucher.code, voucher.id)"
-                    class="group/code flex w-full items-center justify-center gap-3 rounded-lg border border-dashed border-gray-300 bg-gray-50 px-4 py-2 font-mono text-base font-bold text-gray-700 transition-all hover:border-green-400 hover:bg-green-50 hover:text-green-700 sm:w-auto sm:justify-start"
+                    class="group/code flex w-full items-center justify-center gap-3 rounded-lg border border-dashed border-gray-300 bg-gray-50 px-4 py-2 font-mono text-base font-bold text-gray-700 transition-all hover:border-emerald-400 hover:bg-emerald-50 hover:text-emerald-700 sm:w-auto sm:justify-start"
                 >
                     <span
                         v-if="copiedId === voucher.id"
-                        class="flex items-center gap-2 text-green-600"
+                        class="flex items-center gap-2 text-emerald-600"
                     >
                         <CheckCircle2 class="h-4 w-4" /> Copied!
                     </span>
                     <span v-else class="flex items-center gap-2">
                         {{ voucher.code }}
                         <Copy
-                            class="h-3 w-3 text-gray-400 group-hover/code:text-green-600"
+                            class="h-3 w-3 text-gray-400 group-hover/code:text-emerald-600"
                         />
                     </span>
                 </button>
@@ -68,7 +68,7 @@ const copyCode = (code: string, id: number) => {
                 class="mt-4 flex w-full flex-row items-center justify-between border-gray-100 pl-0 sm:mt-0 sm:ml-4 sm:w-auto sm:flex-col sm:justify-center sm:border-l sm:pl-4 sm:text-right"
             >
                 <span
-                    class="mb-0 inline-block rounded-full border border-green-200 bg-green-100 px-2.5 py-1 text-xs font-bold tracking-wide text-green-700 uppercase sm:mb-2"
+                    class="mb-0 inline-block rounded-full border border-emerald-200 bg-emerald-100 px-2.5 py-1 text-xs font-bold tracking-wide text-emerald-700 uppercase sm:mb-2"
                     >Active</span
                 >
                 <p
@@ -90,7 +90,7 @@ const copyCode = (code: string, id: number) => {
 
     <div
         v-else
-        class="rounded-3xl border-2 border-dashed border-gray-200 bg-gray-50/50 py-24 text-center"
+        class="rounded-2xl border-2 border-dashed border-gray-200 bg-gray-50/50 py-24 text-center"
     >
         <div
             class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-white shadow-sm"

@@ -5,7 +5,8 @@ import type { CustomerDashboardStats } from '@/lib/admin-types';
 import type { OrderUser, RecentOrderRow } from '@/lib/order-types';
 import { Head, router } from '@inertiajs/vue3';
 import axios from 'axios';
-import { onMounted, ref } from 'vue';
+import Swal from 'sweetalert2';
+import { onMounted, onUnmounted, ref } from 'vue';
 
 // Components
 import DashboardHero from '@/components/DashboardHero.vue';
@@ -21,6 +22,7 @@ const props = withDefaults(
         recentOrders?: RecentOrderRow[];
         stats?: CustomerDashboardStats;
         midtrans_client_key?: string;
+        midtrans_snap_url?: string;
     }>(),
     {
         auth: () => ({ user: null }),
@@ -33,6 +35,7 @@ const props = withDefaults(
             routine_count: '0/0',
         }),
         midtrans_client_key: '',
+        midtrans_snap_url: '',
     },
 );
 
@@ -63,21 +66,50 @@ const handleTrackPackage = async (order: RecentOrderRow) => {
 };
 
 // --- PAYMENT LOGIC ---
+let snapScript: HTMLScriptElement | null = null;
+
 const handlePayNow = (snapToken?: string | null) => {
-    if (window.snap && snapToken) {
-        window.snap.pay(snapToken, {
-            onSuccess: () => router.reload(),
-            onPending: () => router.reload(),
-            onError: () => alert('Pembayaran Gagal'),
-        });
+    if (!snapToken) {
+        return;
     }
+
+    if (!window.snap) {
+        Swal.fire({
+            icon: 'info',
+            title: 'Kode pembayaran belum siap',
+            text: 'Muat ulang halaman ini beberapa saat lagi, lalu coba bayar kembali.',
+            confirmButtonText: 'Mengerti',
+        });
+
+        return;
+    }
+
+    window.snap.pay(snapToken, {
+        onSuccess: () => router.reload(),
+        onPending: () => router.reload(),
+        onError: () =>
+            Swal.fire({
+                icon: 'error',
+                title: 'Pembayaran belum selesai',
+                text: 'Coba lagi atau pilih metode pembayaran lain. Tidak ada dana yang terpotong dari percobaan ini.',
+                confirmButtonText: 'Mengerti',
+            }),
+    });
 };
 
 onMounted(() => {
-    const script = document.createElement('script');
-    script.src = 'https://app.sandbox.midtrans.com/snap/snap.js';
-    script.setAttribute('data-client-key', props.midtrans_client_key ?? '');
-    document.head.appendChild(script);
+    if (!props.midtrans_snap_url) {
+        return;
+    }
+
+    snapScript = document.createElement('script');
+    snapScript.src = props.midtrans_snap_url;
+    snapScript.setAttribute('data-client-key', props.midtrans_client_key ?? '');
+    document.head.appendChild(snapScript);
+});
+
+onUnmounted(() => {
+    snapScript?.remove();
 });
 </script>
 

@@ -26,9 +26,9 @@ const isVideo = (path?: string | null) => {
         >
             <ImageIcon
                 v-if="!isVideo(evidenceFile)"
-                class="h-5 w-5 text-orange-600"
+                class="h-5 w-5 text-amber-600"
             />
-            <Video v-else class="h-5 w-5 text-orange-600" />
+            <Video v-else class="h-5 w-5 text-amber-600" />
             Evidence Proof
         </h3>
 

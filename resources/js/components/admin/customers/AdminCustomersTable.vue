@@ -27,220 +27,207 @@ defineEmits<{
 </script>
 
 <template>
-    <div
-        class="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-xl shadow-gray-100/50"
-    >
-        <table class="responsive-table min-w-full divide-y divide-gray-100">
-            <thead class="bg-gray-50/80">
+    <div class="overflow-hidden rounded-2xl border border-line bg-surface">
+        <table class="responsive-table min-w-full divide-y divide-line">
+            <thead class="bg-surface-warm">
                 <tr>
-                    <th class="w-10 px-6 py-4 text-left">
+                    <th scope="col" class="w-10 px-4 py-3 text-left">
                         <input
                             type="checkbox"
                             :checked="isSelectAllPage"
-                            @change="$emit('toggle-all-page')"
-                            class="h-4 w-4 cursor-pointer rounded border-gray-300 text-brand-700 focus:ring-brand-600"
+                            aria-label="Pilih semua pelanggan di halaman ini"
+                            class="h-4 w-4 cursor-pointer rounded border-line text-brand-600 focus:ring-2 focus:ring-brand-600"
                             :disabled="filter === 'banned'"
+                            @change="$emit('toggle-all-page')"
                         />
                     </th>
                     <th
-                        class="px-6 py-4 text-left text-xs font-extrabold tracking-wider text-gray-400 uppercase"
+                        scope="col"
+                        class="px-4 py-3 text-left text-xs font-semibold tracking-wide text-ink-soft uppercase"
                     >
-                        Customer Profile
+                        Pelanggan
                     </th>
                     <th
-                        class="px-6 py-4 text-left text-xs font-extrabold tracking-wider text-gray-400 uppercase"
+                        scope="col"
+                        class="px-4 py-3 text-left text-xs font-semibold tracking-wide text-ink-soft uppercase"
                     >
-                        Activity & Orders
+                        Aktivitas
                     </th>
                     <th
-                        class="px-6 py-4 text-left text-xs font-extrabold tracking-wider text-gray-400 uppercase"
+                        scope="col"
+                        class="px-4 py-3 text-left text-xs font-semibold tracking-wide text-ink-soft uppercase"
                     >
-                        Total Spend
+                        Total Belanja
                     </th>
                     <th
-                        class="px-6 py-4 text-left text-xs font-extrabold tracking-wider text-gray-400 uppercase"
+                        scope="col"
+                        class="px-4 py-3 text-left text-xs font-semibold tracking-wide text-ink-soft uppercase"
                     >
                         Status
                     </th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-gray-100">
+            <tbody class="divide-y divide-line">
                 <tr
                     v-for="user in users.data"
                     :key="user.id"
                     class="transition-colors"
                     :class="
                         user.is_banned
-                            ? 'bg-red-50/30 hover:bg-red-100/30'
+                            ? 'bg-red-50/30 hover:bg-red-50/60'
                             : 'hover:bg-brand-50/40'
                     "
                 >
-                    <td class="px-6 py-4">
+                    <td data-label="Pilih" class="px-4 py-3">
                         <input
                             type="checkbox"
                             :checked="selectedUsers.has(user.id)"
-                            @change="$emit('toggle-user', user.id)"
-                            class="h-4 w-4 cursor-pointer rounded border-gray-300 text-brand-700 focus:ring-brand-600"
+                            :aria-label="`Pilih pelanggan ${user.name}`"
+                            class="h-4 w-4 cursor-pointer rounded border-line text-brand-600 focus:ring-2 focus:ring-brand-600"
                             :disabled="user.is_banned && filter !== 'banned'"
+                            @change="$emit('toggle-user', user.id)"
                         />
                     </td>
 
-                    <td data-label="Customer Profile" class="px-6 py-4">
-                        <div class="flex items-center gap-3">
+                    <td
+                        data-label="Pelanggan"
+                        class="responsive-table-stack px-4 py-3"
+                    >
+                        <div class="flex min-w-0 items-center gap-3">
                             <div
-                                class="flex h-10 w-10 items-center justify-center rounded-full border text-sm font-bold shadow-sm"
+                                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border text-sm font-semibold"
                                 :class="
                                     user.is_banned
-                                        ? 'border-red-200 bg-red-100 text-red-600'
+                                        ? 'border-red-200 bg-red-100 text-red-700'
                                         : 'border-brand-100 bg-brand-50 text-brand-700'
                                 "
+                                aria-hidden="true"
                             >
                                 {{ user.name?.charAt(0)?.toUpperCase() || 'U' }}
                             </div>
-                            <div class="min-w-0 space-y-1">
-                                <div class="flex items-center gap-2">
-                                    <p
-                                        class="max-w-[150px] truncate text-sm font-extrabold"
-                                        :title="user.name"
-                                        :class="
-                                            user.is_banned
-                                                ? 'text-red-700'
-                                                : 'text-gray-900'
-                                        "
-                                    >
-                                        {{ user.name }}
-                                    </p>
-                                    <span
-                                        v-if="user.is_banned"
-                                        class="flex items-center gap-1 rounded-full border border-red-100 bg-red-50 px-2 py-0.5 text-xs font-extrabold tracking-wider text-red-600 uppercase"
-                                    >
-                                        <ShieldAlert class="h-3 w-3" />
-                                        BANNED
-                                    </span>
-                                    <span
-                                        v-else
-                                        class="flex items-center gap-1 rounded-full border border-emerald-100 bg-emerald-50 px-2 py-0.5 text-xs font-extrabold tracking-wider text-emerald-600 uppercase"
-                                    >
-                                        ACTIVE
-                                    </span>
-                                </div>
+                            <div class="min-w-0 flex-1 space-y-0.5">
                                 <p
-                                    class="flex items-center gap-1 truncate text-xs font-medium text-gray-500"
+                                    class="truncate text-sm font-semibold"
+                                    :title="user.name"
+                                    :class="
+                                        user.is_banned
+                                            ? 'text-red-700'
+                                            : 'text-ink'
+                                    "
+                                >
+                                    {{ user.name }}
+                                </p>
+                                <p
+                                    class="flex min-w-0 items-center gap-1 text-xs text-ink-soft"
                                     :title="user.email"
                                 >
-                                    <Mail class="h-3 w-3 text-gray-400" />
-                                    {{ user.email }}
+                                    <Mail class="h-3 w-3 shrink-0" />
+                                    <span class="truncate">{{
+                                        user.email
+                                    }}</span>
                                 </p>
-                                <p class="text-xs font-medium text-gray-400">
-                                    Joined {{ formatDate(user.created_at) }}
+                                <p class="truncate text-xs text-ink-soft/80">
+                                    Bergabung {{ formatDate(user.created_at) }}
                                 </p>
                             </div>
                         </div>
                     </td>
+
                     <td
-                        data-label="Activity & Orders"
-                        class="responsive-table-stack px-6 py-4"
+                        data-label="Aktivitas"
+                        class="responsive-table-stack px-4 py-3"
                     >
                         <div class="flex items-center gap-4 text-sm">
                             <div class="text-center">
                                 <span
-                                    class="block font-bold"
-                                    :class="
-                                        user.is_banned
-                                            ? 'text-gray-500'
-                                            : 'text-gray-900'
-                                    "
+                                    class="block font-semibold text-ink tabular-nums"
                                 >
                                     {{ user.orders_count || 0 }}
                                 </span>
-                                <span
-                                    class="text-xs font-bold text-gray-400 uppercase"
-                                    >Total</span
-                                >
+                                <span class="text-xs text-ink-soft">Total</span>
                             </div>
-                            <div class="h-8 w-px bg-gray-100"></div>
+                            <div
+                                class="h-8 w-px bg-line"
+                                aria-hidden="true"
+                            ></div>
                             <div class="text-center">
                                 <span
-                                    class="block font-bold text-emerald-500"
-                                    >{{
-                                        user.completed_orders_count || 0
-                                    }}</span
+                                    class="block font-semibold text-ink tabular-nums"
                                 >
-                                <span
-                                    class="text-xs font-bold text-gray-400 uppercase"
-                                    >Completed</span
-                                >
+                                    {{ user.completed_orders_count || 0 }}
+                                </span>
+                                <span class="text-xs text-ink-soft">
+                                    Selesai
+                                </span>
                             </div>
-                            <div class="h-8 w-px bg-gray-100"></div>
+                            <div
+                                class="h-8 w-px bg-line"
+                                aria-hidden="true"
+                            ></div>
                             <div class="text-center">
-                                <span class="block font-bold text-amber-500">{{
-                                    user.current_points || 0
-                                }}</span>
                                 <span
-                                    class="text-xs font-bold text-gray-400 uppercase"
-                                    >Points</span
+                                    class="block font-semibold text-ink tabular-nums"
                                 >
+                                    {{ user.current_points || 0 }}
+                                </span>
+                                <span class="text-xs text-ink-soft">Poin</span>
                             </div>
                         </div>
                     </td>
-                    <td data-label="Total Spend" class="px-6 py-4">
+
+                    <td data-label="Total Belanja" class="px-4 py-3">
                         <span
-                            class="inline-block rounded-lg border px-3 py-1.5 text-sm font-bold shadow-sm"
-                            :class="{
-                                'border-emerald-100 bg-emerald-50 text-emerald-700':
-                                    Number(user.orders_sum_total_amount || 0) <
-                                    1000000,
-                                'border-amber-100 bg-amber-50 text-amber-700':
-                                    Number(user.orders_sum_total_amount || 0) >=
-                                        1000000 &&
-                                    Number(user.orders_sum_total_amount || 0) <
-                                        2000000,
-                                'border-brand-100 bg-brand-50 text-brand-700':
-                                    Number(user.orders_sum_total_amount || 0) >=
-                                    2000000,
-                                'opacity-60': user.is_banned,
-                            }"
+                            class="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-sm font-medium tabular-nums"
+                            :class="
+                                Number(user.orders_sum_total_amount || 0) >=
+                                2000000
+                                    ? 'border-brand-200 bg-brand-50 text-brand-700'
+                                    : 'border-line bg-surface-warm text-ink'
+                            "
                         >
                             {{ formatIDR(user.orders_sum_total_amount) }}
-                            <span
+                            <Crown
                                 v-if="
                                     Number(user.orders_sum_total_amount || 0) >=
                                         2000000 && !user.is_banned
                                 "
-                                class="ml-1"
-                                ><Crown class="ml-1 inline h-3.5 w-3.5"
-                            /></span>
+                                class="h-3.5 w-3.5"
+                                aria-label="Pelanggan loyal"
+                            />
                         </span>
                     </td>
-                    <td data-label="Status" class="px-6 py-4">
+
+                    <td data-label="Status" class="px-4 py-3">
                         <div v-if="user.is_banned" class="text-sm">
                             <div
-                                class="flex items-center gap-2 font-bold text-red-600"
+                                class="flex items-center gap-1.5 font-semibold text-red-700"
                             >
-                                <ShieldAlert class="h-4 w-4" /> Banned
+                                <ShieldAlert class="h-4 w-4" />
+                                Diblokir
                             </div>
-                            <p class="mt-0.5 text-xs text-gray-500">
+                            <p class="mt-0.5 text-xs text-ink-soft">
                                 {{
                                     user.ban_reason
-                                        ? `Reason: ${user.ban_reason}`
-                                        : 'No reason provided'
+                                        ? `Alasan: ${user.ban_reason}`
+                                        : 'Alasan tidak dicatat'
                                 }}
                             </p>
-                            <p class="mt-0.5 text-xs text-gray-400">
-                                Since {{ formatDate(user.banned_at) }}
+                            <p class="mt-0.5 text-xs text-ink-soft/80">
+                                Sejak {{ formatDate(user.banned_at) }}
                             </p>
                         </div>
                         <div v-else class="text-sm">
                             <div
-                                class="flex items-center gap-2 font-bold text-emerald-700"
+                                class="flex items-center gap-1.5 font-semibold text-emerald-700"
                             >
-                                <ShieldCheck class="h-4 w-4" /> Active
+                                <ShieldCheck class="h-4 w-4" />
+                                Aktif
                             </div>
-                            <p class="mt-0.5 text-xs text-gray-500">
-                                Last activity:
+                            <p class="mt-0.5 text-xs text-ink-soft">
+                                Aktivitas terakhir:
                                 {{
                                     formatDate(user.last_order_date) ||
-                                    'Never ordered'
+                                    'Belum pernah pesan'
                                 }}
                             </p>
                         </div>
@@ -251,39 +238,35 @@ defineEmits<{
 
         <div v-if="users.data.length === 0" class="py-12 text-center">
             <div
-                class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gray-100"
+                class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-brand-50"
             >
-                <User class="h-8 w-8 text-gray-400" />
+                <User class="h-7 w-7 text-brand-600" />
             </div>
-            <h3 class="mb-2 text-lg font-bold text-gray-700">
-                No customers found
+            <h3 class="mb-1 text-base font-semibold text-ink">
+                Pelanggan tidak ditemukan
             </h3>
-            <p class="mx-auto max-w-sm text-sm text-gray-500">
+            <p class="mx-auto max-w-sm text-sm text-ink-soft">
                 {{
                     search || filter !== 'all'
-                        ? 'Try changing your search or filter criteria.'
-                        : 'No customers registered yet.'
+                        ? 'Coba ubah kata kunci atau filter yang dipakai.'
+                        : 'Belum ada pelanggan terdaftar.'
                 }}
             </p>
         </div>
 
         <div
             v-if="users.links && users.links.length > 3"
-            class="border-t border-gray-100 px-6 py-4"
+            class="border-t border-line bg-surface-warm px-4 py-3"
         >
-            <div class="flex items-center justify-between">
-                <div class="text-sm text-gray-500">
-                    Showing {{ users.from }} to {{ users.to }} of
-                    {{ users.total }} results
-                </div>
-                <div class="flex gap-1">
-                    <PaginationLinks
-                        :links="users.links"
-                        item-class="inline-flex min-h-11 items-center rounded-lg px-3 py-1.5 text-sm font-medium transition-all"
-                        active-class="bg-brand-600 text-white shadow-sm"
-                        inactive-class="text-gray-700 hover:bg-gray-100"
-                        disabled-class="cursor-not-allowed text-gray-400"
-                    />
+            <div
+                class="flex flex-col items-center justify-between gap-3 sm:flex-row"
+            >
+                <p class="text-sm text-ink-soft">
+                    Menampilkan {{ users.from }}–{{ users.to }} dari
+                    {{ users.total }} pelanggan
+                </p>
+                <div class="flex justify-center overflow-x-auto">
+                    <PaginationLinks :links="users.links" />
                 </div>
             </div>
         </div>

@@ -92,7 +92,7 @@ const {
             class="relative z-10 mx-auto max-w-7xl space-y-12 px-4 sm:px-6 lg:px-8"
         >
             <div
-                class="relative overflow-hidden rounded-[2.5rem] border border-white/60 bg-white/80 shadow-2xl shadow-brand-100/60 backdrop-blur-sm"
+                class="relative overflow-hidden rounded-2xl border border-white/60 bg-white/80 shadow-2xl shadow-brand-100/60"
             >
                 <div class="gap-16 p-4 md:flex md:p-12">
                     <ProductGallery

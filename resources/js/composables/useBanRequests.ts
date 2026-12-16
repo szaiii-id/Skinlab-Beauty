@@ -78,7 +78,7 @@ export function useBanRequests(initialStatus?: string | null) {
                 <div class="text-left">
                     <p class="text-gray-900 font-medium mb-2">You are about to ban <strong>${req.user?.name}</strong>.</p>
                     <p class="text-sm text-red-600 font-bold bg-red-50 p-2 rounded border border-red-100">
-                        ⚠️ This user will be blocked immediately.
+                        Pengguna ini akan langsung diblokir.
                     </p>
                 </div>
             `,

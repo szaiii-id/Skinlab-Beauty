@@ -97,12 +97,12 @@ sweep berikutnya.
 
 | Tugas | Berkas | Status |
 |---|---|---|
-| Foto About dari aset klien + alt text | `public/images/about-*.webp`, `components/about/*` | ⏳ |
-| Placeholder produk netral (bukan 404) | `public/images/placeholder.svg`, 8 referensi | ⏳ |
+| Foto About dari aset klien + alt text | `public/images/about-*.webp`, `components/about/*` | ✅ |
+| Placeholder produk netral (bukan 404) | `public/images/placeholder.svg`, 9 referensi | ✅ |
 | Form kontak nyata (lihat §5) | `Contact.vue`, controller, migrasi | ⏳ |
-| Snap dari config + dialog error | `pages/Dashboard.vue` | ⏳ |
-| Polling notifikasi hanya saat login | `NotificationDropdown.vue`/komposabel terkait | ⏳ |
-| Statistik About dari DB | `AboutController`, `useAboutPage.ts` | ⏳ |
+| Snap dari config + dialog error | `pages/Dashboard.vue` | ✅ |
+| Polling notifikasi hanya saat login | `NotificationDropdown.vue`/komposabel terkait | ✅ |
+| Statistik About dari DB | `AboutController`, `useAboutPage.ts` | ✅ |
 | Role enum → label manusia | `AdminHeader.vue` | ✅ |
 
 ### B. Sistem visual
@@ -110,13 +110,13 @@ sweep berikutnya.
 | Tugas | Status |
 |---|---|
 | Satukan netral `slate` → `gray` (68 berkas) | ✅ |
-| Hapus radius 2rem/3xl di admin | ⏳ (30 sisa) |
-| Sapu warna dekoratif ke brand/semantik | ⏳ |
-| Hapus emoji (29 pada 18 berkas) | ⏳ |
-| Hapus glassmorphism/gradient teks (55 berkas) | ⏳ |
-| Tambah `--font-serif` + terapkan di heading marketing | ⏳ |
-| `tabular-nums` untuk rupiah | ⏳ (sebagian ✅) |
-| Perbarui `DESIGN.md` (token rose, pola terlarang) | ⏳ |
+| Hapus radius 2rem/3xl/lonjong di seluruh `resources/js` | ✅ |
+| Sapu warna dekoratif ke brand/semantik | ✅ |
+| Hapus emoji (29 pada 18 berkas) | ✅ |
+| Hapus glassmorphism/gradient teks (55 berkas) | ✅ (scrim foto `from-black` dipertahankan) |
+| Tambah `--font-serif` + terapkan di heading marketing | ✅ |
+| `tabular-nums` untuk rupiah | ✅ (sebagian besar permukaan; sapuan visual PR 2) |
+| Perbarui `DESIGN.md` (token rose, pola terlarang) | ✅ |
 
 ### C. Shell dan layout
 
@@ -141,7 +141,7 @@ sweep berikutnya.
 | Tab status dapat digeser, bukan 5 baris | ✅ |
 | Search admin tanpa border error permanen + label | ✅ |
 | Tabel pelanggan: hapus badge duplikat, perbaiki truncation email | ✅ |
-| `RecentOrders.vue` (bila dipakai) | ⏳ |
+| `RecentOrders.vue` (dipakai dashboard customer) | ✅ |
 
 ### E. Chart dan dashboard
 
@@ -173,10 +173,10 @@ sweep berikutnya.
 |---|---|
 | Kontras axe (register, about, dashboard, payment) | ⏳ |
 | Label form `/settings/profile` | ⏳ |
-| Test Vitest komponen baru | ⏳ |
-| Test PHP (About, kontak, gambar) | ⏳ |
-| E2E admin mobile + kontak | ⏳ |
-| Screenshot 50 desktop + 50 mobile + contact sheet | ⏳ |
+| Test Vitest komponen baru | ✅ |
+| Test PHP (About, gambar; kontak menyusul PR 2) | ✅ |
+| E2E admin mobile (kontak menyusul PR 2) | ✅ |
+| Screenshot verifikasi permukaan kunci (desktop + mobile) | ✅ (arsip lokal, tidak di-commit) |
 
 ## 4. Urutan PR
 
@@ -265,13 +265,27 @@ disentuh, tidak ada emoji.
 ## 9. Status eksekusi
 
 Branch: `polish/ui-shell-design-system` (dibuat dari `develop` `7370aae`).
-Belum ada commit; perubahan bekerja di worktree.
 
-Sudah diubah: sidebar/header/footer/layout admin, dashboard customer (stats+hero),
-tabel & tab pesanan, halaman daftar pesanan, dashboard admin beserta 5 komponen,
-laporan penjualan + index laporan, tabel pelanggan, `lib/order-status.ts`
-(kelas status + helper pembayaran), `lib/design-tokens.ts`, sweep `slate→gray`
-(68 berkas), label `Tutup` pada `ui/sheet`.
+**PR 1 selesai diverifikasi (2026-12-16):** sidebar/header/footer/layout admin,
+dashboard customer (stats+hero+RecentOrders), tabel & tab pesanan, halaman
+daftar pesanan, dashboard admin beserta 5 komponen, laporan penjualan + index
+laporan, tabel pelanggan, `lib/order-status.ts` (kelas status + helper
+pembayaran), `lib/design-tokens.ts`, sweep `slate→gray` (68 berkas), label
+`Tutup` pada `ui/sheet`, sweep radius/warna/emoji/glass, `--font-serif` untuk
+heading marketing, aset `/images/*` + placeholder, `AboutController` (statistik
+dari DB), Snap dari config `midtrans` (sandbox/production), guard polling
+notifikasi (`useNotificationPolling`), dan penggantian seluruh `alert()` selain
+Contact (endpoint kontak = PR 2).
 
-Berikutnya: radius, emoji, warna dekoratif, font serif, aset 404, bug Snap/notifikasi,
-statistik About, lalu test + verifikasi + screenshot.
+Gate terukur: Pint ✅ · Prettier ✅ · typecheck 0 error ✅ · PHPUnit 276 passed ✅ ·
+Vitest 145 passed ✅ · coverage frontend ✅ · coverage PHP semua floor ✅ ·
+Infection MSI 100% ✅ · build ✅ · E2E `admin-mobile` ✅ · screenshot desktop+
+mobile permukaan kunci diperiksa manual ✅.
+
+Catatan insiden: newline `AppServiceProvider.php` sempat hilang total pada
+sesi audit (seluruh file satu baris; komentar `//` menelan registrasi event +
+observer) — terdeteksi dari 11 kegagalan test domain dan dipulihkan dari
+`develop`. `ImageReferenceTest` kini menjaga regresi sejenis untuk aset publik.
+
+Berikutnya (PR 2): sapuan bahasa Indonesia penuh, pembayaran tanpa jargon,
+endpoint kontak + inbox admin, SEO legal/FAQ, lalu screenshot akhir.

@@ -57,7 +57,7 @@ const formatDate = (date: string) =>
         <div class="mb-6 flex items-center gap-3">
             <Link
                 :href="route('admin.returns.index')"
-                class="rounded-full border border-gray-200 bg-white p-2 text-gray-500 shadow-sm transition-all hover:border-orange-200 hover:text-orange-600"
+                class="rounded-full border border-gray-200 bg-white p-2 text-gray-500 shadow-sm transition-all hover:border-amber-200 hover:text-amber-600"
             >
                 <ArrowLeft class="h-5 w-5" />
             </Link>
@@ -91,16 +91,16 @@ const formatDate = (date: string) =>
                     <h3
                         class="mb-4 flex items-center gap-2 text-lg font-bold text-gray-900"
                     >
-                        <FileText class="h-5 w-5 text-blue-600" />
+                        <FileText class="h-5 w-5 text-brand-600" />
                         Details
                     </h3>
 
                     <div class="mb-4 grid grid-cols-1 gap-4 md:grid-cols-2">
                         <div
-                            class="rounded-xl border border-orange-100 bg-orange-50 p-4"
+                            class="rounded-xl border border-amber-100 bg-amber-50 p-4"
                         >
                             <span
-                                class="text-xs font-bold tracking-wider text-orange-600 uppercase"
+                                class="text-xs font-bold tracking-wider text-amber-600 uppercase"
                                 >Reason Category</span
                             >
                             <p class="mt-1 font-bold text-gray-900">
@@ -108,10 +108,10 @@ const formatDate = (date: string) =>
                             </p>
                         </div>
                         <div
-                            class="rounded-xl border border-blue-100 bg-blue-50 p-4"
+                            class="rounded-xl border border-brand-100 bg-brand-50 p-4"
                         >
                             <span
-                                class="text-xs font-bold tracking-wider text-blue-600 uppercase"
+                                class="text-xs font-bold tracking-wider text-brand-600 uppercase"
                                 >Requested Solution</span
                             >
                             <p class="mt-1 font-bold text-gray-900 uppercase">
@@ -139,16 +139,16 @@ const formatDate = (date: string) =>
             <div class="space-y-6">
                 <div
                     v-if="returnRequest.status === 'pending'"
-                    class="sticky top-6 rounded-2xl border border-orange-200 bg-white p-6 shadow-xl shadow-orange-100/50"
+                    class="sticky top-6 rounded-2xl border border-amber-200 bg-white p-6 shadow-xl shadow-amber-100/50"
                 >
                     <div class="mb-3 flex items-center gap-2">
-                        <Info class="h-5 w-5 text-orange-500" />
+                        <Info class="h-5 w-5 text-amber-500" />
                         <h3 class="text-lg font-bold text-gray-900">
                             Take Action
                         </h3>
                     </div>
                     <p
-                        class="mb-6 border-l-4 border-orange-200 pl-3 text-sm text-gray-500"
+                        class="mb-6 border-l-4 border-amber-200 pl-3 text-sm text-gray-500"
                     >
                         Please verify the evidence before making a decision.
                         Once processed, it cannot be undone.
@@ -190,10 +190,15 @@ const formatDate = (date: string) =>
                     >
                         <div class="mb-2 flex items-center justify-between">
                             <p class="flex items-center gap-2 font-bold">
-                                <span v-if="returnRequest.status === 'approved'"
-                                    >✅ Approved</span
+                                <span
+                                    v-if="returnRequest.status === 'approved'"
+                                    class="flex items-center gap-1.5"
                                 >
-                                <span v-else>❌ Rejected</span>
+                                    <CheckCircle class="h-4 w-4" /> Disetujui
+                                </span>
+                                <span v-else class="flex items-center gap-1.5">
+                                    <XCircle class="h-4 w-4" /> Ditolak
+                                </span>
                             </p>
                             <span
                                 v-if="returnRequest.status === 'approved'"
@@ -201,7 +206,7 @@ const formatDate = (date: string) =>
                                 :class="
                                     returnRequest.is_restocked
                                         ? 'border-emerald-200 text-emerald-600'
-                                        : 'border-orange-200 text-orange-600'
+                                        : 'border-amber-200 text-amber-600'
                                 "
                             >
                                 {{
@@ -264,7 +269,7 @@ const formatDate = (date: string) =>
                                         returnRequest.order_id,
                                     )
                                 "
-                                class="font-mono font-bold text-orange-600 hover:underline"
+                                class="font-mono font-bold text-amber-600 hover:underline"
                             >
                                 #{{ returnRequest.order?.order_number }}
                             </Link>

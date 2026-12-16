@@ -154,7 +154,7 @@ const {
                                 data-label="Products"
                             >
                                 <span
-                                    class="inline-flex items-center rounded-full border border-blue-100 bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-600"
+                                    class="inline-flex items-center rounded-full border border-brand-100 bg-brand-50 px-2.5 py-1 text-xs font-bold text-brand-600"
                                 >
                                     {{ brand.products_count || 0 }} Products
                                 </span>
@@ -241,7 +241,7 @@ const {
         >
             <div
                 @click="closeModal"
-                class="absolute inset-0 bg-gray-900/60 backdrop-blur-sm transition-opacity"
+                class="absolute inset-0 bg-gray-900/60 transition-opacity"
             ></div>
             <div
                 class="relative z-10 w-full max-w-md space-y-5 rounded-2xl bg-white p-6 shadow-2xl"

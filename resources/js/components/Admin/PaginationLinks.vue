@@ -22,7 +22,7 @@ withDefaults(
             'inline-flex min-h-11 items-center rounded-lg px-3 py-1.5 text-xs font-medium transition-all',
         activeClass: 'bg-brand-600 text-white shadow-sm',
         inactiveClass: 'text-gray-500 hover:bg-white',
-        disabledClass: 'cursor-not-allowed opacity-50',
+        disabledClass: 'cursor-not-allowed text-gray-500',
     },
 );
 </script>

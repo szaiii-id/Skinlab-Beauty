@@ -19,7 +19,7 @@ onMounted(() => {
 
 <template>
     <header
-        class="sticky top-0 z-30 h-16 w-full shrink-0 border-b border-brand-100 bg-white/80 shadow-sm backdrop-blur-md transition-all duration-300 sm:h-20"
+        class="sticky top-0 z-30 h-16 w-full shrink-0 border-b border-brand-100 bg-white/80 shadow-sm transition-all duration-300 sm:h-20"
     >
         <div
             class="flex h-full w-full items-center justify-between px-4 sm:px-6"
@@ -34,7 +34,7 @@ onMounted(() => {
                         >SkinLab</span
                     >
                     <span
-                        class="text-[0.55rem] font-bold tracking-[0.3em] text-brand-400 uppercase sm:text-[0.65rem]"
+                        class="text-[0.55rem] font-bold tracking-[0.3em] text-brand-600 uppercase sm:text-[0.65rem]"
                         >Beauty</span
                     >
                 </Link>
@@ -43,6 +43,7 @@ onMounted(() => {
 
                 <Link
                     href="/dashboard"
+                    aria-label="Ke dashboard"
                     class="group flex cursor-pointer flex-col justify-center"
                 >
                     <div class="flex items-center gap-2">
@@ -63,6 +64,7 @@ onMounted(() => {
             <div class="flex items-center gap-2 sm:gap-3">
                 <Link
                     href="/"
+                    aria-label="Ke halaman utama"
                     class="rounded-full p-2 text-gray-500 transition-all hover:bg-brand-50 hover:text-brand-600"
                     title="Go to Homepage"
                 >
@@ -76,12 +78,13 @@ onMounted(() => {
                 </div>
 
                 <button
+                    aria-label="Keluar"
                     @click="logout"
                     class="group ml-1 flex items-center gap-2 rounded-full border border-brand-100 bg-white px-3 py-2 text-xs font-bold tracking-wide text-brand-600 uppercase shadow-sm transition-all hover:border-brand-600 hover:bg-brand-600 hover:text-white hover:shadow-md sm:px-4"
                 >
                     <span class="hidden sm:inline">Logout</span>
                     <LogOut
-                        class="h-4 w-4 transition-transform group-hover:translate-x-1 sm:h-3.5 sm:w-3.5"
+                        class="h-4 w-4 group-hover:translate-x-1 sm:h-3.5 sm:w-3.5"
                     />
                 </button>
             </div>

@@ -49,7 +49,7 @@ defineEmits<{
                             :class="[
                                 'inline-block rounded-xl border px-4 py-2 text-xs font-bold shadow-sm transition-all duration-200',
                                 selectedTags.includes(type)
-                                    ? 'scale-105 transform border-brand-600 bg-brand-600 text-white shadow-brand-100'
+                                    ? 'border-brand-600 bg-brand-600 text-white'
                                     : 'border-gray-200 bg-white text-gray-600 hover:border-brand-600 hover:text-brand-700',
                             ]"
                         >
@@ -82,7 +82,7 @@ defineEmits<{
                             :class="[
                                 'inline-block rounded-xl border px-4 py-2 text-xs font-bold shadow-sm transition-all duration-200',
                                 selectedTags.includes(concern)
-                                    ? 'scale-105 transform border-brand-600 bg-brand-600 text-white shadow-brand-100'
+                                    ? 'border-brand-600 bg-brand-600 text-white'
                                     : 'border-gray-200 bg-white text-gray-600 hover:border-brand-600 hover:text-brand-700',
                             ]"
                         >

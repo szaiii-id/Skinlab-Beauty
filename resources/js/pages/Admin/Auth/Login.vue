@@ -47,24 +47,12 @@ const submit = () => {
     <div
         class="relative flex min-h-screen items-center justify-center overflow-hidden bg-brand-50"
     >
-        <div
-            class="pointer-events-none absolute top-0 left-0 z-0 h-full w-full overflow-hidden"
-        >
-            <div
-                class="animate-pulse-slow absolute -top-[20%] -left-[10%] h-[50%] w-[50%] rounded-full bg-brand-600/10 blur-3xl"
-            ></div>
-            <div
-                class="animate-pulse-slow absolute top-[40%] -right-[10%] h-[40%] w-[40%] rounded-full bg-brand-600/20 blur-3xl"
-                style="animation-delay: 1s"
-            ></div>
-        </div>
-
         <div class="relative z-10 w-full max-w-sm px-6">
             <div
                 class="group animate-fade-in-down mb-10 cursor-default text-center"
             >
                 <h1
-                    class="transform text-3xl leading-tight font-extrabold tracking-tighter text-brand-700 uppercase transition-all duration-500 group-hover:scale-105 md:text-4xl"
+                    class="text-3xl leading-tight font-semibold tracking-tight text-brand-700 md:text-4xl"
                 >
                     SKIN LAB BEAUTY
                 </h1>
@@ -72,10 +60,6 @@ const submit = () => {
                 <div
                     class="relative mt-3 inline-block overflow-hidden rounded-full shadow-md transition-shadow duration-300 group-hover:shadow-lg"
                 >
-                    <div
-                        class="absolute inset-0 z-10 -translate-x-[150%] bg-gradient-to-r from-transparent via-white/40 to-transparent group-hover:animate-[shimmer_1.5s_infinite]"
-                    ></div>
-
                     <span
                         class="relative z-0 inline-block bg-brand-600 px-5 py-1.5 text-xs font-bold tracking-[0.3em] text-white uppercase"
                     >
@@ -85,7 +69,7 @@ const submit = () => {
             </div>
 
             <div
-                class="animate-fade-in-up rounded-2xl border border-white/60 bg-white/80 p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] backdrop-blur-xl"
+                class="animate-fade-in-up rounded-2xl border border-line bg-surface p-8 shadow-card"
                 style="
                     animation-delay: 0.2s;
                     opacity: 0;
@@ -280,26 +264,5 @@ const submit = () => {
 }
 .animate-fade-in-up {
     animation: fade-in-up 0.8s ease-out forwards;
-}
-
-@keyframes shimmer {
-    100% {
-        transform: translateX(150%);
-    }
-}
-
-@keyframes pulse-slow {
-    0%,
-    100% {
-        opacity: 0.4;
-        transform: scale(1);
-    }
-    50% {
-        opacity: 0.7;
-        transform: scale(1.05);
-    }
-}
-.animate-pulse-slow {
-    animation: pulse-slow 8s infinite ease-in-out;
 }
 </style>

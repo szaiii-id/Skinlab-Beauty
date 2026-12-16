@@ -50,7 +50,7 @@ defineEmits<{
     >
         <div
             @click="$emit('close')"
-            class="absolute inset-0 bg-gray-900/60 backdrop-blur-sm transition-opacity"
+            class="absolute inset-0 bg-gray-900/60 transition-opacity"
         ></div>
 
         <form
@@ -58,7 +58,7 @@ defineEmits<{
             class="relative z-10 flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-2xl"
         >
             <div
-                class="flex shrink-0 items-center justify-between border-b border-gray-100 bg-gray-50/80 px-6 py-4 backdrop-blur"
+                class="flex shrink-0 items-center justify-between border-b border-gray-100 bg-gray-50/80 px-6 py-4"
             >
                 <h3 class="text-lg font-extrabold text-gray-900">
                     {{ isEditing ? 'Edit Campaign' : 'New Campaign' }}

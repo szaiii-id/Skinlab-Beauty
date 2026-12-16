@@ -44,7 +44,7 @@ const setFormField = (
 <template>
     <div v-if="show">
         <div
-            class="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm transition-opacity"
+            class="fixed inset-0 z-[100] bg-black/60 transition-opacity"
             @click="$emit('close')"
         ></div>
 
@@ -52,7 +52,7 @@ const setFormField = (
             class="pointer-events-none fixed inset-0 z-[101] hidden items-center justify-center p-4 md:flex"
         >
             <div
-                class="pointer-events-auto flex max-h-[90vh] w-full max-w-3xl animate-in flex-col overflow-hidden rounded-[1.5rem] bg-white shadow-2xl ring-1 ring-white/50 duration-300 fade-in zoom-in"
+                class="pointer-events-auto flex max-h-[90vh] w-full max-w-3xl animate-in flex-col overflow-hidden rounded-xl bg-white shadow-2xl ring-1 ring-white/50 duration-300 fade-in zoom-in"
             >
                 <div
                     class="flex shrink-0 items-center justify-between border-b border-gray-100 bg-white px-8 py-5"

@@ -174,7 +174,7 @@ const deleteProduct = (id: number) => {
                             <td class="px-6 py-4" data-label="Brand & Category">
                                 <div class="flex flex-col gap-1">
                                     <span
-                                        class="inline-flex w-fit items-center rounded border border-purple-100 bg-purple-50 px-2 py-0.5 text-xs font-bold text-purple-700"
+                                        class="inline-flex w-fit items-center rounded border border-brand-100 bg-brand-50 px-2 py-0.5 text-xs font-bold text-brand-700"
                                     >
                                         {{
                                             product.brand
@@ -183,7 +183,7 @@ const deleteProduct = (id: number) => {
                                         }}
                                     </span>
                                     <span
-                                        class="inline-flex w-fit items-center rounded border border-blue-100 bg-blue-50 px-2 py-0.5 text-xs font-bold text-blue-700"
+                                        class="inline-flex w-fit items-center rounded border border-brand-100 bg-brand-50 px-2 py-0.5 text-xs font-bold text-brand-700"
                                     >
                                         {{
                                             product.category

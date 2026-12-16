@@ -77,28 +77,26 @@ const {
 </script>
 
 <template>
-    <Head title="Order Management" />
+    <Head title="Manajemen Pesanan" />
 
-    <div class="mx-auto max-w-7xl">
+    <div>
         <!-- HEADER SECTION -->
         <div
-            class="mb-8 flex flex-col justify-between gap-6 md:flex-row md:items-center"
+            class="mb-6 flex flex-col justify-between gap-4 md:flex-row md:items-center"
         >
             <div>
-                <h1
-                    class="bg-brand-600 bg-clip-text text-3xl font-extrabold text-transparent"
-                >
-                    Order Management
-                </h1>
-                <div class="mt-1 flex items-center gap-2">
+                <h2 class="text-2xl font-semibold tracking-tight text-ink">
+                    Manajemen Pesanan
+                </h2>
+                <div class="mt-2 flex flex-wrap items-center gap-2">
                     <span
-                        class="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-bold text-gray-600"
+                        class="rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-ink-soft"
                     >
-                        {{ orders.total }} orders
+                        {{ orders.total }} pesanan
                     </span>
                     <span
                         v-if="statusFilter !== 'all'"
-                        class="rounded-full bg-brand-100 px-2 py-0.5 text-xs font-bold text-brand-700"
+                        class="rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-medium text-brand-700"
                     >
                         {{
                             tabs.find((t) => t.id === statusFilter)?.label ||
@@ -140,15 +138,19 @@ const {
                 />
 
                 <!-- Search Box -->
-                <div class="group relative w-full md:w-64">
+                <div class="relative w-full md:w-64">
+                    <label for="admin-order-search" class="sr-only">
+                        Cari nomor pesanan
+                    </label>
                     <Search
-                        class="absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-gray-400"
+                        class="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-ink-soft"
                     />
                     <input
+                        id="admin-order-search"
                         v-model="search"
-                        type="text"
-                        placeholder="Search Order ID..."
-                        class="h-11 w-full rounded-xl border-2 border-brand-600 bg-white pr-4 pl-10 text-sm font-medium text-gray-900 shadow-sm transition-all focus:border-brand-600 focus:ring-2 focus:ring-brand-600"
+                        type="search"
+                        placeholder="Cari nomor pesanan..."
+                        class="h-11 w-full rounded-xl border border-line bg-surface pr-4 pl-10 text-sm text-ink transition-colors placeholder:text-ink-soft/70 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 focus:outline-none"
                     />
                 </div>
             </div>

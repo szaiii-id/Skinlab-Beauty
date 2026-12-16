@@ -90,17 +90,17 @@ const handleDelete = () => {
 
     <div class="mx-auto max-w-5xl px-4 py-8 pb-32 sm:px-6 lg:px-8">
         <div
-            class="relative mb-8 overflow-hidden rounded-3xl bg-brand-600 p-6 text-white shadow-lg sm:p-8"
+            class="relative mb-8 overflow-hidden rounded-2xl bg-brand-600 p-6 text-white shadow-lg sm:p-8"
         >
             <div class="relative z-10 flex items-center justify-between">
                 <div>
                     <h1 class="text-2xl font-bold sm:text-3xl">My Routine</h1>
                     <p class="mt-1 text-sm text-brand-100 sm:text-base">
-                        Consistency = Glowing Skin ✨
+                        Konsisten = kulit bercahaya
                     </p>
                 </div>
                 <div
-                    class="min-w-[90px] rounded-2xl border border-white/20 bg-white/20 p-3 text-center backdrop-blur-sm sm:p-4"
+                    class="min-w-[90px] rounded-2xl border border-white/20 bg-white/20 p-3 text-center sm:p-4"
                 >
                     <span class="block text-2xl font-bold sm:text-3xl"
                         >{{ progress }}%</span
@@ -134,7 +134,7 @@ const handleDelete = () => {
         <div class="gap-6 space-y-4 md:grid md:grid-cols-2 md:space-y-0">
             <div
                 v-if="groupedRoutines.length === 0"
-                class="col-span-full rounded-3xl border border-dashed border-gray-200 bg-gray-50 py-16 text-center"
+                class="col-span-full rounded-2xl border border-dashed border-gray-200 bg-gray-50 py-16 text-center"
             >
                 <div
                     class="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-white shadow-sm"
@@ -175,7 +175,7 @@ const handleDelete = () => {
             class="fixed inset-0 z-[100] flex items-center justify-center p-4"
         >
             <div
-                class="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity"
+                class="absolute inset-0 bg-black/60 transition-opacity"
                 @click="showDeleteModal = false"
             ></div>
 

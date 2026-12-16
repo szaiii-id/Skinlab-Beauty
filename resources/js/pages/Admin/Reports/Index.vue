@@ -32,48 +32,12 @@ const endDate = ref(props.filters.end_date);
 
 // Tabs Configuration
 const tabs = [
-    {
-        id: 'sales',
-        label: 'Sales & Revenue',
-        icon: TrendingUp,
-        color: 'text-brand-600',
-        bg: 'bg-brand-50',
-    },
-    {
-        id: 'inventory',
-        label: 'Inventory Assets',
-        icon: Package,
-        color: 'text-blue-600',
-        bg: 'bg-blue-50',
-    },
-    {
-        id: 'customers',
-        label: 'Skin Insights',
-        icon: Users,
-        color: 'text-brand-700',
-        bg: 'bg-brand-50',
-    },
-    {
-        id: 'loyalty',
-        label: 'Loyalty Brand',
-        icon: Heart,
-        color: 'text-brand-700',
-        bg: 'bg-brand-50',
-    },
-    {
-        id: 'operations',
-        label: 'Operations Quality',
-        icon: AlertTriangle,
-        color: 'text-amber-600',
-        bg: 'bg-amber-50',
-    },
-    {
-        id: 'audit',
-        label: 'Audit Log',
-        icon: ShieldAlert,
-        color: 'text-slate-600',
-        bg: 'bg-slate-50',
-    },
+    { id: 'sales', label: 'Penjualan', icon: TrendingUp },
+    { id: 'inventory', label: 'Inventaris', icon: Package },
+    { id: 'customers', label: 'Profil Kulit', icon: Users },
+    { id: 'loyalty', label: 'Loyalitas', icon: Heart },
+    { id: 'operations', label: 'Operasional', icon: AlertTriangle },
+    { id: 'audit', label: 'Jejak Audit', icon: ShieldAlert },
 ];
 
 // Actions
@@ -91,43 +55,56 @@ const applyFilter = () => {
 </script>
 
 <template>
-    <AdminLayout title="Centralized Reports">
-        <div class="space-y-8 font-sans">
+    <AdminLayout title="Laporan">
+        <div class="space-y-6">
             <div
-                class="flex flex-col items-start justify-between gap-4 rounded-[2rem] border border-slate-50 bg-white p-6 shadow-sm md:flex-row md:items-center"
+                class="flex flex-col items-start justify-between gap-4 rounded-2xl border border-line bg-surface p-5 md:flex-row md:items-center"
             >
                 <div>
-                    <h1 class="text-2xl font-bold text-slate-800">
-                        Analytics Center
-                    </h1>
-                    <p class="mt-1 text-sm text-slate-500">
-                        Real-time insights for SkinLab operations.
+                    <h2 class="text-2xl font-semibold tracking-tight text-ink">
+                        Laporan Terpusat
+                    </h2>
+                    <p class="mt-1 text-sm text-ink-soft">
+                        Ringkasan performa penjualan, stok, dan pelanggan.
                     </p>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-3">
+                <div class="flex flex-wrap items-end gap-3">
                     <div
-                        class="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2"
+                        class="flex items-center gap-2 rounded-xl border border-line bg-surface px-3 py-2"
                     >
-                        <Calendar class="h-4 w-4 text-slate-400" />
+                        <Calendar
+                            class="h-4 w-4 shrink-0 text-ink-soft"
+                            aria-hidden="true"
+                        />
+                        <label for="report-start-date" class="sr-only">
+                            Tanggal mulai
+                        </label>
                         <input
+                            id="report-start-date"
                             v-model="startDate"
                             type="date"
-                            class="border-none bg-transparent p-0 text-sm text-slate-600 focus:ring-0"
+                            class="rounded border-0 bg-transparent p-0 text-sm text-ink focus:ring-2 focus:ring-brand-600/30"
                         />
-                        <span class="text-slate-300">-</span>
+                        <span class="text-ink-soft">–</span>
+                        <label for="report-end-date" class="sr-only">
+                            Tanggal akhir
+                        </label>
                         <input
+                            id="report-end-date"
                             v-model="endDate"
                             type="date"
-                            class="border-none bg-transparent p-0 text-sm text-slate-600 focus:ring-0"
+                            class="rounded border-0 bg-transparent p-0 text-sm text-ink focus:ring-2 focus:ring-brand-600/30"
                         />
-                        <button
-                            @click="applyFilter"
-                            class="ml-2 text-xs font-bold text-brand-600 hover:text-brand-700"
-                        >
-                            APPLY
-                        </button>
                     </div>
+
+                    <button
+                        type="button"
+                        class="h-10 rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
+                        @click="applyFilter"
+                    >
+                        Terapkan
+                    </button>
 
                     <Link
                         :href="
@@ -137,48 +114,44 @@ const applyFilter = () => {
                                 end_date: endDate,
                             })
                         "
-                        class="flex items-center gap-2 rounded-xl bg-slate-800 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-slate-200 transition-colors hover:bg-slate-700"
+                        class="inline-flex h-10 items-center gap-2 rounded-xl border border-line bg-surface px-4 text-sm font-semibold text-ink transition-colors hover:bg-surface-warm"
                     >
-                        <Printer class="h-4 w-4" />
-                        Print Preview
+                        <Printer class="h-4 w-4" aria-hidden="true" />
+                        Cetak
                     </Link>
                 </div>
             </div>
 
-            <div class="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
+            <div
+                class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6"
+                role="tablist"
+                aria-label="Jenis laporan"
+            >
                 <button
                     v-for="t in tabs"
                     :key="t.id"
-                    @click="switchTab(t.id)"
-                    class="flex flex-col items-center justify-center gap-2 rounded-2xl border p-4 transition-all duration-300"
+                    type="button"
+                    role="tab"
+                    :aria-selected="props.tab === t.id"
+                    class="flex items-center justify-center gap-2 rounded-xl border px-3 py-3 text-sm font-medium transition-colors lg:flex-col lg:gap-1.5 lg:py-4"
                     :class="
                         props.tab === t.id
-                            ? 'scale-[1.02] border-brand-100 bg-white shadow-md'
-                            : 'border-transparent bg-white text-slate-400 hover:bg-slate-50'
+                            ? 'text-brand-800 border-brand-200 bg-brand-50'
+                            : 'border-line bg-surface text-ink-soft hover:bg-surface-warm'
                     "
+                    @click="switchTab(t.id)"
                 >
-                    <div
-                        class="rounded-full p-2"
-                        :class="props.tab === t.id ? t.bg : 'bg-slate-100'"
-                    >
-                        <component
-                            :is="t.icon"
-                            class="h-5 w-5"
-                            :class="
-                                props.tab === t.id ? t.color : 'text-slate-400'
-                            "
-                        />
-                    </div>
-                    <span
-                        class="text-xs font-bold tracking-wide"
+                    <component
+                        :is="t.icon"
+                        class="h-4 w-4 shrink-0"
                         :class="
                             props.tab === t.id
-                                ? 'text-slate-800'
-                                : 'text-slate-400'
+                                ? 'text-brand-700'
+                                : 'text-ink-soft'
                         "
-                    >
-                        {{ t.label }}
-                    </span>
+                        aria-hidden="true"
+                    />
+                    <span class="truncate">{{ t.label }}</span>
                 </button>
             </div>
 
