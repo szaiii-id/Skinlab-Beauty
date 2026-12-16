@@ -33,6 +33,8 @@ use App\Http\Controllers\OrderReturnController;
 use App\Http\Controllers\ProductPageController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\RewardController;
+use App\Http\Controllers\RobotsController;
+use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\SkinAnalysisController;
 use App\Http\Controllers\SkincareRoutineController;
 use App\Http\Controllers\WishlistController;
@@ -55,8 +57,8 @@ Route::get('/contact', fn () => Inertia::render('Contact'))->name('contact');
 Route::get('/faq', fn () => Inertia::render('FAQ'))->name('faq');
 Route::get('/terms-of-service', fn () => Inertia::render('TermsOfService'))->name('terms');
 Route::get('/privacy-policy', fn () => Inertia::render('PrivacyPolicy'))->name('privacy');
-Route::get('/sitemap.xml', \App\Http\Controllers\SitemapController::class)->name('sitemap');
-Route::get('/robots.txt', \App\Http\Controllers\RobotsController::class)->name('robots');
+Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
+Route::get('/robots.txt', RobotsController::class)->name('robots');
 
 // Auth Verification
 Route::get('/email/verify', [VerificationController::class, 'notice'])

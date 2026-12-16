@@ -3,7 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Http\Resources\ProductResource;
+use App\Models\Brand;
+use App\Models\Category;
 use App\Models\Product;
+use App\Models\ProductVariant;
 use App\Models\PromoBanner;
 use App\Services\Catalog\BrandService;
 use App\Services\Catalog\CategoryService;
@@ -183,9 +186,12 @@ class ProductPageController extends Controller
             ? (str_starts_with($product->thumbnail, '/') ? url($product->thumbnail) : $product->thumbnail)
             : null;
 
-        $variantPrices = $product->variants->map(fn ($v) => (int) ($v->final_price ?? $v->price));
+        $variants = $product->variants->filter(
+            fn ($v) => $v instanceof ProductVariant,
+        );
+        $variantPrices = $variants->map(fn (ProductVariant $v) => (int) ($v->final_price ?? $v->price));
         $minPrice = $variantPrices->min();
-        $inStock = $product->variants->contains(fn ($v) => (int) $v->stock > 0);
+        $inStock = $variants->contains(fn (ProductVariant $v) => (int) $v->stock > 0);
 
         $offer = [
             '@type' => 'Offer',
@@ -204,7 +210,7 @@ class ProductPageController extends Controller
             'name' => $product->name,
             'description' => $description,
             'image' => $image ? [$image] : null,
-            'brand' => $product->brand ? ['@type' => 'Brand', 'name' => $product->brand->name] : null,
+            'brand' => $product->brand instanceof Brand ? ['@type' => 'Brand', 'name' => $product->brand->name] : null,
             'offers' => $offer,
         ], fn ($value) => $value !== null);
 
@@ -221,7 +227,7 @@ class ProductPageController extends Controller
             ['@type' => 'ListItem', 'position' => 1, 'name' => 'Beranda', 'item' => url('/')],
             ['@type' => 'ListItem', 'position' => 2, 'name' => 'Katalog', 'item' => url('/catalog')],
         ];
-        if ($product->category) {
+        if ($product->category instanceof Category) {
             $breadcrumbItems[] = [
                 '@type' => 'ListItem',
                 'position' => count($breadcrumbItems) + 1,
