@@ -35,7 +35,10 @@ treat this file as the setup source of truth, and `docs/refactor/` as the refact
 
 ## Architecture
 
-- `routes/web.php` holds customer, admin, and internal API routes; `routes/api.php`
+- `routes/web.php` holds customer, admin, and internal API routes (incl. the
+  public contact form `POST /contact`, throttled + honeypot, stored in
+  `contact_messages` and mailed to `mail.contact_address`; inbox at
+  `/skinlab-center/messages` is super_admin-only); `routes/api.php`
   holds public JSON endpoints plus Midtrans and Komerce webhooks.
 - Admin panel is `/skinlab-center` behind guard `admin`, middleware `role:...`,
   roles `super_admin|warehouse|marketing` (`EnsureAdminRole`).
@@ -120,29 +123,33 @@ treat this file as the setup source of truth, and `docs/refactor/` as the refact
 
 ## Testing state
 
-- PHP: 265 tests passing (`php artisan test` via Sail), including domain suites
+- PHP: 286 tests passing (`php artisan test` via Sail; run inside Sail — the
+  host cannot resolve the MySQL service name), including domain suites
   for checkout/payment/stock, reward redemption, cart, review/return, admin
   role matrix, and product contract (`tests/Feature/Domain`), plus regression
   suites for error handling, order-tracking ownership, and shared Inertia
   props (`tests/Feature/Errors`, `tests/Feature/Security`). Line coverage
-  baseline 54.80% (Services 84.55%) is ratchet-gated in CI by
+  baseline 54.84% (Services 84.55%) is ratchet-gated in CI by
   `scripts/coverage_gate.py`; mutation testing (Infection) on Orders+Rewards
   baselines at MSI 100% gated at 98 (`infection.json5`); per-feature/role
   coverage matrix lives in `docs/refactor/08-matrik-cakupan-test.md`.
-- Frontend: 109 Vitest tests (`npm run test:unit`; coverage via
+- Frontend: 157 Vitest tests (`npm run test:unit`; coverage via
   `npm run test:coverage`, ratchet thresholds in `vitest.config.ts`) — unit
   for `lib/format`, `lib/order-status`, and composables (`useSalesChart`,
   `useAdminOrderSelection/DetailActions`, `useCartPage`, `useTaxonomyCrud`,
   `useWishlistPage`, `useAboutPage`, `useRegions`, `useProductForm`,
-  `useAddressForm`, `useCustomerOrders`), component tests
-  for `ProductCard`, `PaginationLinks`, `CustomerOrderCard`, and
-  `WishlistItemDesktopCard`. Playwright: 14 journeys (`e2e/smoke.spec.ts`
+  `useAddressForm`, `useCustomerOrders`, `useNotificationPolling`), component tests
+  for `ProductCard`, `PaginationLinks`, `CustomerOrderCard`,
+  `WishlistItemDesktopCard`, `DashboardStats`, `AdminOrderStatusTabs`,
+  `AdminOrderTable`, `Checkout/Payment`, plus `lib/copy-guard` (emoji +
+  payment-jargon ban). Playwright: 16 journeys (`e2e/smoke.spec.ts`
   guest smoke, `e2e/authenticated.spec.ts` login → cart → COD checkout +
   admin login, `e2e/journeys.spec.ts` register→OTP verify via Mailpit,
   wrong-OTP rejection, catalog search→wishlist→cart, sold-out negative
   path, admin stock edit + warehouse denial,
   `e2e/accessibility.spec.ts` axe WCAG scans against
-  `E2ETestSeeder` fixtures; `npm run test:e2e`).
+  `E2ETestSeeder` fixtures, `e2e/admin-mobile.spec.ts` admin drawer +
+  responsive orders on a 390px viewport; `npm run test:e2e`).
 - Pyramid plan: `docs/refactor/04-testing-piramida.md`; coverage matrix:
   `docs/refactor/08-matrik-cakupan-test.md`.
 - Factories exist for User, Category, Brand, Product, ProductVariant,

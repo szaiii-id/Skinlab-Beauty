@@ -99,7 +99,7 @@ sweep berikutnya.
 |---|---|---|
 | Foto About dari aset klien + alt text | `public/images/about-*.webp`, `components/about/*` | ✅ |
 | Placeholder produk netral (bukan 404) | `public/images/placeholder.svg`, 9 referensi | ✅ |
-| Form kontak nyata (lihat §5) | `Contact.vue`, controller, migrasi | ⏳ |
+| Form kontak nyata (lihat §5) | `Contact.vue`, controller, migrasi | ✅ (PR 2) |
 | Snap dari config + dialog error | `pages/Dashboard.vue` | ✅ |
 | Polling notifikasi hanya saat login | `NotificationDropdown.vue`/komposabel terkait | ✅ |
 | Statistik About dari DB | `AboutController`, `useAboutPage.ts` | ✅ |
@@ -160,22 +160,22 @@ sweep berikutnya.
 | Tugas | Status |
 |---|---|
 | Glosarium dan larangan jargon (`11-panduan-bahasa-ui.md`) | ✅ dokumen |
-| Payment tanpa jargon + hitungan item benar | ⏳ |
-| Home/About/Contact/FAQ/Syarat/Privasi Indonesia | ⏳ |
-| Auth, error page, email & notifikasi Indonesia | ⏳ |
-| Customer area (catalog→settings) Indonesia | ⏳ |
-| Admin area Indonesia | ⏳ |
-| JSON-LD `FAQPage`, `og:locale=id_ID`, meta description, alt text | ⏳ |
+| Payment tanpa jargon + hitungan item benar | ✅ |
+| Home/About/Contact/FAQ/Syarat/Privasi Indonesia | ✅ |
+| Auth, error page, email & notifikasi Indonesia | ✅ |
+| Customer area (catalog→settings) Indonesia | ✅ |
+| Admin area Indonesia | ✅ |
+| JSON-LD `FAQPage`, `og:locale=id_ID`, meta description, alt text | ✅ |
 
 ### G. QA
 
 | Tugas | Status |
 |---|---|
-| Kontras axe (register, about, dashboard, payment) | ⏳ |
-| Label form `/settings/profile` | ⏳ |
+| Kontras axe (halaman yang disentuh PR 1–2) | ✅ 0 serious/critical |
+| Label form `/settings/profile` | ✅ (label eksplisit di kartu profil) |
 | Test Vitest komponen baru | ✅ |
-| Test PHP (About, gambar; kontak menyusul PR 2) | ✅ |
-| E2E admin mobile (kontak menyusul PR 2) | ✅ |
+| Test PHP (About, gambar, kontak, FAQ) | ✅ |
+| E2E admin mobile + kontak terverifikasi via feature test | ✅ |
 | Screenshot verifikasi permukaan kunci (desktop + mobile) | ✅ (arsip lokal, tidak di-commit) |
 
 ## 4. Urutan PR
@@ -287,5 +287,12 @@ sesi audit (seluruh file satu baris; komentar `//` menelan registrasi event +
 observer) — terdeteksi dari 11 kegagalan test domain dan dipulihkan dari
 `develop`. `ImageReferenceTest` kini menjaga regresi sejenis untuk aset publik.
 
-Berikutnya (PR 2): sapuan bahasa Indonesia penuh, pembayaran tanpa jargon,
-endpoint kontak + inbox admin, SEO legal/FAQ, lalu screenshot akhir.
+**PR 2 selesai dikerjakan (2026-12-16):** sapuan bahasa Indonesia menyeluruh
+(termasuk dialog Swal, notifikasi in-app/FCM, dan email verifikasi), halaman
+pembayaran tanpa jargon teknis (uji komponen `Checkout/Payment` + copy-guard),
+endpoint kontak nyata (`contact_messages`, throttle 5/jam, honeypot, email
+admin terkantre antrean) dengan inbox super_admin, FAQ JSON-LD dari sumber
+yang sama dengan tampilan, serta legal/FAQ/About/Contact berbahasa Indonesia.
+Gate PR 2: pint/prettier/typecheck bersih, PHPUnit & Vitest hijau, coverage
+tetap di atas floor, Infection MSI tetap 100%, build + E2E hijau, axe 0
+serious/critical pada halaman yang disentuh.
