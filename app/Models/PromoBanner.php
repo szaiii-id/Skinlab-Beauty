@@ -2,14 +2,15 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\NormalizesStoredImageUrl;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Storage;
 
 class PromoBanner extends Model
 {
     use HasFactory;
+    use NormalizesStoredImageUrl;
 
     protected $fillable = [
         'title',
@@ -39,16 +40,14 @@ class PromoBanner extends Model
             ->withTimestamps();
     }
 
+    public function getImageUrlAttribute($value)
+    {
+        return $this->normalizeStoredImageUrl($value);
+    }
+
     public function getImageAttribute()
     {
-        if (! $this->image_url) {
-            return null;
-        }
-        if (str_contains($this->image_url, 'http')) {
-            return $this->image_url;
-        }
-
-        return Storage::url($this->image_url);
+        return $this->image_url;
     }
 
     public function getIsLiveAttribute()

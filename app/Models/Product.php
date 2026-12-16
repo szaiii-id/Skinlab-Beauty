@@ -2,16 +2,17 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\NormalizesStoredImageUrl;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Support\Facades\Storage;
 
 class Product extends Model
 {
     use HasFactory, SoftDeletes;
+    use NormalizesStoredImageUrl;
 
     protected $fillable = [
         'category_id',
@@ -68,14 +69,6 @@ class Product extends Model
 
     public function getThumbnailAttribute($value)
     {
-        if (! $value) {
-            return null;
-        }
-
-        if (str_contains($value, 'http')) {
-            return $value;
-        }
-
-        return Storage::url($value);
+        return $this->normalizeStoredImageUrl($value);
     }
 }
