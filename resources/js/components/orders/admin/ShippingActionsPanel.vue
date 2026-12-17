@@ -4,6 +4,7 @@ import {
     AlertTriangle,
     Calendar,
     CalendarClock,
+    Check,
     CheckCircle,
     Clock,
     Loader2,
@@ -68,25 +69,25 @@ defineEmits<{
                 "
             >
                 <div
-                    class="mb-4 rounded-xl border border-blue-200 bg-brand-50 p-4"
+                    class="mb-4 rounded-xl border border-brand-200 bg-brand-50 p-4"
                 >
                     <p
-                        class="mb-2 text-xs font-bold tracking-wider text-blue-700 uppercase"
+                        class="mb-2 text-xs font-bold tracking-wider text-brand-700 uppercase"
                     >
                         Ready for Pickup
                     </p>
                     <div class="mb-2 flex items-center gap-2.5">
-                        <Truck class="h-5 w-5 text-blue-600" />
-                        <p class="text-lg font-bold text-blue-900">
+                        <Truck class="h-5 w-5 text-brand-600" />
+                        <p class="text-brand-900 text-lg font-bold">
                             AWB:
                             {{ order.shipping_tracking_number }}
                         </p>
                     </div>
-                    <p class="mb-3 text-sm text-blue-700">
+                    <p class="mb-3 text-sm text-brand-700">
                         {{ order.shipping_courier }}
                     </p>
 
-                    <div class="border-t border-blue-200 pt-4">
+                    <div class="border-t border-brand-200 pt-4">
                         <p class="mb-3 text-sm text-gray-700">
                             Schedule courier pickup:
                         </p>
@@ -125,14 +126,14 @@ defineEmits<{
                             Tracking Number (AWB)
                         </p>
                         <div class="mb-1 flex items-center gap-2.5">
-                            <Truck class="h-5 w-5 text-blue-600" />
+                            <Truck class="h-5 w-5 text-brand-600" />
                             <p
-                                class="font-mono text-xl font-bold text-blue-900"
+                                class="text-brand-900 font-mono text-xl font-bold"
                             >
                                 {{ order.shipping_tracking_number }}
                             </p>
                         </div>
-                        <p class="text-sm text-blue-700">
+                        <p class="text-sm text-brand-700">
                             {{ order.shipping_courier }}
                         </p>
                     </div>
@@ -144,9 +145,9 @@ defineEmits<{
                         </p>
                         <button
                             @click="$emit('shipped')"
-                            class="w-full rounded-lg bg-gradient-to-r from-violet-600 to-purple-600 py-3 text-base font-bold text-white transition-all duration-300 hover:from-violet-700 hover:to-purple-700"
+                            class="w-full rounded-lg bg-brand-600 py-3 text-base font-bold text-white transition-all duration-300"
                         >
-                            ✓ Mark as Shipped
+                            <Check class="h-4 w-4" /> Tandai dikirim
                         </button>
                     </div>
                 </div>
@@ -164,29 +165,29 @@ defineEmits<{
             <!-- STATUS: shipped - sudah diambil kurir -->
             <div v-else-if="normalizedStatus === 'shipped'">
                 <div
-                    class="mb-5 rounded-xl border border-violet-200 bg-gradient-to-br from-violet-50 to-purple-50 p-5"
+                    class="mb-5 rounded-xl border border-brand-200 bg-brand-50 p-5"
                 >
                     <p
-                        class="mb-2 text-xs font-bold tracking-wider text-violet-700 uppercase"
+                        class="mb-2 text-xs font-bold tracking-wider text-brand-700 uppercase"
                     >
                         Shipped
                     </p>
                     <div class="mb-2 flex items-center gap-2.5">
-                        <Truck class="h-5 w-5 text-violet-600" />
-                        <p class="font-mono text-xl font-bold text-violet-900">
+                        <Truck class="h-5 w-5 text-brand-600" />
+                        <p class="text-brand-900 font-mono text-xl font-bold">
                             {{ order.shipping_tracking_number }}
                         </p>
                     </div>
-                    <p class="mb-3 text-sm text-violet-700">
+                    <p class="mb-3 text-sm text-brand-700">
                         {{ order.shipping_courier }}
                     </p>
 
-                    <div class="border-t border-violet-200 pt-4">
+                    <div class="border-t border-brand-200 pt-4">
                         <button
                             @click="$emit('completed')"
-                            class="w-full rounded-xl bg-gradient-to-r from-emerald-600 to-green-600 py-3.5 text-base font-bold text-white transition-all duration-300 hover:from-emerald-700 hover:to-green-700 hover:shadow-lg"
+                            class="w-full rounded-xl bg-emerald-600 py-3.5 text-base font-bold text-white transition-all duration-300 hover:shadow-lg"
                         >
-                            ✓ Mark as Completed
+                            <Check class="h-4 w-4" /> Tandai selesai
                         </button>
                     </div>
                 </div>
@@ -195,7 +196,7 @@ defineEmits<{
             <!-- STATUS: completed -->
             <div v-else-if="normalizedStatus === 'completed'">
                 <div
-                    class="mb-4 rounded-xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-green-50 p-5"
+                    class="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 p-5"
                 >
                     <p
                         class="mb-2 text-xs font-bold tracking-wider text-emerald-700 uppercase"

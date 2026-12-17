@@ -48,13 +48,13 @@ onUnmounted(() => {
         class="flex min-h-screen items-center justify-center bg-brand-50 px-4 py-12 font-sans sm:px-6 lg:px-8"
     >
         <div
-            class="relative w-full max-w-md transform overflow-hidden rounded-2xl border border-brand-100 bg-white p-10 text-center shadow-xl transition-all"
+            class="relative w-full max-w-md overflow-hidden rounded-2xl border border-brand-100 bg-white p-10 text-center shadow-xl transition-all"
         >
             <div
-                class="animate-success-pop mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-green-100"
+                class="animate-success-pop mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-emerald-100"
             >
                 <svg
-                    class="h-12 w-12 text-green-600"
+                    class="h-12 w-12 text-emerald-600"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"

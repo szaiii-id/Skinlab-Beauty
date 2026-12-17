@@ -38,7 +38,7 @@ const {
     <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <Link
             :href="route('admin.skin-analysis.index')"
-            class="group mb-8 inline-flex items-center gap-2 font-semibold text-slate-500 transition-colors hover:text-brand-700"
+            class="group mb-8 inline-flex items-center gap-2 font-semibold text-gray-500 transition-colors hover:text-brand-700"
         >
             <div
                 class="rounded-full p-1.5 transition-colors group-hover:bg-brand-50"
@@ -56,7 +56,7 @@ const {
 
             <div class="space-y-6 xl:col-span-1">
                 <div
-                    class="rounded-2xl border border-brand-100 bg-gradient-to-br from-white to-brand-50/50 p-6 shadow-sm"
+                    class="rounded-2xl border border-brand-100 bg-white p-6 shadow-sm"
                 >
                     <div class="mb-4 flex items-center gap-3">
                         <div
@@ -65,15 +65,15 @@ const {
                             <Gift class="h-5 w-5" />
                         </div>
                         <div>
-                            <h3 class="font-bold text-slate-900">
+                            <h3 class="font-bold text-gray-900">
                                 Customer Care
                             </h3>
-                            <p class="text-xs text-slate-500">
+                            <p class="text-xs text-gray-500">
                                 Loyalty & Retention
                             </p>
                         </div>
                     </div>
-                    <p class="mb-4 text-sm leading-relaxed text-slate-600">
+                    <p class="mb-4 text-sm leading-relaxed text-gray-600">
                         Send a special voucher or gift to encourage this user to
                         make their first purchase.
                     </p>

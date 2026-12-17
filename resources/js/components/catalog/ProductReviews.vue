@@ -61,11 +61,9 @@ const getInitials = (name?: string | null) =>
 
 <template>
     <div
-        class="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm md:rounded-3xl"
+        class="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm md:rounded-2xl"
     >
-        <div
-            class="border-b border-gray-100 bg-gradient-to-b from-gray-50/50 to-white p-6 md:p-8"
-        >
+        <div class="border-b border-gray-100 bg-gray-50 p-6 md:p-8">
             <h2 class="mb-6 text-xl font-black text-gray-900 md:text-2xl">
                 Customer Reviews
             </h2>
@@ -201,7 +199,7 @@ const getInitials = (name?: string | null) =>
                                 >
                                     <img
                                         :src="`/storage/${review.image}`"
-                                        class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                                        class="h-full w-full object-cover duration-500"
                                     />
                                     <div
                                         class="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors group-hover:bg-black/20"
@@ -224,7 +222,7 @@ const getInitials = (name?: string | null) =>
                                 class="relative mt-4 rounded-xl border border-gray-100 bg-gray-50 p-4 md:rounded-2xl"
                             >
                                 <div
-                                    class="absolute -top-2 left-6 h-4 w-4 rotate-45 transform border-t border-l border-gray-100 bg-gray-50"
+                                    class="absolute -top-2 left-6 h-4 w-4 rotate-45 border-t border-l border-gray-100 bg-gray-50"
                                 ></div>
 
                                 <div
@@ -293,11 +291,11 @@ const getInitials = (name?: string | null) =>
         >
             <div
                 v-if="showLightbox"
-                class="fixed inset-0 z-[9999] flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
+                class="fixed inset-0 z-[9999] flex items-center justify-center bg-black/90 p-4"
                 @click="closeLightbox"
             >
                 <button
-                    class="absolute top-4 right-4 z-50 rounded-full bg-white/10 p-2 text-white/70 backdrop-blur-md transition-all hover:bg-white/20 hover:text-white md:top-6 md:right-6"
+                    class="absolute top-4 right-4 z-50 rounded-full bg-white/10 p-2 text-white/70 transition-all hover:bg-white/20 hover:text-white md:top-6 md:right-6"
                     @click="closeLightbox"
                 >
                     <X class="h-6 w-6 md:h-8 md:w-8" />

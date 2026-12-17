@@ -50,9 +50,7 @@ const clearFilters = () => {
                 <h1
                     class="flex items-center gap-3 text-2xl font-black tracking-tight text-gray-900 md:text-3xl"
                 >
-                    <span class="bg-brand-600 bg-clip-text text-transparent"
-                        >User Reviews</span
-                    >
+                    <span class="text-ink">Ulasan Pelanggan</span>
                 </h1>
                 <p class="mt-2 font-medium text-gray-500">
                     Manage customer feedback & reputation

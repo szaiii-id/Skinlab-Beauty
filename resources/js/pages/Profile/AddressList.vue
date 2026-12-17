@@ -222,7 +222,7 @@ onMounted(() => {
                     <div class="hidden justify-end sm:flex">
                         <button
                             @click="openEditForm(defaultAddress)"
-                            class="flex items-center gap-1 rounded px-3 py-1.5 text-sm font-bold text-blue-600 transition hover:bg-blue-50 hover:text-blue-700"
+                            class="flex items-center gap-1 rounded px-3 py-1.5 text-sm font-bold text-brand-600 transition hover:bg-brand-50 hover:text-brand-700"
                         >
                             <Pencil class="h-3.5 w-3.5" /> Edit
                         </button>
@@ -313,7 +313,7 @@ onMounted(() => {
                                 </button>
                                 <button
                                     @click="openEditForm(address)"
-                                    class="col-span-1 flex flex-col items-center justify-center gap-1 rounded-lg border border-blue-100 bg-blue-50 py-2 text-blue-600 transition hover:bg-blue-100 active:scale-95"
+                                    class="col-span-1 flex flex-col items-center justify-center gap-1 rounded-lg border border-brand-100 bg-brand-50 py-2 text-brand-600 transition hover:bg-brand-100 active:scale-95"
                                 >
                                     <Pencil class="h-4 w-4" />
                                     <span class="text-xs font-bold">Edit</span>
@@ -341,7 +341,7 @@ onMounted(() => {
 
                                 <button
                                     @click="openEditForm(address)"
-                                    class="flex items-center gap-1 rounded px-3 py-1.5 text-sm font-bold text-blue-600 transition hover:bg-blue-50 hover:text-blue-700"
+                                    class="flex items-center gap-1 rounded px-3 py-1.5 text-sm font-bold text-brand-600 transition hover:bg-brand-50 hover:text-brand-700"
                                 >
                                     <Pencil class="h-3.5 w-3.5" /> Edit
                                 </button>

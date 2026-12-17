@@ -20,156 +20,184 @@ defineEmits<{
     pay: [snapToken?: string | null];
 }>();
 
-// Helpers
+const TRACKABLE_STATUSES = ['shipped', 'completed'];
+const PAYABLE_STATUS = 'pending';
+
+function canTrack(order: RecentOrderRow): boolean {
+    return TRACKABLE_STATUSES.includes(order.order_status);
+}
+
+function canPay(order: RecentOrderRow): boolean {
+    return (
+        order.order_status === PAYABLE_STATUS &&
+        order.payment_method === 'online_payment' &&
+        Boolean(order.snap_token)
+    );
+}
 </script>
 
 <template>
-    <div
-        class="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm"
-    >
+    <div class="overflow-hidden rounded-2xl border border-line bg-surface">
         <div
-            class="flex items-center justify-between border-b border-gray-100 bg-gray-50/30 p-5 md:p-6"
+            class="flex items-center justify-between gap-3 border-b border-line bg-surface-warm p-5 md:p-6"
         >
             <div>
-                <h2 class="text-base font-bold text-gray-900 md:text-lg">
-                    Recent Orders
+                <h2 class="text-base font-semibold text-ink md:text-lg">
+                    Pesanan Terakhir
                 </h2>
-                <p class="mt-0.5 text-xs text-gray-500 md:text-sm">
-                    Track your shopping status.
+                <p class="mt-0.5 text-xs text-ink-soft md:text-sm">
+                    Pantau status belanjamu.
                 </p>
             </div>
             <Link
                 href="/orders"
-                class="flex items-center rounded-lg px-3 py-2 text-xs font-bold text-brand-600 transition-colors hover:bg-brand-50 md:text-sm"
+                class="inline-flex shrink-0 items-center gap-1 rounded-lg px-3 py-2 text-xs font-semibold text-brand-700 transition-colors hover:bg-brand-50 md:text-sm"
             >
-                View All <ChevronRight class="ml-1 h-3 w-3 md:hidden" />
+                Lihat semua
+                <ChevronRight class="h-3 w-3 md:hidden" aria-hidden="true" />
             </Link>
         </div>
 
         <div v-if="orders.length > 0">
-            <div class="divide-y divide-gray-100 md:hidden">
+            <div class="divide-y divide-line md:hidden">
                 <div
                     v-for="order in orders"
                     :key="order.id"
                     class="flex flex-col gap-4 p-5"
                 >
-                    <div class="flex items-start justify-between">
-                        <div>
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="min-w-0">
                             <p
-                                class="text-xs font-bold tracking-wider text-gray-400 uppercase"
+                                class="text-xs font-semibold tracking-wide text-ink-soft uppercase"
                             >
-                                Order ID
+                                Nomor pesanan
                             </p>
                             <span
-                                class="font-mono text-sm font-bold text-gray-900"
+                                class="font-mono text-sm font-semibold whitespace-nowrap text-ink"
                                 >#{{ order.order_number }}</span
                             >
                         </div>
                         <span
                             :class="orderStatusClass(order.order_status)"
-                            class="rounded-lg border px-2.5 py-1 text-xs font-bold tracking-wide uppercase"
+                            class="shrink-0 rounded-full border px-2.5 py-1 text-xs font-semibold whitespace-nowrap"
                         >
                             {{ orderStatusLabel(order.order_status) }}
                         </span>
                     </div>
 
                     <div
-                        class="grid grid-cols-2 gap-4 rounded-xl border border-gray-100 bg-gray-50 p-3"
+                        class="grid grid-cols-2 gap-4 rounded-xl border border-line bg-surface-warm p-3"
                     >
-                        <div>
+                        <div class="min-w-0">
                             <div
-                                class="mb-1 flex items-center gap-1.5 text-gray-400"
+                                class="mb-1 flex items-center gap-1.5 text-ink-soft"
                             >
-                                <Calendar class="h-3 w-3" />
-                                <span class="text-xs font-bold uppercase"
-                                    >Date</span
+                                <Calendar class="h-3 w-3" aria-hidden="true" />
+                                <span class="text-xs font-semibold uppercase"
+                                    >Tanggal</span
                                 >
                             </div>
-                            <p class="text-xs font-semibold text-gray-700">
+                            <p class="text-xs font-medium text-ink">
                                 {{ formatDate(order.created_at) }}
                             </p>
                         </div>
-                        <div>
+                        <div class="min-w-0">
                             <div
-                                class="mb-1 flex items-center gap-1.5 text-gray-400"
+                                class="mb-1 flex items-center gap-1.5 text-ink-soft"
                             >
-                                <ShoppingBag class="h-3 w-3" />
-                                <span class="text-xs font-bold uppercase"
+                                <ShoppingBag
+                                    class="h-3 w-3"
+                                    aria-hidden="true"
+                                />
+                                <span class="text-xs font-semibold uppercase"
                                     >Total</span
                                 >
                             </div>
-                            <p class="text-sm font-bold text-gray-900">
+                            <p
+                                class="truncate text-sm font-semibold text-ink tabular-nums"
+                            >
                                 {{ formatIDR(order.total_amount) }}
                             </p>
                         </div>
                     </div>
 
-                    <div
-                        v-if="
-                            ['shipped', 'completed', 'pending'].includes(
-                                order.order_status,
-                            )
-                        "
+                    <button
+                        v-if="canTrack(order)"
+                        type="button"
+                        class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-line bg-surface px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-surface-warm"
+                        @click="$emit('track', order)"
                     >
-                        <button
-                            v-if="
-                                ['shipped', 'completed'].includes(
-                                    order.order_status,
-                                )
-                            "
-                            @click="$emit('track', order)"
-                            class="flex w-full items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-bold text-gray-700 shadow-sm transition-all hover:bg-gray-50 active:scale-[0.98]"
-                        >
-                            <Truck class="h-4 w-4" /> Track Package
-                        </button>
+                        <Truck class="h-4 w-4" aria-hidden="true" />
+                        Lacak paket
+                    </button>
 
-                        <button
-                            v-else-if="
-                                order.order_status === 'pending' &&
-                                order.payment_method === 'online_payment' &&
-                                order.snap_token
-                            "
-                            @click="$emit('pay', order.snap_token)"
-                            class="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-bold text-white shadow-md shadow-brand-200 transition-all hover:bg-brand-700 active:scale-[0.98]"
-                        >
-                            <CreditCard class="h-4 w-4" /> Pay Now
-                        </button>
-                    </div>
+                    <button
+                        v-else-if="canPay(order)"
+                        type="button"
+                        class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
+                        @click="$emit('pay', order.snap_token)"
+                    >
+                        <CreditCard class="h-4 w-4" aria-hidden="true" />
+                        Bayar sekarang
+                    </button>
                 </div>
             </div>
 
             <div class="hidden overflow-x-auto md:block">
                 <table class="w-full text-left">
-                    <thead
-                        class="bg-gray-50 text-xs tracking-wider text-gray-500 uppercase"
-                    >
+                    <thead class="bg-surface-warm">
                         <tr>
-                            <th class="px-6 py-4 font-bold">Order ID</th>
-                            <th class="px-6 py-4 font-bold">Date</th>
-                            <th class="px-6 py-4 font-bold">Total</th>
-                            <th class="px-6 py-4 font-bold">Status</th>
-                            <th class="px-6 py-4 text-right font-bold">
-                                Action
+                            <th
+                                scope="col"
+                                class="px-6 py-4 text-xs font-semibold tracking-wide text-ink-soft uppercase"
+                            >
+                                Nomor pesanan
+                            </th>
+                            <th
+                                scope="col"
+                                class="px-6 py-4 text-xs font-semibold tracking-wide text-ink-soft uppercase"
+                            >
+                                Tanggal
+                            </th>
+                            <th
+                                scope="col"
+                                class="px-6 py-4 text-xs font-semibold tracking-wide text-ink-soft uppercase"
+                            >
+                                Total
+                            </th>
+                            <th
+                                scope="col"
+                                class="px-6 py-4 text-xs font-semibold tracking-wide text-ink-soft uppercase"
+                            >
+                                Status
+                            </th>
+                            <th
+                                scope="col"
+                                class="px-6 py-4 text-right text-xs font-semibold tracking-wide text-ink-soft uppercase"
+                            >
+                                Aksi
                             </th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-gray-50">
+                    <tbody class="divide-y divide-line">
                         <tr
                             v-for="order in orders"
                             :key="order.id"
-                            class="group transition-colors hover:bg-brand-50/20"
+                            class="transition-colors hover:bg-brand-50/40"
                         >
                             <td class="px-6 py-4">
                                 <span
-                                    class="font-mono font-bold text-gray-700 transition-colors group-hover:text-brand-600"
+                                    class="font-mono font-semibold whitespace-nowrap text-ink"
                                     >#{{ order.order_number }}</span
                                 >
                             </td>
-                            <td class="px-6 py-4 text-sm text-gray-600">
+                            <td
+                                class="px-6 py-4 text-sm whitespace-nowrap text-ink-soft"
+                            >
                                 {{ formatDate(order.created_at) }}
                             </td>
                             <td
-                                class="px-6 py-4 text-sm font-bold text-gray-900"
+                                class="px-6 py-4 text-sm font-semibold whitespace-nowrap text-ink tabular-nums"
                             >
                                 {{ formatIDR(order.total_amount) }}
                             </td>
@@ -178,41 +206,42 @@ defineEmits<{
                                     :class="
                                         orderStatusClass(order.order_status)
                                     "
-                                    class="rounded-full border px-3 py-1 text-xs font-bold tracking-wide uppercase"
+                                    class="inline-flex rounded-full border px-3 py-1 text-xs font-semibold whitespace-nowrap"
                                 >
                                     {{ orderStatusLabel(order.order_status) }}
                                 </span>
                             </td>
                             <td class="px-6 py-4 text-right">
                                 <button
-                                    v-if="
-                                        ['shipped', 'completed'].includes(
-                                            order.order_status,
-                                        )
-                                    "
+                                    v-if="canTrack(order)"
+                                    type="button"
+                                    class="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-brand-200 hover:bg-brand-50 hover:text-brand-700"
                                     @click="$emit('track', order)"
-                                    class="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-xs font-bold text-gray-700 shadow-sm transition-all hover:border-brand-200 hover:bg-gray-50 hover:text-brand-600"
                                 >
-                                    <Truck class="h-3.5 w-3.5" /> Track
+                                    <Truck
+                                        class="h-3.5 w-3.5"
+                                        aria-hidden="true"
+                                    />
+                                    Lacak
                                 </button>
 
                                 <button
-                                    v-else-if="
-                                        order.order_status === 'pending' &&
-                                        order.payment_method ===
-                                            'online_payment' &&
-                                        order.snap_token
-                                    "
+                                    v-else-if="canPay(order)"
+                                    type="button"
+                                    class="inline-flex items-center gap-1.5 rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-brand-700"
                                     @click="$emit('pay', order.snap_token)"
-                                    class="inline-flex items-center gap-1.5 rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm shadow-brand-200 transition-all hover:bg-brand-700"
                                 >
-                                    <CreditCard class="h-3.5 w-3.5" /> Pay Now
+                                    <CreditCard
+                                        class="h-3.5 w-3.5"
+                                        aria-hidden="true"
+                                    />
+                                    Bayar sekarang
                                 </button>
 
                                 <span
                                     v-else
-                                    class="text-xs font-medium text-gray-300 italic"
-                                    >No Action</span
+                                    class="text-xs font-medium text-ink-soft italic"
+                                    >—</span
                                 >
                             </td>
                         </tr>
@@ -223,18 +252,21 @@ defineEmits<{
 
         <div v-else class="px-6 py-16 text-center">
             <div
-                class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gray-50"
+                class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-brand-50"
             >
-                <ShoppingBag class="h-8 w-8 text-gray-300" />
+                <ShoppingBag
+                    class="h-7 w-7 text-brand-600"
+                    aria-hidden="true"
+                />
             </div>
-            <p class="mb-1 font-bold text-gray-900">No orders yet</p>
-            <p class="mb-4 text-sm text-gray-500">
-                Start shopping for your favorite products!
+            <p class="mb-1 font-semibold text-ink">Belum ada pesanan</p>
+            <p class="mb-4 text-sm text-ink-soft">
+                Mulai dari katalog untuk pembelian pertamamu.
             </p>
             <Link
                 href="/catalog"
-                class="font-bold text-brand-600 hover:underline"
-                >Start Shopping</Link
+                class="font-semibold text-brand-700 hover:underline"
+                >Mulai belanja</Link
             >
         </div>
     </div>

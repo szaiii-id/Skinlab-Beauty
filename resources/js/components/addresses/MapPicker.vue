@@ -10,17 +10,17 @@
                         @focus="showSearchResults = true"
                         type="text"
                         placeholder="Cari alamat, tempat, atau lokasi..."
-                        class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 transition-all duration-200 placeholder:text-gray-500 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                        class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 transition-all duration-200 placeholder:text-gray-500 focus:border-brand-500 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                     />
                     <div v-if="searching" class="absolute top-3 right-3">
                         <div
-                            class="h-5 w-5 animate-spin rounded-full border-b-2 border-blue-600"
+                            class="h-5 w-5 animate-spin rounded-full border-b-2 border-brand-600"
                         ></div>
                     </div>
                 </div>
                 <button
                     @click="useCurrentLocation"
-                    class="flex items-center space-x-2 rounded-xl bg-green-600 px-4 py-3 text-white transition-colors hover:bg-green-700"
+                    class="flex items-center space-x-2 rounded-xl bg-emerald-600 px-4 py-3 text-white transition-colors hover:bg-emerald-700"
                     :disabled="gettingLocation"
                     title="Gunakan lokasi saya"
                 >
@@ -76,14 +76,14 @@
                     v-for="(result, index) in searchResults"
                     :key="index"
                     @click="selectSearchResult(result)"
-                    class="group cursor-pointer border-b border-gray-100 px-4 py-3 transition-colors last:border-b-0 hover:bg-blue-50"
+                    class="group cursor-pointer border-b border-gray-100 px-4 py-3 transition-colors last:border-b-0 hover:bg-brand-50"
                 >
                     <div class="flex items-start space-x-3">
                         <div
-                            class="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-blue-100"
+                            class="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-brand-100"
                         >
                             <svg
-                                class="h-3 w-3 text-blue-600"
+                                class="h-3 w-3 text-brand-600"
                                 fill="none"
                                 stroke="currentColor"
                                 viewBox="0 0 24 24"
@@ -104,15 +104,15 @@
                         </div>
                         <div class="min-w-0 flex-1">
                             <p
-                                class="truncate text-sm font-medium text-gray-900 group-hover:text-blue-700"
+                                class="truncate text-sm font-medium text-gray-900 group-hover:text-brand-700"
                             >
                                 {{ result.display_name }}
                             </p>
                             <p
                                 v-if="result.postcode"
-                                class="mt-1 font-mono text-xs text-green-600"
+                                class="mt-1 font-mono text-xs text-emerald-600"
                             >
-                                📮 {{ result.postcode }}
+                                Kode pos {{ result.postcode }}
                             </p>
                         </div>
                     </div>
@@ -130,14 +130,14 @@
 
         <div
             v-if="selectedLocation"
-            class="rounded-lg border border-green-200 bg-green-50 p-4"
+            class="rounded-lg border border-emerald-200 bg-emerald-50 p-4"
         >
             <div class="flex items-start space-x-3">
                 <div
-                    class="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-green-100"
+                    class="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-emerald-100"
                 >
                     <svg
-                        class="h-3 w-3 text-green-600"
+                        class="h-3 w-3 text-emerald-600"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -151,31 +151,31 @@
                     </svg>
                 </div>
                 <div class="flex-1">
-                    <p class="mb-2 text-sm font-semibold text-green-800">
-                        📍 Lokasi Terpilih
+                    <p class="mb-2 text-sm font-semibold text-emerald-800">
+                        Lokasi terpilih
                     </p>
-                    <p class="text-sm leading-relaxed text-green-700">
+                    <p class="text-sm leading-relaxed text-emerald-700">
                         {{ selectedLocation.address }}
                     </p>
                     <div class="mt-2 grid grid-cols-2 gap-3 text-sm">
                         <div>
                             <p class="text-gray-600">Latitude</p>
-                            <p class="font-mono text-green-700">
+                            <p class="font-mono text-emerald-700">
                                 {{ selectedLocation.lat.toFixed(6) }}
                             </p>
                         </div>
                         <div>
                             <p class="text-gray-600">Longitude</p>
-                            <p class="font-mono text-green-700">
+                            <p class="font-mono text-emerald-700">
                                 {{ selectedLocation.lng.toFixed(6) }}
                             </p>
                         </div>
                     </div>
                     <p
                         v-if="selectedLocation.postal_code"
-                        class="mt-2 font-mono text-xs text-green-600"
+                        class="mt-2 font-mono text-xs text-emerald-600"
                     >
-                        📮 Postal Code: {{ selectedLocation.postal_code }}
+                        Kode pos: {{ selectedLocation.postal_code }}
                     </p>
                 </div>
             </div>
@@ -217,7 +217,7 @@
             class="flex items-center justify-center rounded-lg border border-gray-200 bg-gray-50 py-8"
         >
             <div
-                class="h-8 w-8 animate-spin rounded-full border-b-2 border-blue-600"
+                class="h-8 w-8 animate-spin rounded-full border-b-2 border-brand-600"
             ></div>
             <p class="ml-3 font-medium text-gray-700">Memuat peta...</p>
         </div>
@@ -261,7 +261,6 @@ const {
 
 <style scoped>
 .map-picker {
-    font-family: 'Inter', sans-serif;
     position: relative;
 }
 .map-container {
@@ -270,11 +269,10 @@ const {
 }
 #map {
     min-height: 320px;
-    background: #f8fafc;
+    background: var(--color-surface-warm);
 }
 :deep(.leaflet-container) {
-    background: #f8fafc;
-    font-family: 'Inter', sans-serif;
+    background: var(--color-surface-warm);
     font-size: 14px;
 }
 </style>

@@ -6,6 +6,8 @@ import {
     normalizeOrderStatus,
     orderStatusClass,
     orderStatusLabel,
+    paymentStatusClass,
+    paymentStatusLabel,
 } from './order-status';
 
 describe('normalizeOrderStatus', () => {
@@ -57,7 +59,7 @@ describe('orderStatusLabel', () => {
 describe('orderStatusClass', () => {
     it('returns a badge class for known statuses', () => {
         expect(orderStatusClass('pending')).toContain('bg-amber-100');
-        expect(orderStatusClass('schedule_pickup')).toContain('bg-pink-100');
+        expect(orderStatusClass('schedule_pickup')).toContain('bg-brand-100');
     });
 
     it('falls back to gray for unknown statuses', () => {
@@ -85,5 +87,43 @@ describe('status predicates', () => {
         expect(canCancelOrderStatus('processing')).toBe(true);
         expect(canCancelOrderStatus('shipped')).toBe(false);
         expect(canCancelOrderStatus('completed')).toBe(false);
+    });
+});
+
+describe('payment status helpers', () => {
+    it('labels known payment statuses in Indonesian', () => {
+        expect(paymentStatusLabel('paid')).toBe('Lunas');
+        expect(paymentStatusLabel('unpaid')).toBe('Belum dibayar');
+        expect(paymentStatusLabel('pending')).toBe('Menunggu pembayaran');
+        expect(paymentStatusLabel('expired')).toBe('Kedaluwarsa');
+        expect(paymentStatusLabel('failed')).toBe('Gagal');
+        expect(paymentStatusLabel('refunded')).toBe('Dana dikembalikan');
+        expect(paymentStatusLabel('cancelled')).toBe('Dibatalkan');
+    });
+
+    it('normalizes case and surrounding whitespace', () => {
+        expect(paymentStatusLabel(' PAID ')).toBe('Lunas');
+        expect(paymentStatusClass('Paid')).toContain('emerald');
+    });
+
+    it('falls back for empty input', () => {
+        expect(paymentStatusLabel('')).toBe('Belum dibayar');
+        expect(paymentStatusLabel(null)).toBe('Belum dibayar');
+        expect(paymentStatusLabel(undefined)).toBe('Belum dibayar');
+    });
+
+    it('title-cases unknown statuses for display', () => {
+        expect(paymentStatusLabel('partially_refunded')).toBe(
+            'Partially Refunded',
+        );
+    });
+
+    it('assigns semantic badge classes and a neutral fallback', () => {
+        expect(paymentStatusClass('paid')).toContain('emerald');
+        expect(paymentStatusClass('unpaid')).toContain('amber');
+        expect(paymentStatusClass('expired')).toContain('red');
+        expect(paymentStatusClass('refunded')).toContain('gray');
+        expect(paymentStatusClass('dibecker')).toContain('gray');
+        expect(paymentStatusClass(null)).toContain('gray');
     });
 });

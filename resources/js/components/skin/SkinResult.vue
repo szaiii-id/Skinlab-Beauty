@@ -39,7 +39,7 @@ defineEmits(['retake']);
                                 <span
                                     v-for="c in profile?.skin_concerns"
                                     :key="c"
-                                    class="rounded-full border border-white/30 bg-white/20 px-4 py-1.5 text-sm font-medium backdrop-blur-sm"
+                                    class="rounded-full border border-white/30 bg-white/20 px-4 py-1.5 text-sm font-medium"
                                 >
                                     {{ c }}
                                 </span>
@@ -48,7 +48,7 @@ defineEmits(['retake']);
 
                         <button
                             @click="$emit('retake')"
-                            class="flex items-center gap-2 rounded-xl border border-white/40 bg-white/20 px-5 py-2.5 text-sm font-bold text-white shadow-lg backdrop-blur-md transition-all hover:scale-105 hover:bg-white/30"
+                            class="flex items-center gap-2 rounded-xl border border-white/40 bg-white/20 px-5 py-2.5 text-sm font-bold text-white shadow-lg transition-all hover:bg-white/30"
                         >
                             <RefreshCw class="h-4 w-4" /> Retake Analysis
                         </button>
@@ -101,7 +101,7 @@ defineEmits(['retake']);
 
         <div class="space-y-6 md:hidden">
             <div
-                class="relative overflow-hidden rounded-[2rem] bg-brand-600 p-6 text-white shadow-lg ring-1 ring-black/5"
+                class="relative overflow-hidden rounded-2xl bg-brand-600 p-6 text-white shadow-lg ring-1 ring-black/5"
             >
                 <div
                     class="absolute top-0 right-0 -mt-10 -mr-10 h-32 w-32 rounded-full bg-white opacity-10 blur-2xl"
@@ -111,7 +111,7 @@ defineEmits(['retake']);
                     class="relative z-10 flex flex-col items-center text-center"
                 >
                     <div
-                        class="mb-4 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/20 px-3 py-1 text-xs font-bold tracking-widest uppercase shadow-sm backdrop-blur-md"
+                        class="mb-4 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/20 px-3 py-1 text-xs font-bold tracking-widest uppercase shadow-sm"
                     >
                         <Sparkles class="h-3 w-3" /> Result
                     </div>
@@ -126,7 +126,7 @@ defineEmits(['retake']);
                         <span
                             v-for="c in profile?.skin_concerns"
                             :key="c"
-                            class="rounded-lg border border-white/10 bg-black/10 px-3 py-1 text-xs font-bold backdrop-blur-sm"
+                            class="rounded-lg border border-white/10 bg-black/10 px-3 py-1 text-xs font-bold"
                         >
                             {{ c }}
                         </span>
@@ -134,7 +134,7 @@ defineEmits(['retake']);
 
                     <button
                         @click="$emit('retake')"
-                        class="flex w-full items-center justify-center gap-2 rounded-xl bg-white py-3 text-xs font-bold text-brand-600 shadow-sm transition-transform active:scale-95"
+                        class="flex w-full items-center justify-center gap-2 rounded-xl bg-white py-3 text-xs font-bold text-brand-600 shadow-sm active:scale-95"
                     >
                         <RefreshCw class="h-3.5 w-3.5" /> Retake Analysis
                     </button>

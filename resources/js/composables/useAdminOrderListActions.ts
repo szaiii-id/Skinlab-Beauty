@@ -96,18 +96,18 @@ export function useAdminOrderListActions(
 
     // Tabs
     const tabs = [
-        { id: 'all', label: 'All Orders', icon: FileText },
-        { id: 'pending', label: 'Pending', icon: Clock },
-        { id: 'processing', label: 'Processing', icon: ShoppingBag },
-        { id: 'schedule_pickup', label: 'Pickup Scheduled', icon: Calendar },
-        { id: 'shipped', label: 'Shipped', icon: Truck },
-        { id: 'completed', label: 'Completed', icon: CheckCircle },
+        { id: 'all', label: 'Semua', icon: FileText },
+        { id: 'pending', label: 'Menunggu', icon: Clock },
+        { id: 'processing', label: 'Diproses', icon: ShoppingBag },
+        { id: 'schedule_pickup', label: 'Pickup terjadwal', icon: Calendar },
+        { id: 'shipped', label: 'Dikirim', icon: Truck },
+        { id: 'completed', label: 'Selesai', icon: CheckCircle },
         {
             id: 'cancellation_requested',
-            label: 'Cancel Request',
+            label: 'Minta batal',
             icon: AlertCircle,
         },
-        { id: 'cancelled', label: 'Cancelled', icon: XCircle },
+        { id: 'cancelled', label: 'Dibatalkan', icon: XCircle },
     ];
 
     // Watchers

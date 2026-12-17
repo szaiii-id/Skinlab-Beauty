@@ -34,7 +34,7 @@ const clearEvidence = () => {
 <template>
     <div v-if="show">
         <div
-            class="fixed inset-0 z-[100] bg-gray-900/70 backdrop-blur-sm transition-opacity"
+            class="fixed inset-0 z-[100] bg-gray-900/70 transition-opacity"
             @click="$emit('close')"
         ></div>
 
@@ -84,7 +84,7 @@ const clearEvidence = () => {
                     <button
                         @click="submitReturn"
                         :disabled="form.processing"
-                        class="flex items-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-orange-200 transition-all hover:from-orange-600 hover:to-orange-700 disabled:cursor-not-allowed disabled:opacity-70"
+                        class="flex items-center gap-2 rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-amber-200 transition-all disabled:cursor-not-allowed disabled:opacity-70"
                     >
                         <span v-if="form.processing" class="animate-spin"
                             >⏳</span
@@ -149,7 +149,7 @@ const clearEvidence = () => {
                         <button
                             @click="submitReturn"
                             :disabled="form.processing"
-                            class="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 py-3.5 font-bold text-white shadow-lg shadow-orange-200 transition-transform active:scale-95"
+                            class="flex w-full items-center justify-center gap-2 rounded-xl bg-amber-500 py-3.5 font-bold text-white shadow-lg shadow-amber-200 active:scale-95"
                         >
                             <span v-if="form.processing" class="animate-spin"
                                 >⏳</span

@@ -26,9 +26,9 @@ const cardDesign = computed(() => {
     switch (props.tier) {
         case 'Gold':
             return {
-                bg: 'bg-gradient-to-br from-yellow-500 via-amber-300 to-yellow-600',
-                text: 'text-yellow-950', // Teks gelap agar kontras dengan emas
-                border: 'border-yellow-200',
+                bg: 'bg-amber-300',
+                text: 'text-amber-950', // Teks gelap agar kontras dengan emas
+                border: 'border-amber-200',
                 icon: Crown,
                 label: 'VIP GOLD',
                 shine: 'bg-white/30',
@@ -37,9 +37,9 @@ const cardDesign = computed(() => {
             };
         case 'Silver':
             return {
-                bg: 'bg-gradient-to-br from-slate-300 via-gray-100 to-slate-400',
-                text: 'text-slate-800', // Teks gelap
-                border: 'border-slate-200',
+                bg: 'bg-gray-100',
+                text: 'text-gray-800', // Teks gelap
+                border: 'border-gray-200',
                 icon: Gem,
                 label: 'PLATINUM SILVER',
                 shine: 'bg-white/40',
@@ -76,22 +76,22 @@ const cardDesign = computed(() => {
                 class="fixed inset-0 z-[9999] flex items-center justify-center p-4"
             >
                 <div
-                    class="absolute inset-0 bg-black/70 backdrop-blur-md transition-opacity"
+                    class="absolute inset-0 bg-black/70 transition-opacity"
                     @click="$emit('close')"
                 ></div>
 
                 <div
-                    class="relative flex w-full max-w-md scale-100 transform flex-col items-center transition-all"
+                    class="relative flex w-full max-w-md scale-100 flex-col items-center transition-all"
                 >
                     <button
                         @click="$emit('close')"
-                        class="absolute -top-12 right-0 rounded-full bg-white/10 p-2 text-white/80 backdrop-blur-sm transition-colors hover:bg-white/20 hover:text-white md:-right-12"
+                        class="absolute -top-12 right-0 rounded-full bg-white/10 p-2 text-white/80 transition-colors hover:bg-white/20 hover:text-white md:-right-12"
                     >
                         <X class="h-6 w-6" />
                     </button>
 
                     <div
-                        class="relative flex aspect-[1.58/1] w-full flex-col justify-between overflow-hidden rounded-3xl p-6 shadow-2xl transition-transform duration-500 select-none hover:scale-[1.02]"
+                        class="relative flex aspect-[1.58/1] w-full flex-col justify-between overflow-hidden rounded-2xl p-6 shadow-2xl duration-500 select-none"
                         :class="[cardDesign.bg, cardDesign.text]"
                     >
                         <div
@@ -135,16 +135,16 @@ const cardDesign = computed(() => {
                             class="relative z-10 mt-2 flex items-center justify-between"
                         >
                             <div
-                                class="relative h-9 w-12 overflow-hidden rounded-lg border border-yellow-600 bg-gradient-to-tr from-yellow-200 to-yellow-500 opacity-90 shadow-inner"
+                                class="relative h-9 w-12 overflow-hidden rounded-lg border border-amber-600 bg-amber-200 opacity-90 shadow-inner"
                             >
                                 <div
-                                    class="absolute top-1/2 h-[1px] w-full bg-yellow-700 opacity-50"
+                                    class="absolute top-1/2 h-[1px] w-full bg-amber-700 opacity-50"
                                 ></div>
                                 <div
-                                    class="absolute left-1/3 h-full w-[1px] bg-yellow-700 opacity-50"
+                                    class="absolute left-1/3 h-full w-[1px] bg-amber-700 opacity-50"
                                 ></div>
                                 <div
-                                    class="absolute right-1/3 h-full w-[1px] bg-yellow-700 opacity-50"
+                                    class="absolute right-1/3 h-full w-[1px] bg-amber-700 opacity-50"
                                 ></div>
                             </div>
 
@@ -212,7 +212,7 @@ const cardDesign = computed(() => {
                                     class="h-5 w-5 transition-all"
                                     :class="
                                         copied
-                                            ? 'scale-110 text-green-400'
+                                            ? 'scale-110 text-emerald-400'
                                             : 'text-white/70 group-hover:text-white'
                                     "
                                 />

@@ -164,7 +164,7 @@ const setActiveTab = (courierName: string) => {
                         {{ formatIDR(selectedService.price) }}
                     </span>
                     <ChevronDown
-                        class="h-5 w-5 text-gray-400 transition-transform duration-200"
+                        class="h-5 w-5 text-gray-400 duration-200"
                         :class="{ 'rotate-180': isOpen }"
                     />
                 </div>

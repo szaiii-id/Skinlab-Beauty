@@ -11,36 +11,36 @@ defineProps<{
 <template>
     <div class="animate-in space-y-6 fade-in">
         <div
-            class="flex items-center justify-between rounded-[2rem] bg-gradient-to-br from-slate-800 to-slate-900 p-8 text-white shadow-xl"
+            class="flex items-center justify-between rounded-2xl bg-gray-800 p-8 text-white shadow-xl"
         >
             <div>
                 <p
-                    class="text-sm font-bold tracking-widest text-slate-400 uppercase"
+                    class="text-sm font-bold tracking-widest text-gray-400 uppercase"
                 >
                     Total Asset Valuation (Warehouse)
                 </p>
                 <h2 class="mt-2 text-2xl font-black tracking-tight md:text-3xl">
                     {{ formatIDR(data.assetValue || 0) }}
                 </h2>
-                <p class="mt-4 text-sm text-slate-500">
+                <p class="mt-4 text-sm text-gray-500">
                     Accumulated value of
                     {{ data.totalStockCount }} physical items.
                 </p>
             </div>
-            <Package class="h-20 w-20 text-slate-700 opacity-50" />
+            <Package class="h-20 w-20 text-gray-700 opacity-50" />
         </div>
 
         <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
             <div
-                class="rounded-[2rem] border border-slate-50 bg-white p-8 shadow-sm"
+                class="rounded-2xl border border-gray-50 bg-white p-8 shadow-sm"
             >
                 <h3
-                    class="mb-4 flex items-center gap-2 font-bold text-slate-700"
+                    class="mb-4 flex items-center gap-2 font-bold text-gray-700"
                 >
-                    <ShieldAlert class="h-5 w-5 text-slate-500" />
+                    <ShieldAlert class="h-5 w-5 text-gray-500" />
                     Dead Stock Analysis
                 </h3>
-                <p class="mb-4 text-xs text-slate-500">
+                <p class="mb-4 text-xs text-gray-500">
                     Items with >50 qty but no sales in this period.
                 </p>
 
@@ -48,13 +48,13 @@ defineProps<{
                     <div
                         v-for="item in data.deadStockItems.slice(0, 5)"
                         :key="item.sku"
-                        class="flex items-center justify-between rounded border border-slate-100 bg-slate-50 p-2"
+                        class="flex items-center justify-between rounded border border-gray-100 bg-gray-50 p-2"
                     >
                         <div>
-                            <p class="text-sm font-bold text-slate-700">
+                            <p class="text-sm font-bold text-gray-700">
                                 {{ item.name }}
                             </p>
-                            <p class="text-xs text-slate-400">
+                            <p class="text-xs text-gray-400">
                                 {{ item.sku }}
                             </p>
                         </div>
@@ -70,14 +70,14 @@ defineProps<{
                 </div>
                 <div
                     v-else
-                    class="py-8 text-center text-sm text-slate-400 italic"
+                    class="py-8 text-center text-sm text-gray-400 italic"
                 >
                     Inventory turnover is healthy. No dead stock detected.
                 </div>
             </div>
 
             <div
-                class="rounded-[2rem] border border-slate-50 bg-white p-8 shadow-sm"
+                class="rounded-2xl border border-gray-50 bg-white p-8 shadow-sm"
             >
                 <h3
                     class="mb-4 flex items-center gap-2 font-bold text-rose-600"
@@ -94,7 +94,7 @@ defineProps<{
                     </span>
                     <span
                         v-if="data.lowStockItems?.length === 0"
-                        class="w-full py-8 text-center text-sm text-slate-400 italic"
+                        class="w-full py-8 text-center text-sm text-gray-400 italic"
                     >
                         All stock levels are sufficient.
                     </span>
@@ -103,16 +103,16 @@ defineProps<{
         </div>
 
         <div
-            class="overflow-hidden rounded-[2rem] border border-slate-50 bg-white shadow-sm"
+            class="overflow-hidden rounded-2xl border border-gray-50 bg-white shadow-sm"
         >
-            <div class="border-b border-slate-50 p-6">
-                <h3 class="font-bold text-slate-800">
+            <div class="border-b border-gray-50 p-6">
+                <h3 class="font-bold text-gray-800">
                     Recent Stock Movements (Audit Trail)
                 </h3>
             </div>
             <table class="responsive-table w-full text-left text-sm">
                 <thead
-                    class="bg-slate-50 text-xs font-bold text-slate-500 uppercase"
+                    class="bg-gray-50 text-xs font-bold text-gray-500 uppercase"
                 >
                     <tr>
                         <th class="px-6 py-4">Date</th>
@@ -123,27 +123,27 @@ defineProps<{
                         <th class="px-6 py-4 text-right">Current Stock</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-50">
+                <tbody class="divide-y divide-gray-50">
                     <tr
                         v-for="(log, i) in data.mutations"
                         :key="i"
-                        class="hover:bg-slate-50/50"
+                        class="hover:bg-gray-50/50"
                     >
                         <td
                             data-label="Date"
-                            class="px-6 py-4 font-mono text-slate-500"
+                            class="px-6 py-4 font-mono text-gray-500"
                         >
                             {{ log.date }}
                         </td>
                         <td
                             data-label="SKU"
-                            class="px-6 py-4 font-bold text-slate-700"
+                            class="px-6 py-4 font-bold text-gray-700"
                         >
                             {{ log.ref }}
                         </td>
                         <td
                             data-label="Product"
-                            class="px-6 py-4 text-slate-600"
+                            class="px-6 py-4 text-gray-600"
                         >
                             {{ log.item }}
                         </td>
@@ -156,7 +156,7 @@ defineProps<{
                                         log.type === 'IN',
                                     'border-rose-200 bg-rose-100 text-rose-700':
                                         log.type === 'OUT',
-                                    'border-blue-200 bg-blue-100 text-blue-700':
+                                    'border-brand-200 bg-brand-100 text-brand-700':
                                         log.type === 'MATCH',
                                 }"
                             >
@@ -170,14 +170,14 @@ defineProps<{
                             :class="{
                                 'text-emerald-600': log.type === 'IN',
                                 'text-rose-600': log.type === 'OUT',
-                                'text-blue-600': log.type === 'MATCH',
+                                'text-brand-600': log.type === 'MATCH',
                             }"
                         >
                             {{ log.change }}
                         </td>
                         <td
                             data-label="Current Stock"
-                            class="px-6 py-4 text-right font-mono text-slate-500"
+                            class="px-6 py-4 text-right font-mono text-gray-500"
                         >
                             {{ log.current_stock }}
                         </td>

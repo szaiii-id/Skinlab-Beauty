@@ -25,9 +25,9 @@ const variantClasses = {
         iconColor: 'text-brand-600',
     },
     blue: {
-        border: 'border-blue-100 border-l-blue-500',
-        iconBg: 'bg-blue-100',
-        iconColor: 'text-blue-600',
+        border: 'border-brand-100 border-l-brand-500',
+        iconBg: 'bg-brand-100',
+        iconColor: 'text-brand-600',
     },
 } as const;
 </script>
@@ -43,7 +43,7 @@ const variantClasses = {
     >
         <div
             v-if="show"
-            class="fixed top-24 right-4 z-[100] flex w-auto min-w-[300px] items-center gap-4 rounded-2xl border border-l-4 bg-white/95 p-4 shadow-xl backdrop-blur-md md:right-8"
+            class="fixed top-24 right-4 z-[100] flex w-auto min-w-[300px] items-center gap-4 rounded-2xl border border-l-4 bg-white/95 p-4 shadow-xl md:right-8"
             :class="variantClasses[variant].border"
         >
             <div

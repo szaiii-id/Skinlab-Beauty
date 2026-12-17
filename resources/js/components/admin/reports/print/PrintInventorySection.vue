@@ -14,33 +14,33 @@ defineProps<{
 
 <template>
     <div>
-        <div class="mb-8 rounded-2xl bg-slate-800 p-8 text-white shadow-lg">
+        <div class="mb-8 rounded-2xl bg-gray-800 p-8 text-white shadow-lg">
             <div class="flex items-center justify-between">
                 <div>
                     <p
-                        class="mb-1 text-sm font-bold tracking-widest text-slate-400 uppercase"
+                        class="mb-1 text-sm font-bold tracking-widest text-gray-400 uppercase"
                     >
                         Total Asset Valuation (Gudang)
                     </p>
                     <h2 class="font-serif text-5xl tracking-tight">
                         {{ formatIDR(data.assetValue || 0) }}
                     </h2>
-                    <p class="mt-2 text-sm text-slate-400">
+                    <p class="mt-2 text-sm text-gray-400">
                         Accumulated value of
                         {{ data.totalStockCount }} physical items.
                     </p>
                 </div>
-                <Package class="h-16 w-16 text-slate-600 opacity-50" />
+                <Package class="h-16 w-16 text-gray-600 opacity-50" />
             </div>
         </div>
 
         <div class="mb-12 grid grid-cols-2 gap-8">
-            <div class="overflow-hidden rounded-2xl border border-slate-200">
-                <div class="border-b border-slate-100 bg-slate-50 px-6 py-4">
+            <div class="overflow-hidden rounded-2xl border border-gray-200">
+                <div class="border-b border-gray-100 bg-gray-50 px-6 py-4">
                     <h3
-                        class="flex items-center gap-2 text-xs font-bold tracking-wide text-slate-700 uppercase"
+                        class="flex items-center gap-2 text-xs font-bold tracking-wide text-gray-700 uppercase"
                     >
-                        <ShieldAlert class="h-4 w-4 text-slate-500" />
+                        <ShieldAlert class="h-4 w-4 text-gray-500" />
                         Dead Stock (Slow Moving > 50 Qty)
                     </h3>
                 </div>
@@ -50,26 +50,26 @@ defineProps<{
                             <tr
                                 v-for="item in data.deadStockItems.slice(0, 5)"
                                 :key="item.sku"
-                                class="border-b border-slate-50 last:border-0"
+                                class="border-b border-gray-50 last:border-0"
                             >
-                                <td class="py-2 text-slate-600">
+                                <td class="py-2 text-gray-600">
                                     {{ item.name }}
                                 </td>
                                 <td class="py-2 text-right font-bold">
                                     {{ item.stock }} pcs
                                 </td>
-                                <td class="py-2 text-right text-slate-400">
+                                <td class="py-2 text-right text-gray-400">
                                     {{ formatIDR(item.value) }}
                                 </td>
                             </tr>
                         </table>
-                        <p class="mt-2 text-center text-xs text-slate-400">
+                        <p class="mt-2 text-center text-xs text-gray-400">
                             Recommended Action: Discount / Bundle
                         </p>
                     </div>
                     <p
                         v-else
-                        class="py-4 text-center text-sm text-slate-400 italic"
+                        class="py-4 text-center text-sm text-gray-400 italic"
                     >
                         Inventory turnover is healthy.
                     </p>
@@ -99,7 +99,7 @@ defineProps<{
                     </div>
                     <p
                         v-else
-                        class="py-4 text-center text-sm text-slate-400 italic"
+                        class="py-4 text-center text-sm text-gray-400 italic"
                     >
                         Stock levels are sufficient.
                     </p>

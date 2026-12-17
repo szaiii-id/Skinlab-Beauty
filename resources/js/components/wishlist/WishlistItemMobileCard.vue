@@ -132,7 +132,7 @@ defineEmits<{
             <div class="flex gap-2">
                 <Link
                     :href="`/products/${item.product_slug}/${item.product_id}`"
-                    class="rounded-xl border border-gray-200 bg-white p-2.5 text-gray-500 shadow-sm transition-colors hover:bg-gray-50 hover:text-blue-600"
+                    class="rounded-xl border border-gray-200 bg-white p-2.5 text-gray-500 shadow-sm transition-colors hover:bg-gray-50 hover:text-brand-600"
                 >
                     <Eye class="h-4 w-4" />
                 </Link>

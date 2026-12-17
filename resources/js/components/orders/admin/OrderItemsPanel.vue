@@ -13,7 +13,7 @@ defineProps<{
         class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm"
     >
         <div
-            class="flex items-center justify-between border-b border-gray-100 bg-gradient-to-r from-brand-50 to-transparent px-6 py-4"
+            class="flex items-center justify-between border-b border-gray-100 bg-brand-50 px-6 py-4"
         >
             <h3 class="flex items-center gap-3 text-lg font-bold text-gray-900">
                 <div
@@ -40,7 +40,7 @@ defineProps<{
                     <img
                         :src="
                             item.product_variant?.product?.image_url ||
-                            '/images/placeholder.png'
+                            '/images/placeholder.svg'
                         "
                         :alt="item.product_name"
                         class="h-full w-full object-cover"

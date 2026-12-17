@@ -50,6 +50,9 @@ class DashboardController extends Controller
 
             // Config Midtrans
             'midtrans_client_key' => config('midtrans.client_key'),
+            'midtrans_snap_url' => config('midtrans.is_production')
+                ? config('midtrans.snap_url_production')
+                : config('midtrans.snap_url_sandbox'),
         ]);
     }
 }

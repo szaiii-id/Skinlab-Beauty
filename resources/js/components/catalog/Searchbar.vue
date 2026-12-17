@@ -173,7 +173,7 @@ const hasResults = computed(() => searchResults.value.length > 0);
 
                     <div v-else>
                         <p
-                            class="sticky top-0 z-10 border-b border-gray-100 bg-gray-50/80 px-4 py-2.5 text-xs font-bold tracking-wider text-gray-400 uppercase backdrop-blur-md"
+                            class="sticky top-0 z-10 border-b border-gray-100 bg-gray-50/80 px-4 py-2.5 text-xs font-bold tracking-wider text-gray-400 uppercase"
                         >
                             Suggestions
                         </p>
@@ -189,7 +189,7 @@ const hasResults = computed(() => searchResults.value.length > 0);
                                 <img
                                     :src="
                                         product.image_url ||
-                                        '/images/placeholder.png'
+                                        '/images/placeholder.svg'
                                     "
                                     :alt="product.name"
                                     class="h-10 w-10 rounded-lg border border-gray-100 object-cover transition-colors group-hover:border-brand-200"
@@ -219,7 +219,7 @@ const hasResults = computed(() => searchResults.value.length > 0);
 
                 <div
                     v-if="hasResults"
-                    class="border-t border-gray-100 bg-gray-50/50 p-2 backdrop-blur-sm"
+                    class="border-t border-gray-100 bg-gray-50/50 p-2"
                 >
                     <button
                         @click="handleViewAllResults"

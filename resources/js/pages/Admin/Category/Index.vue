@@ -281,11 +281,11 @@ const {
         >
             <div
                 @click="closeModal"
-                class="absolute inset-0 bg-gray-900/60 backdrop-blur-sm transition-opacity"
+                class="absolute inset-0 bg-gray-900/60 transition-opacity"
             ></div>
 
             <div
-                class="relative z-10 w-full max-w-md transform overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-2xl transition-all"
+                class="relative z-10 w-full max-w-md overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-2xl transition-all"
             >
                 <div
                     class="flex items-center justify-between border-b border-gray-100 bg-gray-50/50 px-6 py-4"

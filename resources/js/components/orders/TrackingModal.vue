@@ -29,7 +29,7 @@ const emit = defineEmits<{
 <template>
     <div v-if="show">
         <div
-            class="fixed inset-0 z-[90] bg-black/60 backdrop-blur-sm transition-opacity"
+            class="fixed inset-0 z-[90] bg-black/60 transition-opacity"
             @click="emit('close')"
         ></div>
 
@@ -37,7 +37,7 @@ const emit = defineEmits<{
             class="pointer-events-none fixed inset-0 z-[100] hidden animate-in items-center justify-center p-4 duration-200 fade-in md:flex"
         >
             <div
-                class="pointer-events-auto flex max-h-[85vh] w-full max-w-lg flex-col overflow-hidden rounded-3xl border border-gray-100 bg-white shadow-2xl ring-1 ring-gray-200"
+                class="pointer-events-auto flex max-h-[85vh] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-2xl ring-1 ring-gray-200"
             >
                 <div
                     class="sticky top-0 z-10 flex items-center justify-between border-b border-gray-100 bg-white px-6 py-5"

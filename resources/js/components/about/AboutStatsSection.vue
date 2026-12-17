@@ -1,7 +1,9 @@
 <script setup lang="ts">
 /**
- * Animated counter statistics band (products/customers/years).
- * Extracted verbatim from pages/About.vue.
+ * Statistics band on the public About page.
+ *
+ * Values are measured by AboutController. When the store is small the page
+ * shows the real figures instead of marketing placeholders.
  */
 defineProps<{
     counters: Record<string, number>;
@@ -9,46 +11,42 @@ defineProps<{
 </script>
 
 <template>
-    <section class="bg-white py-12 lg:py-16">
+    <section class="border-y border-line bg-surface py-12 lg:py-16">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div
-                class="grid grid-cols-1 gap-8 divide-y divide-gray-100 text-center md:grid-cols-3 md:divide-y-0"
+                class="grid grid-cols-1 gap-8 divide-y divide-line text-center md:grid-cols-3 md:divide-y-0"
             >
                 <div class="animate-on-scroll p-6">
                     <div
-                        class="mb-2 text-4xl font-bold text-brand-600 lg:text-5xl"
+                        class="mb-2 text-4xl font-semibold text-brand-700 tabular-nums lg:text-5xl"
                     >
-                        {{ counters.products }}+
+                        {{ counters.products }}
                     </div>
-                    <div class="font-medium text-gray-600">
-                        Curated Products
-                    </div>
-                    <p class="mt-2 text-sm text-gray-500">
-                        Meticulously selected for quality
+                    <div class="font-medium text-ink">Produk terkurasi</div>
+                    <p class="mt-2 text-sm text-ink-soft">
+                        Dipilih untuk kualitas dan keamanan kulit.
                     </p>
                 </div>
                 <div class="animate-on-scroll p-6">
                     <div
-                        class="mb-2 text-4xl font-bold text-brand-600 lg:text-5xl"
+                        class="mb-2 text-4xl font-semibold text-brand-700 tabular-nums lg:text-5xl"
                     >
-                        {{ counters.customers.toLocaleString() }}+
+                        {{ counters.customers.toLocaleString('id-ID') }}
                     </div>
-                    <div class="font-medium text-gray-600">Happy Customers</div>
-                    <p class="mt-2 text-sm text-gray-500">
-                        Transforming skincare routines
+                    <div class="font-medium text-ink">Pelanggan terdaftar</div>
+                    <p class="mt-2 text-sm text-ink-soft">
+                        Merawat kulit bersama SkinLab Beauty.
                     </p>
                 </div>
                 <div class="animate-on-scroll p-6">
                     <div
-                        class="mb-2 text-4xl font-bold text-brand-600 lg:text-5xl"
+                        class="mb-2 text-4xl font-semibold text-brand-700 tabular-nums lg:text-5xl"
                     >
-                        {{ counters.years }}+
+                        {{ counters.skin_analyses }}
                     </div>
-                    <div class="font-medium text-gray-600">
-                        Years of Excellence
-                    </div>
-                    <p class="mt-2 text-sm text-gray-500">
-                        Dedicated to beauty innovation
+                    <div class="font-medium text-ink">Analisis kulit</div>
+                    <p class="mt-2 text-sm text-ink-soft">
+                        Rekomendasi rutinitas yang dipersonalisasi.
                     </p>
                 </div>
             </div>

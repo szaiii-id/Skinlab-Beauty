@@ -35,7 +35,7 @@ const submit = () => {
                     : 'New staff member registered.',
                 icon: 'success',
                 confirmButtonColor: '#f43f5e',
-                customClass: { popup: 'rounded-3xl font-sans' },
+                customClass: { popup: 'rounded-2xl font-sans' },
             });
         },
         onError: () => {
@@ -44,7 +44,7 @@ const submit = () => {
                 text: 'Please check the input fields.',
                 icon: 'error',
                 confirmButtonColor: '#f43f5e',
-                customClass: { popup: 'rounded-3xl font-sans' },
+                customClass: { popup: 'rounded-2xl font-sans' },
             });
         },
     };
@@ -64,7 +64,7 @@ const submit = () => {
                 <div class="flex items-center gap-4">
                     <Link
                         :href="route('admin.staff.index')"
-                        class="rounded-full border border-slate-100 bg-white p-3 text-slate-400 transition-all hover:text-slate-600 hover:shadow-md"
+                        class="rounded-full border border-gray-100 bg-white p-3 text-gray-400 transition-all hover:text-gray-600 hover:shadow-md"
                     >
                         <svg
                             class="h-5 w-5"
@@ -81,14 +81,14 @@ const submit = () => {
                         </svg>
                     </Link>
                     <div>
-                        <h1 class="text-2xl font-bold text-slate-800">
+                        <h1 class="text-2xl font-bold text-gray-800">
                             {{
                                 isEdit
                                     ? 'Edit Staff Profile'
                                     : 'Register New Staff'
                             }}
                         </h1>
-                        <p class="text-sm text-slate-500">
+                        <p class="text-sm text-gray-500">
                             Fill in the details to assign access.
                         </p>
                     </div>
@@ -97,7 +97,7 @@ const submit = () => {
                 <button
                     v-if="isEdit"
                     @click="showIdCardModal = true"
-                    class="flex items-center gap-2 rounded-xl bg-indigo-50 px-4 py-2 text-sm font-bold text-indigo-600 transition-colors hover:bg-indigo-100"
+                    class="flex items-center gap-2 rounded-xl bg-brand-50 px-4 py-2 text-sm font-bold text-brand-600 transition-colors hover:bg-brand-100"
                 >
                     <svg
                         class="h-4 w-4"
@@ -117,25 +117,25 @@ const submit = () => {
             </div>
 
             <div
-                class="rounded-[2rem] border border-slate-50 bg-white p-8 shadow-sm"
+                class="rounded-2xl border border-gray-50 bg-white p-8 shadow-sm"
             >
                 <form @submit.prevent="submit" class="space-y-8">
                     <div class="space-y-5">
                         <h3
-                            class="text-sm font-bold tracking-wider text-slate-400 uppercase"
+                            class="text-sm font-bold tracking-wider text-gray-400 uppercase"
                         >
                             Personal Information
                         </h3>
                         <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
                             <div class="space-y-2">
                                 <label
-                                    class="text-sm font-semibold text-slate-700"
+                                    class="text-sm font-semibold text-gray-700"
                                     >Full Name</label
                                 >
                                 <input
                                     v-model="form.name"
                                     type="text"
-                                    class="w-full rounded-2xl border-none bg-slate-50 px-5 py-3.5 font-medium text-slate-800 placeholder-slate-400 transition-all focus:bg-white focus:ring-2 focus:ring-brand-100"
+                                    class="w-full rounded-2xl border-none bg-gray-50 px-5 py-3.5 font-medium text-gray-800 placeholder-gray-400 transition-all focus:bg-white focus:ring-2 focus:ring-brand-100"
                                     placeholder="e.g. Sarah Jenkins"
                                     required
                                 />
@@ -148,13 +148,13 @@ const submit = () => {
                             </div>
                             <div class="space-y-2">
                                 <label
-                                    class="text-sm font-semibold text-slate-700"
+                                    class="text-sm font-semibold text-gray-700"
                                     >Email Address</label
                                 >
                                 <input
                                     v-model="form.email"
                                     type="email"
-                                    class="w-full rounded-2xl border-none bg-slate-50 px-5 py-3.5 font-medium text-slate-800 placeholder-slate-400 transition-all focus:bg-white focus:ring-2 focus:ring-brand-100"
+                                    class="w-full rounded-2xl border-none bg-gray-50 px-5 py-3.5 font-medium text-gray-800 placeholder-gray-400 transition-all focus:bg-white focus:ring-2 focus:ring-brand-100"
                                     placeholder="staff@skinlab.com"
                                     required
                                 />
@@ -168,11 +168,11 @@ const submit = () => {
                         </div>
                     </div>
 
-                    <hr class="border-slate-100" />
+                    <hr class="border-gray-100" />
 
                     <div class="space-y-5">
                         <h3
-                            class="text-sm font-bold tracking-wider text-slate-400 uppercase"
+                            class="text-sm font-bold tracking-wider text-gray-400 uppercase"
                         >
                             Access Level
                         </h3>
@@ -185,12 +185,12 @@ const submit = () => {
                                     class="peer sr-only"
                                 />
                                 <div
-                                    class="relative h-full rounded-2xl border-2 border-slate-100 bg-white p-5 transition-all peer-checked:border-amber-400 peer-checked:bg-amber-50/50 hover:border-amber-200"
+                                    class="relative h-full rounded-2xl border-2 border-gray-100 bg-white p-5 transition-all peer-checked:border-amber-400 peer-checked:bg-amber-50/50 hover:border-amber-200"
                                 >
                                     <div class="mb-2 font-bold text-amber-500">
                                         Warehouse
                                     </div>
-                                    <p class="text-xs text-slate-400">
+                                    <p class="text-xs text-gray-400">
                                         Manage products & stock.
                                     </p>
                                 </div>
@@ -203,12 +203,12 @@ const submit = () => {
                                     class="peer sr-only"
                                 />
                                 <div
-                                    class="relative h-full rounded-2xl border-2 border-slate-100 bg-white p-5 transition-all peer-checked:border-indigo-400 peer-checked:bg-indigo-50/50 hover:border-indigo-200"
+                                    class="relative h-full rounded-2xl border-2 border-gray-100 bg-white p-5 transition-all peer-checked:border-brand-400 peer-checked:bg-brand-50/50 hover:border-brand-200"
                                 >
-                                    <div class="mb-2 font-bold text-indigo-500">
+                                    <div class="mb-2 font-bold text-brand-500">
                                         Marketing
                                     </div>
-                                    <p class="text-xs text-slate-400">
+                                    <p class="text-xs text-gray-400">
                                         Manage orders & chat.
                                     </p>
                                 </div>
@@ -221,12 +221,12 @@ const submit = () => {
                                     class="peer sr-only"
                                 />
                                 <div
-                                    class="relative h-full rounded-2xl border-2 border-slate-100 bg-white p-5 transition-all peer-checked:border-brand-600 peer-checked:bg-brand-50/50 hover:border-brand-100"
+                                    class="relative h-full rounded-2xl border-2 border-gray-100 bg-white p-5 transition-all peer-checked:border-brand-600 peer-checked:bg-brand-50/50 hover:border-brand-100"
                                 >
                                     <div class="mb-2 font-bold text-brand-600">
                                         Super Admin
                                     </div>
-                                    <p class="text-xs text-slate-400">
+                                    <p class="text-xs text-gray-400">
                                         Full Access.
                                     </p>
                                 </div>
@@ -240,16 +240,16 @@ const submit = () => {
                         </p>
                     </div>
 
-                    <hr class="border-slate-100" />
+                    <hr class="border-gray-100" />
 
                     <div class="space-y-5">
                         <h3
-                            class="text-sm font-bold tracking-wider text-slate-400 uppercase"
+                            class="text-sm font-bold tracking-wider text-gray-400 uppercase"
                         >
                             Security
                         </h3>
                         <div class="space-y-2">
-                            <label class="text-sm font-semibold text-slate-700">
+                            <label class="text-sm font-semibold text-gray-700">
                                 {{
                                     isEdit
                                         ? 'New Password (Optional)'
@@ -259,7 +259,7 @@ const submit = () => {
                             <input
                                 v-model="form.password"
                                 type="password"
-                                class="w-full rounded-2xl border-none bg-slate-50 px-5 py-3.5 font-medium text-slate-800 placeholder-slate-400 transition-all focus:bg-white focus:ring-2 focus:ring-brand-100"
+                                class="w-full rounded-2xl border-none bg-gray-50 px-5 py-3.5 font-medium text-gray-800 placeholder-gray-400 transition-all focus:bg-white focus:ring-2 focus:ring-brand-100"
                                 :placeholder="
                                     isEdit
                                         ? 'Leave empty to keep current password'
@@ -278,13 +278,13 @@ const submit = () => {
                     <div class="flex gap-4 pt-6">
                         <Link
                             :href="route('admin.staff.index')"
-                            class="rounded-2xl border border-slate-200 px-8 py-4 font-bold text-slate-600 transition-colors hover:bg-slate-50"
+                            class="rounded-2xl border border-gray-200 px-8 py-4 font-bold text-gray-600 transition-colors hover:bg-gray-50"
                             >Cancel</Link
                         >
                         <button
                             type="submit"
                             :disabled="form.processing"
-                            class="flex-1 transform rounded-2xl bg-brand-600 px-8 py-4 font-bold text-white shadow-xl shadow-brand-100 transition-all hover:-translate-y-1 hover:bg-brand-700"
+                            class="flex-1 rounded-2xl bg-brand-600 px-8 py-4 font-bold text-white shadow-xl shadow-brand-100 transition-all hover:-translate-y-1 hover:bg-brand-700"
                         >
                             {{
                                 isEdit ? 'Save Changes' : 'Create Staff Account'

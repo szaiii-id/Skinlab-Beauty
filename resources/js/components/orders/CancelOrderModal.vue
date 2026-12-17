@@ -87,7 +87,7 @@ const submitCancel = () => {
 <template>
     <div v-if="show">
         <div
-            class="fixed inset-0 z-[100] bg-gray-900/60 backdrop-blur-sm transition-opacity"
+            class="fixed inset-0 z-[100] bg-gray-900/60 transition-opacity"
             @click="$emit('close')"
         ></div>
 
@@ -95,7 +95,7 @@ const submitCancel = () => {
             class="pointer-events-none fixed inset-0 z-[101] hidden items-center justify-center p-4 md:flex"
         >
             <div
-                class="pointer-events-auto flex max-h-[90vh] w-full max-w-lg animate-in flex-col overflow-hidden rounded-3xl bg-white shadow-2xl ring-1 ring-gray-100 duration-200 zoom-in-95"
+                class="pointer-events-auto flex max-h-[90vh] w-full max-w-lg animate-in flex-col overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-gray-100 duration-200 zoom-in-95"
             >
                 <div
                     class="flex shrink-0 items-center justify-between border-b border-gray-100 bg-white px-8 py-6"
@@ -291,6 +291,7 @@ const submitCancel = () => {
                         </p>
                     </div>
                     <button
+                        aria-label="Tutup"
                         @click="$emit('close')"
                         class="rounded-full bg-gray-100 p-2 text-gray-500"
                     >
@@ -335,7 +336,7 @@ const submitCancel = () => {
                             <label
                                 v-for="(option, index) in cancelOptions"
                                 :key="index"
-                                class="flex items-center justify-between rounded-xl border border-gray-100 bg-white p-4 shadow-sm transition-transform active:scale-[0.98]"
+                                class="flex items-center justify-between rounded-xl border border-gray-100 bg-white p-4 shadow-sm active:scale-[0.98]"
                                 :class="{
                                     'border-brand-500 ring-2 ring-brand-500':
                                         selectedReason === option,

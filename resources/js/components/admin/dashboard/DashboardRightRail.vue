@@ -1,133 +1,135 @@
 <script setup lang="ts">
 import type { DashboardSummary, StockLogRow } from '@/lib/admin-types';
-import { Link, Package, Star } from 'lucide-vue-next';
+import { Link } from '@inertiajs/vue3';
+import { ArrowRight, Package, Star } from 'lucide-vue-next';
+import { computed } from 'vue';
 
 /**
  * Right rail: live stock activity log and global rating card.
  * Extracted verbatim from pages/Admin/Dashboard.vue.
  */
-defineProps<{
+const props = defineProps<{
     stockLog: StockLogRow[];
     summary: DashboardSummary;
 }>();
+
+const TYPE_LABELS: Record<string, string> = {
+    IN: 'Stok masuk',
+    OUT: 'Stok keluar',
+    MATCH: 'Hasil opname',
+};
+
+const rating = computed(() => Number(props.summary.avg_rating) || 0);
 </script>
 
 <template>
-    <div class="space-y-8">
-        <div
-            class="h-fit rounded-[2rem] border border-slate-100 bg-white p-6 shadow-sm"
-        >
-            <div class="mb-6 flex items-center justify-between">
-                <h3 class="flex items-center gap-2 font-bold text-slate-800">
-                    <Package class="h-4 w-4 text-slate-400" /> Live Stock
-                    Activity
+    <div class="space-y-4">
+        <div class="rounded-2xl border border-line bg-surface p-5 sm:p-6">
+            <div class="mb-4 flex items-center justify-between gap-3">
+                <h3
+                    class="flex items-center gap-2 text-sm font-semibold text-ink"
+                >
+                    <Package class="h-4 w-4 text-ink-soft" aria-hidden="true" />
+                    Aktivitas Stok
                 </h3>
                 <span
-                    class="rounded bg-slate-100 px-2 py-1 text-xs font-bold text-slate-500"
-                    >REALTIME</span
+                    class="rounded-full bg-surface-warm px-2 py-0.5 text-xs font-medium text-ink-soft"
                 >
+                    Waktu nyata
+                </span>
             </div>
-            <div class="space-y-0">
-                <div
+
+            <ul class="space-y-3">
+                <li
                     v-for="(log, i) in stockLog"
                     :key="i"
-                    class="group relative flex gap-4 pb-6 last:pb-0"
+                    class="flex items-start gap-3"
                 >
-                    <div
-                        v-if="i !== stockLog.length - 1"
-                        class="absolute top-8 bottom-0 left-[19px] w-0.5 bg-slate-100 transition group-hover:bg-slate-200"
-                    ></div>
-
-                    <div
-                        class="z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 bg-white transition-all group-hover:scale-110"
-                        :class="{
-                            'border-emerald-100 text-emerald-600':
-                                log.type === 'IN',
-                            'border-brand-100 text-brand-700':
-                                log.type === 'OUT',
-                            'border-blue-100 text-blue-600':
-                                log.type === 'MATCH',
-                        }"
+                    <span
+                        class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold"
+                        :class="
+                            log.type === 'IN'
+                                ? 'bg-emerald-50 text-emerald-700'
+                                : log.type === 'OUT'
+                                  ? 'bg-brand-50 text-brand-700'
+                                  : 'bg-gray-100 text-ink-soft'
+                        "
+                        aria-hidden="true"
                     >
-                        <span class="text-xs font-black">{{
-                            log.type === 'MATCH'
-                                ? '='
-                                : log.type === 'IN'
-                                  ? '+'
-                                  : '-'
-                        }}</span>
-                    </div>
-
-                    <div>
-                        <p class="font-mono text-xs text-slate-400">
-                            {{ log.time }}
-                        </p>
-                        <p
-                            class="mt-0.5 text-sm leading-tight font-bold text-slate-700"
-                        >
+                        {{
+                            log.type === 'IN'
+                                ? '+'
+                                : log.type === 'OUT'
+                                  ? '−'
+                                  : '='
+                        }}
+                    </span>
+                    <div class="min-w-0">
+                        <p class="truncate text-sm font-medium text-ink">
                             {{ log.item }}
                         </p>
-                        <p
-                            class="mt-1 text-xs font-bold tracking-wide uppercase"
-                            :class="{
-                                'text-emerald-600': log.type === 'IN',
-                                'text-brand-700': log.type === 'OUT',
-                                'text-blue-600': log.type === 'MATCH',
-                            }"
-                        >
-                            {{ log.type }}
-                            {{
-                                log.change !== 0
-                                    ? Math.abs(log.change) + ' pcs'
-                                    : '(Opname Verified)'
-                            }}
+                        <p class="text-xs text-ink-soft">
+                            {{ log.time }} ·
+                            {{ TYPE_LABELS[log.type] ?? log.type }}
+                            <template v-if="log.change !== 0">
+                                ({{ Math.abs(log.change) }} pcs)
+                            </template>
                         </p>
                     </div>
-                </div>
-                <div
-                    v-if="stockLog.length === 0"
-                    class="py-8 text-center text-sm text-slate-400 italic"
-                >
-                    No stock movement recorded recently.
-                </div>
-            </div>
+                </li>
+            </ul>
+
+            <p
+                v-if="stockLog.length === 0"
+                class="py-6 text-center text-sm text-ink-soft"
+            >
+                Belum ada pergerakan stok.
+            </p>
         </div>
 
-        <div
-            class="rounded-[2rem] bg-gradient-to-br from-slate-800 to-slate-900 p-6 text-white shadow-lg"
-        >
-            <div class="flex items-start justify-between">
+        <div class="rounded-2xl border border-line bg-surface p-5 sm:p-6">
+            <div class="flex items-start justify-between gap-3">
                 <div>
                     <p
-                        class="text-xs font-bold tracking-widest uppercase opacity-60"
+                        class="text-xs font-semibold tracking-wide text-ink-soft uppercase"
                     >
-                        Global Rating
+                        Rating Keseluruhan
                     </p>
-                    <h3 class="mt-2 text-3xl font-black">
-                        {{ summary.avg_rating }}
-                    </h3>
-                    <div class="mt-2 flex gap-1 text-yellow-400">
+                    <p
+                        class="mt-2 text-2xl font-semibold text-ink tabular-nums"
+                    >
+                        {{ rating.toFixed(1) }}
+                    </p>
+                    <div class="mt-1.5 flex items-center gap-0.5">
                         <Star
                             v-for="n in 5"
                             :key="n"
                             class="h-4 w-4"
                             :class="
-                                n <= Math.round(Number(summary.avg_rating))
-                                    ? 'fill-current'
-                                    : 'opacity-30'
+                                n <= Math.round(rating)
+                                    ? 'fill-amber-500 text-amber-500'
+                                    : 'text-gray-300'
                             "
+                            aria-hidden="true"
                         />
+                        <span class="ml-2 text-xs text-ink-soft">
+                            {{ summary.total_reviews }} ulasan
+                        </span>
                     </div>
                 </div>
-                <div class="rounded-full bg-white/10 p-3 backdrop-blur-sm">
-                    <Star class="h-6 w-6 text-yellow-400" />
-                </div>
+                <span
+                    class="rounded-lg bg-brand-50 p-2 text-brand-700"
+                    aria-hidden="true"
+                >
+                    <Star class="h-5 w-5" />
+                </span>
             </div>
             <Link
                 :href="route('admin.reviews.index')"
-                class="mt-6 block w-full rounded-xl bg-white/10 py-2 text-center text-xs font-bold transition hover:bg-white/20"
+                class="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-brand-700 hover:text-brand-600"
             >
-                Read Reviews
+                Lihat ulasan
+                <ArrowRight class="h-3 w-3" />
             </Link>
         </div>
     </div>

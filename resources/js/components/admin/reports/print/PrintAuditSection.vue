@@ -15,27 +15,27 @@ defineProps<{
 
 <template>
     <div class="space-y-8">
-        <div class="mb-8 rounded-2xl bg-slate-800 p-6 text-white shadow-sm">
+        <div class="mb-8 rounded-2xl bg-gray-800 p-6 text-white shadow-sm">
             <p
-                class="mb-1 text-xs font-bold tracking-widest text-slate-400 uppercase opacity-70"
+                class="mb-1 text-xs font-bold tracking-widest text-gray-400 uppercase opacity-70"
             >
                 Inventory Loss (Opname)
             </p>
             <h2 class="font-serif text-4xl text-white">
                 {{ formatIDR(data.opnameLoss || 0) }}
             </h2>
-            <p class="mt-2 text-xs text-slate-400">
+            <p class="mt-2 text-xs text-gray-400">
                 Financial impact from missing stock (Physical &lt; System).
             </p>
         </div>
 
         <h3
-            class="mb-4 flex items-center gap-2 border-b pb-2 font-bold tracking-widest text-slate-800 uppercase"
+            class="mb-4 flex items-center gap-2 border-b pb-2 font-bold tracking-widest text-gray-800 uppercase"
         >
             <ShieldAlert class="h-4 w-4" /> Security Audit: Banned/Flagged Users
         </h3>
-        <table class="w-full border border-slate-200 text-sm">
-            <thead class="bg-slate-50">
+        <table class="w-full border border-gray-200 text-sm">
+            <thead class="bg-gray-50">
                 <tr>
                     <th class="p-3 text-left">Date</th>
                     <th class="p-3 text-left">User Targeted</th>
@@ -48,12 +48,12 @@ defineProps<{
                 <tr
                     v-for="ban in data.bannedUsers"
                     :key="ban.id"
-                    class="border-b border-slate-100"
+                    class="border-b border-gray-100"
                 >
-                    <td class="p-3 font-mono text-xs text-slate-500">
+                    <td class="p-3 font-mono text-xs text-gray-500">
                         {{ formatDate(ban.created_at) }}
                     </td>
-                    <td class="p-3 font-bold text-slate-800">
+                    <td class="p-3 font-bold text-gray-800">
                         {{ ban.user?.name }}
                     </td>
                     <td class="p-3 text-brand-700">
@@ -68,7 +68,7 @@ defineProps<{
                             :class="
                                 ban.status === 'approved'
                                     ? 'border-brand-100 bg-brand-100 text-brand-700'
-                                    : 'bg-slate-100 text-slate-600'
+                                    : 'bg-gray-100 text-gray-600'
                             "
                         >
                             {{ ban.status }}
@@ -78,7 +78,7 @@ defineProps<{
                 <tr v-if="!data.bannedUsers || data.bannedUsers.length === 0">
                     <td
                         colspan="5"
-                        class="p-8 text-center text-slate-400 italic"
+                        class="p-8 text-center text-gray-400 italic"
                     >
                         No security incidents or ban requests found in this
                         period.

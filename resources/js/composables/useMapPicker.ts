@@ -1,5 +1,6 @@
 import type { SelectedLocation } from '@/lib/address-types';
 import type { Map as LeafletMap, LeafletMouseEvent, Marker } from 'leaflet';
+import Swal from 'sweetalert2';
 import { nextTick, onMounted, onUnmounted, ref } from 'vue';
 
 interface PhotonResult {
@@ -294,7 +295,12 @@ export function useMapPicker(
     const useCurrentLocation = () => {
         gettingLocation.value = true;
         if (!navigator.geolocation) {
-            alert('Geolocation tidak didukung');
+            Swal.fire({
+                icon: 'error',
+                title: 'Lokasi tidak didukung',
+                text: 'Browser kamu tidak mendukung deteksi lokasi. Isi alamat secara manual di formulir.',
+                confirmButtonText: 'Mengerti',
+            });
             gettingLocation.value = false;
             return;
         }
@@ -307,7 +313,12 @@ export function useMapPicker(
             },
             (error) => {
                 console.error('Geolocation error:', error);
-                alert('Tidak dapat mengakses lokasi');
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Lokasi tidak dapat diakses',
+                    text: 'Periksa izin lokasi pada browser, atau isi alamat secara manual di formulir.',
+                    confirmButtonText: 'Mengerti',
+                });
                 gettingLocation.value = false;
             },
             { enableHighAccuracy: true },

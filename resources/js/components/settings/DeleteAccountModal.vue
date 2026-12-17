@@ -23,7 +23,7 @@ const emit = defineEmits<{
 <template>
     <div v-if="show">
         <div
-            class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm transition-opacity"
+            class="fixed inset-0 z-50 bg-black/60 transition-opacity"
             @click.self="$emit('close')"
         ></div>
 
@@ -153,14 +153,14 @@ const emit = defineEmits<{
                     <button
                         @click="$emit('submit')"
                         :disabled="form.processing"
-                        class="flex w-full items-center justify-center gap-2 rounded-xl bg-red-600 py-3.5 font-bold text-white shadow-lg shadow-red-200 transition-transform active:scale-95"
+                        class="flex w-full items-center justify-center gap-2 rounded-xl bg-red-600 py-3.5 font-bold text-white shadow-lg shadow-red-200 active:scale-95"
                     >
                         <span v-if="form.processing">Deleting...</span>
                         <span v-else>Confirm Delete</span>
                     </button>
                     <button
                         @click="$emit('close')"
-                        class="w-full rounded-xl bg-gray-100 py-3.5 font-bold text-gray-700 transition-transform active:scale-95"
+                        class="w-full rounded-xl bg-gray-100 py-3.5 font-bold text-gray-700 active:scale-95"
                     >
                         Cancel
                     </button>

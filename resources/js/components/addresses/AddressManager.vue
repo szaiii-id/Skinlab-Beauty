@@ -158,7 +158,7 @@ onMounted(() => {
             @click="openCreateForm"
         >
             <div
-                class="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-sm transition-transform group-hover:scale-110 md:h-12 md:w-12"
+                class="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-sm md:h-12 md:w-12"
             >
                 <Plus
                     class="h-5 w-5 text-gray-400 group-hover:text-brand-500 md:h-6 md:w-6"
@@ -177,7 +177,7 @@ onMounted(() => {
             class="fixed inset-0 z-[9999] flex items-center justify-center p-0 md:p-4"
         >
             <div
-                class="absolute inset-0 bg-white/80 backdrop-blur-sm transition-opacity"
+                class="absolute inset-0 bg-white/80 transition-opacity"
                 @click="isSelectorOpen = false"
             ></div>
 
@@ -185,7 +185,7 @@ onMounted(() => {
                 class="relative flex h-full w-full animate-in flex-col border-none border-gray-100 bg-white shadow-2xl duration-300 slide-in-from-bottom md:h-auto md:max-h-[85vh] md:max-w-lg md:rounded-2xl md:border md:zoom-in-95"
             >
                 <div
-                    class="pt-safe-top flex items-center justify-between border-b border-gray-100 bg-gradient-to-r from-gray-50 to-white p-4 md:rounded-t-2xl md:p-5"
+                    class="pt-safe-top flex items-center justify-between border-b border-gray-100 bg-gray-50 p-4 md:rounded-t-2xl md:p-5"
                 >
                     <h3 class="text-lg font-bold text-gray-900">
                         Select Address
@@ -234,7 +234,7 @@ onMounted(() => {
                         >
                             <button
                                 @click.stop="openEditForm(addr)"
-                                class="rounded-lg bg-gray-50 p-2 text-gray-500 hover:bg-blue-50 hover:text-blue-600 md:bg-transparent md:p-1.5"
+                                class="rounded-lg bg-gray-50 p-2 text-gray-500 hover:bg-brand-50 hover:text-brand-600 md:bg-transparent md:p-1.5"
                                 title="Edit"
                             >
                                 <Edit class="h-4 w-4" />

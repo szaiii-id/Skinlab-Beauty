@@ -18,11 +18,11 @@ defineEmits<{
 <template>
     <div
         v-if="show"
-        class="fixed inset-0 z-[9999] flex animate-in items-center justify-center bg-gray-900/60 p-4 backdrop-blur-sm duration-200 fade-in"
+        class="fixed inset-0 z-[9999] flex animate-in items-center justify-center bg-gray-900/60 p-4 duration-200 fade-in"
         @click="$emit('close')"
     >
         <button
-            class="absolute top-6 right-6 z-50 rounded-full bg-white/10 p-2 text-white/70 backdrop-blur-md transition-all hover:bg-white/20 hover:text-white"
+            class="absolute top-6 right-6 z-50 rounded-full bg-white/10 p-2 text-white/70 transition-all hover:bg-white/20 hover:text-white"
             @click="$emit('close')"
         >
             <X class="h-8 w-8" />

@@ -6,7 +6,7 @@
         @click="close"
     >
         <!-- Overlay dengan efek blur -->
-        <div class="absolute inset-0 bg-white/80 backdrop-blur-sm"></div>
+        <div class="absolute inset-0 bg-white/80"></div>
 
         <!-- Modal Content -->
         <div
@@ -14,9 +14,7 @@
             @click.stop
         >
             <!-- Header -->
-            <div
-                class="border-b border-red-100 bg-gradient-to-r from-red-50 to-orange-50 px-6 py-4"
-            >
+            <div class="border-b border-red-100 bg-red-50 px-6 py-4">
                 <div class="flex items-center space-x-3">
                     <div
                         class="flex h-8 w-8 items-center justify-center rounded-lg bg-red-100"
@@ -93,7 +91,7 @@
                         type="button"
                         @click="confirmDelete"
                         :disabled="deleting"
-                        class="flex-1 rounded-xl bg-gradient-to-r from-red-600 to-orange-600 px-6 py-3 font-medium text-white shadow-lg shadow-red-200 transition-all duration-200 hover:from-red-700 hover:to-orange-700 active:scale-95 disabled:cursor-not-allowed disabled:bg-gray-400"
+                        class="flex-1 rounded-xl bg-red-600 px-6 py-3 font-medium text-white shadow-lg shadow-red-200 transition-all duration-200 active:scale-95 disabled:cursor-not-allowed disabled:bg-gray-400"
                     >
                         <div class="flex items-center justify-center space-x-2">
                             <svg

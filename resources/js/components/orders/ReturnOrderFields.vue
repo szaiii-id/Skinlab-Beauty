@@ -46,7 +46,7 @@ defineEmits<{
                         ($event.target as HTMLSelectElement).value,
                     )
                 "
-                class="block w-full cursor-pointer appearance-none rounded-xl border border-gray-300 bg-gray-50 p-3.5 pr-8 text-sm font-medium text-gray-900 transition-shadow focus:border-orange-500 focus:ring-2 focus:ring-orange-500"
+                class="block w-full cursor-pointer appearance-none rounded-xl border border-gray-300 bg-gray-50 p-3.5 pr-8 text-sm font-medium text-gray-900 transition-shadow focus:border-amber-500 focus:ring-2 focus:ring-amber-500"
             >
                 <option>Damaged / Not Working</option>
                 <option>Product Mismatch (Wrong Item)</option>
@@ -78,7 +78,7 @@ defineEmits<{
                 )
             "
             rows="3"
-            class="w-full rounded-xl border border-gray-300 bg-gray-50 p-3 text-sm text-gray-900 transition-shadow placeholder:text-gray-400 focus:border-orange-500 focus:ring-2 focus:ring-orange-500"
+            class="w-full rounded-xl border border-gray-300 bg-gray-50 p-3 text-sm text-gray-900 transition-shadow placeholder:text-gray-400 focus:border-amber-500 focus:ring-2 focus:ring-amber-500"
             placeholder="Please describe the issue in detail (min 10 chars)..."
         ></textarea>
         <p v-if="form.errors.description" class="mt-1 text-xs text-red-600">
@@ -100,22 +100,22 @@ defineEmits<{
                     class="peer sr-only"
                 />
                 <div
-                    class="flex h-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-gray-200 bg-white p-4 text-center transition-all peer-checked:border-orange-500 peer-checked:bg-orange-50 hover:border-orange-300"
+                    class="flex h-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-gray-200 bg-white p-4 text-center transition-all peer-checked:border-amber-500 peer-checked:bg-amber-50 hover:border-amber-300"
                 >
                     <div
-                        class="flex h-10 w-10 items-center justify-center rounded-full bg-orange-100 text-orange-600"
+                        class="flex h-10 w-10 items-center justify-center rounded-full bg-amber-100 text-amber-600"
                     >
                         <DollarSign class="h-5 w-5" />
                     </div>
                     <span
-                        class="text-sm font-bold text-gray-700 peer-checked:text-orange-800"
+                        class="text-sm font-bold text-gray-700 peer-checked:text-amber-800"
                         >Refund Money</span
                     >
                 </div>
                 <div
                     class="absolute top-3 right-3 opacity-0 transition-opacity peer-checked:opacity-100"
                 >
-                    <CheckCircle2 class="h-5 w-5 fill-white text-orange-600" />
+                    <CheckCircle2 class="h-5 w-5 fill-white text-amber-600" />
                 </div>
             </label>
 
@@ -128,22 +128,22 @@ defineEmits<{
                     class="peer sr-only"
                 />
                 <div
-                    class="flex h-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-gray-200 bg-white p-4 text-center transition-all peer-checked:border-orange-500 peer-checked:bg-orange-50 hover:border-orange-300"
+                    class="flex h-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-gray-200 bg-white p-4 text-center transition-all peer-checked:border-amber-500 peer-checked:bg-amber-50 hover:border-amber-300"
                 >
                     <div
-                        class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-blue-600"
+                        class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-100 text-brand-600"
                     >
                         <RefreshCw class="h-5 w-5" />
                     </div>
                     <span
-                        class="text-sm font-bold text-gray-700 peer-checked:text-orange-800"
+                        class="text-sm font-bold text-gray-700 peer-checked:text-amber-800"
                         >Exchange Item</span
                     >
                 </div>
                 <div
                     class="absolute top-3 right-3 opacity-0 transition-opacity peer-checked:opacity-100"
                 >
-                    <CheckCircle2 class="h-5 w-5 fill-white text-orange-600" />
+                    <CheckCircle2 class="h-5 w-5 fill-white text-amber-600" />
                 </div>
             </label>
         </div>
@@ -156,12 +156,13 @@ defineEmits<{
         <div class="group relative">
             <input
                 type="file"
+                aria-label="Unggah bukti pengembalian"
                 @change="$emit('image-change', $event)"
                 class="absolute inset-0 z-10 h-full w-full cursor-pointer opacity-0"
                 accept="image/*,video/*"
             />
             <div
-                class="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-gray-300 bg-gray-50 p-6 transition-colors group-hover:border-orange-300 group-hover:bg-orange-50"
+                class="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-gray-300 bg-gray-50 p-6 transition-colors group-hover:border-amber-300 group-hover:bg-amber-50"
                 :class="{
                     'border-red-500 bg-red-50': form.errors.evidence,
                 }"
@@ -171,7 +172,7 @@ defineEmits<{
                         class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full border border-gray-200 bg-white shadow-sm"
                     >
                         <UploadCloud
-                            class="h-6 w-6 text-gray-400 group-hover:text-orange-500"
+                            class="h-6 w-6 text-gray-400 group-hover:text-amber-500"
                         />
                     </div>
                     <p class="text-center text-sm font-bold text-gray-700">
@@ -184,9 +185,9 @@ defineEmits<{
 
                 <div v-else class="flex w-full items-center gap-3">
                     <div
-                        class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-orange-100"
+                        class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-amber-100"
                     >
-                        <CheckCircle2 class="h-6 w-6 text-orange-600" />
+                        <CheckCircle2 class="h-6 w-6 text-amber-600" />
                     </div>
                     <div class="min-w-0 flex-1">
                         <p class="truncate text-sm font-bold text-gray-900">
@@ -223,7 +224,7 @@ defineEmits<{
             </div>
             <div class="h-2 w-full overflow-hidden rounded-full bg-gray-200">
                 <div
-                    class="h-2 rounded-full bg-orange-500 transition-all duration-300"
+                    class="h-2 rounded-full bg-amber-500 transition-all duration-300"
                     :style="{
                         width: form.progress.percentage + '%',
                     }"

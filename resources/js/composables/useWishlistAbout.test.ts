@@ -59,11 +59,16 @@ describe('useAboutPage counters', () => {
         vi.restoreAllMocks();
     });
 
-    it('animates counters to their targets over the animation window', () => {
+    it('animates counters to the values supplied by the controller', () => {
         let api!: ReturnType<typeof useAboutPage>;
         const Harness = defineComponent({
             setup() {
-                api = useAboutPage();
+                api = useAboutPage({
+                    products: 12,
+                    customers: 340,
+                    skin_analyses: 5,
+                });
+
                 return () => h('div');
             },
         });
@@ -71,13 +76,46 @@ describe('useAboutPage counters', () => {
 
         expect(api.counters.value.products).toBe(0);
 
-        vi.advanceTimersByTime(1000);
+        vi.advanceTimersByTime(600);
         expect(api.counters.value.products).toBeGreaterThan(0);
-        expect(api.counters.value.products).toBeLessThan(150);
+        expect(api.counters.value.products).toBeLessThan(12);
 
         vi.advanceTimersByTime(1500);
-        expect(api.counters.value.products).toBe(150);
-        expect(api.counters.value.customers).toBe(10000);
-        expect(api.counters.value.years).toBe(2);
+        expect(api.counters.value).toEqual({
+            products: 12,
+            customers: 340,
+            skin_analyses: 5,
+        });
+    });
+
+    it('shows the final values immediately when motion is reduced', () => {
+        vi.stubGlobal(
+            'matchMedia',
+            vi.fn(() => ({
+                matches: true,
+                addEventListener: vi.fn(),
+                removeEventListener: vi.fn(),
+            })),
+        );
+
+        let api!: ReturnType<typeof useAboutPage>;
+        const Harness = defineComponent({
+            setup() {
+                api = useAboutPage({
+                    products: 8,
+                    customers: 21,
+                    skin_analyses: 2,
+                });
+
+                return () => h('div');
+            },
+        });
+        mount(Harness);
+
+        expect(api.counters.value).toEqual({
+            products: 8,
+            customers: 21,
+            skin_analyses: 2,
+        });
     });
 });

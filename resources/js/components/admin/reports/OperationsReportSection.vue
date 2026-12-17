@@ -12,14 +12,14 @@ defineProps<{
     <div class="animate-in space-y-6 fade-in">
         <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
             <div
-                class="flex items-center gap-6 rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm"
+                class="flex items-center gap-6 rounded-2xl border border-gray-200 bg-white p-8 shadow-sm"
             >
                 <div class="rounded-full border border-rose-100 bg-rose-50 p-4">
                     <ShieldAlert class="h-8 w-8 text-rose-600" />
                 </div>
                 <div>
                     <p
-                        class="mb-1 text-xs font-bold tracking-wider text-slate-500 uppercase"
+                        class="mb-1 text-xs font-bold tracking-wider text-gray-500 uppercase"
                     >
                         Potential Revenue Loss (Cancelled)
                     </p>
@@ -28,17 +28,17 @@ defineProps<{
                     >
                         {{ formatIDR(data.potentialLoss || 0) }}
                     </h2>
-                    <p class="mt-1 text-sm text-slate-500">
+                    <p class="mt-1 text-sm text-gray-500">
                         Value of orders cancelled in this period.
                     </p>
                 </div>
             </div>
 
             <div
-                class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm"
+                class="rounded-2xl border border-gray-200 bg-white p-8 shadow-sm"
             >
                 <h3
-                    class="mb-6 flex items-center gap-2 font-bold text-slate-800"
+                    class="mb-6 flex items-center gap-2 font-bold text-gray-800"
                 >
                     <AlertTriangle class="h-5 w-5 text-amber-500" />
                     Cancellation Reasons
@@ -52,7 +52,7 @@ defineProps<{
                         <div class="flex-1">
                             <div class="mb-1 flex justify-between text-sm">
                                 <span
-                                    class="font-bold text-slate-700 capitalize"
+                                    class="font-bold text-gray-700 capitalize"
                                 >
                                     {{
                                         c.reason
@@ -60,12 +60,12 @@ defineProps<{
                                             : 'No Reason'
                                     }}
                                 </span>
-                                <span class="font-bold text-slate-800"
+                                <span class="font-bold text-gray-800"
                                     >{{ c.total }}x</span
                                 >
                             </div>
                             <div
-                                class="h-2 w-full overflow-hidden rounded-full bg-slate-100"
+                                class="h-2 w-full overflow-hidden rounded-full bg-gray-100"
                             >
                                 <div
                                     class="h-full bg-rose-500"
@@ -77,7 +77,7 @@ defineProps<{
 
                     <div
                         v-if="!data.cancellations?.length"
-                        class="py-4 text-center text-sm text-slate-400 italic"
+                        class="py-4 text-center text-sm text-gray-400 italic"
                     >
                         No cancellations recorded.
                     </div>
@@ -85,16 +85,12 @@ defineProps<{
             </div>
         </div>
 
-        <div
-            class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm"
-        >
-            <h3 class="mb-6 font-bold text-slate-800">
-                Recent Product Returns
-            </h3>
+        <div class="rounded-2xl border border-gray-200 bg-white p-8 shadow-sm">
+            <h3 class="mb-6 font-bold text-gray-800">Recent Product Returns</h3>
             <div class="overflow-x-auto">
                 <table class="responsive-table w-full text-left text-sm">
                     <thead
-                        class="border-b border-slate-100 bg-slate-50 text-xs font-bold text-slate-500 uppercase"
+                        class="border-b border-gray-100 bg-gray-50 text-xs font-bold text-gray-500 uppercase"
                     >
                         <tr>
                             <th class="px-4 py-3">Date</th>
@@ -103,27 +99,27 @@ defineProps<{
                             <th class="px-4 py-3 text-center">Status</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-slate-100">
+                    <tbody class="divide-y divide-gray-100">
                         <tr
                             v-for="ret in data.returns"
                             :key="ret.id"
-                            class="transition-colors hover:bg-slate-50"
+                            class="transition-colors hover:bg-gray-50"
                         >
                             <td
                                 data-label="Date"
-                                class="px-4 py-3 font-mono text-slate-600"
+                                class="px-4 py-3 font-mono text-gray-600"
                             >
                                 {{ formatDate(ret.created_at) }}
                             </td>
                             <td
                                 data-label="Customer"
-                                class="px-4 py-3 font-bold text-slate-800"
+                                class="px-4 py-3 font-bold text-gray-800"
                             >
                                 {{ ret.order?.user?.name || 'Guest' }}
                             </td>
                             <td
                                 data-label="Reason"
-                                class="px-4 py-3 text-slate-700"
+                                class="px-4 py-3 text-gray-700"
                             >
                                 {{ ret.reason }}
                             </td>
@@ -136,7 +132,7 @@ defineProps<{
                                     :class="
                                         ret.status === 'approved'
                                             ? 'border-emerald-200 bg-emerald-100 text-emerald-700'
-                                            : 'border-slate-200 bg-slate-100 text-slate-600'
+                                            : 'border-gray-200 bg-gray-100 text-gray-600'
                                     "
                                 >
                                     {{ ret.status }}
@@ -146,7 +142,7 @@ defineProps<{
                         <tr v-if="!data.returns?.length">
                             <td
                                 colspan="4"
-                                class="p-8 text-center text-slate-400 italic"
+                                class="p-8 text-center text-gray-400 italic"
                             >
                                 No returns found in this period.
                             </td>

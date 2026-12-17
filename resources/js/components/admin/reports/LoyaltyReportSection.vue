@@ -10,9 +10,7 @@ defineProps<{
 
 <template>
     <div class="animate-in space-y-6 fade-in">
-        <div
-            class="rounded-[2rem] bg-gradient-to-r from-rose-500 to-pink-600 p-8 text-white shadow-lg"
-        >
+        <div class="rounded-2xl bg-rose-500 p-8 text-white shadow-lg">
             <div class="mb-6 flex items-center justify-between">
                 <h3 class="flex items-center gap-2 text-xl font-bold">
                     <Crown class="h-6 w-6" /> The Sultan List (Top Spenders)
@@ -23,7 +21,7 @@ defineProps<{
                 <div
                     v-for="(user, i) in data.topSpenders"
                     :key="user.id"
-                    class="flex items-center justify-between rounded-xl border border-white/10 bg-white/10 p-4 backdrop-blur-sm transition-colors hover:bg-white/20"
+                    class="flex items-center justify-between rounded-xl border border-white/10 bg-white/10 p-4 transition-colors hover:bg-white/20"
                 >
                     <div class="flex items-center gap-3">
                         <div

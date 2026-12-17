@@ -20,8 +20,8 @@ const startNewSession = () => {
         confirmButtonText: 'Start Session',
         background: '#fff',
         customClass: {
-            popup: 'rounded-3xl font-sans',
-            title: 'text-slate-800',
+            popup: 'rounded-2xl font-sans',
+            title: 'text-gray-800',
             confirmButton: 'rounded-full px-6 shadow-lg',
             cancelButton: 'rounded-full px-6',
         },
@@ -43,7 +43,7 @@ const deleteOpname = (id: number) => {
         cancelButtonColor: '#64748b',
         confirmButtonText: 'Yes, Delete',
         customClass: {
-            popup: 'rounded-3xl font-sans',
+            popup: 'rounded-2xl font-sans',
             confirmButton: 'rounded-full px-6 shadow-lg',
             cancelButton: 'rounded-full px-6',
         },
@@ -66,24 +66,22 @@ const formatDate = (dateString?: string | null) => {
 
 <template>
     <AdminLayout title="Stock Opname">
-        <div class="space-y-8 font-sans text-slate-600">
+        <div class="space-y-8 font-sans text-gray-600">
             <div
                 class="flex flex-col items-center justify-between gap-6 md:flex-row"
             >
                 <div>
-                    <h1
-                        class="text-3xl font-bold tracking-tight text-slate-800"
-                    >
+                    <h1 class="text-3xl font-bold tracking-tight text-gray-800">
                         Stock Opname
                     </h1>
-                    <p class="mt-2 text-lg font-light text-slate-500">
+                    <p class="mt-2 text-lg font-light text-gray-500">
                         Monitor and validate your inventory accuracy.
                     </p>
                 </div>
 
                 <button
                     @click="startNewSession"
-                    class="group relative transform rounded-full bg-brand-600 px-8 py-3 font-bold text-white shadow-lg shadow-brand-100 transition-all hover:-translate-y-1 hover:shadow-brand-100"
+                    class="group relative rounded-full bg-brand-600 px-8 py-3 font-bold text-white shadow-lg shadow-brand-100 transition-all hover:-translate-y-1 hover:shadow-brand-100"
                 >
                     <span class="flex items-center gap-2">
                         <svg
@@ -108,7 +106,7 @@ const formatDate = (dateString?: string | null) => {
                 <div
                     v-for="opname in opnames"
                     :key="opname.id"
-                    class="flex flex-col items-center justify-between gap-6 rounded-3xl border border-slate-50 bg-white p-6 shadow-sm transition-all duration-300 hover:shadow-md md:flex-row"
+                    class="flex flex-col items-center justify-between gap-6 rounded-2xl border border-gray-50 bg-white p-6 shadow-sm transition-all duration-300 hover:shadow-md md:flex-row"
                 >
                     <div class="flex w-full items-center gap-5 md:w-auto">
                         <div
@@ -129,20 +127,20 @@ const formatDate = (dateString?: string | null) => {
                             </svg>
                         </div>
                         <div>
-                            <h3 class="text-xl font-bold text-slate-800">
+                            <h3 class="text-xl font-bold text-gray-800">
                                 {{ opname.opname_number }}
                             </h3>
                             <div
-                                class="mt-1 flex flex-wrap items-center gap-3 text-sm font-medium text-slate-500"
+                                class="mt-1 flex flex-wrap items-center gap-3 text-sm font-medium text-gray-500"
                             >
                                 <span>{{
                                     formatDate(opname.opname_date)
                                 }}</span>
                                 <span
-                                    class="hidden h-1 w-1 rounded-full bg-slate-300 sm:inline"
+                                    class="hidden h-1 w-1 rounded-full bg-gray-300 sm:inline"
                                 ></span>
                                 <span
-                                    class="rounded bg-slate-100 px-2 py-0.5 text-xs tracking-wider text-slate-600 uppercase"
+                                    class="rounded bg-gray-100 px-2 py-0.5 text-xs tracking-wider text-gray-600 uppercase"
                                 >
                                     {{ opname.created_by || 'ADMIN' }}
                                 </span>
@@ -158,7 +156,7 @@ const formatDate = (dateString?: string | null) => {
                                     opname.status === 'processing',
                                 'border-emerald-100 bg-emerald-50 text-emerald-600':
                                     opname.status === 'completed',
-                                'border-slate-100 bg-slate-50 text-slate-500':
+                                'border-gray-100 bg-gray-50 text-gray-500':
                                     opname.status === 'draft',
                             }"
                         >
@@ -200,7 +198,7 @@ const formatDate = (dateString?: string | null) => {
                             class="block w-full rounded-full border px-8 py-3 text-center text-sm font-bold shadow-sm transition-all md:w-auto"
                             :class="
                                 opname.status === 'completed'
-                                    ? 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-800'
+                                    ? 'border-gray-200 bg-white text-gray-600 hover:bg-gray-50 hover:text-gray-800'
                                     : 'border-brand-100 bg-brand-50 text-brand-700 hover:bg-brand-100 hover:shadow-md'
                             "
                         >
@@ -215,13 +213,13 @@ const formatDate = (dateString?: string | null) => {
 
                 <div
                     v-if="opnames.length === 0"
-                    class="rounded-3xl border border-dashed border-slate-200 bg-white py-24 text-center"
+                    class="rounded-2xl border border-dashed border-gray-200 bg-white py-24 text-center"
                 >
                     <div
-                        class="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-slate-50"
+                        class="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-gray-50"
                     >
                         <svg
-                            class="h-8 w-8 text-slate-300"
+                            class="h-8 w-8 text-gray-300"
                             fill="none"
                             viewBox="0 0 24 24"
                             stroke="currentColor"
@@ -234,10 +232,10 @@ const formatDate = (dateString?: string | null) => {
                             />
                         </svg>
                     </div>
-                    <h3 class="text-lg font-bold text-slate-700">
+                    <h3 class="text-lg font-bold text-gray-700">
                         No Audit History
                     </h3>
-                    <p class="mt-1 text-slate-400">
+                    <p class="mt-1 text-gray-400">
                         Start a new session to verify your stock.
                     </p>
                 </div>

@@ -45,9 +45,9 @@ defineEmits<{
     >
         <div>
             <h1
-                class="bg-brand-600 bg-clip-text text-3xl font-extrabold tracking-tight text-transparent"
+                class="text-2xl font-semibold tracking-tight text-ink md:text-3xl"
             >
-                Customer Management
+                Manajemen Pelanggan
             </h1>
             <div class="mt-2 flex items-center gap-2">
                 <component
@@ -60,7 +60,7 @@ defineEmits<{
                 <span
                     class="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-bold text-gray-600"
                 >
-                    {{ usersTotal }} users
+                    {{ usersTotal }} pelanggan
                 </span>
                 <span class="hidden text-xs font-medium text-gray-500 sm:inline"
                     >• {{ filterInfo.desc }}</span
@@ -68,21 +68,19 @@ defineEmits<{
 
                 <span
                     v-if="currentAdmin"
-                    class="ml-2 rounded-full border px-2 py-0.5 text-xs font-bold"
-                    :class="{
-                        'border-blue-100 bg-blue-50 text-blue-700':
-                            adminRole === 'marketing',
-                        'border-green-100 bg-green-50 text-green-700':
-                            adminRole === 'warehouse',
-                        'border-purple-100 bg-purple-50 text-purple-700':
-                            adminRole === 'super_admin',
-                    }"
+                    class="ml-2 rounded-full border border-line bg-surface-warm px-2 py-0.5 text-xs font-semibold text-ink-soft"
                 >
                     <Crown
                         v-if="isSuperAdmin"
                         class="mr-1 inline h-3.5 w-3.5"
                     />
-                    {{ adminRole.replace('_', ' ') }}
+                    {{
+                        adminRole === 'super_admin'
+                            ? 'Super Admin'
+                            : adminRole === 'warehouse'
+                              ? 'Gudang'
+                              : 'Pemasaran'
+                    }}
                 </span>
             </div>
         </div>
@@ -121,7 +119,7 @@ defineEmits<{
 
                 <button
                     @click="$emit('open-gift')"
-                    class="flex h-9 items-center gap-1.5 rounded-lg bg-brand-600 px-4 text-xs font-bold text-white shadow-sm transition-all hover:scale-105 hover:shadow-md"
+                    class="flex h-9 items-center gap-1.5 rounded-lg bg-brand-600 px-4 text-xs font-bold text-white shadow-sm transition-colors hover:bg-brand-700"
                 >
                     <Gift class="h-3.5 w-3.5" /> Send Gift
                 </button>

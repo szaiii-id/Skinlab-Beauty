@@ -32,7 +32,7 @@ defineEmits<{
 
 <template>
     <div
-        class="group relative hidden flex-col overflow-hidden rounded-3xl border border-gray-100 bg-white p-4 shadow-sm transition-all duration-300 hover:border-brand-100 hover:shadow-lg sm:flex sm:flex-row"
+        class="group relative hidden flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white p-4 shadow-sm transition-all duration-300 hover:border-brand-100 hover:shadow-lg sm:flex sm:flex-row"
         :class="{ 'opacity-80': item.stock <= 0 }"
     >
         <div class="relative aspect-square w-48 shrink-0">
@@ -42,12 +42,12 @@ defineEmits<{
                 <img
                     :src="getImageUrl(item.image_url)"
                     :alt="item.name"
-                    class="h-full w-full object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-110"
+                    class="h-full w-full object-contain mix-blend-multiply duration-500"
                     :class="{ grayscale: item.stock <= 0 }"
                 />
                 <div
                     v-if="item.stock <= 0"
-                    class="absolute inset-0 z-10 flex items-center justify-center bg-white/60 backdrop-blur-[1px]"
+                    class="absolute inset-0 z-10 flex items-center justify-center bg-white/60"
                 >
                     <span
                         class="rounded-full bg-gray-800 px-4 py-1.5 text-xs font-bold tracking-wider text-white uppercase shadow-lg"
@@ -115,7 +115,7 @@ defineEmits<{
                 <span
                     v-for="tag in item.tags.slice(0, 3)"
                     :key="tag"
-                    class="flex items-center gap-1 rounded border border-indigo-100 bg-indigo-50 px-2 py-0.5 text-xs font-bold text-indigo-600 uppercase"
+                    class="flex items-center gap-1 rounded border border-brand-100 bg-brand-50 px-2 py-0.5 text-xs font-bold text-brand-600 uppercase"
                 >
                     <Tag class="h-3 w-3" /> {{ tag }}
                 </span>
@@ -140,14 +140,14 @@ defineEmits<{
                     <div class="mb-1 flex items-center gap-2">
                         <span
                             v-if="item.discount_type === 'fixed'"
-                            class="rounded bg-blue-600 px-2 py-0.5 text-xs font-bold text-white shadow-sm"
+                            class="rounded bg-brand-600 px-2 py-0.5 text-xs font-bold text-white shadow-sm"
                         >
                             SAVE
                             {{ formatIDR(getSavedAmount(item)) }}
                         </span>
                         <span
                             v-else-if="getDiscountPercent(item) > 0"
-                            class="animate-pulse rounded bg-brand-500 px-2 py-0.5 text-xs font-bold text-white shadow-sm"
+                            class="rounded bg-brand-600 px-2 py-0.5 text-xs font-semibold text-white"
                         >
                             {{ getDiscountPercent(item) }}% OFF
                         </span>
@@ -176,7 +176,7 @@ defineEmits<{
                 <button
                     @click="$emit('move-to-cart', item)"
                     :disabled="item.stock <= 0"
-                    class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-3 text-xs font-bold tracking-wide text-white uppercase shadow-md shadow-brand-200 transition-all hover:scale-[1.02] hover:shadow-lg active:scale-95 disabled:cursor-not-allowed disabled:from-gray-300 disabled:to-gray-400 disabled:shadow-none"
+                    class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-3 text-xs font-bold tracking-wide text-white uppercase shadow-md shadow-brand-200 transition-all hover:shadow-lg active:scale-95 disabled:cursor-not-allowed disabled:from-gray-300 disabled:to-gray-400 disabled:shadow-none"
                 >
                     <ShoppingCart class="h-3.5 w-3.5" /> Move to Cart
                 </button>

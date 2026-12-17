@@ -63,7 +63,7 @@ withDefaults(
 
     <div
         v-else
-        class="rounded-3xl border-2 border-dashed border-gray-200 bg-gray-50/50 py-24 text-center"
+        class="rounded-2xl border-2 border-dashed border-gray-200 bg-gray-50/50 py-24 text-center"
     >
         <div
             class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-white shadow-sm"

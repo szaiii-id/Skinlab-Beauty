@@ -55,7 +55,7 @@ const faqs = [
                     <HelpCircle class="h-6 w-6" />
                 </div>
                 <h1
-                    class="mb-3 text-2xl font-extrabold tracking-tight text-gray-900 md:text-4xl"
+                    class="mb-3 font-serif text-3xl tracking-tight text-ink md:text-4xl"
                 >
                     Frequently Asked Questions
                 </h1>
@@ -68,7 +68,7 @@ const faqs = [
             </section>
 
             <section
-                class="overflow-hidden rounded-2xl border border-brand-100 bg-white shadow-xl shadow-brand-100/50 md:rounded-3xl"
+                class="overflow-hidden rounded-2xl border border-brand-100 bg-white shadow-xl shadow-brand-100/50 md:rounded-2xl"
             >
                 <Accordion
                     type="single"

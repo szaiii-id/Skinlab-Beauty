@@ -116,7 +116,7 @@ defineEmits<{
                 >
                     <p
                         v-if="form.recentlySuccessful"
-                        class="flex items-center gap-1 rounded-full border border-green-100 bg-green-50 px-3 py-1 text-sm font-bold text-green-600"
+                        class="flex items-center gap-1 rounded-full border border-emerald-100 bg-emerald-50 px-3 py-1 text-sm font-bold text-emerald-600"
                     >
                         <CheckCircle2 class="h-4 w-4" /> Saved.
                     </p>

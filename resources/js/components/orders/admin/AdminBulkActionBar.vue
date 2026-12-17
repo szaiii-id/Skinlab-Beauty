@@ -58,7 +58,7 @@ defineEmits<{
             v-if="canGetResi"
             @click="$emit('getResi')"
             :disabled="isGettingResi"
-            class="flex h-11 items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-4 font-bold text-white shadow-sm transition-all hover:from-blue-700 hover:to-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+            class="flex h-11 items-center gap-2 rounded-xl bg-brand-600 px-4 font-bold text-white shadow-sm transition-all disabled:cursor-not-allowed disabled:opacity-50"
             :title="`Get Komerce order number untuk ${getResiCount} order`"
         >
             <Loader2 v-if="isGettingResi" class="h-4 w-4 animate-spin" />
@@ -84,7 +84,7 @@ defineEmits<{
             v-if="canPrintLabels"
             @click="$emit('printLabels')"
             :disabled="isPrintingLabels"
-            class="flex h-11 items-center gap-2 rounded-xl bg-gradient-to-r from-purple-600 to-violet-600 px-4 font-bold text-white shadow-sm transition-all hover:from-purple-700 hover:to-violet-700 disabled:cursor-not-allowed disabled:opacity-50"
+            class="flex h-11 items-center gap-2 rounded-xl bg-brand-600 px-4 font-bold text-white shadow-sm transition-all disabled:cursor-not-allowed disabled:opacity-50"
             :title="`Print label untuk ${printCount} order`"
         >
             <Loader2 v-if="isPrintingLabels" class="h-4 w-4 animate-spin" />
@@ -97,7 +97,7 @@ defineEmits<{
             v-if="canMarkShipped"
             @click="$emit('markShipped')"
             :disabled="isMarkingShipped"
-            class="flex h-11 items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-green-600 px-4 font-bold text-white shadow-sm transition-all hover:from-emerald-700 hover:to-green-700 disabled:cursor-not-allowed disabled:opacity-50"
+            class="flex h-11 items-center gap-2 rounded-xl bg-emerald-600 px-4 font-bold text-white shadow-sm transition-all disabled:cursor-not-allowed disabled:opacity-50"
             :title="`Mark as shipped untuk ${shippedCount} order`"
         >
             <Loader2 v-if="isMarkingShipped" class="h-4 w-4 animate-spin" />
@@ -110,7 +110,7 @@ defineEmits<{
             v-if="canMarkCompleted"
             @click="$emit('markCompleted')"
             :disabled="isMarkingCompleted"
-            class="flex h-11 items-center gap-2 rounded-xl bg-gradient-to-r from-teal-600 to-cyan-600 px-4 font-bold text-white shadow-sm transition-all hover:from-teal-700 hover:to-cyan-700 disabled:cursor-not-allowed disabled:opacity-50"
+            class="flex h-11 items-center gap-2 rounded-xl bg-brand-600 px-4 font-bold text-white shadow-sm transition-all disabled:cursor-not-allowed disabled:opacity-50"
             :title="`Mark as completed untuk ${completedCount} order`"
         >
             <Loader2 v-if="isMarkingCompleted" class="h-4 w-4 animate-spin" />
@@ -123,7 +123,7 @@ defineEmits<{
             v-if="canCancel"
             @click="$emit('cancel')"
             :disabled="isCancelling"
-            class="flex h-11 items-center gap-2 rounded-xl bg-gradient-to-r from-red-600 to-brand-600 px-4 font-bold text-white shadow-sm transition-all hover:from-red-700 hover:to-brand-700 disabled:cursor-not-allowed disabled:opacity-50"
+            class="flex h-11 items-center gap-2 rounded-xl bg-red-600 px-4 font-bold text-white shadow-sm transition-all disabled:cursor-not-allowed disabled:opacity-50"
             :title="`Cancel ${cancelCount} order`"
         >
             <Loader2 v-if="isCancelling" class="h-4 w-4 animate-spin" />

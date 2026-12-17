@@ -104,7 +104,7 @@ withDefaults(
 
         <div class="mt-4 mb-10 px-4 text-center md:mt-8 md:mb-16">
             <h1
-                class="font-display text-3xl leading-tight font-semibold tracking-tight text-ink md:text-4xl"
+                class="font-serif text-4xl leading-tight tracking-tight text-ink md:text-5xl"
             >
                 Curated for Your
                 <span class="text-brand-600">Glow</span>

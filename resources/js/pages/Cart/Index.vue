@@ -61,7 +61,7 @@ const {
 
             <div
                 v-if="cartItemsCount === 0"
-                class="rounded-[2.5rem] border border-gray-100 bg-white p-10 text-center shadow-sm sm:p-20"
+                class="rounded-2xl border border-gray-100 bg-white p-10 text-center shadow-sm sm:p-20"
             >
                 <div
                     class="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-brand-50 sm:h-24 sm:w-24"

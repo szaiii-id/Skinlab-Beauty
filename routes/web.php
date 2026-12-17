@@ -1,10 +1,11 @@
 <?php
 
+use App\Http\Controllers\AboutController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\AdminOrderController;
 use App\Http\Controllers\Admin\AdminReturnController;
-use App\Http\Controllers\Admin\AdminReviewController;
 // Controllers User
+use App\Http\Controllers\Admin\AdminReviewController;
 use App\Http\Controllers\Admin\AdminSkinAnalysisController;
 use App\Http\Controllers\Admin\Auth\LoginController as AdminLoginController;
 use App\Http\Controllers\Admin\BannerController;
@@ -18,8 +19,8 @@ use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\RewardController as AdminRewardController;
 use App\Http\Controllers\Admin\StockOpnameController;
 use App\Http\Controllers\Api\AddressController;
-use App\Http\Controllers\Api\FcmController;
 // Controllers API (Internal)
+use App\Http\Controllers\Api\FcmController;
 use App\Http\Controllers\Api\RegionController;
 use App\Http\Controllers\Auth\VerificationController;
 use App\Http\Controllers\CartController;
@@ -52,7 +53,7 @@ use Inertia\Inertia;
 // 1. PUBLIC ROUTES
 // =========================================================================
 Route::get('/', [HomeController::class, 'index'])->name('home');
-Route::get('/about', fn () => Inertia::render('About'))->name('about');
+Route::get('/about', AboutController::class)->name('about');
 Route::get('/contact', fn () => Inertia::render('Contact'))->name('contact');
 Route::get('/faq', fn () => Inertia::render('FAQ'))->name('faq');
 Route::get('/terms-of-service', fn () => Inertia::render('TermsOfService'))->name('terms');

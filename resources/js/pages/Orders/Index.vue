@@ -125,9 +125,9 @@ const {
                         v-if="
                             !hasMorePages && !isLoading && allOrders.length > 0
                         "
-                        class="text-xs font-medium tracking-wider text-gray-400 uppercase"
+                        class="text-xs font-medium tracking-wider text-ink-soft uppercase"
                     >
-                        All orders loaded
+                        Semua pesanan sudah dimuat
                     </div>
                 </div>
             </div>

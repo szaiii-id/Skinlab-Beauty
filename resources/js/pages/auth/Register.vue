@@ -9,6 +9,7 @@ import {
 } from '@/composables/useRegisterForm';
 import AuthLayout from '@/layouts/AuthLayout.vue';
 import { Head } from '@inertiajs/vue3';
+import { AlertTriangle, CheckCircle2 } from 'lucide-vue-next';
 
 const {
     flashSuccess,
@@ -38,9 +39,11 @@ const setFormField = (
 
         <div
             v-if="flashSuccess"
-            class="mb-6 rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-700 shadow-sm"
+            class="mb-6 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-700 shadow-sm"
         >
-            <p class="flex items-center gap-2 font-bold">✅ Success</p>
+            <p class="flex items-center gap-2 font-bold">
+                <CheckCircle2 class="h-4 w-4" /> Success
+            </p>
             {{ flashSuccess }}
         </div>
 
@@ -49,7 +52,7 @@ const setFormField = (
             class="mb-6 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700 shadow-sm"
         >
             <p class="flex items-center gap-2 font-bold">
-                ⚠️ Registration Failed
+                <AlertTriangle class="inline h-4 w-4" /> Registration Failed
             </p>
             <p class="mb-2">Please fix the following errors:</p>
             <ul class="ml-1 list-inside list-disc space-y-1 text-xs">
@@ -75,7 +78,7 @@ const setFormField = (
             />
             <Button
                 type="submit"
-                class="mt-2 w-full transform rounded-xl border-0 bg-brand-600 px-4 py-3 text-base font-medium text-white shadow-lg transition-all duration-300 hover:scale-[1.02] hover:bg-brand-700 hover:shadow-xl disabled:transform-none disabled:cursor-not-allowed disabled:opacity-70"
+                class="mt-2 w-full rounded-xl border-0 bg-brand-600 px-4 py-3 text-base font-medium text-white shadow-lg transition-all duration-300 hover:bg-brand-700 hover:shadow-xl disabled:transform-none disabled:cursor-not-allowed disabled:opacity-70"
                 :disabled="form.processing"
                 size="lg"
             >

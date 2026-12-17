@@ -36,7 +36,7 @@ const modules = [Pagination, Navigation, EffectFade];
         </button>
 
         <div
-            class="group relative aspect-square w-full overflow-hidden rounded-3xl border border-gray-100 bg-white shadow-sm"
+            class="group relative aspect-square w-full overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm"
         >
             <Swiper
                 :modules="modules"
@@ -63,14 +63,14 @@ const modules = [Pagination, Navigation, EffectFade];
                             :loading="index === 0 ? 'eager' : 'lazy'"
                             :fetchpriority="index === 0 ? 'high' : 'auto'"
                             decoding="async"
-                            class="h-full w-auto max-w-full object-contain mix-blend-multiply drop-shadow-xl transition-transform duration-700 hover:scale-110"
+                            class="h-full w-auto max-w-full object-contain mix-blend-multiply drop-shadow-xl duration-700"
                             :class="{
                                 'opacity-50 grayscale': isOutOfStock,
                             }"
                         />
                         <div
                             v-if="isOutOfStock"
-                            class="absolute inset-0 z-20 flex items-center justify-center bg-white/60 backdrop-blur-[2px]"
+                            class="absolute inset-0 z-20 flex items-center justify-center bg-white/60"
                         >
                             <span
                                 class="rounded-full border border-white/20 bg-gray-900 px-6 py-2.5 text-sm font-black tracking-[0.2em] text-white uppercase shadow-xl"

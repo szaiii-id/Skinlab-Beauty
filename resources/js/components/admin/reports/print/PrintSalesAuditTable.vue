@@ -13,31 +13,31 @@ defineProps<{
 </script>
 
 <template>
-    <table class="w-full border-collapse border border-slate-300 text-xs">
-        <thead class="bg-slate-100 print:bg-slate-200">
+    <table class="w-full border-collapse border border-gray-300 text-xs">
+        <thead class="bg-gray-100 print:bg-gray-200">
             <tr>
                 <th
-                    class="w-24 border border-slate-300 px-3 py-2 text-left font-bold"
+                    class="w-24 border border-gray-300 px-3 py-2 text-left font-bold"
                 >
                     Date
                 </th>
                 <th
-                    class="border border-slate-300 px-3 py-2 text-left font-bold"
+                    class="border border-gray-300 px-3 py-2 text-left font-bold"
                 >
                     Invoice #
                 </th>
                 <th
-                    class="border border-slate-300 px-3 py-2 text-left font-bold"
+                    class="border border-gray-300 px-3 py-2 text-left font-bold"
                 >
                     Customer
                 </th>
                 <th
-                    class="border border-slate-300 px-3 py-2 text-right font-bold"
+                    class="border border-gray-300 px-3 py-2 text-right font-bold"
                 >
                     Total
                 </th>
                 <th
-                    class="border border-slate-300 px-3 py-2 text-center font-bold"
+                    class="border border-gray-300 px-3 py-2 text-center font-bold"
                 >
                     Method
                 </th>
@@ -47,33 +47,33 @@ defineProps<{
             <tr
                 v-for="order in data.detailedTransactions"
                 :key="order.id"
-                class="odd:bg-white even:bg-slate-50"
+                class="odd:bg-white even:bg-gray-50"
             >
                 <td
-                    class="border border-slate-300 px-3 py-2 font-mono text-slate-600"
+                    class="border border-gray-300 px-3 py-2 font-mono text-gray-600"
                 >
                     {{ formatDate(order.created_at) }}
                 </td>
                 <td
-                    class="border border-slate-300 px-3 py-2 font-bold text-slate-800"
+                    class="border border-gray-300 px-3 py-2 font-bold text-gray-800"
                 >
                     {{ order.order_number }}
                 </td>
-                <td class="border border-slate-300 px-3 py-2">
+                <td class="border border-gray-300 px-3 py-2">
                     {{ order.user?.name || 'Guest' }}
                 </td>
                 <td
-                    class="border border-slate-300 px-3 py-2 text-right font-mono"
+                    class="border border-gray-300 px-3 py-2 text-right font-mono"
                 >
                     {{ formatIDR(order.total_amount) }}
                 </td>
-                <td class="border border-slate-300 px-3 py-2 text-center">
+                <td class="border border-gray-300 px-3 py-2 text-center">
                     <span
                         class="rounded-sm border px-2 py-0.5 text-xs font-bold uppercase"
                         :class="
                             ['cod', 'cash'].includes(order.payment_method)
-                                ? 'border-orange-200 bg-orange-100 text-orange-800'
-                                : 'border-blue-200 bg-blue-100 text-blue-800'
+                                ? 'border-amber-200 bg-amber-100 text-amber-800'
+                                : 'text-brand-800 border-brand-200 bg-brand-100'
                         "
                     >
                         {{ order.payment_method || 'Online' }}

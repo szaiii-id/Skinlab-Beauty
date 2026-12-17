@@ -110,7 +110,9 @@ class CheckoutController extends Controller
             'isDirectPurchase' => ! $request->has('from_cart'),
             'user_address' => $defaultAddress,
             'midtrans_client_key' => config('midtrans.client_key'),
-            'midtrans_snap_url' => $this->midtransSnapUrl(),
+            'midtrans_snap_url' => config('midtrans.is_production')
+                ? config('midtrans.snap_url_production')
+                : config('midtrans.snap_url_sandbox'),
             'available_vouchers' => $availableVouchers,
         ]);
     }
@@ -198,14 +200,9 @@ class CheckoutController extends Controller
                 'created_at' => $order->created_at?->toDateTimeString(),
             ],
             'midtrans_client_key' => config('midtrans.client_key'),
-            'midtrans_snap_url' => $this->midtransSnapUrl(),
+            'midtrans_snap_url' => config('midtrans.is_production')
+                ? config('midtrans.snap_url_production')
+                : config('midtrans.snap_url_sandbox'),
         ]);
-    }
-
-    private function midtransSnapUrl(): string
-    {
-        return config('midtrans.is_production')
-            ? 'https://app.midtrans.com/snap/snap.js'
-            : 'https://app.sandbox.midtrans.com/snap/snap.js';
     }
 }

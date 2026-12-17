@@ -230,7 +230,7 @@ const toggleConfirmPasswordVisibility = () => {
 
                 <Button
                     type="submit"
-                    class="mt-2 w-full transform rounded-xl border-0 bg-brand-600 px-4 py-3 font-medium text-white shadow-lg transition-all duration-300 hover:scale-[1.02] hover:bg-brand-700 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-70"
+                    class="mt-2 w-full rounded-xl border-0 bg-brand-600 px-4 py-3 font-medium text-white shadow-lg transition-all duration-300 hover:bg-brand-700 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-70"
                     :disabled="form.processing"
                     size="lg"
                     data-test="reset-password-button"

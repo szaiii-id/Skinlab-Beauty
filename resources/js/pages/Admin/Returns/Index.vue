@@ -92,7 +92,7 @@ const tabs = [
                 <h1
                     class="flex items-center gap-2 text-3xl font-extrabold text-gray-900"
                 >
-                    <RefreshCw class="h-8 w-8 text-orange-600" />
+                    <RefreshCw class="h-8 w-8 text-amber-600" />
                     Return Requests
                 </h1>
                 <p class="mt-1 text-gray-500">
@@ -108,7 +108,7 @@ const tabs = [
                     v-model="search"
                     type="text"
                     placeholder="Search Order Number..."
-                    class="w-full rounded-xl border-gray-200 py-2.5 pr-4 pl-10 text-sm transition-all focus:border-orange-500 focus:ring-orange-500"
+                    class="w-full rounded-xl border-gray-200 py-2.5 pr-4 pl-10 text-sm transition-all focus:border-amber-500 focus:ring-amber-500"
                 />
             </div>
         </div>
@@ -121,8 +121,8 @@ const tabs = [
                 class="rounded-lg px-4 py-2 text-sm font-bold whitespace-nowrap transition-all"
                 :class="
                     statusFilter === tab.id
-                        ? 'bg-orange-600 text-white shadow-md shadow-orange-200'
-                        : 'bg-white text-gray-600 hover:bg-orange-50'
+                        ? 'bg-amber-600 text-white shadow-md shadow-amber-200'
+                        : 'bg-white text-gray-600 hover:bg-amber-50'
                 "
             >
                 {{ tab.label }}
@@ -195,7 +195,7 @@ const tabs = [
                                     :class="
                                         ret.solution === 'refund'
                                             ? 'border-red-100 bg-red-50 text-red-600'
-                                            : 'border-blue-100 bg-blue-50 text-blue-600'
+                                            : 'border-brand-100 bg-brand-50 text-brand-600'
                                     "
                                 >
                                     {{ ret.solution }}
@@ -222,7 +222,7 @@ const tabs = [
                         <td class="px-6 py-4 text-right">
                             <Link
                                 :href="route('admin.returns.show', ret.id)"
-                                class="inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-sm font-bold text-gray-700 transition-all hover:border-orange-200 hover:bg-orange-50 hover:text-orange-600"
+                                class="inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-sm font-bold text-gray-700 transition-all hover:border-amber-200 hover:bg-amber-50 hover:text-amber-600"
                             >
                                 <Eye class="h-4 w-4" /> Detail
                             </Link>

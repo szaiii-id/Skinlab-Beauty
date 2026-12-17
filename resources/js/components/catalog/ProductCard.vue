@@ -103,7 +103,7 @@ const displayTags = computed(() =>
                 :alt="product.name"
                 loading="lazy"
                 decoding="async"
-                class="h-full w-full rounded-lg object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
+                class="h-full w-full rounded-lg object-cover object-center duration-500 ease-out"
                 :class="{ 'opacity-70 grayscale': totalStock === 0 }"
             />
             <div
@@ -118,7 +118,7 @@ const displayTags = computed(() =>
             >
                 <div
                     v-if="isPerfectMatch"
-                    class="bg-opacity-95 flex animate-in items-center gap-1 rounded-full border border-emerald-400/50 bg-emerald-500 px-2 py-0.5 text-xs font-bold tracking-wide text-white uppercase shadow-md backdrop-blur-sm duration-300 fade-in zoom-in md:px-3 md:py-1 md:text-xs"
+                    class="bg-opacity-95 flex animate-in items-center gap-1 rounded-full border border-emerald-400/50 bg-emerald-500 px-2 py-0.5 text-xs font-bold tracking-wide text-white uppercase shadow-md duration-300 fade-in zoom-in md:px-3 md:py-1 md:text-xs"
                 >
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -148,7 +148,7 @@ const displayTags = computed(() =>
 
             <div
                 v-if="totalStock === 0"
-                class="absolute inset-0 z-20 flex items-center justify-center bg-white/50 backdrop-blur-[1px]"
+                class="absolute inset-0 z-20 flex items-center justify-center bg-white/50"
             >
                 <span
                     class="rounded-full border border-white/20 bg-black px-2 py-1 text-xs font-bold tracking-widest text-white uppercase md:px-3 md:py-1 md:text-xs"
@@ -256,7 +256,7 @@ const displayTags = computed(() =>
                 >
                     <span>View</span>
                     <ArrowRight
-                        class="h-3 w-3 transition-transform group-hover/btn:translate-x-0.5"
+                        class="h-3 w-3 group-hover/btn:translate-x-0.5"
                     />
                 </Link>
             </div>

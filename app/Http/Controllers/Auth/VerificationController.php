@@ -41,7 +41,7 @@ class VerificationController extends Controller
             }
         }
 
-        // ✅ JIKA MASIH TIDAK ADA EMAIL, REDIRECT KE REGISTER
+        // JIKA MASIH TIDAK ADA EMAIL, REDIRECT KE REGISTER
         if (! $email) {
             Log::warning('No email found for verification, redirecting to register');
 
@@ -154,7 +154,7 @@ class VerificationController extends Controller
             return redirect()->route('register');
         }
 
-        // ✅ CEK VERIFIED MANUAL
+        // CEK VERIFIED MANUAL
         if (! is_null($user->email_verified_at)) {
             Auth::login($user);
 

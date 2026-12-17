@@ -117,7 +117,7 @@ onUnmounted(() => document.removeEventListener('click', handleClickOutside));
                     class="h-16 w-16 flex-shrink-0 overflow-hidden rounded-lg border border-gray-200 bg-gray-100"
                 >
                     <img
-                        :src="item.image_url || '/images/default-product.png'"
+                        :src="item.image_url || '/images/placeholder.svg'"
                         class="h-full w-full object-cover"
                     />
                 </div>
@@ -214,7 +214,7 @@ onUnmounted(() => document.removeEventListener('click', handleClickOutside));
                         >No vouchers available</span
                     >
                     <ChevronDown
-                        class="h-4 w-4 text-gray-400 transition-transform duration-200"
+                        class="h-4 w-4 text-gray-400 duration-200"
                         :class="{ 'rotate-180': isDropdownOpen }"
                     />
                 </div>
@@ -319,7 +319,7 @@ onUnmounted(() => document.removeEventListener('click', handleClickOutside));
             <button
                 @click="$emit('submit-order')"
                 :disabled="isProcessing || !canSubmit"
-                class="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 py-4 font-bold text-white shadow-md transition-all hover:scale-[1.02] hover:shadow-lg active:scale-95 disabled:scale-100 disabled:cursor-not-allowed disabled:from-gray-300 disabled:to-gray-400 disabled:shadow-none"
+                class="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 py-4 font-bold text-white shadow-md transition-all hover:shadow-lg active:scale-95 disabled:scale-100 disabled:cursor-not-allowed disabled:from-gray-300 disabled:to-gray-400 disabled:shadow-none"
             >
                 <Loader2 v-if="isProcessing" class="h-5 w-5 animate-spin" />
                 <span v-else>Pay Now</span>

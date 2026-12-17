@@ -33,6 +33,9 @@
         'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
         'Noto Color Emoji';
 
+    /* Editorial serif is reserved for marketing headlines (Home/About/FAQ/legal). */
+    --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+
     --radius-card: 0.75rem;
 
     --shadow-card:

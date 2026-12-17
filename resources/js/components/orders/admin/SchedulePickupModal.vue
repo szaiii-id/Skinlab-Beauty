@@ -36,7 +36,7 @@ defineEmits<{
 <template>
     <div
         v-if="show"
-        class="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+        class="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4"
     >
         <div
             class="w-full max-w-md animate-in rounded-2xl border-2 border-emerald-200 bg-white p-6 shadow-2xl zoom-in-95"
@@ -44,7 +44,7 @@ defineEmits<{
             <div class="mb-7 flex items-center justify-between">
                 <div class="flex items-center gap-3.5">
                     <div
-                        class="flex h-12 w-12 items-center justify-center rounded-full border-2 border-emerald-200 bg-gradient-to-br from-emerald-100 to-green-100"
+                        class="flex h-12 w-12 items-center justify-center rounded-full border-2 border-emerald-200 bg-emerald-100"
                     >
                         <CalendarClock class="h-6 w-6 text-emerald-600" />
                     </div>
@@ -110,7 +110,7 @@ defineEmits<{
                 <!-- Order Info -->
                 <div
                     v-if="orderNumber"
-                    class="mt-5 rounded-lg border-2 border-emerald-200 bg-gradient-to-r from-emerald-50 to-green-50 p-4"
+                    class="mt-5 rounded-lg border-2 border-emerald-200 bg-emerald-50 p-4"
                 >
                     <p class="text-sm font-semibold text-gray-900">
                         Order: #{{ orderNumber }}
@@ -121,7 +121,7 @@ defineEmits<{
                 </div>
                 <div
                     v-else
-                    class="mt-5 rounded-lg border-2 border-emerald-200 bg-gradient-to-r from-emerald-50 to-green-50 p-4"
+                    class="mt-5 rounded-lg border-2 border-emerald-200 bg-emerald-50 p-4"
                 >
                     <p class="mb-2 text-sm font-semibold text-gray-900">
                         {{ form.order_ids.length }} Orders Ready for Schedule
@@ -151,7 +151,7 @@ defineEmits<{
                 <button
                     @click="$emit('submit')"
                     :disabled="submitting"
-                    class="flex flex-1 items-center justify-center gap-2.5 rounded-lg bg-gradient-to-r from-emerald-600 to-green-600 py-3 text-base font-bold text-white shadow-md transition-all duration-300 hover:from-emerald-700 hover:to-green-700 hover:shadow-lg"
+                    class="flex flex-1 items-center justify-center gap-2.5 rounded-lg bg-emerald-600 py-3 text-base font-bold text-white shadow-md transition-all duration-300 hover:shadow-lg"
                 >
                     <Loader2 v-if="submitting" class="h-5 w-5 animate-spin" />
                     {{ submitting ? 'Scheduling...' : submitLabel }}

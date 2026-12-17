@@ -1,7 +1,11 @@
 <script setup lang="ts">
+import {
+    startNotificationPolling,
+    type RealtimeNotificationPayload,
+} from '@/composables/useNotificationPolling';
 import { listenForMessages } from '@/firebase';
 import type { AppNotification } from '@/lib/admin-types';
-import { Link, router } from '@inertiajs/vue3';
+import { Link, router, usePage } from '@inertiajs/vue3';
 import axios from 'axios';
 import {
     ArrowRight,
@@ -15,6 +19,7 @@ import {
 import Swal from 'sweetalert2';
 import { onMounted, ref } from 'vue';
 
+const page = usePage();
 const notifications = ref<AppNotification[]>([]);
 const unreadCount = ref(0);
 const isOpen = ref(false);
@@ -69,12 +74,12 @@ const markAllRead = () => {
 
 const clearAllNotifications = () => {
     Swal.fire({
-        title: 'Clear History?',
-        text: 'Delete all notifications?',
+        title: 'Hapus semua notifikasi?',
+        text: 'Riwayat notifikasi akan dihapus permanen dari akunmu.',
         icon: 'warning',
         showCancelButton: true,
-        confirmButtonColor: '#e11d48',
-        confirmButtonText: 'Yes, Clear',
+        confirmButtonText: 'Hapus',
+        cancelButtonText: 'Batal',
         customClass: { popup: 'rounded-2xl' },
     }).then((result) => {
         if (result.isConfirmed) {
@@ -101,27 +106,34 @@ const playSound = () => {
     } catch {}
 };
 
-onMounted(() => {
-    fetchNotifications();
-    listenForMessages((payload: { title: string; body: string }) => {
-        toastData.value = { title: payload.title, body: payload.body };
-        showToast.value = true;
-        playSound();
-        unreadCount.value++;
-        notifications.value.unshift({
-            id: Date.now(),
-            data: {
-                title: payload.title,
-                message: payload.body,
-                type: 'gift',
-                time: 'Just now',
-            },
-            created_at: new Date().toISOString(),
-            read_at: null,
-        });
-        if (toastTimeout) clearTimeout(toastTimeout);
-        toastTimeout = setTimeout(() => (showToast.value = false), 5000);
+const handleRealtimeMessage = (payload: RealtimeNotificationPayload) => {
+    toastData.value = { title: payload.title, body: payload.body };
+    showToast.value = true;
+    playSound();
+    unreadCount.value++;
+    notifications.value.unshift({
+        id: Date.now(),
+        data: {
+            title: payload.title,
+            message: payload.body,
+            type: 'gift',
+            time: 'Baru saja',
+        },
+        created_at: new Date().toISOString(),
+        read_at: null,
     });
+    if (toastTimeout) clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => (showToast.value = false), 5000);
+};
+
+onMounted(() => {
+    // Guests cannot read notifications; polling would only produce 401s.
+    startNotificationPolling(
+        page.props.auth?.user,
+        fetchNotifications,
+        listenForMessages,
+        handleRealtimeMessage,
+    );
 });
 </script>
 
@@ -135,7 +147,7 @@ onMounted(() => {
             <Bell class="h-6 w-6" />
             <span
                 v-if="unreadCount > 0"
-                class="absolute top-1 right-1 flex h-4 w-4 animate-bounce items-center justify-center rounded-full bg-red-500 text-xs font-bold text-white ring-2 ring-white"
+                class="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-brand-600 text-xs font-semibold text-white ring-2 ring-white"
             >
                 {{ unreadCount }}
             </span>
@@ -154,23 +166,23 @@ onMounted(() => {
             <div
                 class="flex shrink-0 items-center justify-between border-b border-gray-50 bg-gray-50/50 px-5 py-3"
             >
-                <h3 class="text-sm font-bold text-gray-900">Notifications</h3>
+                <h3 class="text-sm font-semibold text-ink">Notifikasi</h3>
                 <div class="flex items-center gap-3">
                     <button
                         v-if="unreadCount > 0"
                         @click="markAllRead"
                         class="flex items-center gap-1 text-xs font-bold text-brand-600 hover:underline"
-                        title="Mark all as read"
+                        title="Tandai semua sudah dibaca"
                     >
-                        <Check class="h-3 w-3" /> Read All
+                        <Check class="h-3 w-3" /> Tandai dibaca
                     </button>
                     <button
                         v-if="notifications.length > 0"
                         @click="clearAllNotifications"
                         class="flex items-center gap-1 text-xs font-bold text-gray-400 transition-colors hover:text-red-500"
-                        title="Delete history"
+                        title="Hapus riwayat notifikasi"
                     >
-                        <Trash2 class="h-3 w-3" /> Clear
+                        <Trash2 class="h-3 w-3" /> Hapus
                     </button>
                 </div>
             </div>
@@ -184,7 +196,7 @@ onMounted(() => {
                     class="p-10 text-center text-gray-400"
                 >
                     <Bell class="mx-auto mb-2 h-10 w-10 opacity-20" />
-                    <p class="text-xs">No notifications yet.</p>
+                    <p class="text-xs">Belum ada notifikasi.</p>
                 </div>
 
                 <div v-else>
@@ -195,7 +207,7 @@ onMounted(() => {
                         class="flex cursor-pointer gap-4 border-b border-gray-50 px-5 py-4 transition-colors hover:bg-brand-50/30"
                         :class="{
                             'bg-white': notif.read_at,
-                            'bg-blue-50/30': !notif.read_at,
+                            'bg-brand-50/30': !notif.read_at,
                         }"
                     >
                         <div class="mt-1 shrink-0">
@@ -223,7 +235,7 @@ onMounted(() => {
                                 </p>
                                 <span
                                     class="text-xs whitespace-nowrap text-gray-400"
-                                    >{{ notif.data.time || 'Just now' }}</span
+                                    >{{ notif.data.time || 'Baru saja' }}</span
                                 >
                             </div>
                             <p
@@ -247,7 +259,7 @@ onMounted(() => {
                     @click="isOpen = false"
                     class="flex w-full items-center justify-center gap-2 py-3 text-xs font-bold text-brand-600 transition-colors hover:bg-brand-100"
                 >
-                    View Reward Catalog <ArrowRight class="h-3 w-3" />
+                    Lihat katalog reward <ArrowRight class="h-3 w-3" />
                 </Link>
             </div>
         </div>
@@ -269,7 +281,7 @@ onMounted(() => {
                         <div class="flex items-start gap-3">
                             <div class="flex-shrink-0">
                                 <div
-                                    class="flex h-10 w-10 animate-pulse items-center justify-center rounded-full bg-brand-100"
+                                    class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-100"
                                 >
                                     <Gift class="h-5 w-5 text-brand-600" />
                                 </div>

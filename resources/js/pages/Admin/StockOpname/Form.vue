@@ -59,7 +59,7 @@ const Toast = Swal.mixin({
     timer: 2000,
     background: '#ffffff',
     color: '#334155',
-    customClass: { popup: 'shadow-xl rounded-xl border border-slate-100' },
+    customClass: { popup: 'shadow-xl rounded-xl border border-gray-100' },
 });
 
 const saveDraft = () => {
@@ -81,7 +81,7 @@ const finishOpname = () => {
         confirmButtonText: 'Yes, Update Stock',
         cancelButtonText: 'Cancel',
         customClass: {
-            popup: 'rounded-3xl font-sans',
+            popup: 'rounded-2xl font-sans',
             confirmButton: 'rounded-full px-6 shadow-lg',
             cancelButton: 'rounded-full px-6',
         },
@@ -97,16 +97,14 @@ const finishOpname = () => {
 
 <template>
     <AdminLayout title="Input Stock Opname">
-        <div
-            class="flex h-[calc(100vh-6rem)] flex-col bg-slate-50/50 font-sans"
-        >
+        <div class="flex h-[calc(100vh-6rem)] flex-col bg-gray-50/50 font-sans">
             <div
-                class="sticky top-0 z-20 flex flex-col items-center justify-between gap-4 border-b border-slate-200 bg-white/90 px-6 py-4 backdrop-blur-md transition-all md:flex-row"
+                class="sticky top-0 z-20 flex flex-col items-center justify-between gap-4 border-b border-gray-200 bg-white/90 px-6 py-4 transition-all md:flex-row"
             >
                 <div class="flex w-full items-center gap-4 md:w-auto">
                     <Link
                         :href="route('admin.stock-opname.index')"
-                        class="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-slate-500 shadow-sm transition hover:bg-slate-200 hover:text-slate-800"
+                        class="flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 text-gray-500 shadow-sm transition hover:bg-gray-200 hover:text-gray-800"
                     >
                         <svg
                             class="h-5 w-5"
@@ -123,10 +121,10 @@ const finishOpname = () => {
                         </svg>
                     </Link>
                     <div>
-                        <h1 class="text-xl font-bold text-slate-800">
+                        <h1 class="text-xl font-bold text-gray-800">
                             {{ props.opname.opname_number }}
                         </h1>
-                        <p class="text-sm text-slate-500">
+                        <p class="text-sm text-gray-500">
                             {{ props.opname.items?.length ?? 0 }} Items &bull;
                             {{
                                 new Date(
@@ -145,7 +143,7 @@ const finishOpname = () => {
                             v-model="searchQuery"
                             type="text"
                             placeholder="Search product..."
-                            class="w-full rounded-full border-none bg-slate-100 py-2.5 pr-4 pl-4 text-sm font-medium text-slate-700 placeholder-slate-400 transition-all focus:bg-white focus:ring-2 focus:ring-brand-100"
+                            class="w-full rounded-full border-none bg-gray-100 py-2.5 pr-4 pl-4 text-sm font-medium text-gray-700 placeholder-gray-400 transition-all focus:bg-white focus:ring-2 focus:ring-brand-100"
                         />
                     </div>
 
@@ -153,7 +151,7 @@ const finishOpname = () => {
                         <button
                             @click="saveDraft"
                             :disabled="form.processing"
-                            class="w-full rounded-full border border-slate-200 bg-white px-6 py-2.5 text-sm font-bold text-slate-600 shadow-sm transition hover:bg-slate-50 sm:w-auto"
+                            class="w-full rounded-full border border-gray-200 bg-white px-6 py-2.5 text-sm font-bold text-gray-600 shadow-sm transition hover:bg-gray-50 sm:w-auto"
                         >
                             Save Draft
                         </button>
@@ -170,38 +168,38 @@ const finishOpname = () => {
 
             <div class="flex-1 overflow-auto p-4 sm:p-6">
                 <div
-                    class="overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm"
+                    class="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm"
                 >
                     <table
                         class="responsive-table responsive-table-form w-full text-left"
                     >
                         <thead
-                            class="sticky top-0 z-10 border-b border-slate-100 bg-slate-50/50 backdrop-blur-sm"
+                            class="sticky top-0 z-10 border-b border-gray-100 bg-gray-50/50"
                         >
                             <tr>
                                 <th
-                                    class="px-8 py-5 text-xs font-bold tracking-wider text-slate-400 uppercase"
+                                    class="px-8 py-5 text-xs font-bold tracking-wider text-gray-400 uppercase"
                                 >
                                     Product
                                 </th>
                                 <th
-                                    class="px-6 py-5 text-center text-xs font-bold tracking-wider text-slate-400 uppercase"
+                                    class="px-6 py-5 text-center text-xs font-bold tracking-wider text-gray-400 uppercase"
                                 >
                                     System
                                 </th>
                                 <th
-                                    class="w-40 px-6 py-5 text-center text-xs font-bold tracking-wider text-slate-400 uppercase"
+                                    class="w-40 px-6 py-5 text-center text-xs font-bold tracking-wider text-gray-400 uppercase"
                                 >
                                     Physical
                                 </th>
                                 <th
-                                    class="px-6 py-5 text-center text-xs font-bold tracking-wider text-slate-400 uppercase"
+                                    class="px-6 py-5 text-center text-xs font-bold tracking-wider text-gray-400 uppercase"
                                 >
                                     Variance
                                 </th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-slate-50">
+                        <tbody class="divide-y divide-gray-50">
                             <tr
                                 v-for="item in filteredItems"
                                 :key="item.id"
@@ -210,7 +208,7 @@ const finishOpname = () => {
                                 <td class="px-8 py-4">
                                     <div class="flex items-center gap-4">
                                         <div
-                                            class="h-14 w-14 flex-shrink-0 overflow-hidden rounded-xl border border-slate-100 bg-slate-100"
+                                            class="h-14 w-14 flex-shrink-0 overflow-hidden rounded-xl border border-gray-100 bg-gray-100"
                                         >
                                             <img
                                                 v-if="item.variant?.image_url"
@@ -219,14 +217,14 @@ const finishOpname = () => {
                                             />
                                             <div
                                                 v-else
-                                                class="flex h-full w-full items-center justify-center text-xs font-bold text-slate-400 uppercase"
+                                                class="flex h-full w-full items-center justify-center text-xs font-bold text-gray-400 uppercase"
                                             >
                                                 No Img
                                             </div>
                                         </div>
                                         <div>
                                             <div
-                                                class="text-sm font-bold text-slate-800"
+                                                class="text-sm font-bold text-gray-800"
                                             >
                                                 {{
                                                     item.variant?.product?.name
@@ -236,13 +234,13 @@ const finishOpname = () => {
                                                 class="mt-1 flex items-center gap-2"
                                             >
                                                 <span
-                                                    class="rounded bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600"
+                                                    class="rounded bg-gray-100 px-2 py-0.5 text-xs font-semibold text-gray-600"
                                                     >{{
                                                         item.variant?.volume
                                                     }}</span
                                                 >
                                                 <span
-                                                    class="font-mono text-xs text-slate-400 uppercase"
+                                                    class="font-mono text-xs text-gray-400 uppercase"
                                                     >{{
                                                         item.variant?.sku
                                                     }}</span
@@ -257,7 +255,7 @@ const finishOpname = () => {
                                     class="px-6 py-4 text-center"
                                 >
                                     <span
-                                        class="rounded-lg border border-slate-100 bg-slate-100/80 px-4 py-1.5 text-sm font-bold text-slate-500"
+                                        class="rounded-lg border border-gray-100 bg-gray-100/80 px-4 py-1.5 text-sm font-bold text-gray-500"
                                     >
                                         {{ item.system_qty }}
                                     </span>
@@ -270,12 +268,12 @@ const finishOpname = () => {
                                         "
                                         type="number"
                                         v-model="form.items[item.id]"
-                                        class="w-full rounded-xl border-transparent bg-slate-100 py-2 text-center text-lg font-bold text-slate-800 placeholder-slate-300 transition-all focus:border-brand-600 focus:bg-white focus:ring-4 focus:ring-brand-100"
+                                        class="w-full rounded-xl border-transparent bg-gray-100 py-2 text-center text-lg font-bold text-gray-800 placeholder-gray-300 transition-all focus:border-brand-600 focus:bg-white focus:ring-4 focus:ring-brand-100"
                                         placeholder="-"
                                     />
                                     <span
                                         v-else
-                                        class="block text-center text-lg font-bold text-slate-800"
+                                        class="block text-center text-lg font-bold text-gray-800"
                                     >
                                         {{ getFinalPhysical(item) }}
                                     </span>
@@ -296,7 +294,7 @@ const finishOpname = () => {
                                                     null ||
                                                 getPhysicalVal(item.id) === ''
                                             "
-                                            class="text-xs font-medium text-slate-300 italic"
+                                            class="text-xs font-medium text-gray-300 italic"
                                         >
                                             Waiting Input...
                                         </div>
@@ -331,7 +329,7 @@ const finishOpname = () => {
                                             </div>
                                             <div
                                                 v-else
-                                                class="inline-flex items-center rounded-full border border-blue-100 bg-blue-50 px-4 py-1.5 text-xs font-bold text-blue-600"
+                                                class="inline-flex items-center rounded-full border border-brand-100 bg-brand-50 px-4 py-1.5 text-xs font-bold text-brand-600"
                                             >
                                                 Surplus +{{
                                                     getDiff(
@@ -350,7 +348,7 @@ const finishOpname = () => {
                                                     item.system_qty ===
                                                 0
                                             "
-                                            class="text-xl font-bold text-slate-300"
+                                            class="text-xl font-bold text-gray-300"
                                         >
                                             -
                                         </div>
@@ -371,7 +369,7 @@ const finishOpname = () => {
                                             </div>
                                             <div
                                                 v-else
-                                                class="inline-flex items-center rounded-full border border-blue-100 bg-blue-50 px-4 py-1.5 text-xs font-bold text-blue-600"
+                                                class="inline-flex items-center rounded-full border border-brand-100 bg-brand-50 px-4 py-1.5 text-xs font-bold text-brand-600"
                                             >
                                                 Surplus +{{
                                                     getFinalPhysical(item) -

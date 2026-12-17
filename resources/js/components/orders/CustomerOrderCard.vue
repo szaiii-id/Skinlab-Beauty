@@ -2,7 +2,15 @@
 import { formatDateTime, formatIDR } from '@/lib/format';
 import { orderStatusClass, orderStatusLabel } from '@/lib/order-status';
 import type { CustomerOrderRow, OrderItemRow } from '@/lib/order-types';
-import { CheckCircle, Clock, Package, Star, Truck } from 'lucide-vue-next';
+import {
+    Check,
+    CheckCircle,
+    Clock,
+    Package,
+    Star,
+    Truck,
+    X,
+} from 'lucide-vue-next';
 
 /**
  * One customer order card: status header, line items, and
@@ -76,7 +84,7 @@ defineEmits<{
                 </span>
                 <div
                     v-if="order.shipping_tracking_number"
-                    class="flex items-center gap-1.5 rounded-lg border border-blue-100 bg-blue-50 px-2 py-1 text-xs font-medium text-blue-600"
+                    class="flex items-center gap-1.5 rounded-lg border border-brand-100 bg-brand-50 px-2 py-1 text-xs font-medium text-brand-600"
                 >
                     <Truck class="h-3 w-3" />
                     <span class="font-mono">{{
@@ -96,9 +104,13 @@ defineEmits<{
                             <img
                                 :src="
                                     item.product_variant?.product?.image_url ||
-                                    '/images/placeholder.png'
+                                    '/images/placeholder.svg'
                                 "
-                                class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                                :alt="
+                                    item.product_name ||
+                                    'Foto produk dalam pesanan'
+                                "
+                                class="h-full w-full object-cover"
                             />
                         </div>
                         <div class="min-w-0 flex-1">
@@ -165,7 +177,11 @@ defineEmits<{
                             <img
                                 :src="
                                     item.product_variant?.product?.image_url ||
-                                    '/images/placeholder.png'
+                                    '/images/placeholder.svg'
+                                "
+                                :alt="
+                                    item.product_name ||
+                                    'Foto produk dalam pesanan'
                                 "
                                 class="h-full w-full object-cover"
                             />
@@ -283,7 +299,7 @@ defineEmits<{
                         !order.return_request
                     "
                     @click="$emit('return', order)"
-                    class="w-full rounded-xl border border-orange-300 bg-white px-5 py-2.5 text-center text-sm font-bold text-orange-600 transition-all hover:bg-orange-50 md:w-auto"
+                    class="w-full rounded-xl border border-amber-300 bg-white px-5 py-2.5 text-center text-sm font-bold text-amber-600 transition-all hover:bg-amber-50 md:w-auto"
                 >
                     Request Return
                 </button>
@@ -296,21 +312,21 @@ defineEmits<{
                         'Return request denied'
                     "
                 >
-                    <span class="text-xs">✕</span> Return Rejected
+                    <X class="h-3.5 w-3.5" /> Return Rejected
                 </div>
 
                 <div
                     v-else-if="order.return_request?.status === 'pending'"
                     class="flex w-full items-center justify-center gap-1 rounded-xl border border-amber-200 bg-amber-50 px-5 py-2.5 text-sm font-bold text-amber-600 md:w-auto"
                 >
-                    <span class="text-xs">⏳</span> Return Pending
+                    <Clock class="h-3.5 w-3.5" /> Return Pending
                 </div>
 
                 <div
                     v-else-if="order.return_request?.status === 'approved'"
                     class="flex w-full items-center justify-center gap-1 rounded-xl border border-emerald-200 bg-emerald-50 px-5 py-2.5 text-sm font-bold text-emerald-600 md:w-auto"
                 >
-                    <span class="text-xs">✓</span> Return Approved
+                    <Check class="h-3.5 w-3.5" /> Return Approved
                 </div>
             </div>
         </div>

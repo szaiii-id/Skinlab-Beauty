@@ -63,7 +63,7 @@ export function useCartPage(getCart: () => Record<string, CartItemRow>) {
             ? path.startsWith('http')
                 ? path
                 : `/storage/${path}`
-            : '/images/default-product.png';
+            : '/images/placeholder.svg';
 
     const cartTotal = computed(() => {
         let total = 0;
@@ -96,8 +96,8 @@ export function useCartPage(getCart: () => Record<string, CartItemRow>) {
         if (stock < 5)
             return {
                 label: `Hurry! Only ${stock} left`,
-                color: 'text-orange-600',
-                bg: 'bg-orange-50 border-orange-100',
+                color: 'text-amber-600',
+                bg: 'bg-amber-50 border-amber-100',
                 icon: AlertCircle,
                 animate: true,
             };

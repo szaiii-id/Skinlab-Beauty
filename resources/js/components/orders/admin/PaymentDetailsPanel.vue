@@ -29,7 +29,7 @@ defineProps<{
             </div>
             <div class="flex justify-between text-gray-700">
                 <span class="font-medium">Shipping Cost</span>
-                <span class="font-semibold text-blue-700"
+                <span class="font-semibold text-brand-700"
                     >+ {{ formatIDR(order.shipping_cost) }}</span
                 >
             </div>

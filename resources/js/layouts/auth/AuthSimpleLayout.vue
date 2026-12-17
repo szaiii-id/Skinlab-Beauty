@@ -33,7 +33,7 @@ defineProps<{
                     >
                         <div class="space-y-4 text-center">
                             <div
-                                class="text-brand-800 bg-gradient-to-r from-brand-700 to-brand-600 bg-clip-text text-5xl font-light tracking-wider text-transparent"
+                                class="text-5xl font-light tracking-wider text-brand-700"
                             >
                                 SkinLab
                             </div>
@@ -43,7 +43,7 @@ defineProps<{
                                 B E A U T Y
                             </div>
                             <div
-                                class="mx-auto mt-4 h-1.5 w-24 rounded-full bg-gradient-to-r from-brand-400 to-brand-400"
+                                class="mx-auto mt-4 h-1 w-24 rounded-full bg-brand-600"
                             ></div>
                         </div>
                     </Link>

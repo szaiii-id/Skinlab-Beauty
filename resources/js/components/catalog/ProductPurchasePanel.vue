@@ -153,7 +153,7 @@ defineEmits<{
                     {{ isDescExpanded ? 'Show Less' : 'Read More' }}
                     <component
                         :is="isDescExpanded ? ChevronUp : ChevronDown"
-                        class="h-3 w-3 transition-transform group-hover:translate-y-0.5"
+                        class="h-3 w-3 group-hover:translate-y-0.5"
                     />
                 </button>
             </div>
@@ -175,7 +175,7 @@ defineEmits<{
                 <div
                     class="flex items-center gap-2 rounded-xl border border-gray-100 bg-gray-50 p-3"
                 >
-                    <PackageCheck class="h-5 w-5 text-blue-500" />
+                    <PackageCheck class="h-5 w-5 text-brand-500" />
                     <div class="flex flex-col">
                         <span class="text-xs font-bold text-gray-900 uppercase"
                             >BPOM Certified</span
@@ -320,7 +320,7 @@ defineEmits<{
                     aria-label="Wishlist"
                 >
                     <Heart
-                        class="h-6 w-6 transition-transform hover:scale-110"
+                        class="h-6 w-6"
                         :class="isWished ? 'fill-current' : ''"
                     />
                 </button>
@@ -333,9 +333,7 @@ defineEmits<{
                     title="Add to Cart"
                     aria-label="Add to Cart"
                 >
-                    <ShoppingCart
-                        class="h-6 w-6 transition-transform hover:scale-110"
-                    />
+                    <ShoppingCart class="h-6 w-6" />
                 </button>
 
                 <button
@@ -343,9 +341,7 @@ defineEmits<{
                     :disabled="isOutOfStock || isAddingToCart"
                     class="group flex h-[56px] flex-1 items-center justify-center gap-2 rounded-2xl bg-brand-600 text-sm font-bold text-white shadow-xl shadow-brand-200 transition-all duration-300 hover:shadow-2xl hover:shadow-brand-400/50 active:scale-95 disabled:cursor-not-allowed disabled:from-gray-300 disabled:to-gray-300 disabled:shadow-none"
                 >
-                    <Zap
-                        class="h-5 w-5 fill-white/20 group-hover:animate-pulse"
-                    />
+                    <Zap class="h-5 w-5 fill-white/20" />
                     {{ isOutOfStock ? 'SOLD OUT' : 'BUY NOW' }}
                 </button>
             </div>

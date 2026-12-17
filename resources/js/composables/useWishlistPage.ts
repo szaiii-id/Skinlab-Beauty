@@ -63,7 +63,7 @@ export function useWishlistPage(
     // --- HELPERS ---
 
     const getImageUrl = (path?: string | null) => {
-        if (!path) return '/images/default-product.png';
+        if (!path) return '/images/placeholder.svg';
         return path.startsWith('http') ? path : `/storage/${path}`;
     };
 
@@ -93,8 +93,8 @@ export function useWishlistPage(
         if (stock < 5)
             return {
                 label: `Hurry! Only ${stock} left`,
-                color: 'text-orange-600',
-                bg: 'bg-orange-50 border-orange-100',
+                color: 'text-amber-600',
+                bg: 'bg-amber-50 border-amber-100',
                 icon: AlertCircle,
                 animate: true,
             };

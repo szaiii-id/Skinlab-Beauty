@@ -112,7 +112,7 @@ const submitContactForm = () => {
 
             <section class="mx-auto max-w-3xl">
                 <div
-                    class="overflow-hidden rounded-2xl border border-brand-100 bg-white shadow-xl shadow-brand-100/50 md:rounded-3xl"
+                    class="overflow-hidden rounded-2xl border border-brand-100 bg-white shadow-xl shadow-brand-100/50 md:rounded-2xl"
                 >
                     <div class="p-6 md:p-10">
                         <div class="mb-8 text-center">
@@ -182,7 +182,7 @@ const submitContactForm = () => {
                             <div>
                                 <button
                                     type="submit"
-                                    class="flex w-full transform items-center justify-center gap-2 rounded-xl bg-brand-600 px-6 py-3.5 font-bold text-white shadow-lg shadow-brand-200 transition-all duration-300 hover:bg-brand-700 hover:shadow-xl active:scale-95"
+                                    class="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-6 py-3.5 font-bold text-white shadow-lg shadow-brand-200 transition-all duration-300 hover:bg-brand-700 hover:shadow-xl active:scale-95"
                                 >
                                     <span>Send Message</span>
                                     <Send class="h-4 w-4" />

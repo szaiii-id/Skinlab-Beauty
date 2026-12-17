@@ -56,7 +56,7 @@ const {
                         class="group flex flex-col items-start justify-center"
                     >
                         <div
-                            class="text-xl leading-none font-bold tracking-tight text-brand-700 transition-transform group-hover:scale-105 md:text-2xl"
+                            class="text-xl leading-none font-bold tracking-tight text-brand-700 md:text-2xl"
                         >
                             SkinLab
                         </div>
@@ -188,9 +188,7 @@ const {
                                     : ''
                             "
                         >
-                            <Heart
-                                class="h-5 w-5 transition-transform group-hover:scale-110"
-                            />
+                            <Heart class="h-5 w-5" />
                             <span
                                 v-if="wishlistCount > 0"
                                 class="absolute top-0.5 right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-brand-600 text-xs font-bold text-white ring-2 ring-white"
@@ -208,9 +206,7 @@ const {
                                     : ''
                             "
                         >
-                            <ShoppingCart
-                                class="h-5 w-5 transition-transform group-hover:scale-110"
-                            />
+                            <ShoppingCart class="h-5 w-5" />
                             <span
                                 v-if="cartCount > 0"
                                 class="absolute top-0.5 right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-brand-600 text-xs font-bold text-white ring-2 ring-white"
@@ -242,7 +238,7 @@ const {
                             </div>
                             <span
                                 v-if="user && pendingOrdersCount > 0"
-                                class="absolute -top-1 right-0 flex h-4 w-4 animate-pulse items-center justify-center rounded-full bg-orange-500 text-xs font-bold text-white ring-2 ring-white"
+                                class="absolute -top-1 right-0 flex h-4 w-4 items-center justify-center rounded-full bg-brand-600 text-xs font-bold text-white ring-2 ring-white"
                                 >{{ pendingOrdersCount }}</span
                             >
                         </Link>

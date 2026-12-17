@@ -20,7 +20,7 @@ defineEmits<{
 <template>
     <div
         v-if="show"
-        class="fixed inset-0 z-[60] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+        class="fixed inset-0 z-[60] flex items-center justify-center bg-black/60 p-4"
     >
         <div
             class="w-full max-w-md animate-in rounded-xl bg-white shadow-2xl zoom-in-95"

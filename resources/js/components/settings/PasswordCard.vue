@@ -153,7 +153,7 @@ defineEmits<{
                 >
                     <p
                         v-if="form.recentlySuccessful"
-                        class="mt-3 flex items-center gap-1 text-sm font-bold text-green-600"
+                        class="mt-3 flex items-center gap-1 text-sm font-bold text-emerald-600"
                     >
                         <CheckCircle2 class="h-4 w-4" /> Password updated
                         successfully.

@@ -98,7 +98,7 @@ const getFrequencyLabel = (freq?: number) => {
 
                     <div class="flex flex-wrap items-center gap-2">
                         <div
-                            class="flex items-center gap-1 rounded border border-blue-100 bg-blue-50 px-2 py-0.5 text-blue-600"
+                            class="flex items-center gap-1 rounded border border-brand-100 bg-brand-50 px-2 py-0.5 text-brand-600"
                         >
                             <Repeat class="h-3 w-3" />
                             <span
@@ -189,7 +189,7 @@ const getFrequencyLabel = (freq?: number) => {
                     >
                         <button
                             @click.stop="$emit('edit', slot, group.name)"
-                            class="flex h-full items-center justify-center border-r border-gray-100 px-2.5 py-2 text-gray-400 transition-colors hover:bg-blue-50 hover:text-blue-600"
+                            class="flex h-full items-center justify-center border-r border-gray-100 px-2.5 py-2 text-gray-400 transition-colors hover:bg-brand-50 hover:text-brand-600"
                             title="Edit Time"
                         >
                             <Edit3 class="h-3.5 w-3.5" />

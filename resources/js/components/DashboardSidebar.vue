@@ -30,11 +30,11 @@ const userTier = computed(() => user.value?.membership?.tier || 'Bronze');
 const membershipColor = computed(() => {
     switch (userTier.value) {
         case 'Gold':
-            return 'bg-yellow-100 text-yellow-700 border border-yellow-300';
+            return 'bg-amber-100 text-amber-700 border border-amber-300';
         case 'Silver':
-            return 'bg-slate-100 text-slate-600 border border-slate-300';
+            return 'bg-gray-100 text-gray-600 border border-gray-300';
         default:
-            return 'bg-orange-50 text-orange-700 border border-orange-200';
+            return 'bg-amber-50 text-amber-700 border border-amber-200';
     }
 });
 
@@ -71,13 +71,13 @@ const getOrderBadge = () => {
     if (status === 'pickup_scheduled' || status === 'processing') {
         return {
             text: 'PACKING',
-            class: `${baseClass} bg-blue-100 text-blue-700 border-blue-200`,
+            class: `${baseClass} bg-brand-100 text-brand-700 border-brand-200`,
         };
     }
     if (status === 'pending') {
         return {
             text: 'UNPAID',
-            class: `${baseClass} bg-orange-100 text-orange-700 border-orange-200`,
+            class: `${baseClass} bg-amber-100 text-amber-700 border-amber-200`,
         };
     }
     return null;
@@ -115,7 +115,7 @@ const getRoutineBadge = () => {
 
     return {
         text: 'SETUP',
-        class: 'px-2 py-0.5 rounded-full font-extrabold uppercase tracking-wider border shadow-sm text-xs bg-violet-100 text-violet-700 border-violet-200',
+        class: 'px-2 py-0.5 rounded-full font-extrabold uppercase tracking-wider border shadow-sm text-xs bg-brand-100 text-brand-700 border-brand-200',
     };
 };
 
@@ -126,7 +126,7 @@ const getAnalysisBadge = () => {
 
     return {
         text: 'START',
-        class: 'px-2 py-0.5 rounded-full font-extrabold uppercase tracking-wider border shadow-sm text-xs bg-indigo-100 text-indigo-700 border-indigo-200',
+        class: 'px-2 py-0.5 rounded-full font-extrabold uppercase tracking-wider border shadow-sm text-xs bg-brand-100 text-brand-700 border-brand-200',
     };
 };
 
@@ -204,11 +204,7 @@ const navigateTo = (route: string) => router.get(route);
     >
         <div class="border-b border-brand-100 p-6">
             <div class="cursor-pointer text-center" @click="router.get('/')">
-                <div
-                    class="text-brand-800 bg-brand-600 bg-clip-text text-2xl font-light text-transparent"
-                >
-                    SkinLab
-                </div>
+                <div class="text-2xl font-semibold text-brand-700">SkinLab</div>
                 <div
                     class="mt-1 text-xs font-medium tracking-wider text-brand-500 uppercase"
                 >

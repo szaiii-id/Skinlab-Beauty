@@ -4,7 +4,7 @@ import AboutHeroSection from '@/components/about/AboutHeroSection.vue';
 import AboutStatsSection from '@/components/about/AboutStatsSection.vue';
 import AboutStorySection from '@/components/about/AboutStorySection.vue';
 import AboutValuesSection from '@/components/about/AboutValuesSection.vue';
-import { useAboutPage } from '@/composables/useAboutPage';
+import { useAboutPage, type AboutStats } from '@/composables/useAboutPage';
 import AppNavbarLayout from '@/layouts/app/AppNavbarLayout.vue';
 import { Head } from '@inertiajs/vue3';
 
@@ -12,11 +12,15 @@ defineOptions({
     layout: AppNavbarLayout,
 });
 
-const { counters } = useAboutPage();
+const props = defineProps<{
+    stats: AboutStats;
+}>();
+
+const { counters } = useAboutPage(props.stats);
 </script>
 
 <template>
-    <Head title="About SkinLab Beauty" />
+    <Head title="Tentang SkinLab Beauty" />
 
     <AboutHeroSection />
 
@@ -30,11 +34,12 @@ const { counters } = useAboutPage();
 </template>
 
 <style>
-/* Animasi untuk scroll */
 .animate-on-scroll {
     opacity: 0;
-    transform: translateY(30px);
-    transition: all 0.6s ease-out;
+    transform: translateY(20px);
+    transition:
+        opacity 0.5s ease-out,
+        0.5s ease-out;
 }
 
 .animate-fade-in-up {
@@ -42,8 +47,11 @@ const { counters } = useAboutPage();
     transform: translateY(0);
 }
 
-/* Smooth transitions untuk hover effects */
-.group:hover .group-hover\:scale-110 {
-    transform: scale(1.1);
+@media (prefers-reduced-motion: reduce) {
+    .animate-on-scroll {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
 }
 </style>

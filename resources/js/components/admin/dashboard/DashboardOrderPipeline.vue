@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { DashboardOrderStats } from '@/lib/admin-types';
 import { Link } from '@inertiajs/vue3';
-import { Loader2, Package, Truck } from 'lucide-vue-next';
+import { PackageCheck, Truck, Wrench } from 'lucide-vue-next';
 
 /**
  * Order pipeline shortcut cards (processing/pickup/shipped counts).
@@ -13,66 +13,59 @@ defineProps<{
 </script>
 
 <template>
-    <div class="grid grid-cols-3 gap-4">
+    <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <Link
-            :href="
-                route('admin.orders.index', {
-                    status: 'processing',
-                })
-            "
-            class="group cursor-pointer rounded-2xl border border-blue-100 bg-blue-50/50 p-4 text-center transition hover:bg-blue-100"
+            :href="route('admin.orders.index', { status: 'processing' })"
+            class="rounded-2xl border border-line bg-surface p-4 transition-colors hover:border-brand-200 hover:bg-brand-50/50"
         >
-            <h4
-                class="text-2xl font-black text-blue-700 transition-transform group-hover:scale-110"
-            >
+            <div class="flex items-center justify-between gap-2">
+                <p
+                    class="text-xs font-semibold tracking-wide text-ink-soft uppercase"
+                >
+                    Diproses
+                </p>
+                <Wrench class="h-4 w-4 text-brand-700" aria-hidden="true" />
+            </div>
+            <p class="mt-2 text-2xl font-semibold text-ink tabular-nums">
                 {{ orderStats.processing }}
-            </h4>
-            <div
-                class="mt-1 flex items-center justify-center gap-1.5 text-xs font-bold tracking-wider text-blue-400 uppercase"
-            >
-                <Loader2 class="h-3 w-3 animate-spin" />
-                Processing
-            </div>
+            </p>
         </Link>
 
         <Link
-            :href="
-                route('admin.orders.index', {
-                    status: 'schedule_pickup',
-                })
-            "
-            class="group cursor-pointer rounded-2xl border border-amber-100 bg-amber-50/50 p-4 text-center transition hover:bg-amber-100"
+            :href="route('admin.orders.index', { status: 'schedule_pickup' })"
+            class="rounded-2xl border border-line bg-surface p-4 transition-colors hover:border-amber-200 hover:bg-amber-50/50"
         >
-            <h4
-                class="text-2xl font-black text-amber-700 transition-transform group-hover:scale-110"
-            >
+            <div class="flex items-center justify-between gap-2">
+                <p
+                    class="text-xs font-semibold tracking-wide text-ink-soft uppercase"
+                >
+                    Siap pickup
+                </p>
+                <PackageCheck
+                    class="h-4 w-4 text-amber-700"
+                    aria-hidden="true"
+                />
+            </div>
+            <p class="mt-2 text-2xl font-semibold text-ink tabular-nums">
                 {{ orderStats.pickup }}
-            </h4>
-            <div
-                class="mt-1 flex items-center justify-center gap-1.5 text-xs font-bold tracking-wider text-amber-400 uppercase"
-            >
-                <Package class="h-3 w-3" /> Ready Pickup
-            </div>
+            </p>
         </Link>
 
         <Link
-            :href="
-                route('admin.orders.index', {
-                    status: 'shipped',
-                })
-            "
-            class="group cursor-pointer rounded-2xl border border-brand-100 bg-brand-50/50 p-4 text-center transition hover:bg-brand-100"
+            :href="route('admin.orders.index', { status: 'shipped' })"
+            class="rounded-2xl border border-line bg-surface p-4 transition-colors hover:border-emerald-200 hover:bg-emerald-50/50"
         >
-            <h4
-                class="text-2xl font-black text-brand-700 transition-transform group-hover:scale-110"
-            >
-                {{ orderStats.shipped }}
-            </h4>
-            <div
-                class="mt-1 flex items-center justify-center gap-1.5 text-xs font-bold tracking-wider text-brand-400 uppercase"
-            >
-                <Truck class="h-3 w-3" /> Shipped
+            <div class="flex items-center justify-between gap-2">
+                <p
+                    class="text-xs font-semibold tracking-wide text-ink-soft uppercase"
+                >
+                    Dikirim
+                </p>
+                <Truck class="h-4 w-4 text-emerald-700" aria-hidden="true" />
             </div>
+            <p class="mt-2 text-2xl font-semibold text-ink tabular-nums">
+                {{ orderStats.shipped }}
+            </p>
         </Link>
     </div>
 </template>

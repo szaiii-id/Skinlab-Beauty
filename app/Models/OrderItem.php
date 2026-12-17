@@ -17,7 +17,7 @@ class OrderItem extends Model
         return $this->belongsTo(Order::class);
     }
 
-    // ✅ UPDATE PENTING: Tambahkan withTrashed()
+    // UPDATE PENTING: Tambahkan withTrashed()
     public function productVariant()
     {
         return $this->belongsTo(ProductVariant::class, 'product_variant_id')->withTrashed();

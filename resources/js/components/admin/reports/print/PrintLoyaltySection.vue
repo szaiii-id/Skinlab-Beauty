@@ -14,9 +14,7 @@ defineProps<{
 
 <template>
     <div>
-        <div
-            class="mb-8 rounded-2xl bg-gradient-to-r from-amber-200 to-yellow-400 p-8 text-amber-900 shadow-lg"
-        >
+        <div class="mb-8 rounded-2xl bg-amber-200 p-8 text-amber-900 shadow-lg">
             <div class="flex items-center justify-between">
                 <div>
                     <p
@@ -36,14 +34,14 @@ defineProps<{
         </div>
 
         <table class="w-full text-sm">
-            <thead class="bg-slate-50">
+            <thead class="bg-gray-50">
                 <tr>
-                    <th class="w-12 p-4 text-left text-slate-500">Rank</th>
-                    <th class="p-4 text-left text-slate-500">
+                    <th class="w-12 p-4 text-left text-gray-500">Rank</th>
+                    <th class="p-4 text-left text-gray-500">
                         Customer Details
                     </th>
-                    <th class="p-4 text-center text-slate-500">Frequency</th>
-                    <th class="p-4 text-right text-slate-500">
+                    <th class="p-4 text-center text-gray-500">Frequency</th>
+                    <th class="p-4 text-right text-gray-500">
                         Lifetime Value (Period)
                     </th>
                 </tr>
@@ -52,7 +50,7 @@ defineProps<{
                 <tr
                     v-for="(user, i) in data.topSpenders"
                     :key="user.id"
-                    class="border-b border-slate-50"
+                    class="border-b border-gray-50"
                 >
                     <td class="p-4">
                         <div
@@ -62,14 +60,14 @@ defineProps<{
                         </div>
                     </td>
                     <td class="p-4">
-                        <p class="text-base font-bold text-slate-800">
+                        <p class="text-base font-bold text-gray-800">
                             {{ user.name }}
                         </p>
-                        <p class="text-xs text-slate-400">
+                        <p class="text-xs text-gray-400">
                             {{ user.email }}
                         </p>
                     </td>
-                    <td class="p-4 text-center font-bold text-slate-600">
+                    <td class="p-4 text-center font-bold text-gray-600">
                         {{ user.freq }}x Order
                     </td>
                     <td class="p-4 text-right text-lg font-bold text-brand-600">

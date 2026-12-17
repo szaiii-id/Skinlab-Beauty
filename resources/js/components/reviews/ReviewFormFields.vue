@@ -45,13 +45,14 @@ const ratingText = computed(() => {
             class="h-14 w-14 flex-shrink-0 rounded-xl border border-brand-100 bg-white p-1 shadow-sm"
         >
             <img
-                :src="product?.image || '/images/placeholder.png'"
+                :src="product?.image || '/images/placeholder.svg'"
+                :alt="product?.name || 'Foto produk yang dibeli'"
                 class="h-full w-full rounded-lg object-cover"
             />
         </div>
         <div>
             <p
-                class="mb-0.5 text-xs font-bold tracking-wider text-brand-500 uppercase"
+                class="mb-0.5 text-xs font-bold tracking-wider text-brand-700 uppercase"
             >
                 Purchased Item
             </p>
@@ -69,9 +70,10 @@ const ratingText = computed(() => {
             <button
                 v-for="star in 5"
                 :key="star"
+                :aria-label="`Beri ${star} bintang`"
                 @click="$emit('rate', star)"
                 type="button"
-                class="group transition-all duration-200 hover:scale-110 focus:outline-none"
+                class="group focus:outline-none"
             >
                 <Star
                     class="h-10 w-10 transition-colors duration-200"
@@ -86,7 +88,7 @@ const ratingText = computed(() => {
         </div>
         <p
             class="h-6 text-sm font-bold transition-all duration-300"
-            :class="form.rating > 0 ? 'text-brand-600' : 'text-gray-300'"
+            :class="form.rating > 0 ? 'text-brand-600' : 'text-ink-soft'"
         >
             {{ ratingText }}
         </p>
@@ -106,6 +108,7 @@ const ratingText = computed(() => {
         <div v-if="!imagePreview" class="group relative cursor-pointer">
             <input
                 type="file"
+                aria-label="Unggah foto ulasan"
                 @change="$emit('image-change', $event)"
                 accept="image/*"
                 class="absolute inset-0 z-10 h-full w-full cursor-pointer opacity-0"
@@ -114,7 +117,7 @@ const ratingText = computed(() => {
                 class="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-gray-300 bg-gray-50 p-5 transition-all group-hover:border-brand-400 group-hover:bg-brand-50"
             >
                 <div
-                    class="mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-white text-gray-400 shadow-sm transition-all group-hover:scale-110 group-hover:text-brand-500"
+                    class="mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-white text-gray-400 shadow-sm transition-all group-hover:text-brand-500"
                 >
                     <Camera class="h-6 w-6" />
                 </div>
@@ -123,7 +126,7 @@ const ratingText = computed(() => {
                 >
                     Tap to upload photo
                 </p>
-                <p class="mt-1 text-xs text-gray-400">JPG, PNG (Max 2MB)</p>
+                <p class="mt-1 text-xs text-ink-soft">JPG, PNG (Max 2MB)</p>
             </div>
         </div>
 
@@ -168,7 +171,7 @@ const ratingText = computed(() => {
             placeholder="What did you like? What could be better?"
         ></textarea>
         <div class="mt-1 flex justify-end px-1">
-            <span class="text-xs font-medium text-gray-400"
+            <span class="text-xs font-medium text-ink-soft"
                 >{{ form.comment.length }} chars</span
             >
         </div>

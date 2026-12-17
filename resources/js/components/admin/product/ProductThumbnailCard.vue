@@ -37,7 +37,7 @@ defineEmits<{
                 />
                 <div v-else class="p-6 text-center">
                     <div
-                        class="mb-3 inline-block rounded-full border border-gray-100 bg-white p-3 shadow-sm transition-transform group-hover:scale-110"
+                        class="mb-3 inline-block rounded-full border border-gray-100 bg-white p-3 shadow-sm"
                     >
                         <svg
                             class="h-8 w-8 text-brand-600"

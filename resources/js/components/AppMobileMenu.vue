@@ -25,11 +25,11 @@ defineEmits<{
 <template>
     <div v-if="show" class="fixed inset-0 z-[60] font-sans md:hidden">
         <div
-            class="absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity"
+            class="absolute inset-0 bg-black/50 transition-opacity"
             @click="$emit('close')"
         ></div>
         <div
-            class="absolute inset-y-0 left-0 flex w-3/4 max-w-xs transform animate-in flex-col bg-white shadow-2xl transition-transform duration-300 slide-in-from-left"
+            class="absolute inset-y-0 left-0 flex w-3/4 max-w-xs animate-in flex-col bg-white shadow-2xl duration-300 slide-in-from-left"
         >
             <div
                 class="flex items-center justify-between border-b border-gray-100 bg-brand-50 p-5"
@@ -53,7 +53,7 @@ defineEmits<{
                     >
                         <span>Shop by Category</span>
                         <ChevronDown
-                            class="h-4 w-4 text-gray-400 transition-transform duration-300"
+                            class="h-4 w-4 text-gray-400 duration-300"
                             :class="{ 'rotate-180': categoryOpen }"
                         />
                     </button>
@@ -79,7 +79,7 @@ defineEmits<{
                     >
                         <span>Shop by Brand</span>
                         <ChevronDown
-                            class="h-4 w-4 text-gray-400 transition-transform duration-300"
+                            class="h-4 w-4 text-gray-400 duration-300"
                             :class="{ 'rotate-180': brandOpen }"
                         />
                     </button>

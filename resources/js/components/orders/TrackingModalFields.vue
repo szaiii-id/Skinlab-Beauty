@@ -11,6 +11,7 @@ import {
     Plane,
     Truck,
 } from 'lucide-vue-next';
+import Swal from 'sweetalert2';
 
 // --- Helper for Status Icons ---
 const getStatusIcon = (description: string, index: number) => {
@@ -28,7 +29,14 @@ const getStatusIcon = (description: string, index: number) => {
 const copyResi = async (text: string) => {
     try {
         await navigator.clipboard.writeText(text);
-        alert('Waybill copied to clipboard!');
+        Swal.fire({
+            toast: true,
+            position: 'top',
+            icon: 'success',
+            title: 'Nomor resi disalin',
+            showConfirmButton: false,
+            timer: 2000,
+        });
     } catch (err) {
         console.error('Failed to copy', err);
     }
@@ -75,7 +83,7 @@ defineProps<{
 
     <div v-else-if="data?.error" class="p-12 text-center">
         <div
-            class="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-3xl border border-red-100 bg-red-50 shadow-sm"
+            class="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-2xl border border-red-100 bg-red-50 shadow-sm"
         >
             <AlertCircle class="h-10 w-10 text-red-500" />
         </div>
@@ -93,7 +101,7 @@ defineProps<{
                 class="absolute top-0 right-0 p-4 opacity-10 transition-opacity group-hover:opacity-20"
             >
                 <Truck
-                    class="h-24 w-24 translate-x-4 -translate-y-4 -rotate-12 transform text-brand-600"
+                    class="h-24 w-24 translate-x-4 -translate-y-4 -rotate-12 text-brand-600"
                 />
             </div>
 

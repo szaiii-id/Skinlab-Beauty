@@ -127,21 +127,21 @@ const rejectCancellation = () => {
         class="fixed inset-0 z-[100] flex items-center justify-center px-4 sm:px-0"
     >
         <div
-            class="fixed inset-0 bg-gray-900/60 backdrop-blur-sm transition-opacity"
+            class="fixed inset-0 bg-gray-900/60 transition-opacity"
             @click="$emit('close')"
         ></div>
 
         <div
-            class="relative flex max-h-[90vh] w-full max-w-lg transform animate-in flex-col overflow-hidden rounded-2xl bg-white shadow-2xl transition-all zoom-in-95"
+            class="relative flex max-h-[90vh] w-full max-w-lg animate-in flex-col overflow-hidden rounded-2xl bg-white shadow-2xl transition-all zoom-in-95"
         >
             <div
-                class="flex shrink-0 items-center justify-between border-b border-gray-100 bg-orange-50/80 px-6 py-5"
+                class="flex shrink-0 items-center justify-between border-b border-gray-100 bg-amber-50/80 px-6 py-5"
             >
                 <h3
-                    class="flex items-center gap-2 text-lg font-black text-orange-900"
+                    class="flex items-center gap-2 text-lg font-black text-amber-900"
                 >
-                    <div class="rounded-lg bg-orange-100 p-1.5">
-                        <AlertTriangle class="h-5 w-5 text-orange-600" />
+                    <div class="rounded-lg bg-amber-100 p-1.5">
+                        <AlertTriangle class="h-5 w-5 text-amber-600" />
                     </div>
                     Review Cancel Request
                 </h3>
@@ -198,14 +198,14 @@ const rejectCancellation = () => {
                         Cancellation
                     </label>
                     <div
-                        class="relative rounded-xl border border-orange-100 bg-orange-50 p-4"
+                        class="relative rounded-xl border border-amber-100 bg-amber-50 p-4"
                     >
                         <span
-                            class="absolute top-2 right-3 font-serif text-4xl leading-none text-orange-200"
+                            class="absolute top-2 right-3 font-serif text-4xl leading-none text-amber-200"
                             >”</span
                         >
                         <p
-                            class="relative z-10 text-sm leading-relaxed font-medium text-orange-900 italic"
+                            class="relative z-10 text-sm leading-relaxed font-medium text-amber-900 italic"
                         >
                             {{
                                 order?.cancellation?.reason ||
@@ -228,7 +228,7 @@ const rejectCancellation = () => {
                         <textarea
                             v-model="form.admin_note"
                             rows="3"
-                            class="w-full resize-none rounded-xl border border-gray-300 bg-gray-50 py-3 pr-4 pl-10 text-sm text-gray-900 placeholder-gray-400 shadow-sm transition-all focus:border-orange-500 focus:bg-white focus:ring-4 focus:ring-orange-500/10"
+                            class="w-full resize-none rounded-xl border border-gray-300 bg-gray-50 py-3 pr-4 pl-10 text-sm text-gray-900 placeholder-gray-400 shadow-sm transition-all focus:border-amber-500 focus:bg-white focus:ring-4 focus:ring-amber-500/10"
                             placeholder="Explain why you are rejecting this request..."
                         ></textarea>
                     </div>

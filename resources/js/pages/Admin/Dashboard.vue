@@ -50,55 +50,53 @@ withDefaults(
 </script>
 
 <template>
-    <AdminLayout title="Command Center">
-        <div class="space-y-8 pb-10 font-sans">
+    <AdminLayout title="Ringkasan Bisnis">
+        <div class="space-y-6 pb-4">
             <div
-                class="flex animate-in flex-col justify-between gap-4 duration-500 fade-in slide-in-from-bottom-4 md:flex-row md:items-end"
+                class="flex flex-col justify-between gap-4 md:flex-row md:items-end"
             >
                 <div>
-                    <h1
-                        class="text-3xl font-black tracking-tight text-slate-800"
-                    >
-                        Executive Dashboard
-                    </h1>
-                    <p class="mt-1 font-medium text-slate-500">
-                        Real-time overview of business performance.
+                    <h2 class="text-2xl font-semibold tracking-tight text-ink">
+                        Ringkasan Bisnis
+                    </h2>
+                    <p class="mt-1 text-sm text-ink-soft">
+                        Pantau performa toko dan aktivitas terbaru.
                     </p>
                 </div>
 
-                <div class="flex flex-wrap gap-3">
+                <div class="flex flex-wrap gap-2">
                     <Link
                         v-if="actions.active_opname"
                         :href="route('admin.stock-opname.index')"
-                        class="flex animate-pulse items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white shadow-lg shadow-indigo-200 transition hover:bg-indigo-700"
+                        class="inline-flex items-center gap-2 rounded-xl border border-brand-200 bg-brand-50 px-3 py-2 text-xs font-semibold text-brand-700 transition-colors hover:bg-brand-100"
                     >
-                        <Activity class="h-4 w-4" /> Live Opname
+                        <Activity class="h-4 w-4" /> Opname berjalan
                     </Link>
 
                     <Link
                         v-if="actions.pending_returns > 0"
                         :href="route('admin.returns.index')"
-                        class="flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-2 text-xs font-bold text-amber-700 transition hover:bg-amber-100"
+                        class="inline-flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-800 transition-colors hover:bg-amber-100"
                     >
                         <RotateCcw class="h-4 w-4" />
-                        {{ actions.pending_returns }} Returns
+                        {{ actions.pending_returns }} pengembalian
                     </Link>
 
                     <Link
                         v-if="actions.pending_bans > 0"
                         :href="route('admin.ban-requests.index')"
-                        class="flex items-center gap-2 rounded-xl border border-brand-100 bg-brand-50 px-4 py-2 text-xs font-bold text-brand-700 transition hover:bg-brand-100"
+                        class="inline-flex items-center gap-2 rounded-xl border border-brand-200 bg-brand-50 px-3 py-2 text-xs font-semibold text-brand-700 transition-colors hover:bg-brand-100"
                     >
                         <ShieldAlert class="h-4 w-4" />
-                        {{ actions.pending_bans }} Bans
+                        {{ actions.pending_bans }} permintaan blokir
                     </Link>
                 </div>
             </div>
 
             <DashboardKpiCards :summary="summary" :actions="actions" />
 
-            <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
-                <div class="space-y-8 lg:col-span-2">
+            <div class="grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-6">
+                <div class="space-y-4 lg:col-span-2 lg:space-y-6">
                     <RevenueChart :chartData="revenueChart" />
 
                     <DashboardOrderPipeline :order-stats="orderStats" />

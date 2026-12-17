@@ -59,7 +59,7 @@ const terms = [
                     <FileText class="h-8 w-8" />
                 </div>
                 <h1
-                    class="mb-4 text-2xl font-extrabold tracking-tight text-gray-900 md:text-4xl"
+                    class="mb-4 font-serif text-3xl tracking-tight text-ink md:text-4xl"
                 >
                     Terms of Service
                 </h1>
@@ -78,7 +78,7 @@ const terms = [
             </section>
 
             <section
-                class="overflow-hidden rounded-2xl border border-brand-100 bg-white shadow-xl shadow-brand-100/50 md:rounded-3xl"
+                class="overflow-hidden rounded-2xl border border-brand-100 bg-white shadow-xl shadow-brand-100/50 md:rounded-2xl"
             >
                 <div class="divide-y divide-gray-100">
                     <div v-for="term in terms" :key="term.value" class="group">
