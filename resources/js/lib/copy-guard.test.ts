@@ -1,8 +1,8 @@
 // @vitest-environment node
-// @ts-ignore - Node builtins are resolved by Vitest's node environment;
+// @ts-expect-error - Node builtins are resolved by Vitest's node environment;
 // @types/node is intentionally not part of the app tsconfig.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
-// @ts-ignore - see above
+// @ts-expect-error - see above
 import { join, relative } from 'node:path';
 import { describe, expect, it } from 'vitest';
 

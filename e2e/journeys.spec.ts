@@ -174,7 +174,7 @@ test('catalog search → wishlist → move-to-cart', async ({ page }) => {
 
     await page.goto('/catalog');
     await page
-        .locator('input[placeholder="Search products..."]')
+        .locator('input[placeholder^="Cari produk"]')
         .fill('E2E Test');
     // Instant-search dropdown shows the seeded product.
     await expect(page.locator('body')).toContainText('E2E Test Product');
@@ -183,7 +183,7 @@ test('catalog search → wishlist → move-to-cart', async ({ page }) => {
         .first()
         .click();
     await expect(
-        page.getByRole('button', { name: /Beli Sekarang/i }).first(),
+        page.getByRole('button', { name: /BUY NOW|Beli Sekarang/i }).first(),
     ).toBeVisible();
     await page.locator('button[title="Wishlist"]').first().click();
     await expect(page.locator('body')).toContainText('Ditambahkan ke wishlist');
@@ -217,7 +217,9 @@ test('sold-out product shows human sold-out state and disabled purchase actions'
         .click();
 
     await expect(page.locator('body')).toContainText(/HABIS/i);
-    const buyNow = page.getByRole('button', { name: /HABIS|Habis/i }).last();
+    const buyNow = page
+        .getByRole('button', { name: /SOLD OUT|Habis/i })
+        .last();
     await expect(buyNow).toBeDisabled();
 });
 
@@ -263,7 +265,7 @@ test('admin stock edit becomes visible on the storefront; warehouse is denied ma
         .click();
     // Assert the stock indicator specifically, not any '42'
     // substring elsewhere on the page.
-    await expect(page.locator('body')).toContainText(/STOCK AVAILABLE\s*42/);
+    await expect(page.locator('body')).toContainText(/STOK TERSEDIA\s*42/);
 });
 
 test('warehouse admin is denied the marketing (banners) area', async ({

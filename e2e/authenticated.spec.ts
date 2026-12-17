@@ -88,7 +88,7 @@ test('customer can log in, add to cart and check out with COD', async ({
     await payNow.click();
 
     await page.waitForURL(/\/checkout\/success/, { timeout: 20000 });
-    await expect(page.locator('body')).toContainText(/order/i);
+    await expect(page.locator('body')).toContainText(/pesanan/i);
 
     // The order now exists for the customer.
     await page.goto('/orders');
