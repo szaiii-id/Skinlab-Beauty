@@ -8,14 +8,15 @@ const selectMethod = (id: string) => emit('update:modelValue', id);
 const paymentMethods = [
     {
         id: 'online_payment',
-        name: 'Online Payment',
-        description: 'QRIS, Transfer Bank (BCA, Mandiri, BNI)',
+        name: 'Bayar Online',
+        description:
+            'QRIS, transfer bank (BCA, Mandiri, BNI), dompet digital, atau kartu',
         icon: ShieldCheck,
     },
     {
         id: 'cod',
-        name: 'Cash on Delivery',
-        description: 'Bayar Tunai saat Sampai',
+        name: 'Bayar di Tempat (COD)',
+        description: 'Bayar tunai kepada kurir saat paket tiba',
         icon: Banknote,
     },
 ];

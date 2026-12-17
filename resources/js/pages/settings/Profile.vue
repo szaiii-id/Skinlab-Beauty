@@ -33,17 +33,17 @@ const setPasswordField = (
 </script>
 
 <template>
-    <Head title="My Profile" />
+    <Head title="Profil Saya" />
 
     <div
         class="mx-auto max-w-7xl px-4 py-6 pb-24 text-gray-800 sm:px-6 sm:py-8 sm:pb-8 lg:px-8"
     >
         <div class="mb-6 sm:mb-8">
             <h1 class="text-xl font-light text-gray-900 sm:text-2xl">
-                Account <span class="font-bold text-brand-600">Settings</span>
+                Pengaturan <span class="font-bold text-brand-600">Akun</span>
             </h1>
             <p class="mt-1 text-xs text-gray-500 sm:text-sm">
-                Manage your account information, addresses, and security.
+                Kelola informasi akun, alamat, dan keamananmu.
             </p>
         </div>
 

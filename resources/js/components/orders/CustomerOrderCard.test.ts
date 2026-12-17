@@ -49,13 +49,13 @@ describe('CustomerOrderCard', () => {
         expect(wrapper.text()).toContain('Rp160.000');
     });
 
-    it('emits review with the item and order id from Review Product', async () => {
+    it('emits review with the item and order id from Ulasan Produk', async () => {
         const order = completedOrder();
         const wrapper = mount(CustomerOrderCard, { props: { order } });
 
         const button = wrapper
             .findAll('button')
-            .find((b) => b.text().includes('Review Product'));
+            .find((b) => b.text().includes('Ulasan Produk'));
         expect(button).toBeDefined();
         await button!.trigger('click');
 
@@ -65,13 +65,13 @@ describe('CustomerOrderCard', () => {
         expect(events![0][1]).toBe(10);
     });
 
-    it('emits return with the order from Request Return', async () => {
+    it('emits return with the order from Ajukan Pengembalian', async () => {
         const order = completedOrder();
         const wrapper = mount(CustomerOrderCard, { props: { order } });
 
         const button = wrapper
             .findAll('button')
-            .find((b) => b.text().includes('Request Return'));
+            .find((b) => b.text().includes('Ajukan Pengembalian'));
         expect(button).toBeDefined();
         await button!.trigger('click');
 
@@ -90,7 +90,7 @@ describe('CustomerOrderCard', () => {
 
         const button = wrapper
             .findAll('button')
-            .find((b) => /pay/i.test(b.text()));
+            .find((b) => /bayar/i.test(b.text()));
         expect(button).toBeDefined();
     });
 });

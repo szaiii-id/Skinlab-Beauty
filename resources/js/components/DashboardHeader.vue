@@ -56,7 +56,7 @@ onMounted(() => {
                     <p
                         class="mt-0.5 ml-0 hidden text-xs font-medium text-gray-500 sm:ml-8 sm:block"
                     >
-                        Manage your beauty journey
+                        Kelola perjalanan perawatanmu
                     </p>
                 </Link>
             </div>
@@ -66,7 +66,7 @@ onMounted(() => {
                     href="/"
                     aria-label="Ke halaman utama"
                     class="rounded-full p-2 text-gray-500 transition-all hover:bg-brand-50 hover:text-brand-600"
-                    title="Go to Homepage"
+                    title="Ke halaman utama"
                 >
                     <Home class="h-5 w-5 sm:h-5.5 sm:w-5.5" />
                 </Link>
@@ -82,7 +82,7 @@ onMounted(() => {
                     @click="logout"
                     class="group ml-1 flex items-center gap-2 rounded-full border border-brand-100 bg-white px-3 py-2 text-xs font-bold tracking-wide text-brand-600 uppercase shadow-sm transition-all hover:border-brand-600 hover:bg-brand-600 hover:text-white hover:shadow-md sm:px-4"
                 >
-                    <span class="hidden sm:inline">Logout</span>
+                    <span class="hidden sm:inline">Keluar</span>
                     <LogOut
                         class="h-4 w-4 group-hover:translate-x-1 sm:h-3.5 sm:w-3.5"
                     />

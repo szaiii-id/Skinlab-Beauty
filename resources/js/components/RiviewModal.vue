@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import ReviewFormFields from '@/components/reviews/ReviewFormFields.vue';
 import { useReviewForm } from '@/composables/useReviewForm';
-import { ChevronDown, MessageSquarePlus, X } from 'lucide-vue-next';
+import { ChevronDown, Loader2, MessageSquarePlus, X } from 'lucide-vue-next';
 
 const props = defineProps<{
     show?: boolean;
@@ -48,7 +48,7 @@ const {
                         class="flex items-center gap-2 text-xl font-black text-gray-900"
                     >
                         <MessageSquarePlus class="h-6 w-6 text-brand-600" />
-                        Write a Review
+                        Tulis Ulasan
                     </h3>
                     <button
                         @click="$emit('close')"
@@ -77,17 +77,19 @@ const {
                         @click="$emit('close')"
                         class="rounded-xl border border-gray-200 bg-white px-6 py-3 text-sm font-bold text-gray-600 shadow-sm transition-all hover:bg-gray-100"
                     >
-                        Cancel
+                        Batal
                     </button>
                     <button
                         @click="submitReview"
                         :disabled="form.processing || form.rating === 0"
                         class="flex items-center gap-2 rounded-xl bg-brand-600 px-6 py-3 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand-200 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50"
                     >
-                        <span v-if="form.processing" class="animate-spin"
-                            >⏳</span
-                        >
-                        {{ form.processing ? 'Sending...' : 'Submit Review' }}
+                        <Loader2
+                            v-if="form.processing"
+                            class="h-4 w-4 animate-spin"
+                            aria-hidden="true"
+                        />
+                        {{ form.processing ? 'Mengirim…' : 'Kirim Ulasan' }}
                     </button>
                 </div>
             </div>
@@ -114,9 +116,9 @@ const {
                     <h3
                         class="flex items-center gap-2 text-lg font-bold text-gray-900"
                     >
-                        Review Product
+                        Ulas Produk Ini
                     </h3>
-                    <p class="text-xs text-gray-500">Share your experience</p>
+                    <p class="text-xs text-gray-500">Bagikan pengalamanmu</p>
                 </div>
                 <button
                     aria-label="Tutup"
@@ -145,8 +147,12 @@ const {
                     :disabled="form.processing || form.rating === 0"
                     class="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 py-3.5 font-bold text-white shadow-lg shadow-brand-200 transition-all active:scale-95 disabled:opacity-50 disabled:shadow-none"
                 >
-                    <span v-if="form.processing" class="animate-spin">⏳</span>
-                    {{ form.processing ? 'Submitting...' : 'Submit Review' }}
+                    <Loader2
+                        v-if="form.processing"
+                        class="h-4 w-4 animate-spin"
+                        aria-hidden="true"
+                    />
+                    {{ form.processing ? 'Mengirim…' : 'Kirim Ulasan' }}
                 </button>
             </div>
         </div>

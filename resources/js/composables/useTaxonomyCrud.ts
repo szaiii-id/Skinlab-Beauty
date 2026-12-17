@@ -86,11 +86,10 @@ export function useTaxonomyCrud(
                     closeModal();
                     Swal.fire({
                         icon: 'success',
-                        title: 'Updated!',
+                        title: 'Diperbarui',
                         text: messages.updated,
                         timer: 1500,
                         showConfirmButton: false,
-                        confirmButtonColor: '#4c7a5b',
                     });
                 },
             });
@@ -100,11 +99,10 @@ export function useTaxonomyCrud(
                     closeModal();
                     Swal.fire({
                         icon: 'success',
-                        title: 'Created!',
+                        title: 'Dibuat',
                         text: messages.created,
                         timer: 1500,
                         showConfirmButton: false,
-                        confirmButtonColor: '#4c7a5b',
                     });
                 },
             });
@@ -118,28 +116,24 @@ export function useTaxonomyCrud(
             text: messages.deleteText,
             icon: 'warning',
             showCancelButton: true,
-            confirmButtonColor: '#4c7a5b',
-            cancelButtonColor: '#9ca3af',
-            confirmButtonText: 'Yes, delete it!',
-            cancelButtonText: 'Cancel',
-            reverseButtons: true,
-            background: '#ffffff',
+            cancelButtonText: 'Batal',
             customClass: {
-                popup: 'rounded-2xl font-sans',
+                popup: 'rounded-2xl',
                 confirmButton:
-                    'px-5 py-2.5 rounded-xl font-bold shadow-lg shadow-brand-100',
+                    'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
                 cancelButton:
-                    'px-5 py-2.5 rounded-xl font-bold hover:bg-gray-100',
+                    'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
             },
+            confirmButtonText: 'Ya, hapus',
+            reverseButtons: true,
         }).then((result) => {
             if (result.isConfirmed) {
                 router.delete(route(routes.destroy, id), {
                     onSuccess: () => {
                         Swal.fire({
-                            title: 'Deleted!',
+                            title: 'Terhapus',
                             text: messages.deleted,
                             icon: 'success',
-                            confirmButtonColor: '#4c7a5b',
                             customClass: { popup: 'rounded-2xl font-sans' },
                         });
                     },

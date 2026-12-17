@@ -74,7 +74,7 @@ const modules = [Pagination, Navigation, EffectFade];
                         >
                             <span
                                 class="rounded-full border border-white/20 bg-gray-900 px-6 py-2.5 text-sm font-black tracking-[0.2em] text-white uppercase shadow-xl"
-                                >Sold Out</span
+                                >Habis</span
                             >
                         </div>
                     </div>

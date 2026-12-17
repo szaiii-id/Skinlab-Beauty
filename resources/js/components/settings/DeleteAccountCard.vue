@@ -19,20 +19,20 @@ defineEmits<{
                 <Trash2 class="h-5 w-5" />
             </div>
             <h2 class="text-base font-bold text-red-800 sm:text-lg">
-                Delete Account
+                Hapus Akun
             </h2>
         </div>
 
         <p class="mb-6 text-xs leading-relaxed text-red-600/80 sm:text-sm">
-            Once your account is deleted, all of its resources and data will be
-            permanently deleted.
+            Setelah akunmu dihapus, seluruh sumber daya dan datanya akan
+            terhapus permanen.
         </p>
 
         <button
             @click="$emit('confirm')"
             class="w-full rounded-xl border border-red-200 bg-white px-4 py-3 text-sm font-bold text-red-600 shadow-sm transition-all hover:bg-red-600 hover:text-white active:scale-95"
         >
-            Delete My Account
+            Hapus Akunku
         </button>
     </div>
 </template>

@@ -1,7 +1,11 @@
 <script setup lang="ts">
 import ProductCard from '@/components/catalog/ProductCard.vue';
 import type { CatalogProduct } from '@/lib/catalog-types';
-import type { SkinProfileRow } from '@/lib/skin-types';
+import {
+    skinConcernLabel,
+    skinTypeLabel,
+    type SkinProfileRow,
+} from '@/lib/skin-types';
 import { RefreshCw, ScanFace, ShoppingBag, Sparkles } from 'lucide-vue-next';
 
 defineProps<{
@@ -16,59 +20,57 @@ defineEmits(['retake']);
     <div class="animate-fade-in">
         <div class="hidden space-y-8 md:block">
             <div
-                class="relative overflow-hidden rounded-2xl border border-gray-100 bg-white shadow"
+                class="overflow-hidden rounded-2xl border border-line bg-surface"
             >
                 <div class="bg-brand-600 p-8 text-white md:p-10">
                     <div
-                        class="relative z-10 flex flex-col items-start justify-between gap-6 md:flex-row md:items-center"
+                        class="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center"
                     >
                         <div>
                             <div
-                                class="mb-2 flex items-center gap-2 text-brand-100"
+                                class="mb-2 flex items-center gap-2 text-white"
                             >
-                                <Sparkles class="h-5 w-5" />
+                                <Sparkles class="h-5 w-5" aria-hidden="true" />
                                 <span
                                     class="text-sm font-bold tracking-wider uppercase"
-                                    >Analysis Result</span
+                                    >Hasil Analisis</span
                                 >
                             </div>
-                            <h2 class="mb-4 text-3xl font-bold md:text-4xl">
-                                {{ profile?.skin_type }}
+                            <h2 class="mb-4 text-3xl font-semibold md:text-4xl">
+                                {{ skinTypeLabel(profile?.skin_type) }}
                             </h2>
                             <div class="flex flex-wrap gap-2">
                                 <span
-                                    v-for="c in profile?.skin_concerns"
-                                    :key="c"
+                                    v-for="concern in profile?.skin_concerns"
+                                    :key="concern"
                                     class="rounded-full border border-white/30 bg-white/20 px-4 py-1.5 text-sm font-medium"
                                 >
-                                    {{ c }}
+                                    {{ skinConcernLabel(concern) }}
                                 </span>
                             </div>
                         </div>
 
                         <button
+                            type="button"
+                            class="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-brand-700 transition-colors hover:bg-brand-50"
                             @click="$emit('retake')"
-                            class="flex items-center gap-2 rounded-xl border border-white/40 bg-white/20 px-5 py-2.5 text-sm font-bold text-white shadow-lg transition-all hover:bg-white/30"
                         >
-                            <RefreshCw class="h-4 w-4" /> Retake Analysis
+                            <RefreshCw class="h-4 w-4" aria-hidden="true" />
+                            Ulangi analisis
                         </button>
                     </div>
-
-                    <div
-                        class="absolute top-0 right-0 -mt-16 -mr-16 h-64 w-64 rounded-full bg-white opacity-10 blur-3xl"
-                    ></div>
-                    <div
-                        class="bg-brand-900 absolute bottom-0 left-0 h-32 w-32 rounded-full opacity-20 blur-2xl"
-                    ></div>
                 </div>
             </div>
 
             <div class="space-y-4">
                 <h3
-                    class="flex items-center gap-2 text-2xl font-light text-gray-900"
+                    class="flex items-center gap-2 text-2xl font-light text-ink"
                 >
-                    <ShoppingBag class="h-6 w-6 text-brand-600" /> Personalized
-                    Recommendations
+                    <ShoppingBag
+                        class="h-6 w-6 text-brand-600"
+                        aria-hidden="true"
+                    />
+                    Rekomendasi untukmu
                 </h3>
 
                 <div
@@ -84,69 +86,67 @@ defineEmits(['retake']);
 
                 <div
                     v-else
-                    class="rounded-2xl border border-gray-100 bg-white p-12 text-center shadow"
+                    class="rounded-2xl border border-line bg-surface p-12 text-center"
                 >
                     <div
-                        class="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-gray-50 text-gray-300"
+                        class="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-brand-50 text-brand-600"
+                        aria-hidden="true"
                     >
                         <ScanFace class="h-10 w-10" />
                     </div>
-                    <p class="mb-6 text-gray-500">
-                        No specific products found for your combination. Try
-                        updating your concerns.
+                    <p class="mb-6 text-ink-soft">
+                        Belum ada produk yang cocok dengan kombinasimu. Coba
+                        perbarui keluhan kulitmu.
                     </p>
                 </div>
             </div>
         </div>
 
         <div class="space-y-6 md:hidden">
-            <div
-                class="relative overflow-hidden rounded-2xl bg-brand-600 p-6 text-white shadow-lg ring-1 ring-black/5"
-            >
-                <div
-                    class="absolute top-0 right-0 -mt-10 -mr-10 h-32 w-32 rounded-full bg-white opacity-10 blur-2xl"
-                ></div>
-
-                <div
-                    class="relative z-10 flex flex-col items-center text-center"
-                >
+            <div class="rounded-2xl bg-brand-600 p-6 text-white">
+                <div class="flex flex-col items-center text-center">
                     <div
-                        class="mb-4 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/20 px-3 py-1 text-xs font-bold tracking-widest uppercase shadow-sm"
+                        class="mb-4 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/20 px-3 py-1 text-xs font-bold tracking-widest uppercase"
                     >
-                        <Sparkles class="h-3 w-3" /> Result
+                        <Sparkles class="h-3 w-3" aria-hidden="true" /> Hasil
                     </div>
 
                     <h2
-                        class="mb-4 text-3xl leading-none font-black tracking-tight"
+                        class="mb-4 text-3xl leading-none font-semibold tracking-tight"
                     >
-                        {{ profile?.skin_type }}
+                        {{ skinTypeLabel(profile?.skin_type) }}
                     </h2>
 
                     <div class="mb-6 flex flex-wrap justify-center gap-2">
                         <span
-                            v-for="c in profile?.skin_concerns"
-                            :key="c"
-                            class="rounded-lg border border-white/10 bg-black/10 px-3 py-1 text-xs font-bold"
+                            v-for="concern in profile?.skin_concerns"
+                            :key="concern"
+                            class="rounded-lg border border-white/10 bg-black/10 px-3 py-1 text-xs font-semibold"
                         >
-                            {{ c }}
+                            {{ skinConcernLabel(concern) }}
                         </span>
                     </div>
 
                     <button
+                        type="button"
+                        class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white py-3 text-xs font-semibold text-brand-700 transition-colors hover:bg-brand-50"
                         @click="$emit('retake')"
-                        class="flex w-full items-center justify-center gap-2 rounded-xl bg-white py-3 text-xs font-bold text-brand-600 shadow-sm active:scale-95"
                     >
-                        <RefreshCw class="h-3.5 w-3.5" /> Retake Analysis
+                        <RefreshCw class="h-3.5 w-3.5" aria-hidden="true" />
+                        Ulangi analisis
                     </button>
                 </div>
             </div>
 
             <div class="space-y-4">
                 <h3
-                    class="flex items-center gap-2 px-1 text-lg font-bold text-gray-900"
+                    class="flex items-center gap-2 px-1 text-lg font-semibold text-ink"
                 >
-                    <ShoppingBag class="h-5 w-5 text-brand-500" />
-                    Recommendations
+                    <ShoppingBag
+                        class="h-5 w-5 text-brand-600"
+                        aria-hidden="true"
+                    />
+                    Rekomendasi
                 </h3>
 
                 <div
@@ -162,11 +162,15 @@ defineEmits(['retake']);
 
                 <div
                     v-else
-                    class="rounded-2xl border border-gray-100 bg-white p-8 text-center shadow-sm"
+                    class="rounded-2xl border border-line bg-surface p-8 text-center"
                 >
-                    <ScanFace class="mx-auto mb-3 h-12 w-12 text-gray-300" />
-                    <p class="text-xs font-medium text-gray-500">
-                        No products found. Try updating your concerns.
+                    <ScanFace
+                        class="mx-auto mb-3 h-12 w-12 text-brand-300"
+                        aria-hidden="true"
+                    />
+                    <p class="text-xs font-medium text-ink-soft">
+                        Belum ada produk ditemukan. Coba perbarui keluhan
+                        kulitmu.
                     </p>
                 </div>
             </div>

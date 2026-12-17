@@ -21,18 +21,18 @@ interface AuthConfigContent {
 const authConfigContent = computed<AuthConfigContent>(() => {
     if (showRecoveryInput.value) {
         return {
-            title: 'Recovery Code',
+            title: 'Kode Pemulihan',
             description:
-                'Please confirm access to your account by entering one of your emergency recovery codes.',
-            toggleText: 'login using an authentication code',
+                'Konfirmasi akses akunmu dengan memasukkan salah satu kode pemulihan darurat.',
+            toggleText: 'masuk dengan kode autentikasi',
         };
     }
 
     return {
-        title: 'Authentication Code',
+        title: 'Kode Autentikasi',
         description:
-            'Enter the authentication code provided by your authenticator application.',
-        toggleText: 'login using a recovery code',
+            'Masukkan kode autentikasi dari aplikasi authenticator kamu.',
+        toggleText: 'masuk dengan kode pemulihan',
     };
 });
 
@@ -53,7 +53,7 @@ const codeValue = computed<string>(() => code.value.join(''));
         :title="authConfigContent.title"
         :description="authConfigContent.description"
     >
-        <Head title="Two-Factor Authentication" />
+        <Head title="Autentikasi Dua Faktor" />
 
         <div class="space-y-6">
             <template v-if="!showRecoveryInput">
@@ -99,7 +99,7 @@ const codeValue = computed<string>(() => code.value.join(''));
                         Continue
                     </Button>
                     <div class="text-center text-sm text-gray-600">
-                        <span>or you can </span>
+                        <span>atau </span>
                         <button
                             type="button"
                             class="font-medium text-brand-600 underline hover:text-brand-700"
@@ -136,7 +136,7 @@ const codeValue = computed<string>(() => code.value.join(''));
                     </Button>
 
                     <div class="text-center text-sm text-gray-600">
-                        <span>or you can </span>
+                        <span>atau </span>
                         <button
                             type="button"
                             class="font-medium text-brand-600 underline hover:text-brand-700"

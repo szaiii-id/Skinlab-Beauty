@@ -42,7 +42,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-    <Head title="Order Successful - SkinLab Beauty" />
+    <Head title="Pesanan Berhasil - SkinLab Beauty" />
 
     <div
         class="flex min-h-screen items-center justify-center bg-brand-50 px-4 py-12 font-sans sm:px-6 lg:px-8"
@@ -69,20 +69,20 @@ onUnmounted(() => {
             </div>
 
             <h2 class="mb-2 text-3xl font-bold text-gray-900">
-                Order Successful!
+                Pesanan Berhasil!
             </h2>
 
             <p class="mb-6 leading-relaxed text-gray-600">
-                Thank you for shopping at
+                Terima kasih sudah berbelanja di
                 <span class="font-semibold text-brand-600">SkinLab Beauty</span
                 >.
                 <br />
-                Your order is being processed. Please check your dashboard for
-                payment and shipping status.
+                Pesananmu sedang diproses. Pantau status pembayaran dan
+                pengiriman di dasbor.
             </p>
 
             <p class="mb-8 text-sm text-gray-400 italic">
-                Redirecting to dashboard in {{ countdown }}s...
+                Mengalihkan ke dasbor dalam {{ countdown }} detik…
             </p>
 
             <div class="space-y-4">
@@ -98,14 +98,14 @@ onUnmounted(() => {
                     @click="redirectToDashboard"
                     class="flex w-full items-center justify-center gap-2 rounded-xl border border-transparent bg-brand-600 px-4 py-3.5 text-base font-bold text-white shadow-lg shadow-brand-200 transition-all hover:bg-brand-700 hover:shadow-brand-300"
                 >
-                    View My Orders Now
+                    Lihat Pesananku Sekarang
                 </button>
 
                 <Link
                     href="/catalog"
                     class="flex w-full items-center justify-center gap-2 rounded-xl border-2 border-gray-200 bg-white px-4 py-3.5 text-base font-bold text-gray-700 transition-all hover:border-brand-200 hover:bg-gray-50 hover:text-brand-600"
                 >
-                    Continue Shopping
+                    Lanjut Berbelanja
                 </Link>
             </div>
         </div>

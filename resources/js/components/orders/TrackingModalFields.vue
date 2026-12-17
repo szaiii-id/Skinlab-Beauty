@@ -77,7 +77,7 @@ defineProps<{
             </div>
         </div>
         <p class="animate-pulse text-sm font-medium text-gray-500">
-            Fetching shipment data...
+            Memuat data pengiriman…
         </p>
     </div>
 
@@ -87,7 +87,9 @@ defineProps<{
         >
             <AlertCircle class="h-10 w-10 text-red-500" />
         </div>
-        <h4 class="text-lg font-bold text-gray-900">Tracking Unavailable</h4>
+        <h4 class="text-lg font-bold text-gray-900">
+            Pelacakan Tidak Tersedia
+        </h4>
         <p class="mx-auto mt-2 max-w-xs text-sm leading-relaxed text-gray-500">
             {{ data.error }}
         </p>
@@ -110,7 +112,7 @@ defineProps<{
                     <p
                         class="mb-1 text-xs font-bold tracking-wider text-gray-400 uppercase"
                     >
-                        Courier
+                        Kurir
                     </p>
                     <div class="flex items-center gap-2">
                         <div
@@ -127,7 +129,7 @@ defineProps<{
                     <p
                         class="mb-1 text-xs font-bold tracking-wider text-gray-400 uppercase"
                     >
-                        Waybill Number
+                        Nomor Resi
                     </p>
                     <div
                         class="group/copy flex cursor-pointer items-center gap-2"

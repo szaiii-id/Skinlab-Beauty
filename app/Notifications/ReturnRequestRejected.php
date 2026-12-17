@@ -32,8 +32,8 @@ class ReturnRequestRejected extends Notification implements ShouldQueue
     public function toFcm($notifiable)
     {
         return [
-            'title' => 'Return Rejected',
-            'body' => 'Your return request for Order #'.$this->returnRequest->order->order_number.' has been rejected.',
+            'title' => 'Pengembalian Ditolak',
+            'body' => 'Permintaan pengembalian Pesanan #'.$this->returnRequest->order->order_number.' ditolak.',
             'link' => url('/user/orders/'.$this->returnRequest->order_id),
         ];
     }
@@ -42,7 +42,7 @@ class ReturnRequestRejected extends Notification implements ShouldQueue
     {
         return (new MailMessage)
             ->error() // Warna merah (Ditolak)
-            ->subject('Update: Return Request Rejected')
+            ->subject('Pembaruan: Pengembalian Ditolak')
             ->greeting('Hello '.$notifiable->name.',')
             ->line('We are sorry to inform you that your return request for Order #'.$this->returnRequest->order->order_number.' has been REJECTED.')
             ->line('**Reason:** '.$this->returnRequest->admin_note)
@@ -53,8 +53,8 @@ class ReturnRequestRejected extends Notification implements ShouldQueue
     public function toArray($notifiable)
     {
         return [
-            'title' => 'Return Rejected',
-            'message' => 'Reason: '.$this->returnRequest->admin_note,
+            'title' => 'Pengembalian Ditolak',
+            'message' => 'Alasan: '.$this->returnRequest->admin_note,
             'return_id' => $this->returnRequest->id,
             'link' => '/user/orders/'.$this->returnRequest->order_id,
             'type' => 'return_rejected',

@@ -70,9 +70,9 @@ withDefaults(
         >
             <Wallet class="h-8 w-8 text-gray-300" />
         </div>
-        <h3 class="font-bold text-gray-900">No History</h3>
+        <h3 class="font-bold text-gray-900">Belum ada riwayat</h3>
         <p class="mt-1 text-sm text-gray-500">
-            Your transaction history will appear here.
+            Riwayat transaksimu akan muncul di sini.
         </p>
     </div>
 </template>

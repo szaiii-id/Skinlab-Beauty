@@ -85,21 +85,21 @@ export function useWishlistPage(
     const getStockStatus = (stock: number): WishlistStockStatus => {
         if (stock <= 0)
             return {
-                label: 'Sold Out',
+                label: 'Habis',
                 color: 'text-gray-400',
                 bg: 'bg-gray-100 border-gray-200',
                 icon: PackageX,
             };
         if (stock < 5)
             return {
-                label: `Hurry! Only ${stock} left`,
+                label: `Tersisa ${stock} lagi`,
                 color: 'text-amber-600',
                 bg: 'bg-amber-50 border-amber-100',
                 icon: AlertCircle,
                 animate: true,
             };
         return {
-            label: 'In Stock',
+            label: 'Tersedia',
             color: 'text-emerald-600',
             bg: 'bg-emerald-50 border-emerald-100',
             icon: PackageCheck,
@@ -109,14 +109,19 @@ export function useWishlistPage(
     // --- ACTIONS ---
     const removeFromWishlist = (item: CartItemRow) => {
         Swal.fire({
-            title: 'Remove?',
-            text: 'Remove this item from wishlist?',
+            title: 'Hapus dari wishlist?',
+            text: 'Item ini akan dihapus dari daftar wishlist.',
             icon: 'warning',
             showCancelButton: true,
-            confirmButtonColor: '#f43f5e',
-            cancelButtonColor: '#e5e7eb',
-            confirmButtonText: 'Yes, Remove',
-            customClass: { popup: 'rounded-2xl' },
+            confirmButtonText: 'Ya, hapus',
+            cancelButtonText: 'Batal',
+            customClass: {
+                popup: 'rounded-2xl',
+                confirmButton:
+                    'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+                cancelButton:
+                    'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+            },
         }).then((result) => {
             if (result.isConfirmed)
                 router.delete(`/wishlist/${item.variant_id}`, {
@@ -135,14 +140,19 @@ export function useWishlistPage(
                 onSuccess: () =>
                     Swal.fire({
                         icon: 'success',
-                        title: 'Moved to Cart',
+                        title: 'Dipindahkan ke keranjang',
                         timer: 1500,
                         showConfirmButton: false,
                         toast: true,
                         position: 'top-end',
                     }),
                 onError: () =>
-                    Swal.fire('Oops...', 'Failed to move item.', 'error'),
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Gagal memindahkan',
+                        text: 'Item tidak dapat dipindahkan. Stoknya mungkin baru saja habis — muat ulang halaman lalu coba lagi.',
+                        confirmButtonText: 'Mengerti',
+                    }),
             },
         );
     };

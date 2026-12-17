@@ -50,7 +50,7 @@ describe('ProductCard', () => {
         expect(text).toContain('Rp200.000');
         expect(text).toContain('Rp150.000');
         expect(text).toContain('-25%');
-        expect(text).not.toContain('Sold Out');
+        expect(text).not.toContain('Habis');
     });
 
     it('marks zero-stock variants as sold out', () => {
@@ -70,6 +70,6 @@ describe('ProductCard', () => {
             },
         });
 
-        expect(wrapper.text()).toContain('Sold Out');
+        expect(wrapper.text()).toContain('Habis');
     });
 });

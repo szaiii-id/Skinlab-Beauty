@@ -91,7 +91,7 @@ onMounted(() => {
                             <button
                                 class="hidden rounded-full bg-white px-5 py-2 text-xs font-bold tracking-widest text-brand-600 uppercase shadow-lg transition-all hover:bg-brand-50 sm:inline-block md:px-8 md:py-3 md:text-sm"
                             >
-                                Shop Collection
+                                Belanja Koleksi
                             </button>
                         </div>
                     </div>

@@ -236,7 +236,7 @@ defineEmits<{
             </div>
             <span
                 class="mt-2 text-xs font-bold text-gray-400 uppercase transition-colors group-hover/chk:text-brand-500"
-                >Select</span
+                >Pilih</span
             >
         </label>
     </div>

@@ -128,18 +128,32 @@ export function useRewardForm(options: {
                 form.reset();
                 Swal.fire({
                     icon: 'success',
-                    title: 'Saved!',
-                    text: 'Reward data has been updated.',
-                    confirmButtonColor: '#e11d48',
+                    title: 'Tersimpan',
+                    text: 'Data reward berhasil diperbarui.',
+                    confirmButtonText: 'Mengerti',
+                    customClass: {
+                        popup: 'rounded-2xl',
+                        confirmButton:
+                            'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+                        cancelButton:
+                            'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+                    },
                 });
             },
             onError: (errors) => {
                 console.error(errors);
                 Swal.fire({
                     icon: 'error',
-                    title: 'Oops...',
-                    text: 'Please check the form for errors.',
-                    confirmButtonColor: '#e11d48',
+                    title: 'Gagal menyimpan',
+                    text: 'Periksa kembali isian formulirnya.',
+                    confirmButtonText: 'Mengerti',
+                    customClass: {
+                        popup: 'rounded-2xl',
+                        confirmButton:
+                            'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+                        cancelButton:
+                            'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+                    },
                 });
             },
         });

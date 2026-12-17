@@ -82,7 +82,7 @@ const tabs = [
 </script>
 
 <template>
-    <Head title="Return Management" />
+    <Head title="Pengembalian" />
 
     <div class="mx-auto max-w-7xl">
         <div
@@ -93,10 +93,10 @@ const tabs = [
                     class="flex items-center gap-2 text-3xl font-extrabold text-gray-900"
                 >
                     <RefreshCw class="h-8 w-8 text-amber-600" />
-                    Return Requests
+                    Permintaan Pengembalian
                 </h1>
                 <p class="mt-1 text-gray-500">
-                    Manage refund and exchange requests
+                    Kelola permintaan pengembalian dana & penukaran
                 </p>
             </div>
 
@@ -107,7 +107,7 @@ const tabs = [
                 <input
                     v-model="search"
                     type="text"
-                    placeholder="Search Order Number..."
+                    placeholder="Cari nomor pesanan…"
                     class="w-full rounded-xl border-gray-200 py-2.5 pr-4 pl-10 text-sm transition-all focus:border-amber-500 focus:ring-amber-500"
                 />
             </div>
@@ -138,17 +138,17 @@ const tabs = [
                         <th
                             class="px-6 py-4 text-left text-xs font-bold text-gray-400 uppercase"
                         >
-                            Order
+                            Pesanan
                         </th>
                         <th
                             class="px-6 py-4 text-left text-xs font-bold text-gray-400 uppercase"
                         >
-                            Customer
+                            Pelanggan
                         </th>
                         <th
                             class="px-6 py-4 text-left text-xs font-bold text-gray-400 uppercase"
                         >
-                            Reason & Solution
+                            Alasan & Solusi
                         </th>
                         <th
                             class="px-6 py-4 text-left text-xs font-bold text-gray-400 uppercase"
@@ -158,7 +158,7 @@ const tabs = [
                         <th
                             class="px-6 py-4 text-right text-xs font-bold text-gray-400 uppercase"
                         >
-                            Action
+                            Aksi
                         </th>
                     </tr>
                 </thead>
@@ -168,7 +168,7 @@ const tabs = [
                         :key="ret.id"
                         class="transition-colors hover:bg-gray-50"
                     >
-                        <td data-label="Order" class="px-6 py-4">
+                        <td data-label="Pesanan" class="px-6 py-4">
                             <span class="font-mono font-bold text-gray-900"
                                 >#{{ ret.order?.order_number }}</span
                             >
@@ -176,7 +176,7 @@ const tabs = [
                                 {{ formatDate(ret.created_at) }}
                             </p>
                         </td>
-                        <td data-label="Customer" class="px-6 py-4">
+                        <td data-label="Pelanggan" class="px-6 py-4">
                             <p class="text-sm font-bold text-gray-900">
                                 {{ ret.order?.user?.name }}
                             </p>
@@ -184,7 +184,7 @@ const tabs = [
                                 {{ ret.order?.user?.email }}
                             </p>
                         </td>
-                        <td data-label="Reason & Solution" class="px-6 py-4">
+                        <td data-label="Alasan & Solusi" class="px-6 py-4">
                             <div class="flex flex-col gap-1">
                                 <span
                                     class="text-sm font-medium text-gray-900"
@@ -234,7 +234,7 @@ const tabs = [
                             colspan="5"
                             class="px-6 py-12 text-center text-gray-500"
                         >
-                            No return requests found.
+                            Permintaan pengembalian tidak ditemukan.
                         </td>
                     </tr>
                 </tbody>

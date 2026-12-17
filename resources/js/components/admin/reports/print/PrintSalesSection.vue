@@ -20,12 +20,12 @@ defineProps<{
                 <p
                     class="mb-2 text-xs font-bold tracking-widest text-gray-400 uppercase"
                 >
-                    Net Revenue
+                    Pendapatan Bersih
                 </p>
                 <p class="font-serif text-3xl text-brand-600">
                     {{ formatIDR(data.summary?.net_revenue || 0) }}
                 </p>
-                <p class="mt-1 text-xs text-gray-400">*Excl. Shipping</p>
+                <p class="mt-1 text-xs text-gray-400">*Tidak termasuk ongkir</p>
             </div>
             <div
                 class="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm"
@@ -33,7 +33,7 @@ defineProps<{
                 <p
                     class="mb-2 text-xs font-bold tracking-widest text-gray-400 uppercase"
                 >
-                    Transactions
+                    Transaksi
                 </p>
                 <p class="font-serif text-3xl text-gray-700">
                     {{ data.summary?.total_transactions || 0 }}
@@ -45,7 +45,7 @@ defineProps<{
                 <p
                     class="mb-2 text-xs font-bold tracking-widest text-gray-400 uppercase"
                 >
-                    Avg. Order Value
+                    Rata-rata Nilai Pesanan
                 </p>
                 <p class="font-serif text-3xl text-brand-600">
                     {{ formatIDR(data.summary?.aov || 0) }}
@@ -57,7 +57,7 @@ defineProps<{
                 <p
                     class="mb-2 text-xs font-bold tracking-widest text-gray-400 uppercase"
                 >
-                    Gross Revenue
+                    Pendapatan Kotor
                 </p>
                 <p class="font-serif text-3xl text-gray-700">
                     {{ formatIDR(data.summary?.gross_revenue || 0) }}
@@ -74,11 +74,11 @@ defineProps<{
             <table class="w-full text-sm">
                 <thead class="bg-gray-50">
                     <tr>
-                        <th class="w-16 p-3 text-left">Rank</th>
-                        <th class="p-3 text-left">Product Name</th>
-                        <th class="p-3 text-left">Variant</th>
-                        <th class="p-3 text-right">Qty Sold</th>
-                        <th class="p-3 text-right">Revenue Contrib.</th>
+                        <th class="w-16 p-3 text-left">Peringkat</th>
+                        <th class="p-3 text-left">Nama Produk</th>
+                        <th class="p-3 text-left">Varian</th>
+                        <th class="p-3 text-right">Terjual</th>
+                        <th class="p-3 text-right">Kontribusi Pendapatan</th>
                     </tr>
                 </thead>
                 <tbody>

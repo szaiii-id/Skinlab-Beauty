@@ -19,28 +19,29 @@ defineProps<{
             <p
                 class="mb-1 text-xs font-bold tracking-widest text-gray-400 uppercase opacity-70"
             >
-                Inventory Loss (Opname)
+                Kehilangan Inventaris (Opname)
             </p>
             <h2 class="font-serif text-4xl text-white">
                 {{ formatIDR(data.opnameLoss || 0) }}
             </h2>
             <p class="mt-2 text-xs text-gray-400">
-                Financial impact from missing stock (Physical &lt; System).
+                Dampak finansial dari stok hilang (Fisik &lt; Sistem).
             </p>
         </div>
 
         <h3
             class="mb-4 flex items-center gap-2 border-b pb-2 font-bold tracking-widest text-gray-800 uppercase"
         >
-            <ShieldAlert class="h-4 w-4" /> Security Audit: Banned/Flagged Users
+            <ShieldAlert class="h-4 w-4" /> Audit Keamanan: Pengguna
+            Diblokir/Ditandai
         </h3>
         <table class="w-full border border-gray-200 text-sm">
             <thead class="bg-gray-50">
                 <tr>
-                    <th class="p-3 text-left">Date</th>
-                    <th class="p-3 text-left">User Targeted</th>
-                    <th class="p-3 text-left">Reason</th>
-                    <th class="p-3 text-left">Requested By</th>
+                    <th class="p-3 text-left">Tanggal</th>
+                    <th class="p-3 text-left">Pengguna Target</th>
+                    <th class="p-3 text-left">Alasan</th>
+                    <th class="p-3 text-left">Diajukan Oleh</th>
                     <th class="p-3 text-center">Status</th>
                 </tr>
             </thead>

@@ -77,14 +77,19 @@ export function useAdminReviews(filters: {
 
     const deleteReview = (id: number) => {
         Swal.fire({
-            title: 'Delete Review?',
-            text: "This action is permanent. Use 'Hide' for temporary removal.",
+            title: 'Hapus ulasan?',
+            text: 'Tindakan ini permanen. Gunakan Sembunyikan untuk penghapusan sementara.',
             icon: 'warning',
             showCancelButton: true,
-            confirmButtonColor: '#ef4444',
-            confirmButtonText: 'Yes, Delete',
-            cancelButtonColor: '#6b7280',
-            background: '#fff',
+            cancelButtonText: 'Batal',
+            customClass: {
+                popup: 'rounded-2xl',
+                confirmButton:
+                    'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+                cancelButton:
+                    'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+            },
+            confirmButtonText: 'Ya, hapus',
         }).then((result) => {
             if (result.isConfirmed) {
                 router.delete(route('admin.reviews.destroy', id));
@@ -110,8 +115,8 @@ export function useAdminReviews(filters: {
                 replyForm.reset();
                 Swal.fire({
                     icon: 'success',
-                    title: 'Sent!',
-                    text: 'Reply has been posted successfully.',
+                    title: 'Terkirim',
+                    text: 'Balasan berhasil dikirim.',
                     timer: 1500,
                     showConfirmButton: false,
                 });

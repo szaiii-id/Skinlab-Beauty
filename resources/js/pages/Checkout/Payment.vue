@@ -61,14 +61,31 @@ onUnmounted(() => {
 });
 
 const payNow = () => {
-    if (!props.order.snap_token || !window.snap) {
+    if (!props.order.snap_token) {
         return;
     }
+
+    if (!window.snap) {
+        Swal.fire({
+            icon: 'info',
+            title: 'Halaman pembayaran belum siap',
+            text: 'Muat ulang halaman ini beberapa saat lagi, lalu coba bayar kembali.',
+            confirmButtonText: 'Mengerti',
+        });
+
+        return;
+    }
+
     window.snap.pay(props.order.snap_token, {
         onSuccess: () => router.reload(),
         onPending: () => router.reload(),
         onError: () =>
-            Swal.fire('Error', 'Payment failed or cancelled.', 'error'),
+            Swal.fire({
+                icon: 'error',
+                title: 'Pembayaran belum selesai',
+                text: 'Coba lagi atau pilih metode pembayaran lain. Tidak ada dana yang terpotong dari percobaan ini.',
+                confirmButtonText: 'Mengerti',
+            }),
         onClose: () => undefined,
     });
 };
@@ -81,50 +98,59 @@ const payNow = () => {
         <div class="mx-auto w-full max-w-2xl space-y-6">
             <header class="text-center">
                 <h1
-                    class="text-2xl font-extrabold tracking-tight text-gray-900 md:text-3xl"
+                    class="text-2xl font-semibold tracking-tight text-ink md:text-3xl"
                 >
                     Pembayaran Pesanan
                 </h1>
-                <p class="mt-1 text-sm text-gray-500">
-                    {{ order.order_number }} · {{ order.items_count }} item
+                <p class="mt-1 text-sm text-ink-soft">
+                    {{ order.order_number }}
+                    <template v-if="order.items_count > 0">
+                        · {{ order.items_count }} item
+                    </template>
                 </p>
             </header>
 
-            <!-- Paid state -->
+            <!-- Sudah dibayar -->
             <section
                 v-if="isPaid"
-                class="rounded-2xl border border-emerald-100 bg-white p-6 text-center shadow-sm"
+                class="rounded-2xl border border-emerald-200 bg-surface p-6 text-center"
             >
-                <CheckCircle2 class="mx-auto h-12 w-12 text-emerald-600" />
-                <h2 class="mt-3 text-lg font-bold text-gray-900">
+                <CheckCircle2
+                    class="mx-auto h-12 w-12 text-emerald-600"
+                    aria-hidden="true"
+                />
+                <h2 class="mt-3 text-lg font-semibold text-ink">
                     Pembayaran diterima
                 </h2>
-                <p class="mt-1 text-sm text-gray-500">
-                    Pesanan Anda sedang diproses dan akan dikirim oleh tim kami.
-                    Anda dapat memantau statusnya di halaman pesanan.
+                <p class="mt-1 text-sm text-ink-soft">
+                    Pesananmu sedang diproses dan akan dikirim oleh tim kami.
+                    Kamu dapat memantau statusnya di halaman pesanan.
                 </p>
             </section>
 
-            <!-- Online payment via Midtrans Snap -->
+            <!-- Pembayaran online -->
             <section
                 v-else-if="!isCod"
-                class="rounded-2xl border border-brand-100 bg-white p-6 shadow-sm"
+                class="rounded-2xl border border-line bg-surface p-6"
             >
                 <div class="flex items-start gap-4">
                     <div
                         class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600"
+                        aria-hidden="true"
                     >
                         <CreditCard class="h-6 w-6" />
                     </div>
                     <div>
-                        <h2 class="font-bold text-gray-900">
-                            Pembayaran Online via Midtrans
-                        </h2>
-                        <p class="mt-1 text-sm leading-relaxed text-gray-500">
-                            Selesaikan pembayaran melalui gateway Midtrans —
-                            transfer virtual account bank, e-wallet, atau kartu.
+                        <h2 class="font-semibold text-ink">Bayar online</h2>
+                        <p class="mt-1 text-sm leading-relaxed text-ink-soft">
+                            Selesaikan pembayaran lewat halaman pembayaran yang
+                            aman — transfer bank, dompet digital, atau kartu.
+                            Setelah memilih metode, ikuti petunjuk di layar
+                            sampai selesai.
+                        </p>
+                        <p class="mt-2 text-sm text-ink-soft">
                             Total yang harus dibayar:
-                            <span class="font-bold text-gray-900">{{
+                            <span class="font-semibold text-ink tabular-nums">{{
                                 formatIDR(order.total_amount)
                             }}</span>
                         </p>
@@ -134,52 +160,54 @@ const payNow = () => {
                 <button
                     v-if="canPayOnline"
                     type="button"
-                    class="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-3.5 font-bold text-white shadow-lg shadow-brand-200 transition hover:bg-brand-700 active:scale-[0.99]"
+                    class="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
                     @click="payNow"
                 >
-                    <CreditCard class="h-5 w-5" />
+                    <CreditCard class="h-5 w-5" aria-hidden="true" />
                     Selesaikan Pembayaran
                 </button>
                 <p
                     v-else
-                    class="mt-5 flex items-center gap-2 rounded-xl bg-amber-50 px-4 py-3 text-sm font-medium text-amber-700"
+                    class="mt-5 flex items-center gap-2 rounded-xl bg-amber-50 px-4 py-3 text-sm font-medium text-amber-800"
                 >
-                    <Clock class="h-4 w-4 shrink-0" />
-                    Token pembayaran belum tersedia. Muat ulang halaman beberapa
-                    saat lagi, atau hubungi kami jika kendala berlanjut.
+                    <Clock class="h-4 w-4 shrink-0" aria-hidden="true" />
+                    Kode pembayaran belum siap. Muat ulang halaman beberapa saat
+                    lagi, atau hubungi kami jika kendala berlanjut.
                 </p>
 
                 <p
-                    class="mt-4 flex items-center justify-center gap-1.5 text-xs text-gray-400"
+                    class="mt-4 flex items-center justify-center gap-1.5 text-xs text-ink-soft"
                 >
-                    <ShieldCheck class="h-4 w-4" />
-                    Transaksi diproses aman oleh Midtrans Snap.
+                    <ShieldCheck class="h-4 w-4" aria-hidden="true" />
+                    Pembayaranmu diproses dengan aman.
                 </p>
             </section>
 
-            <!-- Cash on delivery -->
+            <!-- Bayar di tempat -->
             <section
                 v-else
-                class="rounded-2xl border border-brand-100 bg-white p-6 shadow-sm"
+                class="rounded-2xl border border-line bg-surface p-6"
             >
                 <div class="flex items-start gap-4">
                     <div
                         class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600"
+                        aria-hidden="true"
                     >
                         <Banknote class="h-6 w-6" />
                     </div>
                     <div>
-                        <h2 class="font-bold text-gray-900">
-                            Bayar di Tempat (COD)
+                        <h2 class="font-semibold text-ink">
+                            Bayar di tempat (COD)
                         </h2>
                         <ul
-                            class="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-gray-500"
+                            class="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-ink-soft"
                         >
                             <li>
                                 Siapkan pembayaran sebesar
-                                <span class="font-bold text-gray-900">{{
-                                    formatIDR(order.total_amount)
-                                }}</span>
+                                <span
+                                    class="font-semibold text-ink tabular-nums"
+                                    >{{ formatIDR(order.total_amount) }}</span
+                                >
                                 dalam bentuk tunai.
                             </li>
                             <li>
@@ -195,35 +223,33 @@ const payNow = () => {
                 </div>
             </section>
 
-            <!-- Summary -->
-            <section
-                class="rounded-2xl border border-brand-100 bg-white p-6 shadow-sm"
-            >
-                <h2 class="font-bold text-gray-900">Ringkasan Pesanan</h2>
+            <!-- Ringkasan -->
+            <section class="rounded-2xl border border-line bg-surface p-6">
+                <h2 class="font-semibold text-ink">Ringkasan Pesanan</h2>
                 <dl class="mt-4 space-y-2 text-sm">
-                    <div class="flex justify-between">
-                        <dt class="text-gray-500">Nomor pesanan</dt>
-                        <dd class="font-semibold text-gray-900">
+                    <div class="flex justify-between gap-3">
+                        <dt class="text-ink-soft">Nomor pesanan</dt>
+                        <dd class="font-semibold whitespace-nowrap text-ink">
                             {{ order.order_number }}
                         </dd>
                     </div>
-                    <div class="flex justify-between">
-                        <dt class="text-gray-500">Subtotal</dt>
-                        <dd class="text-gray-700">
+                    <div class="flex justify-between gap-3">
+                        <dt class="text-ink-soft">Subtotal</dt>
+                        <dd class="text-ink tabular-nums">
                             {{ formatIDR(order.subtotal) }}
                         </dd>
                     </div>
-                    <div class="flex justify-between">
-                        <dt class="text-gray-500">Ongkir</dt>
-                        <dd class="text-gray-700">
+                    <div class="flex justify-between gap-3">
+                        <dt class="text-ink-soft">Ongkir</dt>
+                        <dd class="text-ink tabular-nums">
                             {{ formatIDR(order.shipping_cost) }}
                         </dd>
                     </div>
                     <div
-                        class="flex justify-between border-t border-gray-100 pt-3 text-base font-bold"
+                        class="flex justify-between gap-3 border-t border-line pt-3 text-base font-semibold"
                     >
-                        <dt class="text-gray-900">Total</dt>
-                        <dd class="text-gray-900">
+                        <dt class="text-ink">Total</dt>
+                        <dd class="text-ink tabular-nums">
                             {{ formatIDR(order.total_amount) }}
                         </dd>
                     </div>
@@ -233,13 +259,13 @@ const payNow = () => {
             <div class="flex flex-col gap-3 sm:flex-row">
                 <Link
                     href="/orders"
-                    class="flex flex-1 items-center justify-center rounded-xl bg-brand-600 px-4 py-3 font-bold text-white shadow-lg shadow-brand-200 transition hover:bg-brand-700"
+                    class="inline-flex flex-1 items-center justify-center rounded-xl bg-brand-600 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
                 >
                     Lihat Pesanan Saya
                 </Link>
                 <Link
                     href="/catalog"
-                    class="flex flex-1 items-center justify-center rounded-xl border-2 border-gray-200 bg-white px-4 py-3 font-bold text-gray-700 transition hover:border-brand-200 hover:text-brand-600"
+                    class="inline-flex flex-1 items-center justify-center rounded-xl border border-line bg-surface px-4 py-3 text-sm font-semibold text-ink transition-colors hover:bg-brand-50 hover:text-brand-700"
                 >
                     Lanjut Belanja
                 </Link>

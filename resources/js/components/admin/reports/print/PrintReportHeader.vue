@@ -35,7 +35,7 @@ defineProps<{
                             : 'bg-brand-600 text-white'
                     "
                 >
-                    OFFICIAL REPORT
+                    LAPORAN RESMI
                 </span>
             </div>
             <h1

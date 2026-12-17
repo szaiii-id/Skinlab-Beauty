@@ -30,8 +30,8 @@ class GiftReceived extends Notification implements ShouldQueue
     public function toFcm($notifiable)
     {
         return [
-            'title' => 'HOORAY! You Received a Gift',
-            'body' => 'Congratulations! You got: '.$this->reward->name,
+            'title' => 'Kamu Menerima Hadiah',
+            'body' => 'Selamat! Kamu mendapat: '.$this->reward->name,
             'link' => url('/user/rewards'),
         ];
     }
@@ -42,7 +42,7 @@ class GiftReceived extends Notification implements ShouldQueue
     public function toArray($notifiable)
     {
         return [
-            'title' => 'New Gift',
+            'title' => 'Hadiah Baru',
             'message' => $this->reward->name,
             'link' => '/user/rewards',
         ];

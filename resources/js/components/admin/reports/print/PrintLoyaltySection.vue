@@ -20,13 +20,13 @@ defineProps<{
                     <p
                         class="text-sm font-bold tracking-widest uppercase opacity-70"
                     >
-                        Exclusive Report
+                        Laporan Eksklusif
                     </p>
                     <h2 class="mt-1 font-serif text-3xl font-bold">
-                        The Sultan List (Top Spenders)
+                        Daftar Sultan (Pembelanja Teratas)
                     </h2>
                     <p class="mt-2 text-sm font-medium">
-                        Focus on retaining these high-value customers.
+                        Fokus mempertahankan pelanggan bernilai tinggi ini.
                     </p>
                 </div>
                 <Heart class="h-16 w-16 text-amber-900 opacity-20" />
@@ -36,11 +36,11 @@ defineProps<{
         <table class="w-full text-sm">
             <thead class="bg-gray-50">
                 <tr>
-                    <th class="w-12 p-4 text-left text-gray-500">Rank</th>
+                    <th class="w-12 p-4 text-left text-gray-500">Peringkat</th>
                     <th class="p-4 text-left text-gray-500">
-                        Customer Details
+                        Detail Pelanggan
                     </th>
-                    <th class="p-4 text-center text-gray-500">Frequency</th>
+                    <th class="p-4 text-center text-gray-500">Frekuensi</th>
                     <th class="p-4 text-right text-gray-500">
                         Lifetime Value (Period)
                     </th>

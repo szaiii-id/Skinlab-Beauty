@@ -11,19 +11,18 @@ defineProps<{
 // --- ACTION: START SESSION ---
 const startNewSession = () => {
     Swal.fire({
-        title: 'New Stock Audit',
-        text: 'System will freeze the current stock levels. Are you ready to start?',
+        title: 'Opname baru',
+        text: 'Sistem akan membekukan stok saat ini. Siap memulai sesi?',
         icon: 'question',
         showCancelButton: true,
-        confirmButtonColor: '#fb7185', // Soft Rose
-        cancelButtonColor: '#94a3b8', // Soft Slate
-        confirmButtonText: 'Start Session',
-        background: '#fff',
+        cancelButtonText: 'Batal',
+        confirmButtonText: 'Mulai sesi',
         customClass: {
-            popup: 'rounded-2xl font-sans',
-            title: 'text-gray-800',
-            confirmButton: 'rounded-full px-6 shadow-lg',
-            cancelButton: 'rounded-full px-6',
+            popup: 'rounded-2xl',
+            confirmButton:
+                'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+            cancelButton:
+                'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
         },
     }).then((result) => {
         if (result.isConfirmed) {
@@ -35,18 +34,19 @@ const startNewSession = () => {
 // --- ACTION: DELETE SESSION ---
 const deleteOpname = (id: number) => {
     Swal.fire({
-        title: 'Delete Session?',
-        text: 'Are you sure you want to delete this draft? It cannot be undone.',
+        title: 'Hapus sesi?',
+        text: 'Yakin ingin menghapus draft ini? Tindakan tidak dapat dibatalkan.',
         icon: 'warning',
         showCancelButton: true,
-        confirmButtonColor: '#e11d48', // Red
-        cancelButtonColor: '#64748b',
-        confirmButtonText: 'Yes, Delete',
+        cancelButtonText: 'Batal',
         customClass: {
-            popup: 'rounded-2xl font-sans',
-            confirmButton: 'rounded-full px-6 shadow-lg',
-            cancelButton: 'rounded-full px-6',
+            popup: 'rounded-2xl',
+            confirmButton:
+                'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+            cancelButton:
+                'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
         },
+        confirmButtonText: 'Ya, hapus',
     }).then((result) => {
         if (result.isConfirmed) {
             router.delete(route('admin.stock-opname.destroy', id));
@@ -75,7 +75,7 @@ const formatDate = (dateString?: string | null) => {
                         Stock Opname
                     </h1>
                     <p class="mt-2 text-lg font-light text-gray-500">
-                        Monitor and validate your inventory accuracy.
+                        Pantau dan validasi akurasi inventarismu.
                     </p>
                 </div>
 
@@ -97,7 +97,7 @@ const formatDate = (dateString?: string | null) => {
                                 d="M12 6v6m0 0v6m0-6h6m-6 0H6"
                             />
                         </svg>
-                        New Session
+                        Sesi Baru
                     </span>
                 </button>
             </div>
@@ -162,9 +162,9 @@ const formatDate = (dateString?: string | null) => {
                         >
                             {{
                                 opname.status === 'processing'
-                                    ? 'In Progress'
+                                    ? 'Berlangsung'
                                     : opname.status === 'completed'
-                                      ? 'Completed'
+                                      ? 'Selesai'
                                       : 'Draft'
                             }}
                         </span>
@@ -175,7 +175,7 @@ const formatDate = (dateString?: string | null) => {
                             v-if="opname.status !== 'completed'"
                             @click="deleteOpname(opname.id)"
                             class="flex h-10 w-10 items-center justify-center rounded-full border border-brand-100 text-brand-600 transition hover:bg-brand-50 hover:text-brand-700"
-                            title="Delete Session"
+                            title="Hapus Sesi"
                         >
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
@@ -204,8 +204,8 @@ const formatDate = (dateString?: string | null) => {
                         >
                             {{
                                 opname.status === 'completed'
-                                    ? 'View Report'
-                                    : 'Continue Checking'
+                                    ? 'Lihat Laporan'
+                                    : 'Lanjutkan Pengecekan'
                             }}
                         </Link>
                     </div>
@@ -233,10 +233,10 @@ const formatDate = (dateString?: string | null) => {
                         </svg>
                     </div>
                     <h3 class="text-lg font-bold text-gray-700">
-                        No Audit History
+                        Belum Ada Riwayat Audit
                     </h3>
                     <p class="mt-1 text-gray-400">
-                        Start a new session to verify your stock.
+                        Mulai sesi baru untuk memverifikasi stokmu.
                     </p>
                 </div>
             </div>

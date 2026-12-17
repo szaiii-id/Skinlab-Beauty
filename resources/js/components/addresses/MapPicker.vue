@@ -159,13 +159,13 @@
                     </p>
                     <div class="mt-2 grid grid-cols-2 gap-3 text-sm">
                         <div>
-                            <p class="text-gray-600">Latitude</p>
+                            <p class="text-gray-600">Garis Lintang</p>
                             <p class="font-mono text-emerald-700">
                                 {{ selectedLocation.lat.toFixed(6) }}
                             </p>
                         </div>
                         <div>
-                            <p class="text-gray-600">Longitude</p>
+                            <p class="text-gray-600">Garis Bujur</p>
                             <p class="font-mono text-emerald-700">
                                 {{ selectedLocation.lng.toFixed(6) }}
                             </p>

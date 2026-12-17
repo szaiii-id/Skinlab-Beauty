@@ -53,7 +53,7 @@ defineEmits<{
         <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div class="space-y-2">
                 <label class="block text-sm font-medium text-gray-700"
-                    >Full Name *</label
+                    >Nama Lengkap *</label
                 >
                 <input
                     :value="form.receiver_name"
@@ -73,7 +73,7 @@ defineEmits<{
 
             <div class="space-y-2">
                 <label class="block text-sm font-medium text-gray-700"
-                    >Phone Number *</label
+                    >Nomor Telepon *</label
                 >
                 <input
                     :value="form.phone_number"
@@ -96,13 +96,13 @@ defineEmits<{
     <div class="space-y-4">
         <div class="flex items-center space-x-2">
             <div class="h-2 w-2 rounded-full bg-brand-400"></div>
-            <h4 class="text-sm font-semibold text-gray-700">Address Details</h4>
+            <h4 class="text-sm font-semibold text-gray-700">Detail Alamat</h4>
         </div>
 
         <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
             <div class="space-y-2">
                 <label class="block text-sm font-medium text-gray-700"
-                    >Province *</label
+                    >Provinsi *</label
                 >
                 <select
                     :value="form.province_code"
@@ -119,7 +119,7 @@ defineEmits<{
                     required
                     class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 focus:border-brand-500 focus:ring-brand-500"
                 >
-                    <option value="" disabled>Select Province</option>
+                    <option value="" disabled>Pilih provinsi</option>
                     <option
                         v-for="p in provinces"
                         :key="p.code"
@@ -132,7 +132,7 @@ defineEmits<{
 
             <div class="space-y-2">
                 <label class="block text-sm font-medium text-gray-700"
-                    >City *</label
+                    >Kota *</label
                 >
                 <select
                     :value="form.city_code"
@@ -150,7 +150,7 @@ defineEmits<{
                     required
                     class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 focus:border-brand-500 focus:ring-brand-500 disabled:bg-gray-50"
                 >
-                    <option value="" disabled>Select City</option>
+                    <option value="" disabled>Pilih kota</option>
                     <option v-for="c in cities" :key="c.code" :value="c.code">
                         {{ c.name }}
                     </option>
@@ -159,7 +159,7 @@ defineEmits<{
 
             <div class="space-y-2">
                 <label class="block text-sm font-medium text-gray-700"
-                    >District *</label
+                    >Kecamatan *</label
                 >
                 <select
                     :value="form.district_code"
@@ -174,7 +174,7 @@ defineEmits<{
                     required
                     class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 focus:border-brand-500 focus:ring-brand-500 disabled:bg-gray-50"
                 >
-                    <option value="" disabled>Select District</option>
+                    <option value="" disabled>Pilih kecamatan</option>
                     <option
                         v-for="d in districts"
                         :key="d.code"
@@ -188,7 +188,7 @@ defineEmits<{
 
         <div class="space-y-2">
             <label class="block text-sm font-medium text-gray-700"
-                >Full Address *</label
+                >Alamat Lengkap *</label
             >
             <textarea
                 :value="form.full_address"
@@ -215,7 +215,7 @@ defineEmits<{
                     Map & Postal Code
                 </h4>
             </div>
-            <div class="text-xs text-gray-500">Auto-filled from map</div>
+            <div class="text-xs text-gray-500">Terisi otomatis dari peta</div>
         </div>
 
         <div
@@ -231,7 +231,7 @@ defineEmits<{
         <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div class="space-y-2">
                 <label class="block text-sm font-medium text-gray-700"
-                    >Postal Code *</label
+                    >Kode Pos *</label
                 >
                 <div class="relative">
                     <input
@@ -277,7 +277,7 @@ defineEmits<{
 
             <div class="space-y-2">
                 <label class="block text-sm font-medium text-gray-700"
-                    >Address Type</label
+                    >Jenis Alamat</label
                 >
                 <select
                     :value="form.type"
@@ -290,9 +290,9 @@ defineEmits<{
                     "
                     class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 focus:ring-brand-500"
                 >
-                    <option value="home">Home</option>
-                    <option value="office">Office</option>
-                    <option value="other">Other</option>
+                    <option value="home">Rumah</option>
+                    <option value="office">Kantor</option>
+                    <option value="other">Lainnya</option>
                 </select>
             </div>
         </div>
@@ -317,7 +317,7 @@ defineEmits<{
         <label
             for="is_default"
             class="cursor-pointer text-sm font-medium text-gray-700"
-            >Set as primary address</label
+            >Jadikan alamat utama</label
         >
     </div>
 

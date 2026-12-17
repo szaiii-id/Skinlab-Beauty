@@ -37,7 +37,7 @@ defineEmits<{
         <p
             class="absolute bottom-6 text-xs font-bold tracking-widest text-white/60 uppercase"
         >
-            Tap outside to close
+            Ketuk di luar untuk menutup
         </p>
     </div>
 </template>

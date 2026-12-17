@@ -36,7 +36,7 @@ defineProps<{
                     class="h-6 w-6"
                     :class="isActive('/') ? 'fill-brand-100' : ''"
                 />
-                <span class="text-xs font-medium">Home</span>
+                <span class="text-xs font-medium">Beranda</span>
             </Link>
 
             <Link
@@ -52,7 +52,7 @@ defineProps<{
                     class="h-6 w-6"
                     :class="isActive('/catalog') ? 'fill-brand-100' : ''"
                 />
-                <span class="text-xs font-medium">Shop</span>
+                <span class="text-xs font-medium">Belanja</span>
             </Link>
 
             <Link
@@ -76,7 +76,7 @@ defineProps<{
                         {{ cartCount }}
                     </span>
                 </div>
-                <span class="text-xs font-medium">Cart</span>
+                <span class="text-xs font-medium">Keranjang</span>
             </Link>
 
             <Link
@@ -104,7 +104,7 @@ defineProps<{
                         {{ wishlistCount }}
                     </span>
                 </div>
-                <span class="text-xs font-medium">Saved</span>
+                <span class="text-xs font-medium">Tersimpan</span>
             </Link>
 
             <Link

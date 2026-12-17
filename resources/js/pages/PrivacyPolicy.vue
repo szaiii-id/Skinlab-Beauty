@@ -10,105 +10,109 @@ defineOptions({
 
 const openItem = ref<string | null>('item-1');
 
-// Data Privacy
+// Poin kebijakan privasi
 const privacyPoints = [
     {
         value: 'item-1',
-        title: '1. Information We Collect',
+        title: '1. Informasi yang Kami Kumpulkan',
         summary:
-            'We collect information you provide (like name & email) and log data (like your IP address) when you use our site.',
+            'Kami mengumpulkan informasi yang kamu berikan (nama & email) dan data log (seperti alamat IP) saat kamu menggunakan situs kami.',
         details:
-            'Log data: When you visit our website, our servers may automatically log the standard data provided by your web browser. It may include your computer’s Internet Protocol (IP) address, your browser type and version, the pages you visit, the time and date of your visit, the time spent on each page, and other details. We also collect information you provide when you register, purchase, or contact us.',
+            'Data log: saat kamu mengunjungi situs kami, server dapat mencatat data standar dari perambanmu secara otomatis — termasuk alamat IP, jenis dan versi peramban, halaman yang dibuka, waktu dan tanggal kunjungan, durasi di setiap halaman, dan detail lain. Kami juga mengumpulkan informasi yang kamu berikan saat mendaftar, berbelanja, atau menghubungi kami.',
     },
     {
         value: 'item-2',
-        title: '2. Use of Your Information',
+        title: '2. Penggunaan Informasimu',
         summary:
-            'We use your information to process transactions, personalize your experience, and improve our website.',
+            'Kami memakai informasimu untuk memproses transaksi, mempersonalisasi pengalamanmu, dan meningkatkan situs kami.',
         details:
-            'We may use information to: <ul class="list-disc pl-5 mt-2 space-y-1"><li>Operate and maintain our website;</li><li>Improve, personalize, and expand our website;</li><li>Understand and analyze how you use our website;</li><li>Process your transactions and manage your orders.</li></ul>',
+            'Kami dapat menggunakan informasi untuk: <ul class="list-disc pl-5 mt-2 space-y-1"><li>menjalankan dan memelihara situs web kami;</li><li>meningkatkan, mempersonalisasi, dan memperluas situs web kami;</li><li>memahami dan menganalisis cara kamu menggunakan situs kami;</li><li>memproses transaksimu dan mengelola pesananmu.</li></ul>',
     },
     {
         value: 'item-3',
-        title: '3. Data Security',
+        title: '3. Keamanan Data',
         summary:
-            'We take reasonable steps to protect your information. However, no method of internet transmission is 100% secure.',
+            'Kami mengambil langkah wajar untuk melindungi informasimu. Namun, tidak ada metode transmisi internet yang 100% aman.',
         details:
-            'We use commercially acceptable means to protect your personal information, but we cannot guarantee its absolute security. We do not sell, trade, or otherwise transfer to outside parties your Personally Identifiable Information unless we provide users with advance notice.',
+            'Kami memakai cara yang dapat diterima secara komersial untuk melindungi informasi pribadimu, tetapi kami tidak dapat menjamin keamanan absolutnya. Kami tidak menjual, menukar, atau mengalihkan informasi pribadimu kepada pihak lain, kecuali dengan pemberitahuan terlebih dahulu kepadamu.',
     },
 ];
 </script>
 
 <template>
-    <Head title="Privacy Policy" />
+    <Head title="Kebijakan Privasi" />
 
-    <div class="min-h-screen bg-brand-50/30 py-10 font-sans md:py-20">
+    <div class="min-h-screen bg-brand-50/30 py-10 md:py-20">
         <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <section class="mb-10 text-center md:mb-16">
                 <div
-                    class="mb-5 inline-flex items-center justify-center rounded-2xl border border-brand-100 bg-white p-3 text-brand-600 shadow-sm"
+                    class="mb-5 inline-flex items-center justify-center rounded-2xl border border-line bg-surface p-3 text-brand-600"
+                    aria-hidden="true"
                 >
                     <ShieldCheck class="h-8 w-8" />
                 </div>
                 <h1
                     class="mb-4 font-serif text-3xl tracking-tight text-ink md:text-4xl"
                 >
-                    Privacy Policy
+                    Kebijakan Privasi
                 </h1>
                 <p
-                    class="mx-auto max-w-2xl text-base leading-relaxed text-gray-600 md:text-lg"
+                    class="mx-auto max-w-2xl text-base leading-relaxed text-ink-soft md:text-lg"
                 >
-                    Your privacy is critically important to us. We are committed
-                    to protecting the personal information you share with us.
+                    Privasi kamu penting bagi kami. Kami berkomitmen melindungi
+                    data pribadi yang kamu percayakan kepada kami.
                 </p>
                 <p
-                    class="mt-4 text-xs font-semibold tracking-widest text-gray-400 uppercase"
+                    class="mt-4 text-xs font-semibold tracking-widest text-ink-soft uppercase"
                 >
-                    Last Updated: January 2025
+                    Terakhir diperbarui Januari 2025
                 </p>
             </section>
 
             <section
-                class="overflow-hidden rounded-2xl border border-brand-100 bg-white shadow-xl shadow-brand-100/50 md:rounded-2xl"
+                class="overflow-hidden rounded-2xl border border-line bg-surface"
             >
-                <div class="divide-y divide-gray-100">
+                <div class="divide-y divide-line">
                     <div
                         v-for="point in privacyPoints"
                         :key="point.value"
                         class="group"
                     >
                         <button
+                            type="button"
+                            :aria-expanded="openItem === point.value"
+                            class="flex w-full items-center justify-between px-6 py-5 text-left transition-colors hover:bg-surface-warm md:px-8 md:py-6"
+                            :class="
+                                openItem === point.value
+                                    ? 'bg-brand-50/50'
+                                    : 'bg-surface'
+                            "
                             @click="
                                 openItem =
                                     openItem === point.value
                                         ? null
                                         : point.value
                             "
-                            class="flex w-full items-center justify-between px-6 py-5 text-left transition-all duration-300 hover:bg-gray-50 focus:outline-none md:px-8 md:py-6"
-                            :class="
-                                openItem === point.value
-                                    ? 'bg-brand-50/30'
-                                    : 'bg-white'
-                            "
                         >
                             <span
-                                class="text-lg font-bold transition-colors duration-300 md:text-xl"
+                                class="text-lg font-semibold transition-colors md:text-xl"
                                 :class="
                                     openItem === point.value
-                                        ? 'text-brand-600'
-                                        : 'text-gray-800 group-hover:text-brand-600'
+                                        ? 'text-brand-700'
+                                        : 'text-ink group-hover:text-brand-700'
                                 "
                             >
                                 {{ point.title }}
                             </span>
 
                             <span
-                                class="ml-4 rounded-full p-2 transition-all duration-300"
+                                class="ml-4 rounded-full p-2 transition-transform"
                                 :class="
                                     openItem === point.value
-                                        ? 'rotate-180 bg-brand-100 text-brand-600'
-                                        : 'bg-gray-100 text-gray-400 group-hover:bg-brand-50 group-hover:text-brand-500'
+                                        ? 'rotate-180 bg-brand-100 text-brand-700'
+                                        : 'bg-surface-warm text-ink-soft group-hover:bg-brand-50 group-hover:text-brand-600'
                                 "
+                                aria-hidden="true"
                             >
                                 <ChevronDown class="h-5 w-5" />
                             </span>
@@ -132,10 +136,11 @@ const privacyPoints = [
                                     >
                                         <div class="flex gap-3">
                                             <Lock
-                                                class="mt-0.5 h-5 w-5 shrink-0 text-brand-500"
+                                                class="mt-0.5 h-5 w-5 shrink-0 text-brand-600"
+                                                aria-hidden="true"
                                             />
                                             <p
-                                                class="text-sm font-medium text-gray-800 italic md:text-base"
+                                                class="text-sm font-medium text-ink italic md:text-base"
                                             >
                                                 "{{ point.summary }}"
                                             </p>
@@ -143,7 +148,7 @@ const privacyPoints = [
                                     </div>
 
                                     <div
-                                        class="prose prose-sm md:prose-base max-w-none border-l-2 border-gray-100 pl-2 leading-relaxed text-gray-600 md:pl-4"
+                                        class="prose prose-sm md:prose-base max-w-none border-l-2 border-line pl-2 leading-relaxed text-ink-soft md:pl-4"
                                         v-html="point.details"
                                     ></div>
                                 </div>
@@ -154,12 +159,12 @@ const privacyPoints = [
             </section>
 
             <div class="mt-8 text-center">
-                <p class="text-sm text-gray-500">
-                    If you have any questions about this policy, please
+                <p class="text-sm text-ink-soft">
+                    Jika ada pertanyaan tentang kebijakan ini, silakan
                     <Link
                         href="/contact"
-                        class="font-semibold text-brand-600 decoration-2 hover:underline"
-                        >contact us</Link
+                        class="font-semibold text-brand-700 decoration-2 hover:underline"
+                        >hubungi kami</Link
                     >.
                 </p>
             </div>

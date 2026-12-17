@@ -185,7 +185,7 @@ const isListEmpty = computed(() => (allProducts.value?.length || 0) === 0);
 </script>
 
 <template>
-    <Head :title="filterTitle || 'Product Catalog'" />
+    <Head :title="filterTitle || 'Katalog Produk'" />
 
     <div class="min-h-screen bg-brand-50">
         <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 md:py-12 lg:px-8">
@@ -202,13 +202,13 @@ const isListEmpty = computed(() => (allProducts.value?.length || 0) === 0);
                 class="rounded-xl border border-gray-100 bg-white py-20 text-center shadow-sm"
             >
                 <h3 class="text-lg font-medium text-gray-900">
-                    No products found.
+                    Produk tidak ditemukan.
                 </h3>
                 <Link
                     href="/"
                     class="mt-4 inline-block rounded-full bg-brand-600 px-6 py-2 font-medium text-white"
                 >
-                    Back to Home
+                    Kembali ke Beranda
                 </Link>
             </div>
 
@@ -252,7 +252,7 @@ const isListEmpty = computed(() => (allProducts.value?.length || 0) === 0);
                                 ></path>
                             </svg>
                             <span class="text-sm font-medium"
-                                >Loading more...</span
+                                >Memuat lainnya…</span
                             >
                         </div>
                     </div>

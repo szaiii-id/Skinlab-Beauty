@@ -46,10 +46,10 @@ const toggleConfirmPasswordVisibility = () => {
 
 <template>
     <AuthLayout
-        title="Reset Password"
-        description="Securely create a new password for your account."
+        title="Atur Ulang Kata Sandi"
+        description="Buat kata sandi baru yang aman untuk akunmu."
     >
-        <Head title="Reset Password" />
+        <Head title="Atur Ulang Kata Sandi" />
 
         <form @submit.prevent="submit" class="flex w-full flex-col gap-6">
             <div class="grid gap-6">
@@ -58,7 +58,7 @@ const toggleConfirmPasswordVisibility = () => {
                         for="email"
                         class="text-base font-medium text-brand-700"
                     >
-                        Email Address
+                        Alamat Email
                     </Label>
                     <Input
                         id="email"
@@ -70,7 +70,7 @@ const toggleConfirmPasswordVisibility = () => {
                         tabindex="-1"
                     />
                     <p class="text-xs text-gray-500">
-                        This is the email associated with the reset request.
+                        Ini email yang terkait dengan permintaan atur ulang.
                     </p>
                     <InputError :message="form.errors.email" />
                 </div>
@@ -80,7 +80,7 @@ const toggleConfirmPasswordVisibility = () => {
                         for="password"
                         class="text-base font-medium text-brand-700"
                     >
-                        New Password <span class="text-red-500">*</span>
+                        Kata Sandi Baru <span class="text-red-500">*</span>
                     </Label>
                     <div class="relative">
                         <Input
@@ -91,7 +91,7 @@ const toggleConfirmPasswordVisibility = () => {
                             required
                             autofocus
                             autocomplete="new-password"
-                            placeholder="Enter new password"
+                            placeholder="Masukkan kata sandi baru"
                             class="pr-10 transition-all duration-200"
                             :class="{
                                 'border-red-500 bg-red-50/10 focus:border-red-500 focus:ring-red-500':
@@ -157,7 +157,8 @@ const toggleConfirmPasswordVisibility = () => {
                         for="password_confirmation"
                         class="text-base font-medium text-brand-700"
                     >
-                        Confirm Password <span class="text-red-500">*</span>
+                        Konfirmasi Kata Sandi
+                        <span class="text-red-500">*</span>
                     </Label>
                     <div class="relative">
                         <Input
@@ -167,7 +168,7 @@ const toggleConfirmPasswordVisibility = () => {
                             v-model="form.password_confirmation"
                             required
                             autocomplete="new-password"
-                            placeholder="Confirm new password"
+                            placeholder="Konfirmasi kata sandi baru"
                             class="pr-10 transition-all duration-200"
                             :class="{
                                 'border-red-500 bg-red-50/10 focus:border-red-500 focus:ring-red-500':
@@ -238,8 +239,8 @@ const toggleConfirmPasswordVisibility = () => {
                     <Spinner v-if="form.processing" class="mr-2 h-5 w-5" />
                     {{
                         form.processing
-                            ? 'Resetting Password...'
-                            : 'Reset Password'
+                            ? 'Mengatur ulang…'
+                            : 'Atur Ulang Kata Sandi'
                     }}
                 </Button>
             </div>

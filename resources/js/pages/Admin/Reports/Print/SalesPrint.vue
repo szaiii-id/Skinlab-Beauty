@@ -172,7 +172,7 @@ const downloadExcel = () => {
                             </p>
                             <div class="border-t border-gray-300 pt-2">
                                 <p class="text-sm font-bold uppercase">
-                                    Operations Manager
+                                    Manajer Operasional
                                 </p>
                             </div>
                         </div>
@@ -203,7 +203,7 @@ const downloadExcel = () => {
                             }}
                         </h2>
                         <p class="mt-1 text-xs text-gray-500">
-                            Detailed chronological record for audit purposes.
+                            Catatan kronologis terperinci untuk keperluan audit.
                         </p>
                     </div>
                     <div class="text-right">
@@ -222,7 +222,7 @@ const downloadExcel = () => {
                 />
 
                 <div class="mt-4 text-xs text-gray-400 italic">
-                    * System generated report based on real-time database.
+                    * Laporan dibuat sistem berdasarkan database waktu nyata.
                 </div>
             </div>
         </div>

@@ -38,7 +38,7 @@ const {
 </script>
 
 <template>
-    <Head :title="`Order #${order.order_number}`" />
+    <Head :title="`Pesanan #${order.order_number}`" />
 
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <!-- HEADER SECTION - IMPROVED READABILITY -->
@@ -57,11 +57,11 @@ const {
                     :href="route('admin.orders.index')"
                     class="flex items-center gap-1 font-medium text-brand-700 transition-colors hover:text-brand-700"
                 >
-                    Orders
+                    Pesanan
                 </Link>
                 <span class="text-gray-400">/</span>
                 <span class="font-semibold text-gray-700"
-                    >Order #{{ order.order_number }}</span
+                    >Pesanan #{{ order.order_number }}</span
                 >
             </div>
 
@@ -82,7 +82,7 @@ const {
                                 <h1
                                     class="text-2xl font-bold text-gray-900 md:text-3xl"
                                 >
-                                    Order #{{ order.order_number }}
+                                    Pesanan #{{ order.order_number }}
                                 </h1>
                                 <div
                                     class="mt-2 flex flex-col gap-2 sm:flex-row sm:items-center"
@@ -129,7 +129,7 @@ const {
                                 class="h-4 w-4 animate-spin"
                             />
                             <Printer v-else class="h-4 w-4" />
-                            {{ isPrinting ? 'Opening...' : 'Print Label' }}
+                            {{ isPrinting ? 'Membuka…' : 'Cetak Label' }}
                         </button>
 
                         <!-- Back to Orders Button -->
@@ -137,7 +137,7 @@ const {
                             :href="route('admin.orders.index')"
                             class="flex items-center gap-2 rounded-xl border-2 border-brand-600 bg-white px-5 py-2.5 font-bold text-brand-700 shadow-sm transition-all duration-300 hover:border-brand-600 hover:bg-brand-50"
                         >
-                            Back to Orders
+                            Kembali ke Pesanan
                         </Link>
                     </div>
                 </div>
@@ -171,8 +171,8 @@ const {
         v-model:form="scheduleForm"
         :show="showScheduleModal"
         :submitting="scheduleForm.processing"
-        heading="Schedule Pickup"
-        submit-label="Confirm Schedule"
+        heading="Jadwalkan Pickup"
+        submit-label="Konfirmasi Jadwal"
         :order-number="order.order_number"
         :awb="order.shipping_tracking_number"
         @close="showScheduleModal = false"

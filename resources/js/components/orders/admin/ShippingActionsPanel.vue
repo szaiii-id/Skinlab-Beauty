@@ -35,7 +35,7 @@ defineEmits<{
             class="absolute -top-12 -right-12 h-40 w-40 rounded-full bg-brand-50 opacity-50 blur-2xl"
         ></div>
         <h3 class="relative z-10 mb-5 text-lg font-bold text-gray-900">
-            Shipping Actions
+            Aksi Pengiriman
         </h3>
 
         <div class="relative z-10 space-y-5">
@@ -55,8 +55,8 @@ defineEmits<{
                     <Truck v-else class="h-5 w-5" />
                     {{
                         isBooking
-                            ? 'Booking to Courier...'
-                            : 'Get Resi (Booking)'
+                            ? 'Memesan ke Kurir…'
+                            : 'Ambil Resi (Pesan ke Kurir)'
                     }}
                 </button>
             </div>
@@ -74,7 +74,7 @@ defineEmits<{
                     <p
                         class="mb-2 text-xs font-bold tracking-wider text-brand-700 uppercase"
                     >
-                        Ready for Pickup
+                        Siap untuk Pickup
                     </p>
                     <div class="mb-2 flex items-center gap-2.5">
                         <Truck class="h-5 w-5 text-brand-600" />
@@ -89,7 +89,7 @@ defineEmits<{
 
                     <div class="border-t border-brand-200 pt-4">
                         <p class="mb-3 text-sm text-gray-700">
-                            Schedule courier pickup:
+                            Jadwalkan pickup kurir:
                         </p>
                         <button
                             @click="$emit('schedule')"
@@ -110,12 +110,12 @@ defineEmits<{
                     <p
                         class="mb-2 text-xs font-bold tracking-wider text-brand-700 uppercase"
                     >
-                        Scheduled for Pickup
+                        Terjadwal untuk Pickup
                     </p>
                     <div class="mb-3 flex items-center gap-2.5">
                         <Calendar class="h-5 w-5 text-brand-700" />
                         <p class="text-lg font-bold text-brand-700">
-                            Pickup Scheduled
+                            Pickup Terjadwal
                         </p>
                     </div>
 
@@ -123,7 +123,7 @@ defineEmits<{
                         <p
                             class="mb-1.5 text-xs font-bold tracking-wider text-brand-700 uppercase"
                         >
-                            Tracking Number (AWB)
+                            Nomor Resi (AWB)
                         </p>
                         <div class="mb-1 flex items-center gap-2.5">
                             <Truck class="h-5 w-5 text-brand-600" />
@@ -141,7 +141,7 @@ defineEmits<{
                     <!-- ACTION: Mark as Shipped -->
                     <div class="border-t border-brand-100 pt-4">
                         <p class="mb-3 text-sm text-gray-700">
-                            Has courier picked up the package?
+                            Kurir sudah mengambil paket?
                         </p>
                         <button
                             @click="$emit('shipped')"
@@ -152,7 +152,7 @@ defineEmits<{
                     </div>
                 </div>
 
-                <!-- Reschedule Pickup Button -->
+                <!-- Jadwalkan Ulang Pickup Button -->
                 <button
                     @click="$emit('schedule')"
                     class="flex w-full items-center justify-center gap-2.5 rounded-xl bg-brand-600 py-3.5 text-base font-bold text-white shadow-md transition-all duration-300 hover:bg-brand-700 hover:shadow-lg"
@@ -206,7 +206,7 @@ defineEmits<{
                     <div class="mb-3 flex items-center gap-2.5">
                         <CheckCircle class="h-6 w-6 text-emerald-600" />
                         <p class="text-lg font-bold text-emerald-900">
-                            Order Delivered
+                            Pesanan Terkirim
                         </p>
                     </div>
                     <div class="mb-2">
@@ -228,7 +228,7 @@ defineEmits<{
             >
                 <XCircle class="mx-auto mb-2.5 h-10 w-10 text-brand-600" />
                 <p class="text-base font-bold text-brand-700">
-                    Order Cancelled
+                    Pesanan Dibatalkan
                 </p>
             </div>
 
@@ -239,10 +239,10 @@ defineEmits<{
             >
                 <Clock class="mx-auto mb-2.5 h-10 w-10 text-amber-500" />
                 <p class="text-base font-bold text-amber-800">
-                    Pending Payment
+                    Menunggu Pembayaran
                 </p>
                 <p class="text-sm text-amber-700">
-                    Waiting for customer payment
+                    Menunggu pembayaran pelanggan
                 </p>
             </div>
 
@@ -256,7 +256,7 @@ defineEmits<{
                     Status: {{ order.order_status }}
                 </p>
                 <p class="text-sm text-gray-600">
-                    Manual action may be required
+                    Mungkin perlu tindakan manual
                 </p>
             </div>
         </div>

@@ -11,6 +11,7 @@ import {
     Images,
     LayoutDashboard,
     LogOut,
+    Mail,
     Package,
     RotateCcw,
     ScanFace,
@@ -150,6 +151,18 @@ const groups: NavGroup[] = [
                 label: 'Staf & Peran',
                 route: 'admin.staff.index',
                 icon: UserCog,
+            },
+        ],
+    },
+    {
+        label: 'Pesan Kontak',
+        roles: ['super_admin'],
+        items: [
+            {
+                label: 'Kotak Masuk',
+                route: 'admin.messages.index',
+                icon: Mail,
+                badge: 'pending_messages',
             },
         ],
     },

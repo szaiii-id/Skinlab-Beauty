@@ -44,11 +44,9 @@ defineEmits<{
                 <Package class="h-6 w-6" />
             </div>
             <div>
-                <h3 class="text-lg font-bold text-gray-900">
-                    Product Prescription
-                </h3>
+                <h3 class="text-lg font-bold text-gray-900">Resep Produk</h3>
                 <p class="text-xs font-medium text-gray-500">
-                    Send personal recommendation
+                    Kirim rekomendasi personal
                 </p>
             </div>
         </div>
@@ -57,7 +55,7 @@ defineEmits<{
             <div class="relative">
                 <label
                     class="mb-2 ml-1 block text-xs font-bold tracking-wider text-gray-500 uppercase"
-                    >Select Product</label
+                    >Pilih Produk</label
                 >
 
                 <button
@@ -94,7 +92,7 @@ defineEmits<{
                         v-else
                         class="flex items-center gap-2 text-sm font-medium text-gray-400"
                     >
-                        <Search class="h-4 w-4" /> Search product...
+                        <Search class="h-4 w-4" /> Cari produk…
                     </span>
                     <ChevronDown
                         class="h-4 w-4 text-gray-400 transition-colors group-hover:text-brand-600"
@@ -173,7 +171,7 @@ defineEmits<{
                             class="px-6 py-8 text-center"
                         >
                             <p class="text-sm font-medium text-gray-400">
-                                No products found.
+                                Produk tidak ditemukan.
                             </p>
                         </li>
                     </ul>
@@ -188,7 +186,7 @@ defineEmits<{
             <div>
                 <label
                     class="mb-2 ml-1 block text-xs font-bold tracking-wider text-gray-500 uppercase"
-                    >Consultant Message</label
+                    >Pesan Konsultan</label
                 >
                 <div class="relative">
                     <textarea
@@ -213,7 +211,7 @@ defineEmits<{
                     class="mt-2 flex items-center gap-1 text-xs text-gray-400 italic"
                 >
                     <Sparkles class="h-3 w-3 text-amber-500" />
-                    This message will appear in user notifications.
+                    Pesan ini akan muncul di notifikasi pengguna.
                 </p>
             </div>
 

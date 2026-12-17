@@ -49,29 +49,29 @@ export function useAdminCustomers(
             { label: string; icon: Component; desc: string }
         > = {
             all: {
-                label: 'All Customers',
+                label: 'Semua Pelanggan',
                 icon: TrendingUp,
-                desc: 'Active customers sorted by last activity',
+                desc: 'Pelanggan aktif, diurutkan dari aktivitas terakhir',
             },
             sleeping_beauty: {
-                label: 'Sleeping Beauty',
+                label: 'Lama Tidak Aktif',
                 icon: Bed,
-                desc: 'No order in 90+ days',
+                desc: 'Tidak ada pesanan dalam 90+ hari',
             },
             loyal_queen: {
-                label: 'Loyal Queen',
+                label: 'Pelanggan Loyal',
                 icon: Crown,
-                desc: 'Spent ≥ 2M OR 5+ orders',
+                desc: 'Belanja ≥ Rp2 jt atau 5+ pesanan',
             },
             first_time_buyers: {
-                label: 'First Time Buyers',
+                label: 'Pembeli Baru',
                 icon: ShoppingBag,
-                desc: 'First purchase within 30 days',
+                desc: 'Pembelian pertama dalam 30 hari',
             },
             banned: {
-                label: 'Banned Users',
+                label: 'Pengguna Diblokir',
                 icon: ShieldAlert,
-                desc: 'Users blocked from access',
+                desc: 'Pengguna yang aksesnya diblokir',
             },
         };
         return infos[filter.value] || infos.all;
@@ -158,8 +158,8 @@ export function useAdminCustomers(
         if (selectedUsers.value.size === 0) {
             Swal.fire({
                 icon: 'warning',
-                title: 'No Users Selected',
-                text: 'Please select at least one user.',
+                title: 'Belum ada pelanggan dipilih',
+                text: 'Pilih minimal satu pelanggan.',
             });
             return;
         }
@@ -176,21 +176,30 @@ export function useAdminCustomers(
         ) {
             Swal.fire({
                 icon: 'warning',
-                title: 'Description Required',
-                text: 'Please provide a valid description (min 5 chars).',
+                title: 'Deskripsi wajib diisi',
+                text: 'Tulis deskripsi minimal 5 karakter.',
             });
             return;
         }
 
-        const actionText = isSuperAdmin.value ? 'Ban' : 'Request Ban for';
+        const actionText = isSuperAdmin.value
+            ? 'Blokir'
+            : 'Ajukan blokir untuk';
         const confirmResult = await Swal.fire({
-            title: `${actionText} ${selectedUsers.value.size} Users?`,
+            title: `${actionText} ${selectedUsers.value.size} pelanggan?`,
             icon: 'warning',
             showCancelButton: true,
-            confirmButtonColor: '#d33',
+            cancelButtonText: 'Batal',
+            customClass: {
+                popup: 'rounded-2xl',
+                confirmButton:
+                    'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+                cancelButton:
+                    'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+            },
             confirmButtonText: isSuperAdmin.value
-                ? 'Yes, Ban Them!'
-                : 'Yes, Submit Request',
+                ? 'Ya, blokir!'
+                : 'Ya, ajukan permintaan',
         });
 
         if (confirmResult.isConfirmed) {
@@ -212,20 +221,24 @@ export function useAdminCustomers(
                     isSelectAllPage.value = false;
                     Swal.fire({
                         icon: 'success',
-                        title: 'Success!',
+                        title: 'Berhasil',
                         text: response.data.message,
-                        confirmButtonColor: '#10b981',
                     });
                     router.reload({ only: ['users'] });
                 }
             } catch (error) {
-                let errorMsg = 'Something went wrong';
+                let errorMsg = 'Terjadi kesalahan. Coba lagi sebentar.';
                 const axiosError = error as {
                     response?: { data?: { message?: string } };
                 };
                 if (axiosError.response?.data?.message)
                     errorMsg = axiosError.response.data.message;
-                Swal.fire({ icon: 'error', title: 'Failed', text: errorMsg });
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Gagal',
+                    text: errorMsg,
+                    confirmButtonText: 'Mengerti',
+                });
             } finally {
                 isSubmittingBan.value = false;
             }
@@ -237,13 +250,19 @@ export function useAdminCustomers(
         if (selectedUsers.value.size === 0) return;
 
         const result = await Swal.fire({
-            title: `Reactivate ${selectedUsers.value.size} Users?`,
-            text: 'These users will be able to login and order again.',
+            title: `Aktifkan kembali ${selectedUsers.value.size} pelanggan?`,
+            text: 'Pelanggan ini akan dapat masuk dan berbelanja lagi.',
             icon: 'question',
             showCancelButton: true,
-            confirmButtonColor: '#10b981',
-            cancelButtonColor: '#6b7280',
-            confirmButtonText: 'Yes, Reactivate!',
+            cancelButtonText: 'Batal',
+            customClass: {
+                popup: 'rounded-2xl',
+                confirmButton:
+                    'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+                cancelButton:
+                    'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+            },
+            confirmButtonText: 'Ya, aktifkan',
         });
 
         if (result.isConfirmed) {
@@ -258,18 +277,22 @@ export function useAdminCustomers(
                         onSuccess: () => {
                             selectedUsers.value.clear();
                             isSelectAllPage.value = false;
-                            Swal.fire(
-                                'Reactivated!',
-                                'Users have been unbanned.',
-                                'success',
-                            );
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Diaktifkan kembali',
+                                text: 'Pelanggan berhasil diaktifkan kembali.',
+                                confirmButtonText: 'Mengerti',
+                            });
                         },
                         onError: (err) => {
-                            Swal.fire(
-                                'Error',
-                                err.message || 'Failed to unban users.',
-                                'error',
-                            );
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Gagal',
+                                text:
+                                    err.message ||
+                                    'Pengaktifan pelanggan gagal.',
+                                confirmButtonText: 'Mengerti',
+                            });
                         },
                         onFinish: () => (isSubmittingUnban.value = false),
                     },
@@ -285,8 +308,8 @@ export function useAdminCustomers(
         if (selectedUsers.value.size === 0) {
             Swal.fire({
                 icon: 'warning',
-                title: 'No Users Selected',
-                text: 'Please select users.',
+                title: 'Belum ada pelanggan dipilih',
+                text: 'Pilih minimal satu pelanggan.',
             });
             return;
         }

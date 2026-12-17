@@ -64,7 +64,7 @@ const setVariantField = (
 </script>
 
 <template>
-    <Head :title="isEditing ? 'Edit Product' : 'Create Product'" />
+    <Head :title="isEditing ? 'Ubah Produk' : 'Buat Produk'" />
 
     <AdminLayout>
         <div
@@ -74,10 +74,10 @@ const setVariantField = (
                 <h1
                     class="text-3xl font-extrabold tracking-tight text-gray-900"
                 >
-                    {{ isEditing ? 'Edit Product' : 'Add Product' }}
+                    {{ isEditing ? 'Ubah Produk' : 'Tambah Produk' }}
                 </h1>
                 <p class="mt-1 text-sm font-medium text-gray-600">
-                    Create a new product card for your catalog.
+                    Buat kartu produk baru untuk katalogmu.
                 </p>
             </div>
 
@@ -86,7 +86,7 @@ const setVariantField = (
                     :href="route('admin.products.index')"
                     class="rounded-xl border border-gray-300 px-4 py-2.5 text-sm font-bold text-gray-700 transition-all hover:bg-gray-50"
                 >
-                    Cancel
+                    Batal
                 </Link>
                 <button
                     @click="submit"
@@ -114,7 +114,7 @@ const setVariantField = (
                             d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
                         ></path>
                     </svg>
-                    {{ form.processing ? 'Saving...' : 'Save Product' }}
+                    {{ form.processing ? 'Menyimpan…' : 'Simpan Produk' }}
                 </button>
             </div>
         </div>

@@ -17,11 +17,11 @@ const setPasswordField = (
 </script>
 
 <template>
-    <Head title="Password" />
+    <Head title="Kata Sandi" />
 
     <div class="space-y-6">
         <header>
-            <h2 class="text-lg font-semibold text-foreground">Password</h2>
+            <h2 class="text-lg font-semibold text-foreground">Kata Sandi</h2>
             <p class="mt-1 max-w-prose text-sm text-muted-foreground">
                 Pastikan akun Anda menggunakan password yang panjang dan acak
                 agar tetap aman.

@@ -29,35 +29,35 @@ const handleNewsletterSubmit = () => {
                     <h4
                         class="mb-4 text-sm font-bold tracking-widest text-gray-900 uppercase"
                     >
-                        Shop
+                        Belanja
                     </h4>
                     <ul class="space-y-3">
                         <li>
                             <Link
                                 href="/catalog"
                                 class="text-sm text-gray-500 transition-colors hover:text-brand-700"
-                                >Catalog</Link
+                                >Katalog</Link
                             >
                         </li>
                         <li>
                             <Link
                                 href="/catalog"
                                 class="text-sm text-gray-500 transition-colors hover:text-brand-700"
-                                >All Products</Link
+                                >Semua Produk</Link
                             >
                         </li>
                         <li>
                             <Link
                                 href="/search?q=new"
                                 class="text-sm text-gray-500 transition-colors hover:text-brand-700"
-                                >New Arrivals</Link
+                                >Produk Terbaru</Link
                             >
                         </li>
                         <li>
                             <Link
                                 href="/search?q=best"
                                 class="text-sm text-gray-500 transition-colors hover:text-brand-700"
-                                >Best Sellers</Link
+                                >Terlaris</Link
                             >
                         </li>
                     </ul>
@@ -67,7 +67,7 @@ const handleNewsletterSubmit = () => {
                     <h4
                         class="mb-4 text-sm font-bold tracking-widest text-gray-900 uppercase"
                     >
-                        Help
+                        Bantuan
                     </h4>
                     <ul class="space-y-3">
                         <li>
@@ -81,21 +81,21 @@ const handleNewsletterSubmit = () => {
                             <Link
                                 href="/contact"
                                 class="text-sm text-gray-500 transition-colors hover:text-brand-700"
-                                >Contact Us</Link
+                                >Hubungi Kami</Link
                             >
                         </li>
                         <li>
                             <Link
                                 href="/orders"
                                 class="text-sm text-gray-500 transition-colors hover:text-brand-700"
-                                >Shipping & Returns</Link
+                                >Pengiriman & Pengembalian</Link
                             >
                         </li>
                         <li>
                             <Link
                                 href="/orders"
                                 class="text-sm text-gray-500 transition-colors hover:text-brand-700"
-                                >Track Order</Link
+                                >Lacak Pesanan</Link
                             >
                         </li>
                     </ul>
@@ -105,35 +105,35 @@ const handleNewsletterSubmit = () => {
                     <h4
                         class="mb-4 text-sm font-bold tracking-widest text-gray-900 uppercase"
                     >
-                        Company
+                        Perusahaan
                     </h4>
                     <ul class="space-y-3">
                         <li>
                             <Link
                                 href="/about"
                                 class="text-sm text-gray-500 transition-colors hover:text-brand-700"
-                                >About</Link
+                                >Tentang Kami</Link
                             >
                         </li>
                         <li>
                             <Link
                                 href="/privacy-policy"
                                 class="text-sm text-gray-500 transition-colors hover:text-brand-700"
-                                >Privacy Policy</Link
+                                >Kebijakan Privasi</Link
                             >
                         </li>
                         <li>
                             <Link
                                 href="/terms-of-service"
                                 class="text-sm text-gray-500 transition-colors hover:text-brand-700"
-                                >Terms of Service</Link
+                                >Syarat Layanan</Link
                             >
                         </li>
                         <li>
                             <Link
                                 href="/careers"
                                 class="text-sm text-gray-500 transition-colors hover:text-brand-700"
-                                >Careers</Link
+                                >Karier</Link
                             >
                         </li>
                     </ul>
@@ -143,11 +143,11 @@ const handleNewsletterSubmit = () => {
                     <h4
                         class="mb-4 text-sm font-bold tracking-widest text-gray-900 uppercase"
                     >
-                        Subscribe
+                        Berlangganan
                     </h4>
                     <p class="mb-4 text-sm leading-relaxed text-gray-500">
-                        Get the latest deals, beauty tips, and new product
-                        announcements.
+                        Dapatkan promo terbaru, tips perawatan, dan info produk
+                        baru.
                     </p>
                     <form
                         @submit.prevent="handleNewsletterSubmit"
@@ -156,7 +156,7 @@ const handleNewsletterSubmit = () => {
                         <input
                             v-model="email"
                             type="email"
-                            placeholder="Your email"
+                            placeholder="Alamat email kamu"
                             required
                             class="w-full rounded-l-lg border border-gray-300 px-4 py-2 text-sm focus:border-transparent focus:ring-2 focus:ring-brand-600 focus:outline-none"
                         />
@@ -164,7 +164,7 @@ const handleNewsletterSubmit = () => {
                             type="submit"
                             class="rounded-r-lg bg-brand-600 px-4 py-2 text-sm font-semibold whitespace-nowrap text-white transition-colors hover:bg-brand-700"
                         >
-                            Join
+                            Ikuti
                         </button>
                     </form>
                 </div>
@@ -176,7 +176,7 @@ const handleNewsletterSubmit = () => {
                 <p
                     class="text-center text-xs text-gray-500 md:order-1 md:text-left"
                 >
-                    © 2025 SkinLab Beauty. All rights reserved.
+                    © 2025 SkinLab Beauty. Semua hak dilindungi.
                 </p>
 
                 <div class="flex space-x-6 md:order-2">

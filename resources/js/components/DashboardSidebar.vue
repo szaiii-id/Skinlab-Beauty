@@ -146,48 +146,48 @@ const userMenu = computed(() => [
     { label: 'Dashboard', icon: LayoutDashboard, route: '/dashboard' },
 
     {
-        label: 'My Orders',
+        label: 'Pesanan Saya',
         icon: Package,
         route: '/orders',
         badge: getOrderBadge(),
     },
 
     {
-        label: 'Shopping Cart',
+        label: 'Keranjang',
         icon: ShoppingCart,
         route: '/cart',
         badge: getCartBadge(),
     },
 
     {
-        label: 'My Wishlist',
+        label: 'Wishlist Saya',
         icon: Heart,
         route: '/wishlist',
         badge: getWishlistBadge(),
     },
 
     {
-        label: 'Skincare Routine',
+        label: 'Rutinitas Skincare',
         icon: Calendar,
         route: '/my-routine',
         badge: getRoutineBadge(),
     },
 
     {
-        label: 'Skin Analysis',
+        label: 'Analisis Kulit',
         icon: Scan,
         route: '/skin-analysis',
         badge: getAnalysisBadge(),
     },
 
     {
-        label: 'Points & Rewards',
+        label: 'Poin & Reward',
         icon: Gift,
         route: '/rewards',
         badge: getRewardBadge(),
     },
 
-    { label: 'My Profile', icon: User, route: '/settings/profile' },
+    { label: 'Profil Saya', icon: User, route: '/settings/profile' },
 ]);
 
 const currentPath = computed(() => page.url);

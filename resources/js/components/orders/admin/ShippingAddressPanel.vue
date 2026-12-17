@@ -17,7 +17,7 @@ defineProps<{
             >
                 <MapPin class="h-5 w-5 text-brand-700" />
             </div>
-            Shipping Address
+            Alamat Pengiriman
         </h3>
         <div class="space-y-3 text-sm text-gray-700">
             <p class="text-base font-bold text-gray-900">

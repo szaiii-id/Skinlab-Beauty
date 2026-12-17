@@ -48,7 +48,7 @@ defineEmits<{
             <div>
                 <label
                     class="mb-1.5 block text-xs font-bold tracking-wide text-gray-700 uppercase"
-                    >Reward Name</label
+                    >Nama Reward</label
                 >
                 <input
                     :value="form.name"
@@ -70,7 +70,7 @@ defineEmits<{
             <div>
                 <label
                     class="mb-1.5 block text-xs font-bold tracking-wide text-gray-700 uppercase"
-                    >Description (Internal)</label
+                    >Deskripsi (Internal)</label
                 >
                 <textarea
                     :value="form.description"
@@ -90,7 +90,7 @@ defineEmits<{
         <div class="md:col-span-1">
             <label
                 class="mb-1.5 block text-xs font-bold tracking-wide text-gray-700 uppercase"
-                >Image/Icon</label
+                >Gambar/Ikon</label
             >
             <div
                 class="relative flex aspect-square w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl border-2 border-dashed border-gray-300 bg-white transition-colors hover:bg-gray-50"
@@ -102,7 +102,7 @@ defineEmits<{
                 />
                 <div v-else class="text-center text-gray-400">
                     <Gift class="mx-auto mb-1 h-8 w-8" />
-                    <span class="text-xs font-bold">Upload</span>
+                    <span class="text-xs font-bold">Unggah</span>
                 </div>
                 <input
                     type="file"
@@ -120,14 +120,14 @@ defineEmits<{
         <h4
             class="flex items-center gap-2 border-b border-gray-100 pb-3 text-lg font-bold text-gray-900"
         >
-            <DollarSign class="h-5 w-5 text-brand-500" /> Pricing & Value
+            <DollarSign class="h-5 w-5 text-brand-500" /> Harga & Nilai
         </h4>
 
         <div class="grid gap-6 md:grid-cols-3">
             <div>
                 <label
                     class="mb-1.5 block text-xs font-bold tracking-wide text-gray-700 uppercase"
-                    >Points Cost</label
+                    >Biaya Poin</label
                 >
                 <div class="relative">
                     <input
@@ -161,7 +161,7 @@ defineEmits<{
             <div>
                 <label
                     class="mb-1.5 block text-xs font-bold tracking-wide text-gray-700 uppercase"
-                    >Discount Type</label
+                    >Jenis Diskon</label
                 >
                 <select
                     :value="form.type"
@@ -174,15 +174,15 @@ defineEmits<{
                     "
                     class="h-12 w-full cursor-pointer appearance-none rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm font-medium text-gray-900 shadow-sm focus:border-brand-500 focus:ring-brand-500"
                 >
-                    <option value="percent">Percentage (%)</option>
-                    <option value="fixed">Fixed Amount (IDR)</option>
+                    <option value="percent">Persentase (%)</option>
+                    <option value="fixed">Nominal Tetap (IDR)</option>
                 </select>
             </div>
 
             <div>
                 <label
                     class="mb-1.5 block text-xs font-bold tracking-wide text-gray-700 uppercase"
-                    >Value</label
+                    >Nilai</label
                 >
                 <div class="relative">
                     <span
@@ -215,7 +215,7 @@ defineEmits<{
         <div>
             <label
                 class="mb-1.5 block text-xs font-bold tracking-wide text-gray-700 uppercase"
-                >Minimum Purchase Requirement</label
+                >Syarat Pembelian Minimum</label
             >
             <div class="relative">
                 <span
@@ -255,7 +255,7 @@ defineEmits<{
             <div>
                 <label
                     class="mb-1.5 block flex items-center gap-1 text-xs font-bold tracking-wide text-gray-700 uppercase"
-                    ><Plus class="h-3 w-3" /> Stock</label
+                    ><Plus class="h-3 w-3" /> Stok</label
                 >
                 <input
                     :value="form.stock"
@@ -275,7 +275,7 @@ defineEmits<{
             <div>
                 <label
                     class="mb-1.5 block flex items-center gap-1 text-xs font-bold tracking-wide text-gray-700 uppercase"
-                    ><Users class="h-3 w-3" /> Max/User</label
+                    ><Users class="h-3 w-3" /> Maks. per Pengguna</label
                 >
                 <input
                     :value="form.max_per_user"
@@ -296,7 +296,7 @@ defineEmits<{
             <div>
                 <label
                     class="mb-1.5 block flex items-center gap-1 text-xs font-bold tracking-wide text-gray-700 uppercase"
-                    ><Calendar class="h-3 w-3" /> Validity</label
+                    ><Calendar class="h-3 w-3" /> Masa Berlaku</label
                 >
                 <div class="relative">
                     <input
@@ -316,7 +316,7 @@ defineEmits<{
                     />
                     <span
                         class="absolute top-1/2 right-3 -translate-y-1/2 text-xs font-bold text-gray-400"
-                        >DAYS</span
+                        >HARI</span
                     >
                 </div>
             </div>
@@ -349,7 +349,7 @@ defineEmits<{
                     class="peer h-6 w-11 rounded-full bg-gray-200 shadow-inner peer-checked:bg-brand-600 peer-focus:outline-none after:absolute after:top-[2px] after:left-[2px] after:h-5 after:w-5 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:after:translate-x-full peer-checked:after:border-white"
                 ></div>
                 <span class="ml-3 text-sm font-medium text-gray-700"
-                    >Gift/Claim Only</span
+                    >Khusus Hadiah/Klaim</span
                 >
             </label>
         </div>

@@ -103,9 +103,11 @@ describe('useCartPage checkout guards', () => {
 
         expect(routerGet).not.toHaveBeenCalled();
         expect(swalFire).toHaveBeenCalledWith(
-            'Select Items',
-            'Please select at least 1 item.',
-            'info',
+            expect.objectContaining({
+                icon: 'info',
+                title: 'Pilih item dulu',
+                text: 'Pilih minimal 1 item untuk checkout.',
+            }),
         );
     });
 

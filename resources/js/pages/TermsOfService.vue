@@ -10,108 +10,112 @@ defineOptions({
 
 const openItem = ref<string | null>('item-1');
 
-// Data Terms
+// Isi syarat layanan
 const terms = [
     {
         value: 'item-1',
-        title: '1. Your Account',
+        title: '1. Akunmu',
         summary:
-            'You are responsible for maintaining the security of your account and password. Please provide accurate information.',
+            'Kamu bertanggung jawab atas keamanan akun dan kata sandimu. Berikan informasi yang akurat.',
         details:
-            'When you create an account with us, you must provide us with information that is accurate, complete, and current at all times. Failure to do so constitutes a breach of the Terms, which may result in immediate termination of your account on our Service. You are responsible for safeguarding the password that you use to access the Service and for any activities or actions under your password.',
+            'Saat membuat akun, kamu wajib memberikan informasi yang akurat, lengkap, dan terkini. Ketidakpatuhan terhadap ketentuan ini merupakan pelanggaran Syarat Layanan dan dapat berakibat pada penonaktifan akunmu. Kamu bertanggung jawab menjaga kerahasiaan kata sandi serta seluruh aktivitas yang terjadi melalui akunmu.',
     },
     {
         value: 'item-2',
-        title: '2. Products or Services',
+        title: '2. Produk dan Layanan',
         summary:
-            'We do our best to display product colors and images accurately. We reserve the right to refuse or cancel any order at any time.',
+            'Kami berupaya menampilkan warna dan foto produk seakurat mungkin. Kami berhak menolak atau membatalkan pesanan kapan saja.',
         details:
-            "We reserve the right to refuse or cancel certain orders at our sole discretion. We have made every effort to display as accurately as possible the colors and images of our products that appear at the store. We cannot guarantee that your computer monitor's display of any color will be accurate. We reserve the right to limit the sales of our products or Services to any person, geographic region or jurisdiction.",
+            'Kami berhak menolak atau membatalkan pesanan tertentu atas pertimbangan kami sendiri. Kami telah berupaya semaksimal mungkin menampilkan warna dan foto produk secara akurat; namun tampilan di layarmu dapat sedikit berbeda dan kami tidak dapat menjamin kesamaannya persis. Kami juga berhak membatasi penjualan produk atau layanan kepada orang, wilayah, atau yurisdiksi tertentu.',
     },
     {
         value: 'item-3',
-        title: '3. Links To Other Web Sites',
+        title: '3. Tautan ke Situs Lain',
         summary:
-            'Our Service may contain links to third-party sites. SkinLab Beauty has no control over, and assumes no responsibility for, the content or privacy practices of these sites.',
+            'Layanan kami dapat memuat tautan ke situs pihak ketiga. SkinLab Beauty tidak mengendalikan dan tidak bertanggung jawab atas isi atau kebijakan privasi situs tersebut.',
         details:
-            'Our Service may contain links to third-party web sites or services that are not owned or controlled by SkinLab Beauty. SkinLab Beauty has no control over, and assumes no responsibility for, the content, privacy policies, or practices of any third party web sites or services. You acknowledge and agree that SkinLab Beauty shall not be responsible or liable, directly or indirectly, for any damage or loss caused or alleged to be caused by or in connection with use of or reliance on any such content, goods or services available on or through any such web sites or services.',
+            'Layanan kami dapat memuat tautan ke situs web atau layanan pihak ketiga yang tidak dimiliki atau dikendalikan SkinLab Beauty. Kami tidak mengendalikan dan tidak bertanggung jawab atas isi, kebijakan privasi, atau praktik situs pihak ketiga mana pun. Kamu memahami dan menyetujui bahwa SkinLab Beauty tidak bertanggung jawab, langsung maupun tidak langsung, atas segala kerugian yang timbul dari penggunaan atau ketergantunganmu pada isi, barang, atau layanan yang tersedia melalui situs pihak ketiga tersebut.',
     },
     {
         value: 'item-4',
-        title: '4. Contact Us',
+        title: '4. Hubungi Kami',
         summary:
-            'If you have any questions about these Terms, please feel free to contact us.',
+            'Jika ada pertanyaan tentang syarat ini, silakan hubungi kami.',
         details:
-            'If you have any questions about these Terms, please contact us at our <a href="/contact" class="text-brand-600 font-bold hover:underline">contact page</a> or email us directly at legal@skinlab.beauty.',
+            'Jika ada pertanyaan tentang Syarat Layanan ini, silakan buka <a href="/contact" class="text-brand-700 font-semibold hover:underline">halaman kontak</a> kami atau tulis ke legal@skinlab.beauty.',
     },
 ];
 </script>
 
 <template>
-    <Head title="Terms of Service" />
+    <Head title="Syarat Layanan" />
 
-    <div class="min-h-screen bg-brand-50/30 py-10 font-sans md:py-20">
+    <div class="min-h-screen bg-brand-50/30 py-10 md:py-20">
         <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <section class="mb-10 text-center md:mb-16">
                 <div
-                    class="mb-5 inline-flex items-center justify-center rounded-2xl border border-brand-100 bg-white p-3 text-brand-600 shadow-sm"
+                    class="mb-5 inline-flex items-center justify-center rounded-2xl border border-line bg-surface p-3 text-brand-600"
+                    aria-hidden="true"
                 >
                     <FileText class="h-8 w-8" />
                 </div>
                 <h1
                     class="mb-4 font-serif text-3xl tracking-tight text-ink md:text-4xl"
                 >
-                    Terms of Service
+                    Syarat Layanan
                 </h1>
                 <p
-                    class="mx-auto max-w-2xl text-base leading-relaxed text-gray-600 md:text-lg"
+                    class="mx-auto max-w-2xl text-base leading-relaxed text-ink-soft md:text-lg"
                 >
-                    Please read these terms carefully before using our service.
-                    By accessing or using the Service you agree to be bound by
-                    these Terms.
+                    Baca syarat ini dengan saksama sebelum menggunakan layanan
+                    kami. Dengan mengakses atau menggunakan layanan ini, kamu
+                    menyetujui seluruh ketentuan di dalamnya.
                 </p>
                 <p
-                    class="mt-4 text-xs font-semibold tracking-widest text-gray-400 uppercase"
+                    class="mt-4 text-xs font-semibold tracking-widest text-ink-soft uppercase"
                 >
-                    Effective Date: January 1, 2025
+                    Berlaku sejak 1 Januari 2025
                 </p>
             </section>
 
             <section
-                class="overflow-hidden rounded-2xl border border-brand-100 bg-white shadow-xl shadow-brand-100/50 md:rounded-2xl"
+                class="overflow-hidden rounded-2xl border border-line bg-surface"
             >
-                <div class="divide-y divide-gray-100">
+                <div class="divide-y divide-line">
                     <div v-for="term in terms" :key="term.value" class="group">
                         <button
+                            type="button"
+                            :aria-expanded="openItem === term.value"
+                            class="flex w-full items-center justify-between px-6 py-5 text-left transition-colors hover:bg-surface-warm md:px-8 md:py-6"
+                            :class="
+                                openItem === term.value
+                                    ? 'bg-brand-50/50'
+                                    : 'bg-surface'
+                            "
                             @click="
                                 openItem =
                                     openItem === term.value ? null : term.value
                             "
-                            class="flex w-full items-center justify-between px-6 py-5 text-left transition-all duration-300 hover:bg-gray-50 focus:outline-none md:px-8 md:py-6"
-                            :class="
-                                openItem === term.value
-                                    ? 'bg-brand-50/30'
-                                    : 'bg-white'
-                            "
                         >
                             <span
-                                class="text-lg font-bold transition-colors duration-300 md:text-xl"
+                                class="text-lg font-semibold transition-colors md:text-xl"
                                 :class="
                                     openItem === term.value
-                                        ? 'text-brand-600'
-                                        : 'text-gray-800 group-hover:text-brand-600'
+                                        ? 'text-brand-700'
+                                        : 'text-ink group-hover:text-brand-700'
                                 "
                             >
                                 {{ term.title }}
                             </span>
 
                             <span
-                                class="ml-4 rounded-full p-2 transition-all duration-300"
+                                class="ml-4 rounded-full p-2 transition-transform"
                                 :class="
                                     openItem === term.value
-                                        ? 'rotate-180 bg-brand-100 text-brand-600'
-                                        : 'bg-gray-100 text-gray-400 group-hover:bg-brand-50 group-hover:text-brand-500'
+                                        ? 'rotate-180 bg-brand-100 text-brand-700'
+                                        : 'bg-surface-warm text-ink-soft group-hover:bg-brand-50 group-hover:text-brand-600'
                                 "
+                                aria-hidden="true"
                             >
                                 <ChevronDown class="h-5 w-5" />
                             </span>
@@ -135,10 +139,11 @@ const terms = [
                                     >
                                         <div class="flex gap-3">
                                             <Info
-                                                class="mt-0.5 h-5 w-5 shrink-0 text-brand-500"
+                                                class="mt-0.5 h-5 w-5 shrink-0 text-brand-600"
+                                                aria-hidden="true"
                                             />
                                             <p
-                                                class="text-sm leading-snug font-medium text-gray-800 italic md:text-base"
+                                                class="text-sm leading-snug font-medium text-ink italic md:text-base"
                                             >
                                                 "{{ term.summary }}"
                                             </p>
@@ -146,7 +151,7 @@ const terms = [
                                     </div>
 
                                     <div
-                                        class="prose prose-sm md:prose-base max-w-none border-l-2 border-gray-100 pl-2 leading-relaxed text-gray-600 md:pl-4"
+                                        class="prose prose-sm md:prose-base max-w-none border-l-2 border-line pl-2 leading-relaxed text-ink-soft md:pl-4"
                                         v-html="term.details"
                                     ></div>
                                 </div>
@@ -157,12 +162,12 @@ const terms = [
             </section>
 
             <div class="mt-10 text-center">
-                <p class="text-sm text-gray-500">
-                    Still have questions regarding our terms?
+                <p class="text-sm text-ink-soft">
+                    Masih ada pertanyaan tentang syarat ini?
                     <Link
                         href="/contact"
-                        class="font-semibold text-brand-600 decoration-2 hover:underline"
-                        >Contact Support</Link
+                        class="font-semibold text-brand-700 decoration-2 hover:underline"
+                        >Hubungi dukungan</Link
                     >.
                 </p>
             </div>

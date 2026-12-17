@@ -65,7 +65,7 @@ const getInitials = (name?: string | null) =>
     >
         <div class="border-b border-gray-100 bg-gray-50 p-6 md:p-8">
             <h2 class="mb-6 text-xl font-black text-gray-900 md:text-2xl">
-                Customer Reviews
+                Ulasan Pelanggan
             </h2>
 
             <div
@@ -101,7 +101,7 @@ const getInitials = (name?: string | null) =>
                         />
                     </div>
                     <p class="text-sm font-medium text-gray-500">
-                        {{ totalReviews }} verified reviews
+                        {{ totalReviews }} ulasan terverifikasi
                     </p>
                 </div>
 
@@ -240,7 +240,7 @@ const getInitials = (name?: string | null) =>
                                         >
                                         <span
                                             class="rounded bg-brand-100 px-1.5 py-0.5 text-xs font-bold text-brand-600 uppercase"
-                                            >Seller</span
+                                            >Penjual</span
                                         >
                                     </div>
                                     <span
@@ -273,10 +273,11 @@ const getInitials = (name?: string | null) =>
                     <Star class="h-6 w-6 text-gray-300 md:h-8 md:w-8" />
                 </div>
                 <h3 class="text-base font-bold text-gray-900 md:text-lg">
-                    No reviews yet
+                    Belum ada ulasan
                 </h3>
                 <p class="mt-1 text-sm text-gray-500">
-                    Be the first to share your experience with this product!
+                    Jadilah yang pertama membagikan pengalamanmu dengan produk
+                    ini!
                 </p>
             </div>
         </div>

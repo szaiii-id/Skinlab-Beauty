@@ -31,28 +31,28 @@ defineEmits<{
                 </div>
                 <div>
                     <h3 class="text-xl font-bold text-gray-900">
-                        Cancel {{ count }} Orders
+                        Batalkan {{ count }} Pesanan
                     </h3>
                     <p class="mt-1 text-sm text-gray-600">
-                        This action will cancel selected orders and restore
-                        stock quantity.
+                        Tindakan ini akan membatalkan pesanan terpilih dan
+                        mengembalikan stok.
                     </p>
                 </div>
             </div>
 
             <div class="mb-6">
                 <label class="mb-2 block text-sm font-semibold text-gray-800">
-                    Cancellation Reason <span class="text-red-500">*</span>
+                    Alasan Pembatalan <span class="text-red-500">*</span>
                 </label>
                 <textarea
                     v-model="reason"
                     rows="4"
                     class="w-full resize-none rounded-xl border-2 border-gray-300 bg-white p-3 text-sm text-gray-900 placeholder-gray-400 focus:border-red-500 focus:ring-red-500"
-                    placeholder="Please provide detailed reason for cancellation (minimum 5 characters)..."
+                    placeholder="Tulis alasan pembatalan secara detail (minimal 5 karakter)…"
                 ></textarea>
                 <div class="mt-2 flex items-center justify-between">
                     <p class="text-xs text-gray-500">
-                        This note will be visible in order history.
+                        Catatan ini akan terlihat di riwayat pesanan.
                     </p>
                     <p
                         class="text-xs"
@@ -62,7 +62,7 @@ defineEmits<{
                                 : 'text-red-600'
                         "
                     >
-                        {{ reason.length }}/5 characters
+                        {{ reason.length }}/5 karakter
                     </p>
                 </div>
             </div>
@@ -72,7 +72,7 @@ defineEmits<{
                     @click="$emit('close')"
                     class="flex-1 rounded-xl border-2 border-gray-300 py-3 text-sm font-bold text-gray-700 transition-colors hover:bg-gray-50"
                 >
-                    Cancel
+                    Batal
                 </button>
                 <button
                     @click="$emit('submit')"
@@ -81,7 +81,7 @@ defineEmits<{
                 >
                     <Loader2 v-if="submitting" class="h-4 w-4 animate-spin" />
                     {{
-                        submitting ? 'Processing...' : `Cancel ${count} Orders`
+                        submitting ? 'Memproses…' : `Batalkan ${count} Pesanan`
                     }}
                 </button>
             </div>

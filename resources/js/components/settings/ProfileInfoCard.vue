@@ -31,7 +31,7 @@ defineEmits<{
                     Personal Information
                 </h2>
                 <p class="text-xs text-gray-500 sm:text-xs">
-                    Update your display name and contact details.
+                    Perbarui nama tampilan dan detail kontakmu.
                 </p>
             </div>
         </div>
@@ -40,7 +40,7 @@ defineEmits<{
             <div>
                 <label
                     class="mb-1.5 block text-xs font-bold text-gray-700 sm:text-sm"
-                    >Full Name</label
+                    >Nama Lengkap</label
                 >
                 <div class="relative">
                     <User class="absolute top-3 left-3 h-5 w-5 text-gray-400" />
@@ -60,7 +60,7 @@ defineEmits<{
                                 ? 'border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-200'
                                 : 'border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-100'
                         "
-                        placeholder="Enter your full name"
+                        placeholder="Nama lengkap kamu"
                         required
                     />
                 </div>
@@ -75,7 +75,7 @@ defineEmits<{
             <div>
                 <label
                     class="mb-1.5 block text-xs font-bold text-gray-700 sm:text-sm"
-                    >Email Address</label
+                    >Alamat Email</label
                 >
                 <div class="relative">
                     <Mail class="absolute top-3 left-3 h-5 w-5 text-gray-400" />
@@ -90,7 +90,7 @@ defineEmits<{
                     class="mt-2 flex items-start gap-2 rounded-lg border border-gray-100 bg-gray-50 p-2 text-xs text-gray-500 sm:text-xs"
                 >
                     <AlertCircle class="h-4 w-4 shrink-0 text-gray-400" />
-                    <p>Email cannot be changed for security reasons.</p>
+                    <p>Email tidak dapat diubah demi keamanan.</p>
                 </div>
             </div>
 
@@ -104,7 +104,7 @@ defineEmits<{
                 >
                     <Save class="h-4 w-4" />
                     <span>{{
-                        form.processing ? 'Saving...' : 'Save Changes'
+                        form.processing ? 'Menyimpan…' : 'Simpan Perubahan'
                     }}</span>
                 </button>
 

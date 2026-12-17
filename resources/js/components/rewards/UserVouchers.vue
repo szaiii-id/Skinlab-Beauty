@@ -8,7 +8,7 @@ defineEmits(['switch-tab']);
 const copiedId = ref<number | null>(null);
 
 const formatDate = (date?: string | null) => {
-    if (!date) return 'Lifetime Validity';
+    if (!date) return 'Tanpa batas waktu';
     return new Date(date).toLocaleDateString('en-GB', {
         day: 'numeric',
         month: 'short',
@@ -69,7 +69,7 @@ const copyCode = (code: string, id: number) => {
             >
                 <span
                     class="mb-0 inline-block rounded-full border border-emerald-200 bg-emerald-100 px-2.5 py-1 text-xs font-bold tracking-wide text-emerald-700 uppercase sm:mb-2"
-                    >Active</span
+                    >Aktif</span
                 >
                 <p
                     class="flex items-center gap-1 rounded bg-gray-50 px-2 py-1 text-xs font-medium text-gray-400"
@@ -97,15 +97,15 @@ const copyCode = (code: string, id: number) => {
         >
             <Ticket class="h-8 w-8 text-gray-300" />
         </div>
-        <h3 class="font-bold text-gray-900">No Vouchers Yet</h3>
+        <h3 class="font-bold text-gray-900">Belum Ada Voucher</h3>
         <p class="mt-1 mb-5 text-sm text-gray-500">
-            Redeem your points to get exclusive discounts.
+            Tukar poinmu untuk mendapatkan diskon eksklusif.
         </p>
         <button
             @click="$emit('switch-tab', 'catalog')"
             class="rounded-full bg-gray-900 px-6 py-2.5 text-xs font-bold tracking-wide text-white uppercase shadow-lg transition-all hover:bg-amber-500 hover:shadow-amber-200"
         >
-            Go to Catalog
+            Ke Katalog
         </button>
     </div>
 </template>

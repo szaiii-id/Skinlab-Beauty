@@ -34,10 +34,10 @@ defineEmits<{
                 <h3
                     class="text-sm font-bold tracking-wide text-gray-900 uppercase"
                 >
-                    Product Variants
+                    Varian Produk
                 </h3>
                 <p class="mt-0.5 text-xs text-gray-500">
-                    Add sizes, prices, and stock levels.
+                    Tambahkan ukuran, harga, dan stok.
                 </p>
             </div>
             <button
@@ -45,7 +45,7 @@ defineEmits<{
                 @click="$emit('add-variant')"
                 class="rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm shadow-brand-100 transition-colors hover:bg-brand-700"
             >
-                + Add Row
+                + Tambah Baris
             </button>
         </div>
 
@@ -57,19 +57,19 @@ defineEmits<{
                     <tr
                         class="border-b border-gray-200 bg-gray-50 text-xs font-extrabold tracking-wider text-gray-500 uppercase"
                     >
-                        <th class="w-16 px-4 py-3 text-center">Image</th>
+                        <th class="w-16 px-4 py-3 text-center">Gambar</th>
                         <th class="w-48 px-4 py-3">
-                            Size / Volume
+                            Ukuran / Volume
                             <span class="text-red-500">*</span>
                         </th>
                         <th class="px-4 py-3">
-                            Price (Rp)
+                            Harga (Rp)
                             <span class="text-red-500">*</span>
                         </th>
                         <th class="w-28 px-4 py-3">
-                            Stock <span class="text-red-500">*</span>
+                            Stok <span class="text-red-500">*</span>
                         </th>
-                        <th class="px-4 py-3">SKU Code</th>
+                        <th class="px-4 py-3">Kode SKU</th>
                         <th class="w-10 px-2 py-3"></th>
                     </tr>
                 </thead>
@@ -113,13 +113,13 @@ defineEmits<{
                                         (e) => $emit('variant-image', index, e)
                                     "
                                     accept="image/*"
-                                    title="Change Image"
+                                    title="Ganti Gambar"
                                 />
                             </div>
                         </td>
 
                         <td
-                            data-label="Size / Volume"
+                            data-label="Ukuran / Volume"
                             class="px-4 py-3 align-middle"
                         >
                             <div
@@ -194,7 +194,7 @@ defineEmits<{
                         </td>
 
                         <td
-                            data-label="Price (Rp)"
+                            data-label="Harga (Rp)"
                             class="px-4 py-3 align-middle"
                         >
                             <input
@@ -214,7 +214,7 @@ defineEmits<{
                             />
                         </td>
 
-                        <td data-label="Stock" class="px-4 py-3 align-middle">
+                        <td data-label="Stok" class="px-4 py-3 align-middle">
                             <input
                                 :value="variant.stock"
                                 @input="
@@ -283,7 +283,7 @@ defineEmits<{
             v-if="form.variants.length === 0"
             class="p-8 text-center text-sm text-gray-400"
         >
-            No variants added. Click "+ Add Row" to start.
+            Belum ada varian. Klik "+ Tambah Baris" untuk memulai.
         </div>
     </div>
 </template>

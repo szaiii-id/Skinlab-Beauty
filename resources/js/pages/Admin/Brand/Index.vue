@@ -29,18 +29,18 @@ const {
         destroy: 'admin.brands.destroy',
     },
     {
-        updated: 'Brand has been updated.',
-        created: 'New brand added.',
-        deleteTitle: 'Delete Brand?',
-        deleteText: 'This might affect products linked to this brand!',
-        deleted: 'Brand removed.',
+        updated: 'Brand berhasil diperbarui.',
+        created: 'Brand baru ditambahkan.',
+        deleteTitle: 'Hapus Brand?',
+        deleteText: 'Ini dapat memengaruhi produk yang terhubung ke brand ini!',
+        deleted: 'Brand terhapus.',
     },
     props.filters.search,
 );
 </script>
 
 <template>
-    <Head title="Brands" />
+    <Head title="Brand" />
 
     <AdminLayout>
         <!-- Header -->
@@ -51,10 +51,10 @@ const {
                 <h1
                     class="text-3xl font-extrabold tracking-tight text-gray-900"
                 >
-                    Brands
+                    Brand
                 </h1>
                 <p class="mt-1 text-sm font-medium text-gray-600">
-                    Manage skincare brands (Somethinc, Avoskin, etc).
+                    Kelola merek skincare (Somethinc, Avoskin, dll.).
                 </p>
             </div>
 
@@ -75,7 +75,7 @@ const {
                         d="M12 4v16m8-8H4"
                     ></path>
                 </svg>
-                New Brand
+                Brand Baru
             </button>
         </div>
 
@@ -107,7 +107,7 @@ const {
                         v-model="search"
                         type="text"
                         class="w-full rounded-xl border border-gray-200 bg-white py-2.5 pr-4 pl-10 text-sm font-medium text-gray-900 transition-all placeholder:text-gray-400 focus:ring-2 focus:ring-brand-600 focus:outline-none"
-                        placeholder="Search brands..."
+                        placeholder="Cari merek…"
                     />
                 </div>
             </div>
@@ -121,9 +121,9 @@ const {
                         <tr
                             class="bg-brand-50/30 text-xs font-extrabold tracking-wider text-gray-700 uppercase"
                         >
-                            <th class="rounded-tl-2xl px-6 py-4">Brand Name</th>
+                            <th class="rounded-tl-2xl px-6 py-4">Nama Brand</th>
                             <th class="px-6 py-4">Slug</th>
-                            <th class="px-6 py-4 text-center">Products</th>
+                            <th class="px-6 py-4 text-center">Produk</th>
                             <th class="rounded-tr-2xl px-6 py-4 text-right">
                                 Actions
                             </th>
@@ -135,7 +135,7 @@ const {
                             :key="brand.id"
                             class="group transition-colors hover:bg-brand-50/20"
                         >
-                            <td class="px-6 py-4" data-label="Brand Name">
+                            <td class="px-6 py-4" data-label="Nama Brand">
                                 <span
                                     class="text-sm font-bold text-gray-900 transition-colors group-hover:text-brand-700"
                                 >
@@ -151,7 +151,7 @@ const {
                             </td>
                             <td
                                 class="px-6 py-4 text-center"
-                                data-label="Products"
+                                data-label="Produk"
                             >
                                 <span
                                     class="inline-flex items-center rounded-full border border-brand-100 bg-brand-50 px-2.5 py-1 text-xs font-bold text-brand-600"
@@ -207,7 +207,7 @@ const {
                                 colspan="4"
                                 class="px-6 py-12 text-center font-medium text-gray-400"
                             >
-                                No brands found.
+                                Brand tidak ditemukan.
                             </td>
                         </tr>
                     </tbody>
@@ -247,13 +247,13 @@ const {
                 class="relative z-10 w-full max-w-md space-y-5 rounded-2xl bg-white p-6 shadow-2xl"
             >
                 <h3 class="text-lg font-bold text-gray-900">
-                    {{ isEditing ? 'Edit Brand' : 'Create Brand' }}
+                    {{ isEditing ? 'Ubah Brand' : 'Buat Brand' }}
                 </h3>
                 <form @submit.prevent="submit" class="space-y-5">
                     <div>
                         <label
                             class="text-xs font-extrabold text-gray-500 uppercase"
-                            >Brand Name</label
+                            >Nama Brand</label
                         >
                         <input
                             v-model="form.name"
@@ -275,7 +275,7 @@ const {
                             @click="closeModal"
                             class="flex-1 rounded-xl border border-gray-200 px-4 py-3 text-sm font-bold text-gray-600 hover:bg-gray-50"
                         >
-                            Cancel
+                            Batal
                         </button>
                         <button
                             type="submit"
@@ -284,10 +284,10 @@ const {
                         >
                             {{
                                 form.processing
-                                    ? 'Saving...'
+                                    ? 'Menyimpan…'
                                     : isEditing
-                                      ? 'Update'
-                                      : 'Create'
+                                      ? 'Perbarui'
+                                      : 'Buat'
                             }}
                         </button>
                     </div>

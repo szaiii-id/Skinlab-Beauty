@@ -137,19 +137,21 @@ const handleAddressSelected = (address: UserAddressRow) => {
 // 3. Submit Order
 const submitOrder = () => {
     if (!selectedAddress.value) {
-        Swal.fire(
-            'Address Missing',
-            'Please select a shipping address.',
-            'warning',
-        );
+        Swal.fire({
+            icon: 'warning',
+            title: 'Alamat belum dipilih',
+            text: 'Pilih alamat pengiriman terlebih dahulu.',
+            confirmButtonText: 'Mengerti',
+        });
         return;
     }
     if (!selectedService.value) {
-        Swal.fire(
-            'Courier Missing',
-            'Please select a shipping courier.',
-            'warning',
-        );
+        Swal.fire({
+            icon: 'warning',
+            title: 'Kurir belum dipilih',
+            text: 'Pilih layanan pengiriman terlebih dahulu.',
+            confirmButtonText: 'Mengerti',
+        });
         return;
     }
 
@@ -169,11 +171,12 @@ const submitOrder = () => {
                         onSuccess: () => router.visit(paymentUrl),
                         onPending: () => router.visit(paymentUrl),
                         onError: () =>
-                            Swal.fire(
-                                'Payment Failed',
-                                'Transaction could not be completed.',
-                                'error',
-                            ),
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Pembayaran belum selesai',
+                                text: 'Transaksi tidak dapat diselesaikan. Kamu dapat melanjutkannya dari halaman pembayaran pesanan.',
+                                confirmButtonText: 'Mengerti',
+                            }),
                         onClose: () => router.visit(paymentUrl),
                     });
                 }
@@ -183,18 +186,23 @@ const submitOrder = () => {
         },
         onError: (errors) => {
             if (errors.shipping_address_id)
-                Swal.fire('Error', 'Invalid Shipping Address', 'error');
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Alamat pengiriman tidak valid',
+                    text: 'Pilih alamat pengiriman yang tersimpan di akunmu, lalu coba lagi.',
+                    confirmButtonText: 'Mengerti',
+                });
         },
     });
 };
 
 onMounted(() => {
-    const script = document.createElement('script');
-    script.src =
-        props.midtrans_snap_url ||
-        'https://app.sandbox.midtrans.com/snap/snap.js';
-    script.setAttribute('data-client-key', props.midtrans_client_key);
-    document.head.appendChild(script);
+    if (props.midtrans_snap_url) {
+        const script = document.createElement('script');
+        script.src = props.midtrans_snap_url;
+        script.setAttribute('data-client-key', props.midtrans_client_key);
+        document.head.appendChild(script);
+    }
 
     if (props.user_address) handleAddressSelected(props.user_address);
 });
@@ -217,7 +225,7 @@ onMounted(() => {
                     >
                         <ArrowLeft class="h-4 w-4" />
                     </div>
-                    <span>Back</span>
+                    <span>Kembali</span>
                 </button>
             </div>
 
@@ -226,7 +234,7 @@ onMounted(() => {
                     Checkout
                 </h1>
                 <p class="text-sm text-gray-600 md:text-base">
-                    Complete your purchase securely.
+                    Selesaikan pembelianmu dengan aman.
                 </p>
             </div>
 
@@ -242,7 +250,7 @@ onMounted(() => {
                                 class="flex h-6 w-6 items-center justify-center rounded-full bg-brand-100 text-xs font-bold text-brand-600"
                                 >1</span
                             >
-                            Shipping Address
+                            Alamat Pengiriman
                         </h2>
                         <AddressManager
                             @address-selected="handleAddressSelected"
@@ -268,7 +276,7 @@ onMounted(() => {
                                 class="flex h-6 w-6 items-center justify-center rounded-full bg-brand-100 text-xs font-bold text-brand-600"
                                 >2</span
                             >
-                            Payment Method
+                            Metode Pembayaran
                         </h2>
                         <PaymentMethodSelector v-model="form.payment_method" />
                     </div>
@@ -283,9 +291,9 @@ onMounted(() => {
                                 class="flex h-6 w-6 items-center justify-center rounded-full bg-brand-100 text-xs font-bold text-brand-600"
                                 >3</span
                             >
-                            Notes
-                            <span class="text-xs font-normal text-gray-400"
-                                >(Optional)</span
+                            Catatan
+                            <span class="text-xs font-normal text-ink-soft"
+                                >(Opsional)</span
                             >
                         </h2>
                         <textarea

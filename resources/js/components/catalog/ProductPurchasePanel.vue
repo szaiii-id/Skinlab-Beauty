@@ -165,10 +165,10 @@ defineEmits<{
                     <ShieldCheck class="h-5 w-5 text-emerald-500" />
                     <div class="flex flex-col">
                         <span class="text-xs font-bold text-gray-900 uppercase"
-                            >100% Original</span
+                            >100% Asli</span
                         >
                         <span class="text-xs text-gray-400"
-                            >Money back guarantee</span
+                            >Garansi uang kembali</span
                         >
                     </div>
                 </div>
@@ -178,9 +178,11 @@ defineEmits<{
                     <PackageCheck class="h-5 w-5 text-brand-500" />
                     <div class="flex flex-col">
                         <span class="text-xs font-bold text-gray-900 uppercase"
-                            >BPOM Certified</span
+                            >Terdaftar BPOM</span
                         >
-                        <span class="text-xs text-gray-400">Safe for skin</span>
+                        <span class="text-xs text-gray-400"
+                            >Aman untuk kulit</span
+                        >
                     </div>
                 </div>
                 <div
@@ -189,10 +191,10 @@ defineEmits<{
                     <Truck class="h-5 w-5 text-brand-500" />
                     <div class="flex flex-col">
                         <span class="text-xs font-bold text-gray-900 uppercase"
-                            >Fast Delivery</span
+                            >Pengiriman Cepat</span
                         >
                         <span class="text-xs text-gray-400"
-                            >Nationwide shipping</span
+                            >Kirim ke seluruh Indonesia</span
                         >
                     </div>
                 </div>
@@ -206,7 +208,7 @@ defineEmits<{
                 <div class="w-full sm:w-auto">
                     <label
                         class="mb-3 block text-xs font-extrabold tracking-widest text-gray-900 uppercase"
-                        >Select Variant</label
+                        >Pilih Varian</label
                     >
                     <div class="flex flex-wrap gap-2">
                         <button
@@ -239,7 +241,7 @@ defineEmits<{
                 >
                     <span
                         class="mb-1 text-xs font-bold tracking-wider text-gray-500 uppercase"
-                        >STOCK AVAILABLE</span
+                        >STOK TERSEDIA</span
                     >
                     <div class="flex items-center gap-2">
                         <PackageCheck
@@ -264,7 +266,7 @@ defineEmits<{
                     <div v-if="isLowStock" class="mt-1">
                         <span
                             class="text-xs font-bold tracking-wider text-amber-600 uppercase"
-                            >Low stock</span
+                            >Stok menipis</span
                         >
                     </div>
                 </div>
@@ -272,7 +274,7 @@ defineEmits<{
                 <div v-if="isOutOfStock" class="flex flex-col items-end">
                     <span
                         class="mb-1 text-xs font-bold tracking-wider text-gray-500 uppercase"
-                        >STOCK STATUS</span
+                        >STATUS STOK</span
                     >
                     <div class="flex items-center gap-2">
                         <AlertCircle class="h-4 w-4 text-gray-500" />
@@ -330,8 +332,8 @@ defineEmits<{
                     :disabled="isOutOfStock || isAddingToCart || showCartPopup"
                     :class="addToCartButtonClasses"
                     class="flex h-[56px] w-[56px] shrink-0 items-center justify-center rounded-2xl border-2 transition-all hover:shadow-lg active:scale-95 disabled:opacity-50"
-                    title="Add to Cart"
-                    aria-label="Add to Cart"
+                    title="Tambah ke Keranjang"
+                    aria-label="Tambah ke keranjang"
                 >
                     <ShoppingCart class="h-6 w-6" />
                 </button>
@@ -350,7 +352,7 @@ defineEmits<{
                 class="mb-4 flex items-center justify-between rounded-xl border border-gray-100 bg-gray-50 p-3 md:hidden"
             >
                 <span class="text-xs font-bold text-gray-500 uppercase"
-                    >Quantity</span
+                    >Jumlah</span
                 >
                 <div class="flex items-center gap-3">
                     <button
@@ -398,8 +400,8 @@ defineEmits<{
             @click="$emit('add-to-cart')"
             :disabled="isOutOfStock || isAddingToCart || showCartPopup"
             class="flex h-12 w-14 items-center justify-center rounded-xl border border-brand-200 bg-white text-brand-600 transition-all hover:bg-brand-50 active:scale-95"
-            aria-label="Add to Cart"
-            title="Add to Cart"
+            aria-label="Tambah ke keranjang"
+            title="Tambah ke Keranjang"
         >
             <ShoppingCart class="h-6 w-6" />
         </button>
@@ -409,7 +411,7 @@ defineEmits<{
             :disabled="isOutOfStock || isAddingToCart"
             class="flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-brand-600 text-sm font-bold text-white shadow-lg shadow-brand-200 transition-all active:scale-95 disabled:bg-gray-300"
         >
-            {{ isOutOfStock ? 'Sold Out' : 'Buy Now' }}
+            {{ isOutOfStock ? 'Habis' : 'Beli Sekarang' }}
         </button>
     </div>
 </template>

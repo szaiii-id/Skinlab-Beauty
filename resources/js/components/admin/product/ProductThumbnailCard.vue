@@ -56,7 +56,7 @@ defineEmits<{
                     <p
                         class="text-xs font-extrabold tracking-wide text-gray-700 uppercase"
                     >
-                        Upload Cover
+                        Unggah Sampul
                     </p>
                     <p class="mt-1 text-xs text-gray-400">Max 2MB (PNG/JPG)</p>
                 </div>

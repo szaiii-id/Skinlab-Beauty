@@ -35,12 +35,12 @@ defineEmits<{
                     <th
                         class="px-6 py-4 text-left text-xs font-bold tracking-wider text-gray-400 uppercase"
                     >
-                        Target User
+                        Pengguna Target
                     </th>
                     <th
                         class="px-6 py-4 text-left text-xs font-bold tracking-wider text-gray-400 uppercase"
                     >
-                        Reason & Description
+                        Alasan & Deskripsi
                     </th>
                     <th
                         class="px-6 py-4 text-left text-xs font-bold tracking-wider text-gray-400 uppercase"
@@ -65,7 +65,7 @@ defineEmits<{
                     :key="req.id"
                     class="group transition-colors hover:bg-brand-50/30"
                 >
-                    <td data-label="Target User" class="px-6 py-4">
+                    <td data-label="Pengguna Target" class="px-6 py-4">
                         <div class="flex items-center gap-3">
                             <div
                                 class="flex h-10 w-10 items-center justify-center rounded-full border border-brand-100 bg-brand-100 font-bold text-brand-700"
@@ -86,7 +86,7 @@ defineEmits<{
                     </td>
 
                     <td
-                        data-label="Reason & Description"
+                        data-label="Alasan & Deskripsi"
                         class="max-w-xs px-6 py-4"
                     >
                         <span
@@ -157,8 +157,7 @@ defineEmits<{
                         >
                             <FileText
                                 class="h-3.5 w-3.5 text-gray-500 transition-colors group-hover/btn:text-brand-700"
-                            />
-                            Review
+                            />Tinjau
                         </button>
                     </td>
                 </tr>
@@ -173,7 +172,7 @@ defineEmits<{
                         >
                             <Filter class="h-8 w-8 text-gray-300" />
                         </div>
-                        <p>No requests found in this status.</p>
+                        <p>Tidak ada permintaan pada status ini.</p>
                     </td>
                 </tr>
             </tbody>

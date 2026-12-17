@@ -135,12 +135,17 @@ export function useAdminOrderListActions(
     const bulkGetResi = () => {
         if (!canGetResi.value) {
             Swal.fire({
+                customClass: {
+                    popup: 'rounded-2xl',
+                    confirmButton:
+                        'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+                    cancelButton:
+                        'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+                },
                 icon: 'warning',
-                title: 'Tidak bisa Get Order Number',
-                html: `Order harus dalam status <strong>"Processing"</strong> dan belum memiliki order number Komerce.`,
-                confirmButtonText: 'OK',
-                confirmButtonColor: '#ec4899',
-                background: '#f2f7f2',
+                title: 'Nomor resi belum bisa diambil',
+                html: `Pesanan harus berstatus <strong>"Diproses"</strong> dan belum memiliki nomor resi.`,
+                confirmButtonText: 'Mengerti',
             });
             return;
         }
@@ -148,15 +153,20 @@ export function useAdminOrderListActions(
         const orderIds = ordersForGetResi.value.map((o) => o.id);
 
         Swal.fire({
-            title: `Get Order Number untuk ${orderIds.length} Order?`,
-            html: `Sistem akan mendapatkan <strong>Order Number Komerce</strong>.<br>
-                   Status order tetap <strong>"Processing"</strong>.`,
+            customClass: {
+                popup: 'rounded-2xl',
+                confirmButton:
+                    'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+                cancelButton:
+                    'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+            },
+            title: `Ambil nomor resi untuk ${orderIds.length} pesanan?`,
+            html: `Sistem akan mengambil <strong>nomor resi</strong>.<br>
+                   Status pesanan tetap <strong>"Diproses"</strong>.`,
             icon: 'question',
             showCancelButton: true,
-            confirmButtonText: 'Ya, Get Order Number',
-            confirmButtonColor: '#2563eb',
-            cancelButtonColor: '#6b7280',
-            background: '#f2f7f2',
+            cancelButtonText: 'Batal',
+            confirmButtonText: 'Ya, ambil nomor resi',
         }).then((result) => {
             if (result.isConfirmed) {
                 isGettingResi.value = true;
@@ -169,21 +179,31 @@ export function useAdminOrderListActions(
                             selectedOrders.value.clear();
                             isSelectAllPage.value = false;
                             Swal.fire({
+                                customClass: {
+                                    popup: 'rounded-2xl',
+                                    confirmButton:
+                                        'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+                                    cancelButton:
+                                        'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+                                },
                                 title: 'Berhasil!',
-                                text: `${orderIds.length} order mendapatkan order number Komerce.`,
+                                text: `${orderIds.length} pesanan mendapatkan nomor resi.`,
                                 icon: 'success',
-                                confirmButtonColor: '#ec4899',
-                                background: '#f2f7f2',
                             });
                             router.reload({ only: ['orders'] });
                         },
                         onError: () => {
                             Swal.fire({
-                                title: 'Error',
-                                text: 'Gagal mendapatkan order number.',
+                                customClass: {
+                                    popup: 'rounded-2xl',
+                                    confirmButton:
+                                        'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+                                    cancelButton:
+                                        'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+                                },
+                                title: 'Gagal',
+                                text: 'Nomor resi gagal diambil.',
                                 icon: 'error',
-                                confirmButtonColor: '#ec4899',
-                                background: '#f2f7f2',
                             });
                         },
                         onFinish: () => (isGettingResi.value = false),
@@ -196,14 +216,19 @@ export function useAdminOrderListActions(
     const bulkSchedulePickup = () => {
         if (!canSchedulePickup.value) {
             Swal.fire({
+                customClass: {
+                    popup: 'rounded-2xl',
+                    confirmButton:
+                        'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+                    cancelButton:
+                        'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+                },
                 icon: 'warning',
-                title: 'Tidak bisa Schedule Pickup',
-                html: `Order harus:<br>
-                       • Status <strong>"Processing"</strong><br>
-                       • Sudah memiliki order number Komerce`,
-                confirmButtonText: 'OK',
-                confirmButtonColor: '#ec4899',
-                background: '#f2f7f2',
+                title: 'Pickup belum bisa dijadwalkan',
+                html: `Pesanan harus:<br>
+                       • berstatus <strong>"Diproses"</strong><br>
+                       • sudah memiliki nomor resi`,
+                confirmButtonText: 'Mengerti',
             });
             return;
         }
@@ -224,21 +249,31 @@ export function useAdminOrderListActions(
                 selectedOrders.value.clear();
                 isSelectAllPage.value = false;
                 Swal.fire({
+                    customClass: {
+                        popup: 'rounded-2xl',
+                        confirmButton:
+                            'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+                        cancelButton:
+                            'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+                    },
                     title: 'Berhasil!',
                     text: `Pickup berhasil dijadwalkan untuk ${scheduleForm.value.order_ids.length} order.`,
                     icon: 'success',
-                    confirmButtonColor: '#ec4899',
-                    background: '#f2f7f2',
                 });
                 router.reload({ only: ['orders'] });
             },
             onError: (errors) => {
                 Swal.fire({
-                    title: 'Error',
+                    customClass: {
+                        popup: 'rounded-2xl',
+                        confirmButton:
+                            'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+                        cancelButton:
+                            'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+                    },
+                    title: 'Gagal',
                     text: errors.message || 'Gagal menjadwalkan pickup.',
                     icon: 'error',
-                    confirmButtonColor: '#ec4899',
-                    background: '#f2f7f2',
                 });
             },
             onFinish: () => {
@@ -251,12 +286,17 @@ export function useAdminOrderListActions(
         // 1. Validation
         if (!canPrintLabels.value) {
             Swal.fire({
+                customClass: {
+                    popup: 'rounded-2xl',
+                    confirmButton:
+                        'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+                    cancelButton:
+                        'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+                },
                 icon: 'warning',
-                title: 'Cannot Print Labels',
-                html: `Orders must:<br>• Be in <strong>"Pickup Scheduled"</strong> status<br>• Have a Komerce order number`,
-                confirmButtonText: 'OK',
-                confirmButtonColor: '#ec4899',
-                background: '#f2f7f2',
+                title: 'Label belum bisa dicetak',
+                html: `Pesanan harus:<br>• berstatus <strong>"Pickup terjadwal"</strong><br>• sudah memiliki nomor resi`,
+                confirmButtonText: 'Mengerti',
             });
             return;
         }
@@ -265,14 +305,19 @@ export function useAdminOrderListActions(
 
         // 2. Confirmation
         const result = await Swal.fire({
-            title: `Print Labels for ${orderIds.length} Orders?`,
-            html: `Your browser might block multiple popups.<br>Please <strong>allow popups</strong> for this site if tabs do not open.`,
+            customClass: {
+                popup: 'rounded-2xl',
+                confirmButton:
+                    'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+                cancelButton:
+                    'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+            },
+            title: `Cetak label ${orderIds.length} pesanan?`,
+            html: `Perambanmu mungkin memblokir banyak tab sekaligus.<br>Izinkan <strong>popup</strong> untuk situs ini jika tab tidak terbuka.`,
             icon: 'question',
             showCancelButton: true,
-            confirmButtonText: 'Yes, Print Labels',
-            confirmButtonColor: '#7c3aed',
-            cancelButtonColor: '#6b7280',
-            background: '#f2f7f2',
+            cancelButtonText: 'Batal',
+            confirmButtonText: 'Ya, cetak label',
         });
 
         if (result.isConfirmed) {
@@ -301,11 +346,16 @@ export function useAdminOrderListActions(
                 isSelectAllPage.value = false;
 
                 Swal.fire({
-                    title: 'Done!',
-                    text: 'Label tabs have been opened successfully.',
+                    customClass: {
+                        popup: 'rounded-2xl',
+                        confirmButton:
+                            'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+                        cancelButton:
+                            'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+                    },
+                    title: 'Selesai',
+                    text: 'Tab label berhasil dibuka.',
                     icon: 'success',
-                    confirmButtonColor: '#ec4899',
-                    background: '#f2f7f2',
                     timer: 2000,
                     showConfirmButton: false,
                 });
@@ -316,12 +366,17 @@ export function useAdminOrderListActions(
     const bulkMarkShipped = () => {
         if (!canMarkShipped.value) {
             Swal.fire({
+                customClass: {
+                    popup: 'rounded-2xl',
+                    confirmButton:
+                        'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+                    cancelButton:
+                        'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+                },
                 icon: 'warning',
-                title: 'Tidak bisa Mark as Shipped',
-                html: `Order harus dalam status <strong>"Pickup Scheduled"</strong>.`,
-                confirmButtonText: 'OK',
-                confirmButtonColor: '#ec4899',
-                background: '#f2f7f2',
+                title: 'Belum bisa ditandai dikirim',
+                html: `Pesanan harus berstatus <strong>"Pickup terjadwal"</strong>.`,
+                confirmButtonText: 'Mengerti',
             });
             return;
         }
@@ -329,15 +384,20 @@ export function useAdminOrderListActions(
         const eligibleOrders = ordersForMarkShipped.value;
 
         Swal.fire({
-            title: `Mark as Shipped untuk ${eligibleOrders.length} Order?`,
-            html: `Status akan berubah menjadi <strong>"Shipped"</strong>.<br>
+            customClass: {
+                popup: 'rounded-2xl',
+                confirmButton:
+                    'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+                cancelButton:
+                    'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+            },
+            title: `Tandai ${eligibleOrders.length} pesanan sebagai Dikirim?`,
+            html: `Status akan berubah menjadi <strong>"Dikirim"</strong>.<br>
                    Konfirmasi bahwa kurir sudah mengambil paket.`,
             icon: 'question',
             showCancelButton: true,
-            confirmButtonText: 'Ya, Mark as Shipped',
-            confirmButtonColor: '#7c3aed',
-            cancelButtonColor: '#6b7280',
-            background: '#f2f7f2',
+            cancelButtonText: 'Batal',
+            confirmButtonText: 'Ya, tandai dikirim',
         }).then((result) => {
             if (result.isConfirmed) {
                 isMarkingShipped.value = true;
@@ -355,23 +415,33 @@ export function useAdminOrderListActions(
                         selectedOrders.value.clear();
                         isSelectAllPage.value = false;
                         Swal.fire({
+                            customClass: {
+                                popup: 'rounded-2xl',
+                                confirmButton:
+                                    'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+                                cancelButton:
+                                    'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+                            },
                             title: 'Berhasil!',
-                            text: `${eligibleOrders.length} order ditandai sebagai shipped.`,
+                            text: `${eligibleOrders.length} pesanan ditandai Dikirim.`,
                             icon: 'success',
-                            confirmButtonColor: '#ec4899',
-                            background: '#f2f7f2',
                         });
                         router.reload({ only: ['orders'] });
                     })
                     .catch((error) => {
                         Swal.fire({
-                            title: 'Error',
+                            customClass: {
+                                popup: 'rounded-2xl',
+                                confirmButton:
+                                    'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+                                cancelButton:
+                                    'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+                            },
+                            title: 'Gagal',
                             text:
                                 error.message ||
-                                'Gagal mengupdate beberapa order.',
+                                'Gagal memperbarui beberapa pesanan.',
                             icon: 'error',
-                            confirmButtonColor: '#ec4899',
-                            background: '#f2f7f2',
                         });
                     })
                     .finally(() => {
@@ -385,12 +455,17 @@ export function useAdminOrderListActions(
     const bulkMarkCompleted = () => {
         if (!canMarkCompleted.value) {
             Swal.fire({
+                customClass: {
+                    popup: 'rounded-2xl',
+                    confirmButton:
+                        'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+                    cancelButton:
+                        'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+                },
                 icon: 'warning',
-                title: 'Tidak bisa Mark as Completed',
-                html: `Order harus dalam status <strong>"Shipped"</strong>.`,
-                confirmButtonText: 'OK',
-                confirmButtonColor: '#ec4899',
-                background: '#f2f7f2',
+                title: 'Belum bisa diselesaikan',
+                html: `Pesanan harus berstatus <strong>"Dikirim"</strong>.`,
+                confirmButtonText: 'Mengerti',
             });
             return;
         }
@@ -398,15 +473,20 @@ export function useAdminOrderListActions(
         const eligibleOrders = ordersForMarkCompleted.value;
 
         Swal.fire({
-            title: `Mark as Completed untuk ${eligibleOrders.length} Order?`,
-            html: `Status akan berubah menjadi <strong>"Completed"</strong>.<br>
-                   Konfirmasi bahwa customer sudah menerima paket.`,
+            customClass: {
+                popup: 'rounded-2xl',
+                confirmButton:
+                    'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+                cancelButton:
+                    'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+            },
+            title: `Selesaikan ${eligibleOrders.length} pesanan?`,
+            html: `Status akan berubah menjadi <strong>"Selesai"</strong>.<br>
+                   Konfirmasi bahwa pelanggan sudah menerima paket.`,
             icon: 'question',
             showCancelButton: true,
-            confirmButtonText: 'Ya, Mark as Completed',
-            confirmButtonColor: '#10b981',
-            cancelButtonColor: '#6b7280',
-            background: '#f2f7f2',
+            cancelButtonText: 'Batal',
+            confirmButtonText: 'Ya, selesaikan',
         }).then((result) => {
             if (result.isConfirmed) {
                 isMarkingCompleted.value = true;
@@ -423,23 +503,33 @@ export function useAdminOrderListActions(
                         selectedOrders.value.clear();
                         isSelectAllPage.value = false;
                         Swal.fire({
+                            customClass: {
+                                popup: 'rounded-2xl',
+                                confirmButton:
+                                    'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+                                cancelButton:
+                                    'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+                            },
                             title: 'Berhasil!',
-                            text: `${eligibleOrders.length} order ditandai sebagai completed.`,
+                            text: `${eligibleOrders.length} pesanan ditandai Selesai.`,
                             icon: 'success',
-                            confirmButtonColor: '#ec4899',
-                            background: '#f2f7f2',
                         });
                         router.reload({ only: ['orders'] });
                     })
                     .catch((error) => {
                         Swal.fire({
-                            title: 'Error',
+                            customClass: {
+                                popup: 'rounded-2xl',
+                                confirmButton:
+                                    'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+                                cancelButton:
+                                    'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+                            },
+                            title: 'Gagal',
                             text:
                                 error.message ||
                                 'Gagal mengupdate beberapa order.',
                             icon: 'error',
-                            confirmButtonColor: '#ec4899',
-                            background: '#f2f7f2',
                         });
                     })
                     .finally(() => {
@@ -452,12 +542,17 @@ export function useAdminOrderListActions(
     const bulkCancel = () => {
         if (!canCancel.value) {
             Swal.fire({
+                customClass: {
+                    popup: 'rounded-2xl',
+                    confirmButton:
+                        'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+                    cancelButton:
+                        'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+                },
                 icon: 'warning',
-                title: 'Tidak bisa Cancel',
-                html: `Order tidak boleh dalam status <strong>"Completed"</strong> atau <strong>"Cancelled"</strong>.`,
-                confirmButtonText: 'OK',
-                confirmButtonColor: '#ec4899',
-                background: '#f2f7f2',
+                title: 'Pesanan tidak bisa dibatalkan',
+                html: `Pesanan tidak boleh berstatus <strong>"Selesai"</strong> atau <strong>"Dibatalkan"</strong>.`,
+                confirmButtonText: 'Mengerti',
             });
             return;
         }
@@ -470,11 +565,16 @@ export function useAdminOrderListActions(
     const submitCancel = () => {
         if (!cancelForm.value.reason || cancelForm.value.reason.length < 5) {
             Swal.fire({
+                customClass: {
+                    popup: 'rounded-2xl',
+                    confirmButton:
+                        'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+                    cancelButton:
+                        'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+                },
                 icon: 'warning',
                 title: 'Alasan Diperlukan',
                 text: 'Mohon berikan alasan pembatalan (minimal 5 karakter).',
-                confirmButtonColor: '#ec4899',
-                background: '#f2f7f2',
             });
             return;
         }
@@ -488,21 +588,31 @@ export function useAdminOrderListActions(
                 selectedOrders.value.clear();
                 isSelectAllPage.value = false;
                 Swal.fire({
+                    customClass: {
+                        popup: 'rounded-2xl',
+                        confirmButton:
+                            'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+                        cancelButton:
+                            'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+                    },
                     title: 'Berhasil!',
-                    text: `${cancelForm.value.order_ids.length} order dibatalkan.`,
+                    text: `${cancelForm.value.order_ids.length} pesanan dibatalkan.`,
                     icon: 'success',
-                    confirmButtonColor: '#ec4899',
-                    background: '#f2f7f2',
                 });
                 router.reload({ only: ['orders'] });
             },
             onError: (errors) => {
                 Swal.fire({
-                    title: 'Error',
-                    text: errors.message || 'Gagal membatalkan order.',
+                    customClass: {
+                        popup: 'rounded-2xl',
+                        confirmButton:
+                            'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+                        cancelButton:
+                            'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+                    },
+                    title: 'Gagal',
+                    text: errors.message || 'Pembatalan pesanan gagal.',
                     icon: 'error',
-                    confirmButtonColor: '#ec4899',
-                    background: '#f2f7f2',
                 });
             },
             onFinish: () => (isCancelling.value = false),

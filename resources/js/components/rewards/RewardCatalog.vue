@@ -40,7 +40,7 @@ defineEmits(['redeem']);
             >
                 {{
                     reward.description ||
-                    'Redeem points to get this exclusive voucher.'
+                    'Tukar poinmu untuk voucher eksklusif ini.'
                 }}
             </p>
 
@@ -48,10 +48,10 @@ defineEmits(['redeem']);
                 <div class="mb-4 flex items-center justify-between">
                     <span
                         class="text-xs font-bold tracking-wider text-gray-400 uppercase"
-                        >Cost</span
+                        >Harga Poin</span
                     >
                     <span class="text-lg font-black text-amber-600"
-                        >{{ formatNumber(reward.points_required) }} pts</span
+                        >{{ formatNumber(reward.points_required) }} poin</span
                     >
                 </div>
 
@@ -71,8 +71,8 @@ defineEmits(['redeem']);
                     />
                     {{
                         userPoints >= reward.points_required
-                            ? 'Redeem Now'
-                            : 'Not Enough Points'
+                            ? 'Tukar Sekarang'
+                            : 'Poin Tidak Cukup'
                     }}
                     <ArrowRight
                         v-if="userPoints >= reward.points_required"
@@ -92,9 +92,9 @@ defineEmits(['redeem']);
         >
             <Ticket class="h-8 w-8 text-gray-300" />
         </div>
-        <h3 class="font-bold text-gray-900">Catalog Empty</h3>
+        <h3 class="font-bold text-gray-900">Katalog Kosong</h3>
         <p class="mt-1 text-sm text-gray-500">
-            No rewards available right now.
+            Belum ada reward yang tersedia saat ini.
         </p>
     </div>
 </template>

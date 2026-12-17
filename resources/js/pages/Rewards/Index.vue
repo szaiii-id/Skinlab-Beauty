@@ -33,17 +33,18 @@ const activeTab = ref('catalog'); // Default tab
 // Action: Handle Redeem dengan Konfirmasi SweetAlert
 const handleRedeem = (reward: RewardRow) => {
     Swal.fire({
-        title: '<span class="text-gray-900 font-bold">Redeem Reward?</span>',
-        text: `Exchange ${reward.points_required} points for "${reward.name}"?`,
+        title: '<span class="text-gray-900 font-bold">Tukar reward?</span>',
+        text: `Tukar ${reward.points_required} poin dengan "${reward.name}"?`,
         icon: 'question',
-        iconColor: '#f59e0b', // Warna Amber
         showCancelButton: true,
-        confirmButtonText: 'Yes, Redeem',
-        cancelButtonText: 'Cancel',
-        confirmButtonColor: '#f59e0b',
-        cancelButtonColor: '#e5e7eb',
+        confirmButtonText: 'Ya, tukar',
+        cancelButtonText: 'Batal',
         customClass: {
-            cancelButton: 'text-gray-600 font-medium',
+            popup: 'rounded-2xl',
+            confirmButton:
+                'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+            cancelButton:
+                'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
         },
     }).then((result) => {
         if (result.isConfirmed) {
@@ -55,8 +56,8 @@ const handleRedeem = (reward: RewardRow) => {
                     onSuccess: () => {
                         Swal.fire({
                             icon: 'success',
-                            title: 'Success!',
-                            text: 'Voucher added to your wallet.',
+                            title: 'Berhasil',
+                            text: 'Voucher ditambahkan ke dompetmu.',
                             timer: 2000,
                             showConfirmButton: false,
                             toast: true,
@@ -65,11 +66,12 @@ const handleRedeem = (reward: RewardRow) => {
                         activeTab.value = 'my_vouchers'; // Otomatis pindah ke tab voucher
                     },
                     onError: () => {
-                        Swal.fire(
-                            'Failed',
-                            'Something went wrong. Please try again.',
-                            'error',
-                        );
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Gagal menukar',
+                            text: 'Terjadi kesalahan. Coba lagi sebentar.',
+                            confirmButtonText: 'Mengerti',
+                        });
                     },
                 },
             );
@@ -79,7 +81,7 @@ const handleRedeem = (reward: RewardRow) => {
 </script>
 
 <template>
-    <Head title="Loyalty Rewards" />
+    <Head title="Reward Loyalitas" />
 
     <div class="mx-auto max-w-5xl px-4 py-8 sm:px-6">
         <RewardHeader :points="points" :tier-name="tier" />
@@ -96,7 +98,7 @@ const handleRedeem = (reward: RewardRow) => {
                         : 'border-transparent text-gray-400 hover:text-gray-600'
                 "
             >
-                <Gift class="h-4 w-4" /> Reward Catalog
+                <Gift class="h-4 w-4" /> Katalog Reward
             </button>
 
             <button
@@ -108,7 +110,7 @@ const handleRedeem = (reward: RewardRow) => {
                         : 'border-transparent text-gray-400 hover:text-gray-600'
                 "
             >
-                <Ticket class="h-4 w-4" /> My Vouchers
+                <Ticket class="h-4 w-4" /> Voucher Saya
                 <span
                     v-if="my_vouchers.length > 0"
                     class="ml-1 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-700"

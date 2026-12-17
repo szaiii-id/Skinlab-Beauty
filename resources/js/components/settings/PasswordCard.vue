@@ -31,10 +31,10 @@ defineEmits<{
             </div>
             <div>
                 <h2 class="text-base font-bold text-gray-900 sm:text-lg">
-                    Change Password
+                    Ubah Kata Sandi
                 </h2>
                 <p class="text-xs text-gray-500 sm:text-xs">
-                    Ensure your account is using a long, random password.
+                    Pastikan akunmu memakai kata sandi yang panjang dan acak.
                 </p>
             </div>
         </div>
@@ -43,7 +43,7 @@ defineEmits<{
             <div>
                 <label
                     class="mb-1.5 block text-xs font-bold text-gray-700 sm:text-sm"
-                    >Current Password</label
+                    >Kata Sandi Saat Ini</label
                 >
                 <input
                     :value="form.current_password"
@@ -61,7 +61,7 @@ defineEmits<{
                             ? 'border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-200'
                             : 'border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-100'
                     "
-                    placeholder="Enter current password"
+                    placeholder="Kata sandi saat ini"
                 />
                 <p
                     v-if="form.errors.current_password"
@@ -74,7 +74,7 @@ defineEmits<{
             <div>
                 <label
                     class="mb-1.5 block text-xs font-bold text-gray-700 sm:text-sm"
-                    >New Password</label
+                    >Kata Sandi Baru</label
                 >
                 <input
                     :value="form.password"
@@ -92,7 +92,7 @@ defineEmits<{
                             ? 'border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-200'
                             : 'border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-100'
                     "
-                    placeholder="Enter new password"
+                    placeholder="Kata sandi baru"
                 />
                 <p
                     v-if="form.errors.password"
@@ -105,7 +105,7 @@ defineEmits<{
             <div>
                 <label
                     class="mb-1.5 block text-xs font-bold text-gray-700 sm:text-sm"
-                    >Confirm Password</label
+                    >Konfirmasi Kata Sandi</label
                 >
                 <input
                     :value="form.password_confirmation"
@@ -123,7 +123,7 @@ defineEmits<{
                             ? 'border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-200'
                             : 'border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-100'
                     "
-                    placeholder="Retype new password"
+                    placeholder="Ketik ulang kata sandi baru"
                 />
                 <p
                     v-if="form.errors.password_confirmation"
@@ -141,7 +141,7 @@ defineEmits<{
                 >
                     <Save class="h-4 w-4" />
                     <span>{{
-                        form.processing ? 'Updating...' : 'Update Password'
+                        form.processing ? 'Memperbarui…' : 'Perbarui Kata Sandi'
                     }}</span>
                 </button>
 
@@ -155,8 +155,8 @@ defineEmits<{
                         v-if="form.recentlySuccessful"
                         class="mt-3 flex items-center gap-1 text-sm font-bold text-emerald-600"
                     >
-                        <CheckCircle2 class="h-4 w-4" /> Password updated
-                        successfully.
+                        <CheckCircle2 class="h-4 w-4" /> Kata sandi berhasil
+                        diperbarui.
                     </p>
                 </Transition>
             </div>

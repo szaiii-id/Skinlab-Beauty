@@ -31,7 +31,7 @@ const {
 </script>
 
 <template>
-    <Head title="My Wishlist" />
+    <Head title="Wishlist Saya" />
 
     <div class="min-h-screen bg-[#F8F9FA] py-6 pb-24 sm:py-12 sm:pb-12">
         <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
@@ -42,7 +42,7 @@ const {
                     <h1
                         class="mb-0.5 text-2xl font-black tracking-tight text-gray-900 sm:mb-1 sm:text-3xl"
                     >
-                        My Wishlist
+                        Wishlist Saya
                     </h1>
                     <p class="text-xs font-medium text-gray-500 sm:text-sm">
                         {{ wishlistItemsCount }} items saved for later
@@ -60,13 +60,13 @@ const {
                     <HeartOff class="h-8 w-8 text-brand-400 sm:h-10 sm:w-10" />
                 </div>
                 <h3 class="mb-2 text-xl font-bold text-gray-900 sm:text-2xl">
-                    Your wishlist is empty
+                    Wishlistmu kosong
                 </h3>
                 <button
                     @click="router.get('/catalog')"
                     class="mt-4 inline-flex items-center gap-2 rounded-xl bg-brand-600 px-6 py-3 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-brand-200 sm:px-8 sm:py-3 sm:text-base"
                 >
-                    Browse Products <ArrowRight class="h-4 w-4" />
+                    Jelajahi Produk <ArrowRight class="h-4 w-4" />
                 </button>
             </div>
 
@@ -98,7 +98,7 @@ const {
                 >
                     <span
                         class="inline-block animate-pulse rounded-full bg-gray-100 px-4 py-1 text-xs font-bold tracking-widest text-gray-400 uppercase"
-                        >Loading...</span
+                        >Memuat…</span
                     >
                 </div>
             </div>

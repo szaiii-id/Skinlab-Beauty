@@ -110,7 +110,7 @@ const displayTags = computed(() =>
                 v-else
                 class="flex h-full w-full flex-col items-center justify-center text-gray-500"
             >
-                <span class="text-xs font-medium">No Image</span>
+                <span class="text-xs font-medium">Tidak Ada Gambar</span>
             </div>
 
             <div
@@ -129,8 +129,8 @@ const displayTags = computed(() =>
                             d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"
                         />
                     </svg>
-                    <span class="hidden sm:inline">Perfect Match</span>
-                    <span class="sm:hidden">Match</span>
+                    <span class="hidden sm:inline">Sangat Cocok</span>
+                    <span class="sm:hidden">Cocok</span>
                 </div>
                 <slot name="badge"></slot>
             </div>
@@ -153,7 +153,7 @@ const displayTags = computed(() =>
                 <span
                     class="rounded-full border border-white/20 bg-black px-2 py-1 text-xs font-bold tracking-widest text-white uppercase md:px-3 md:py-1 md:text-xs"
                 >
-                    Sold Out
+                    Habis
                 </span>
             </div>
         </Link>
@@ -254,7 +254,7 @@ const displayTags = computed(() =>
                     :href="`/products/${product.slug}/${product.id}`"
                     class="group/btn hidden min-h-11 items-center gap-1 rounded-full border border-brand-100 bg-brand-50 px-4 text-xs font-semibold text-brand-700 transition-colors hover:border-brand-600 hover:bg-brand-600 hover:text-white md:flex"
                 >
-                    <span>View</span>
+                    <span>Lihat</span>
                     <ArrowRight
                         class="h-3 w-3 group-hover/btn:translate-x-0.5"
                     />

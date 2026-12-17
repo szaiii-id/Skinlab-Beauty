@@ -77,7 +77,7 @@ const {
                                     : 'text-gray-700 hover:bg-gray-50'
                             "
                         >
-                            <Home class="h-4 w-4 text-brand-600" /> Home
+                            <Home class="h-4 w-4 text-brand-600" /> Beranda
                         </Link>
                         <Link
                             href="/catalog"
@@ -89,7 +89,7 @@ const {
                             "
                         >
                             <ShoppingBag class="h-4 w-4 text-brand-600" />
-                            Catalog
+                            Katalog
                         </Link>
 
                         <DropdownMenu>
@@ -97,7 +97,7 @@ const {
                                 <button
                                     class="group flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-gray-700 transition-all outline-none hover:bg-gray-50 data-[state=open]:bg-brand-50"
                                 >
-                                    Category
+                                    Kategori
                                     <ChevronDown
                                         class="h-3 w-3 text-brand-600 group-data-[state=open]:rotate-180"
                                     />
@@ -198,7 +198,7 @@ const {
 
                         <Link
                             href="/cart"
-                            aria-label="Cart"
+                            aria-label="Keranjang"
                             class="group relative rounded-full p-2.5 text-gray-500 transition-all hover:bg-brand-50 hover:text-brand-700"
                             :class="
                                 isActive('/cart')
@@ -216,7 +216,7 @@ const {
 
                         <Link
                             :href="accountHref"
-                            :aria-label="user ? 'Dashboard' : 'Login'"
+                            :aria-label="user ? 'Dashboard' : 'Masuk'"
                             class="relative ml-2 border-l border-gray-200 pl-2"
                         >
                             <div

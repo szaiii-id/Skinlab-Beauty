@@ -103,7 +103,7 @@ const setFormField = (
                             :disabled="form.processing"
                             class="flex-1 rounded-2xl bg-brand-600 py-4 text-sm font-bold text-white shadow-lg shadow-brand-200 transition-all hover:bg-brand-700 active:scale-[0.98] disabled:opacity-50"
                         >
-                            <span v-if="form.processing">Saving...</span>
+                            <span v-if="form.processing">Menyimpan…</span>
                             <span v-else>{{
                                 isEdit ? 'Save Changes' : 'Create Reward'
                             }}</span>
@@ -171,8 +171,10 @@ const setFormField = (
                     :disabled="form.processing"
                     class="flex-1 rounded-xl bg-brand-600 py-3.5 font-bold text-white shadow-lg shadow-brand-200 transition-all active:scale-95"
                 >
-                    <span v-if="form.processing">Saving...</span>
-                    <span v-else>{{ isEdit ? 'Save Changes' : 'Create' }}</span>
+                    <span v-if="form.processing">Menyimpan…</span>
+                    <span v-else>{{
+                        isEdit ? 'Simpan Perubahan' : 'Buat Reward'
+                    }}</span>
                 </button>
             </div>
         </div>

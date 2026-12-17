@@ -52,11 +52,12 @@ export function useSkinAnalysisShow(
 
     const submitRecommendation = () => {
         if (!form.product_id) {
-            Swal.fire(
-                'Product Required',
-                'Please select a product to recommend.',
-                'warning',
-            );
+            Swal.fire({
+                icon: 'warning',
+                title: 'Produk belum dipilih',
+                text: 'Pilih produk yang akan direkomendasikan.',
+                confirmButtonText: 'Mengerti',
+            });
             return;
         }
 
@@ -65,14 +66,26 @@ export function useSkinAnalysisShow(
                 form.reset();
                 selectedProductDisplay.value = null;
                 Swal.fire({
-                    title: 'Sent!',
-                    text: 'Product recommendation sent to user successfully.',
+                    title: 'Terkirim',
+                    text: 'Rekomendasi produk berhasil dikirim ke pelanggan.',
                     icon: 'success',
-                    confirmButtonColor: '#e11d48',
+                    confirmButtonText: 'Mengerti',
+                    customClass: {
+                        popup: 'rounded-2xl',
+                        confirmButton:
+                            'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+                        cancelButton:
+                            'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+                    },
                 });
             },
             onError: () => {
-                Swal.fire('Failed', 'System error occurred.', 'error');
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Gagal mengirim',
+                    text: 'Terjadi kesalahan. Coba lagi sebentar.',
+                    confirmButtonText: 'Mengerti',
+                });
             },
         });
     };

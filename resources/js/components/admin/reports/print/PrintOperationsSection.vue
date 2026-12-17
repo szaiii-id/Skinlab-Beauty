@@ -27,7 +27,7 @@ defineProps<{
                     {{ formatIDR(data.potentialLoss || 0) }}
                 </h2>
                 <p class="mt-2 text-xs opacity-70">
-                    Revenue lost due to cancellations.
+                    Pendapatan hilang akibat pembatalan.
                 </p>
             </div>
         </div>
@@ -40,8 +40,8 @@ defineProps<{
         <table class="mb-8 w-full border border-gray-200 text-sm">
             <thead class="bg-gray-50">
                 <tr>
-                    <th class="p-3 text-left">Reason</th>
-                    <th class="p-3 text-right">Occurrence</th>
+                    <th class="p-3 text-left">Alasan</th>
+                    <th class="p-3 text-right">Jumlah Kejadian</th>
                 </tr>
             </thead>
             <tbody>
@@ -68,9 +68,9 @@ defineProps<{
         <table class="w-full border border-gray-200 text-sm">
             <thead class="bg-gray-50">
                 <tr>
-                    <th class="p-3 text-left">Date</th>
-                    <th class="p-3 text-left">Customer</th>
-                    <th class="p-3 text-left">Reason</th>
+                    <th class="p-3 text-left">Tanggal</th>
+                    <th class="p-3 text-left">Pelanggan</th>
+                    <th class="p-3 text-left">Alasan</th>
                     <th class="p-3 text-center">Status</th>
                 </tr>
             </thead>
@@ -96,7 +96,7 @@ defineProps<{
                         colspan="4"
                         class="p-4 text-center text-gray-400 italic"
                     >
-                        No returns in this period.
+                        Tidak ada pengembalian pada periode ini.
                     </td>
                 </tr>
             </tbody>

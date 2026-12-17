@@ -57,8 +57,7 @@ const Toast = Swal.mixin({
     position: 'top',
     showConfirmButton: false,
     timer: 2000,
-    background: '#ffffff',
-    color: '#334155',
+
     customClass: { popup: 'shadow-xl rounded-xl border border-gray-100' },
 });
 
@@ -66,25 +65,25 @@ const saveDraft = () => {
     form.put(route('admin.stock-opname.update', props.opname?.id ?? 0), {
         preserveScroll: true,
         onSuccess: () =>
-            Toast.fire({ icon: 'success', title: 'Progress Saved' }),
+            Toast.fire({ icon: 'success', title: 'Progres tersimpan' }),
     });
 };
 
 const finishOpname = () => {
     Swal.fire({
-        title: 'Finalize & Update?',
-        text: 'This will permanently update your master stock data.',
+        title: 'Finalisasi & perbarui stok?',
+        text: 'Stok induk akan diperbarui secara permanen.',
         icon: 'warning',
         showCancelButton: true,
-        confirmButtonColor: '#10b981',
-        cancelButtonColor: '#94a3b8',
-        confirmButtonText: 'Yes, Update Stock',
-        cancelButtonText: 'Cancel',
+        cancelButtonText: 'Batal',
         customClass: {
-            popup: 'rounded-2xl font-sans',
-            confirmButton: 'rounded-full px-6 shadow-lg',
-            cancelButton: 'rounded-full px-6',
+            popup: 'rounded-2xl',
+            confirmButton:
+                'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+            cancelButton:
+                'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
         },
+        confirmButtonText: 'Ya, perbarui stok',
     }).then((result) => {
         if (result.isConfirmed) {
             form.post(
@@ -125,7 +124,7 @@ const finishOpname = () => {
                             {{ props.opname.opname_number }}
                         </h1>
                         <p class="text-sm text-gray-500">
-                            {{ props.opname.items?.length ?? 0 }} Items &bull;
+                            {{ props.opname.items?.length ?? 0 }} Item &bull;
                             {{
                                 new Date(
                                     props.opname.opname_date ?? '',
@@ -142,7 +141,7 @@ const finishOpname = () => {
                         <input
                             v-model="searchQuery"
                             type="text"
-                            placeholder="Search product..."
+                            placeholder="Cari produk…"
                             class="w-full rounded-full border-none bg-gray-100 py-2.5 pr-4 pl-4 text-sm font-medium text-gray-700 placeholder-gray-400 transition-all focus:bg-white focus:ring-2 focus:ring-brand-100"
                         />
                     </div>
@@ -153,14 +152,14 @@ const finishOpname = () => {
                             :disabled="form.processing"
                             class="w-full rounded-full border border-gray-200 bg-white px-6 py-2.5 text-sm font-bold text-gray-600 shadow-sm transition hover:bg-gray-50 sm:w-auto"
                         >
-                            Save Draft
+                            Simpan Draft
                         </button>
                         <button
                             @click="finishOpname"
                             :disabled="form.processing"
                             class="w-full rounded-full bg-brand-600 px-6 py-2.5 text-sm font-bold text-white shadow-lg shadow-brand-100 transition hover:bg-brand-600 sm:w-auto"
                         >
-                            Finish Audit
+                            Selesaikan Audit
                         </button>
                     </template>
                 </div>
@@ -219,7 +218,7 @@ const finishOpname = () => {
                                                 v-else
                                                 class="flex h-full w-full items-center justify-center text-xs font-bold text-gray-400 uppercase"
                                             >
-                                                No Img
+                                                Tanpa Gambar
                                             </div>
                                         </div>
                                         <div>

@@ -142,10 +142,10 @@ onMounted(() => {
 
 <template>
     <AuthLayout
-        title="Verify Your Email"
-        :description="`Please enter the 6-digit verification code sent to ${email}`"
+        title="Verifikasi Emailmu"
+        :description="`Masukkan kode verifikasi 6 digit yang dikirim ke ${email}`"
     >
-        <Head title="Email Verification" />
+        <Head title="Verifikasi Email" />
 
         <!-- Success Status (Resend Link) -->
         <div
@@ -210,7 +210,7 @@ onMounted(() => {
 
                 <!-- Helper Text -->
                 <p v-else class="text-xs font-medium text-gray-400">
-                    Please check your inbox (and spam folder).
+                    Periksa kotak masukmu (dan folder spam).
                 </p>
             </div>
 
@@ -224,13 +224,13 @@ onMounted(() => {
                     size="lg"
                 >
                     <Spinner v-if="isSubmitting" class="mr-2 h-5 w-5" />
-                    {{ isSubmitting ? 'Verifying...' : 'Verify Email' }}
+                    {{ isSubmitting ? 'Memverifikasi…' : 'Verifikasi Email' }}
                 </Button>
 
                 <!-- Resend Button -->
                 <div class="mt-4 border-t border-gray-100 pt-2 text-center">
                     <p class="mb-3 text-sm text-gray-600">
-                        Didn't receive the code?
+                        Tidak menerima kode?
                     </p>
                     <button
                         @click="resendCode"
@@ -250,7 +250,7 @@ onMounted(() => {
                                 d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
                             />
                         </svg>
-                        Resend Verification Email
+                        Kirim Ulang Email Verifikasi
                     </button>
                 </div>
             </div>

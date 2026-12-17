@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Models\BanRequest;
+use App\Models\ContactMessage;
 use App\Models\Order;
 use App\Models\OrderReturn;
 use App\Models\Review;
@@ -113,6 +114,7 @@ class HandleInertiaRequests extends Middleware
                     'pending_returns' => OrderReturn::where('status', 'pending')->count(),
                     'pending_bans' => BanRequest::where('status', 'pending')->count(),
                     'pending_reviews' => Review::whereNull('admin_reply')->count(),
+                    'pending_messages' => ContactMessage::where('status', 'new')->count(),
                 ];
             },
 

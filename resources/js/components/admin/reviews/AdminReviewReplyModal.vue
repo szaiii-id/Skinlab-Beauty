@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { AdminReviewReplyForm } from '@/composables/useAdminReviews';
 import type { AdminReviewRow } from '@/lib/admin-types';
-import { Quote, Reply, Send, Star, X } from 'lucide-vue-next';
+import { Loader2, Quote, Reply, Send, Star, X } from 'lucide-vue-next';
 
 /**
  * Admin reply modal for a customer review: shows the
@@ -40,10 +40,10 @@ defineEmits<{
                     <h3
                         class="flex items-center gap-2 text-xl font-black text-gray-900"
                     >
-                        <Reply class="h-5 w-5 text-brand-700" /> Reply to Review
+                        <Reply class="h-5 w-5 text-brand-700" /> Balas Ulasan
                     </h3>
                     <p class="mt-1 text-xs text-gray-500">
-                        Engage with your customer professionally.
+                        Balaslah pelangganmu dengan profesional.
                     </p>
                 </div>
                 <button
@@ -86,7 +86,7 @@ defineEmits<{
                 <div class="relative">
                     <label
                         class="mb-2 ml-1 block text-xs font-bold tracking-wider text-gray-500 uppercase"
-                        >Your Response</label
+                        >Balasanmu</label
                     >
                     <textarea
                         :value="form.reply"
@@ -108,7 +108,7 @@ defineEmits<{
                             {{ form.errors.reply }}
                         </p>
                         <p v-else class="text-xs text-gray-400">
-                            Please be polite.
+                            Tetap sopan ya.
                         </p>
                     </div>
                 </div>
@@ -120,16 +120,19 @@ defineEmits<{
                     @click="$emit('close')"
                     class="rounded-xl border border-transparent px-5 py-2.5 text-sm font-bold text-gray-600 transition-all hover:border-gray-200 hover:bg-white hover:text-gray-800 hover:shadow-sm"
                 >
-                    Cancel
+                    Batal
                 </button>
                 <button
                     @click="$emit('submit')"
                     :disabled="form.processing || !form.reply"
                     class="flex items-center gap-2 rounded-xl bg-brand-600 px-6 py-2.5 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand-100 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50"
                 >
-                    <span v-if="form.processing" class="animate-spin">⏳</span
-                    ><Send v-else class="h-4 w-4" />
-                    {{ form.processing ? 'Posting...' : 'Post Reply' }}
+                    <Loader2
+                        v-if="form.processing"
+                        class="h-4 w-4 animate-spin"
+                        aria-hidden="true"
+                    /><Send v-else class="h-4 w-4" />
+                    {{ form.processing ? 'Memposting…' : 'Kirim Balasan' }}
                 </button>
             </div>
         </div>

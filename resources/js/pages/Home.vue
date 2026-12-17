@@ -4,6 +4,7 @@ import PromoCarousel from '@/components/PromoCarousel.vue';
 import AppNavbarLayout from '@/layouts/app/AppNavbarLayout.vue';
 import type { PromoBannerSlide } from '@/lib/admin-types';
 import type { CatalogProduct } from '@/lib/catalog-types';
+import { skinTypeLabel } from '@/lib/skin-types';
 import { Head, Link } from '@inertiajs/vue3'; // Head & Link digabung importnya
 import { Flame, ScanFace, Sparkles } from 'lucide-vue-next';
 
@@ -28,7 +29,7 @@ withDefaults(
 </script>
 
 <template>
-    <Head title="Home" />
+    <Head title="Beranda" />
     <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 md:py-10 lg:px-8">
         <div class="mb-8 md:mb-12">
             <PromoCarousel
@@ -54,14 +55,18 @@ withDefaults(
                         <h2
                             class="text-xl leading-tight font-bold text-gray-900 md:text-2xl"
                         >
-                            Picks for Your {{ userSkinType || 'Skin' }}
+                            {{
+                                userSkinType
+                                    ? `Pilihan untuk kulit ${skinTypeLabel(userSkinType)}`
+                                    : 'Pilihan untukmu'
+                            }}
                         </h2>
                         <p class="mt-1 text-xs text-gray-500 md:text-sm">
-                            Curated based on your
+                            Dikurasi berdasarkan
                             <Link
                                 href="/skin-analysis"
                                 class="font-medium text-brand-700 decoration-brand-600/40 decoration-2 underline-offset-2 hover:underline"
-                                >skin analysis</Link
+                                >analisis kulitmu</Link
                             >.
                         </p>
                     </div>
@@ -89,16 +94,16 @@ withDefaults(
                 <ScanFace class="h-8 w-8 text-gray-400" />
             </div>
             <h3 class="text-lg font-semibold text-gray-900">
-                Want personal recommendations?
+                Mau rekomendasi yang personal?
             </h3>
             <p class="mb-5 text-sm text-gray-500">
-                Check your skin type in just 2 minutes.
+                Kenali tipe kulitmu hanya dalam 2 menit.
             </p>
             <Link
                 href="/skin-analysis"
                 class="inline-flex min-h-11 items-center rounded-full bg-brand-600 px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
             >
-                Start Skin Analysis
+                Mulai analisis kulit
             </Link>
         </div>
 
@@ -106,14 +111,14 @@ withDefaults(
             <h1
                 class="font-serif text-4xl leading-tight tracking-tight text-ink md:text-5xl"
             >
-                Curated for Your
-                <span class="text-brand-600">Glow</span>
+                Terpilih untuk
+                <span class="text-brand-600 italic">kulit bercahayamu</span>
             </h1>
             <p
                 class="mx-auto mt-2 max-w-2xl text-sm text-gray-500 md:mt-4 md:text-lg"
             >
-                Discover the latest arrivals and our top-selling secrets
-                tailored for radiant skin.
+                Temukan produk terbaru dan terlaris yang dipilih khusus untuk
+                kulit bercahayamu.
             </p>
         </div>
 
@@ -128,12 +133,12 @@ withDefaults(
                         class="size-5 text-brand-600"
                         aria-hidden="true"
                     />
-                    New Releases
+                    Produk Terbaru
                 </h2>
                 <Link
                     href="/search?q=new"
                     class="inline-flex min-h-11 items-center text-xs font-semibold text-brand-700 hover:text-brand-600 md:text-sm"
-                    >View All</Link
+                    >Lihat Semua</Link
                 >
             </div>
 
@@ -141,9 +146,7 @@ withDefaults(
                 v-if="newReleases.length === 0"
                 class="rounded-xl bg-gray-50 py-8 text-center"
             >
-                <p class="text-sm text-gray-500">
-                    No new products available yet.
-                </p>
+                <p class="text-sm text-gray-500">Belum ada produk terbaru.</p>
             </div>
             <div
                 v-else
@@ -165,12 +168,12 @@ withDefaults(
                     class="flex items-center gap-2 text-xl font-bold text-gray-800 md:text-3xl"
                 >
                     <Flame class="size-5 text-brand-600" aria-hidden="true" />
-                    Best Sellers
+                    Terlaris
                 </h2>
                 <Link
                     href="/search?q=best"
                     class="inline-flex min-h-11 items-center text-xs font-semibold text-brand-700 hover:text-brand-600 md:text-sm"
-                    >View All</Link
+                    >Lihat Semua</Link
                 >
             </div>
 
@@ -178,9 +181,7 @@ withDefaults(
                 v-if="bestSellers.length === 0"
                 class="rounded-xl bg-gray-50 py-8 text-center"
             >
-                <p class="text-sm text-gray-500">
-                    No best-selling products yet.
-                </p>
+                <p class="text-sm text-gray-500">Belum ada produk terlaris.</p>
             </div>
             <div
                 v-else
@@ -199,7 +200,7 @@ withDefaults(
                 href="/catalog"
                 class="inline-flex min-h-11 items-center rounded-full border border-line bg-surface px-8 text-sm font-semibold text-ink shadow-card transition-colors hover:border-brand-600 hover:text-brand-700 md:text-base"
             >
-                View Full Catalog
+                Lihat Katalog Lengkap
             </Link>
         </div>
     </div>

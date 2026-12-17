@@ -47,7 +47,7 @@ defineEmits<{
                     "
                     class="w-full cursor-pointer rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm font-medium text-gray-900 shadow-sm transition-all hover:border-brand-600 focus:ring-2 focus:ring-brand-600"
                 >
-                    <option value="" disabled>Select Brand</option>
+                    <option value="" disabled>Pilih Merek</option>
                     <option
                         v-for="brand in brands"
                         :key="brand.id"
@@ -65,7 +65,7 @@ defineEmits<{
             </div>
             <div>
                 <label class="mb-1.5 block text-xs font-bold text-gray-700"
-                    >Category</label
+                    >Kategori</label
                 >
                 <select
                     :value="form.category_id"
@@ -78,7 +78,7 @@ defineEmits<{
                     "
                     class="w-full cursor-pointer rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm font-medium text-gray-900 shadow-sm transition-all hover:border-brand-600 focus:ring-2 focus:ring-brand-600"
                 >
-                    <option value="" disabled>Select Category</option>
+                    <option value="" disabled>Pilih Kategori</option>
                     <option
                         v-for="cat in categories"
                         :key="cat.id"

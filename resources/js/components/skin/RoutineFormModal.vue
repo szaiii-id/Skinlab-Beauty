@@ -67,7 +67,7 @@ const setFormField = (field: 'step_order' | 'note', value: number | string) => {
                         {{ isEdit ? 'Edit Routine' : 'Add Routine' }}
                     </h3>
                     <p class="mt-0.5 text-xs font-medium text-gray-400">
-                        Build your glow habits
+                        Bangun kebiasaan kulit bercahayamu
                     </p>
                 </div>
                 <button
@@ -123,9 +123,9 @@ const setFormField = (field: 'step_order' | 'note', value: number | string) => {
                         "
                         class="flex-1 rounded-2xl bg-brand-600 py-4 text-sm font-bold text-white transition-all hover:shadow-lg hover:shadow-brand-500/30 active:scale-95 disabled:transform-none disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none"
                     >
-                        <span v-if="form.processing">Saving...</span>
+                        <span v-if="form.processing">Menyimpan…</span>
                         <span v-else>{{
-                            isEdit ? 'Save Changes' : 'Add to Routine'
+                            isEdit ? 'Simpan Perubahan' : 'Tambah ke Rutinitas'
                         }}</span>
                     </button>
                 </div>
@@ -155,7 +155,9 @@ const setFormField = (field: 'step_order' | 'note', value: number | string) => {
                     >
                         {{ isEdit ? 'Edit Routine' : 'Add Routine' }}
                     </h3>
-                    <p class="text-xs text-gray-500">Manage your skincare</p>
+                    <p class="text-xs text-gray-500">
+                        Kelola rutinitas skincare-mu
+                    </p>
                 </div>
                 <button
                     @click="$emit('close')"
@@ -209,9 +211,9 @@ const setFormField = (field: 'step_order' | 'note', value: number | string) => {
                         "
                         class="flex-1 rounded-2xl bg-brand-600 py-4 text-base font-bold text-white shadow-lg shadow-brand-200 transition-all active:scale-95 disabled:opacity-50"
                     >
-                        <span v-if="form.processing">Saving...</span>
+                        <span v-if="form.processing">Menyimpan…</span>
                         <span v-else>{{
-                            isEdit ? 'Save Changes' : 'Add to Routine'
+                            isEdit ? 'Simpan Perubahan' : 'Tambah ke Rutinitas'
                         }}</span>
                     </button>
                 </div>

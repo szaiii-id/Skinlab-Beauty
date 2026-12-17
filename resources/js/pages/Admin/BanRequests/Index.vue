@@ -33,7 +33,7 @@ const {
 </script>
 
 <template>
-    <Head title="Ban Requests" />
+    <Head title="Permintaan Blokir" />
 
     <div class="mx-auto max-w-7xl">
         <div class="mb-8">
@@ -41,10 +41,10 @@ const {
                 class="flex items-center gap-3 text-3xl font-extrabold tracking-tight text-gray-900"
             >
                 <ShieldAlert class="h-8 w-8 text-brand-700" />
-                Ban Requests Management
+                Manajemen Permintaan Blokir
             </h1>
             <p class="mt-2 text-gray-500">
-                Review and manage user ban requests submitted by admins.
+                Tinjau dan kelola permintaan blokir pengguna dari admin.
             </p>
         </div>
 

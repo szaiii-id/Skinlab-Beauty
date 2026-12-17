@@ -146,10 +146,10 @@ defineEmits<{
                         "
                         class="h-11 w-full cursor-pointer appearance-none rounded-xl border border-gray-200 bg-white pr-8 pl-10 text-sm font-semibold text-gray-700 shadow-sm transition-all hover:border-gray-300 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 sm:w-48"
                     >
-                        <option value="all">Filter: All Users</option>
+                        <option value="all">Filter: Semua Pengguna</option>
                         <option value="sleeping_beauty">Sleeping (>90d)</option>
                         <option value="loyal_queen">Loyal Queens</option>
-                        <option value="first_time_buyers">New Buyers</option>
+                        <option value="first_time_buyers">Pembeli Baru</option>
                         <option value="banned">Banned Users</option>
                     </select>
 

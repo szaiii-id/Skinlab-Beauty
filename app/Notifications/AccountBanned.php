@@ -37,8 +37,8 @@ class AccountBanned extends Notification implements ShouldQueue
     public function toFcm($notifiable)
     {
         return [
-            'title' => 'Account Restricted',
-            'body' => 'Your account has been restricted. You cannot checkout at this time.',
+            'title' => 'Akun Dibatasi',
+            'body' => 'Akunmu telah dibatasi. Kamu tidak dapat checkout saat ini.',
             'link' => url('/'), // Arahkan ke home atau halaman support
         ];
     }
@@ -50,8 +50,8 @@ class AccountBanned extends Notification implements ShouldQueue
     public function toArray($notifiable)
     {
         return [
-            'title' => 'Account Restricted',
-            'message' => 'Your purchasing privileges have been suspended due to: '.$this->reason,
+            'title' => 'Akun Dibatasi',
+            'message' => 'Kamu tidak dapat berbelanja karena: '.$this->reason,
             'type' => 'account_ban',
             'link' => '#',
         ];
@@ -68,7 +68,7 @@ class AccountBanned extends Notification implements ShouldQueue
 
         return (new MailMessage)
             ->error() // Warna merah tanda bahaya
-            ->subject('URGENT: Your Account Has Been Restricted')
+            ->subject('PENTING: Akunmu Telah Dibatasi')
             ->greeting('Dear '.$notifiable->name.',')
             ->line('Your account has been restricted due to a violation of our Terms of Service.')
             ->line('You can still log in, but you will not be able to checkout or make purchases.')

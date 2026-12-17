@@ -1,109 +1,121 @@
 <script setup lang="ts">
 import AppNavbarLayout from '@/layouts/app/AppNavbarLayout.vue';
 import { Head, useForm } from '@inertiajs/vue3';
-import { Mail, MapPin, Phone, Send } from 'lucide-vue-next';
+import { Loader2, Mail, MapPin, Phone, Send } from 'lucide-vue-next';
+import Swal from 'sweetalert2';
 
 defineOptions({
     layout: AppNavbarLayout,
 });
 
-// Form handling
 const form = useForm({
     name: '',
     email: '',
+    subject: '',
     message: '',
+    // Honeypot: diisi bot, dibiarkan kosong oleh manusia.
+    website: '',
 });
 
 const submitContactForm = () => {
-    // Simulasi submit
-    alert('Message sent (simulation)!');
-    form.reset();
+    form.post(route('contact.store'), {
+        preserveScroll: true,
+        onSuccess: () => {
+            form.reset();
+            Swal.fire({
+                icon: 'success',
+                title: 'Pesan terkirim',
+                text: 'Terima kasih sudah menghubungi kami. Kami balas dalam 1×24 jam kerja.',
+                confirmButtonText: 'Mengerti',
+            });
+        },
+    });
 };
 </script>
 
 <template>
-    <Head title="Contact Us" />
+    <Head title="Hubungi Kami" />
 
-    <div class="min-h-screen bg-brand-50/30 py-10 font-sans md:py-20">
+    <div class="min-h-screen bg-brand-50/30 py-10 md:py-20">
         <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <section class="mb-12 text-center md:mb-16">
                 <span
-                    class="mb-2 block text-xs font-bold tracking-widest text-brand-600 uppercase md:text-sm"
+                    class="mb-2 block text-xs font-semibold tracking-widest text-brand-700 uppercase md:text-sm"
                 >
-                    We're here for you
+                    Kami siap membantu
                 </span>
                 <h1
-                    class="mb-4 text-2xl font-extrabold tracking-tight text-gray-900 md:text-4xl"
+                    class="mb-4 font-serif text-3xl tracking-tight text-ink md:text-4xl"
                 >
-                    Get in Touch
+                    Hubungi kami
                 </h1>
                 <p
-                    class="mx-auto max-w-2xl text-base leading-relaxed text-gray-600 md:text-lg"
+                    class="mx-auto max-w-2xl text-base leading-relaxed text-ink-soft md:text-lg"
                 >
-                    Have a question about your skin type or our products? Our
-                    beauty experts are ready to help you glow.
+                    Punya pertanyaan tentang produk atau pesananmu? Kirim pesan
+                    lewat formulir di bawah — tim kami membalas dalam 1×24 jam
+                    kerja.
                 </p>
             </section>
 
             <section class="mb-12 md:mb-20">
                 <div class="grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8">
                     <div
-                        class="rounded-2xl border border-brand-100 bg-white p-6 text-center shadow-sm transition-shadow hover:shadow-md md:p-8"
+                        class="rounded-2xl border border-line bg-surface p-6 text-center md:p-8"
                     >
                         <div
                             class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-brand-50 text-brand-600"
+                            aria-hidden="true"
                         >
                             <Mail class="h-6 w-6" />
                         </div>
-                        <h3 class="text-lg font-bold text-gray-900">
-                            Email Us
-                        </h3>
-                        <p class="mt-1 mb-3 text-sm text-gray-500">
-                            For general inquiries & support
+                        <h2 class="text-lg font-semibold text-ink">Email</h2>
+                        <p class="mt-1 mb-3 text-sm text-ink-soft">
+                            Untuk pertanyaan umum dan bantuan pesanan
                         </p>
                         <a
                             href="mailto:support@skinlab.test"
-                            class="font-medium break-all text-brand-600 hover:underline"
+                            class="font-medium break-all text-brand-700 hover:underline"
                         >
                             support@skinlab.test
                         </a>
                     </div>
 
                     <div
-                        class="rounded-2xl border border-brand-100 bg-white p-6 text-center shadow-sm transition-shadow hover:shadow-md md:p-8"
+                        class="rounded-2xl border border-line bg-surface p-6 text-center md:p-8"
                     >
                         <div
                             class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-brand-50 text-brand-600"
+                            aria-hidden="true"
                         >
                             <Phone class="h-6 w-6" />
                         </div>
-                        <h3 class="text-lg font-bold text-gray-900">Call Us</h3>
-                        <p class="mt-1 text-sm text-gray-500">
-                            Mon - Sat, 09:00 - 17:00
+                        <h2 class="text-lg font-semibold text-ink">Telepon</h2>
+                        <p class="mt-1 mb-3 text-sm text-ink-soft">
+                            Senin–Sabtu, 09.00–17.00 WIB
                         </p>
                         <a
                             href="tel:+62123456789"
-                            class="mt-2 block font-medium text-brand-600 hover:underline"
+                            class="mt-2 block font-medium text-brand-700 hover:underline"
                         >
                             +62 123 456 789
                         </a>
                     </div>
 
                     <div
-                        class="rounded-2xl border border-brand-100 bg-white p-6 text-center shadow-sm transition-shadow hover:shadow-md md:p-8"
+                        class="rounded-2xl border border-line bg-surface p-6 text-center md:p-8"
                     >
                         <div
                             class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-brand-50 text-brand-600"
+                            aria-hidden="true"
                         >
                             <MapPin class="h-6 w-6" />
                         </div>
-                        <h3 class="text-lg font-bold text-gray-900">
-                            Visit HQ
-                        </h3>
-                        <p class="mt-1 text-sm text-gray-500">
-                            Come say hello at our office
+                        <h2 class="text-lg font-semibold text-ink">Kantor</h2>
+                        <p class="mt-1 mb-3 text-sm text-ink-soft">
+                            Singgah dan sapa kami di kantor
                         </p>
-                        <p class="mt-2 text-sm font-medium text-gray-800">
+                        <p class="mt-2 text-sm font-medium text-ink">
                             123 Beauty St, Jakarta
                         </p>
                     </div>
@@ -112,21 +124,21 @@ const submitContactForm = () => {
 
             <section class="mx-auto max-w-3xl">
                 <div
-                    class="overflow-hidden rounded-2xl border border-brand-100 bg-white shadow-xl shadow-brand-100/50 md:rounded-2xl"
+                    class="overflow-hidden rounded-2xl border border-line bg-surface"
                 >
                     <div class="p-6 md:p-10">
                         <div class="mb-8 text-center">
-                            <h2 class="text-2xl font-bold text-gray-900">
-                                Send us a message
+                            <h2 class="font-serif text-2xl text-ink">
+                                Kirim pesan
                             </h2>
-                            <p class="mt-1 text-sm text-gray-500">
-                                We usually reply within 24 hours.
+                            <p class="mt-1 text-sm text-ink-soft">
+                                Kami biasanya membalas dalam 1×24 jam kerja.
                             </p>
                         </div>
 
                         <form
-                            @submit.prevent="submitContactForm"
                             class="space-y-5 md:space-y-6"
+                            @submit.prevent="submitContactForm"
                         >
                             <div
                                 class="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6"
@@ -134,58 +146,132 @@ const submitContactForm = () => {
                                 <div>
                                     <label
                                         for="name"
-                                        class="mb-1 block text-sm font-medium text-gray-700"
-                                        >Your Name</label
+                                        class="mb-1 block text-sm font-medium text-ink"
+                                        >Nama kamu</label
                                     >
                                     <input
+                                        id="name"
                                         v-model="form.name"
                                         type="text"
-                                        id="name"
-                                        required
-                                        placeholder="John Doe"
-                                        class="block w-full rounded-xl border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 shadow-sm transition-all focus:border-brand-500 focus:bg-white focus:ring-brand-500"
+                                        autocomplete="name"
+                                        placeholder="Nama lengkap"
+                                        class="block w-full rounded-xl border-line bg-surface-warm px-4 py-3 text-sm text-ink shadow-sm transition-colors placeholder:text-ink-soft focus:border-brand-600 focus:bg-surface focus:ring-2 focus:ring-brand-600/30 focus:outline-none"
                                     />
+                                    <p
+                                        v-if="form.errors.name"
+                                        class="mt-1 text-sm text-red-600"
+                                        role="alert"
+                                    >
+                                        {{ form.errors.name }}
+                                    </p>
                                 </div>
                                 <div>
                                     <label
                                         for="email"
-                                        class="mb-1 block text-sm font-medium text-gray-700"
-                                        >Your Email</label
+                                        class="mb-1 block text-sm font-medium text-ink"
+                                        >Email</label
                                     >
                                     <input
+                                        id="email"
                                         v-model="form.email"
                                         type="email"
-                                        id="email"
-                                        required
-                                        placeholder="john@example.com"
-                                        class="block w-full rounded-xl border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 shadow-sm transition-all focus:border-brand-500 focus:bg-white focus:ring-brand-500"
+                                        autocomplete="email"
+                                        placeholder="nama@email.com"
+                                        class="block w-full rounded-xl border-line bg-surface-warm px-4 py-3 text-sm text-ink shadow-sm transition-colors placeholder:text-ink-soft focus:border-brand-600 focus:bg-surface focus:ring-2 focus:ring-brand-600/30 focus:outline-none"
                                     />
+                                    <p
+                                        v-if="form.errors.email"
+                                        class="mt-1 text-sm text-red-600"
+                                        role="alert"
+                                    >
+                                        {{ form.errors.email }}
+                                    </p>
                                 </div>
                             </div>
 
                             <div>
                                 <label
+                                    for="subject"
+                                    class="mb-1 block text-sm font-medium text-ink"
+                                    >Subjek
+                                    <span class="font-normal text-ink-soft"
+                                        >(opsional)</span
+                                    ></label
+                                >
+                                <input
+                                    id="subject"
+                                    v-model="form.subject"
+                                    type="text"
+                                    placeholder="Contoh: pertanyaan soal pesanan"
+                                    class="block w-full rounded-xl border-line bg-surface-warm px-4 py-3 text-sm text-ink shadow-sm transition-colors placeholder:text-ink-soft focus:border-brand-600 focus:bg-surface focus:ring-2 focus:ring-brand-600/30 focus:outline-none"
+                                />
+                                <p
+                                    v-if="form.errors.subject"
+                                    class="mt-1 text-sm text-red-600"
+                                    role="alert"
+                                >
+                                    {{ form.errors.subject }}
+                                </p>
+                            </div>
+
+                            <div>
+                                <label
                                     for="message"
-                                    class="mb-1 block text-sm font-medium text-gray-700"
-                                    >Message</label
+                                    class="mb-1 block text-sm font-medium text-ink"
+                                    >Pesan</label
                                 >
                                 <textarea
-                                    v-model="form.message"
                                     id="message"
+                                    v-model="form.message"
                                     rows="5"
-                                    required
-                                    placeholder="How can we help you today?"
-                                    class="block w-full resize-none rounded-xl border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 shadow-sm transition-all focus:border-brand-500 focus:bg-white focus:ring-brand-500"
+                                    placeholder="Tulis pesanmu di sini…"
+                                    class="block w-full resize-none rounded-xl border-line bg-surface-warm px-4 py-3 text-sm text-ink shadow-sm transition-colors placeholder:text-ink-soft focus:border-brand-600 focus:bg-surface focus:ring-2 focus:ring-brand-600/30 focus:outline-none"
                                 ></textarea>
+                                <p
+                                    v-if="form.errors.message"
+                                    class="mt-1 text-sm text-red-600"
+                                    role="alert"
+                                >
+                                    {{ form.errors.message }}
+                                </p>
+                            </div>
+
+                            <!-- Honeypot (diisi bot, manusia melewatkannya) -->
+                            <div
+                                class="absolute -left-[9999px]"
+                                aria-hidden="true"
+                            >
+                                <label for="website">Website</label>
+                                <input
+                                    id="website"
+                                    v-model="form.website"
+                                    type="text"
+                                    tabindex="-1"
+                                    autocomplete="off"
+                                />
                             </div>
 
                             <div>
                                 <button
                                     type="submit"
-                                    class="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-6 py-3.5 font-bold text-white shadow-lg shadow-brand-200 transition-all duration-300 hover:bg-brand-700 hover:shadow-xl active:scale-95"
+                                    :disabled="form.processing"
+                                    class="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-60"
                                 >
-                                    <span>Send Message</span>
-                                    <Send class="h-4 w-4" />
+                                    <Loader2
+                                        v-if="form.processing"
+                                        class="h-4 w-4 animate-spin"
+                                        aria-hidden="true"
+                                    />
+                                    {{
+                                        form.processing
+                                            ? 'Mengirim…'
+                                            : 'Kirim pesan'
+                                    }}
+                                    <Send
+                                        v-if="!form.processing"
+                                        class="h-4 w-4"
+                                        aria-hidden="true"
+                                    />
                                 </button>
                             </div>
                         </form>

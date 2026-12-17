@@ -11,7 +11,7 @@ test('home shows branding and the new releases shelf', async ({ page }) => {
 
     await expect(page.getByText('SkinLab').first()).toBeVisible();
     await expect(
-        page.getByRole('heading', { name: /New Releases/i }),
+        page.getByRole('heading', { name: /Produk Terbaru/i }),
     ).toBeVisible();
     await expect(page.locator('a[href*="/products/"]').first()).toBeVisible();
 });

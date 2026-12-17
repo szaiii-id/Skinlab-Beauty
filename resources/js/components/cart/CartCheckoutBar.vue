@@ -42,7 +42,7 @@ defineEmits<{
             <p
                 class="mb-1 text-xs font-bold tracking-wider text-gray-400 uppercase"
             >
-                Total Payment
+                Total Pembayaran
             </p>
             <p
                 class="text-2xl leading-none font-semibold tracking-tight text-brand-700 tabular-nums"

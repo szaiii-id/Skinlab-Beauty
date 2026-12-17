@@ -34,7 +34,7 @@ const {
 </script>
 
 <template>
-    <Head title="Skin Analysis Database" />
+    <Head title="Database Analisis Kulit" />
 
     <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <div
@@ -49,11 +49,11 @@ const {
                     >
                         <Activity class="h-6 w-6 text-brand-600" />
                     </div>
-                    Skin Analysis Database
+                    Database Analisis Kulit
                 </h1>
                 <p class="mt-2 ml-14 max-w-2xl text-sm text-gray-500">
-                    Monitor skin profiles, track diagnostics, and provide expert
-                    consultations.
+                    Pantau profil kulit, lacak diagnosis, dan berikan konsultasi
+                    ahli.
                 </p>
             </div>
 
@@ -105,7 +105,7 @@ const {
                 <input
                     v-model="search"
                     type="text"
-                    placeholder="Search by name or email..."
+                    placeholder="Cari berdasarkan nama atau email…"
                     class="w-full rounded-xl border border-gray-200 bg-white py-2.5 pr-4 pl-10 text-sm font-medium text-gray-700 placeholder-gray-400 shadow-sm transition-all focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20"
                 />
             </div>
@@ -118,11 +118,11 @@ const {
                     v-model="typeFilter"
                     class="w-full cursor-pointer appearance-none rounded-xl border border-gray-200 bg-white py-2.5 pr-10 pl-10 text-sm font-medium text-gray-700 shadow-sm transition-all hover:border-gray-300 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20"
                 >
-                    <option value="all">All Skin Types</option>
-                    <option value="Oily Skin">Oily Skin</option>
-                    <option value="Dry Skin">Dry Skin</option>
-                    <option value="Combination Skin">Combination</option>
-                    <option value="Normal Skin">Normal Skin</option>
+                    <option value="all">Semua Tipe Kulit</option>
+                    <option value="Oily Skin">Berminyak</option>
+                    <option value="Dry Skin">Kering</option>
+                    <option value="Combination Skin">Kombinasi</option>
+                    <option value="Normal Skin">Normal</option>
                 </select>
                 <div
                     class="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2"

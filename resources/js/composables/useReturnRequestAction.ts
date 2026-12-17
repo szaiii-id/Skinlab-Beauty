@@ -19,19 +19,19 @@ export function useReturnRequestAction(getReturnId: () => number | undefined) {
         const approveHtml = `
             <div class="text-left">
                 <p class="mb-4 text-sm text-gray-600">
-                    Please verify the warehouse inspection result.
+                    Periksa hasil inspeksi gudang.
                 </p>
             
                 <div class="flex items-center gap-3 mb-4 p-3 bg-gray-50 rounded-lg border border-gray-200 hover:border-emerald-300 transition-colors">
                     <input type="checkbox" id="swal-restock" class="w-5 h-5 text-emerald-600 rounded focus:ring-emerald-500 border-gray-300 cursor-pointer">
                     <label for="swal-restock" class="text-sm font-bold text-gray-800 cursor-pointer select-none flex-1">
-                        Return to Stock?
-                        <span class="block text-xs font-normal text-gray-500 mt-0.5">Check this ONLY if item is in good condition & resellable.</span>
+                        Kembalikan ke Stok?
+                        <span class="block text-xs font-normal text-gray-500 mt-0.5">Centang HANYA jika barang dalam kondisi baik & dapat dijual kembali.</span>
                     </label>
                 </div>
 
-                <label class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1 block">Admin Note (Optional)</label>
-                <textarea id="swal-note" class="w-full border-gray-300 rounded-lg text-sm focus:ring-emerald-500 focus:border-emerald-500 p-2.5" rows="2" placeholder="e.g. Item sealed, good condition..."></textarea>
+                <label class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1 block">Catatan Admin (Opsional)</label>
+                <textarea id="swal-note" class="w-full border-gray-300 rounded-lg text-sm focus:ring-emerald-500 focus:border-emerald-500 p-2.5" rows="2" placeholder="cth. Barang tersegel, kondisi baik…"></textarea>
             </div>
         `;
 
@@ -39,25 +39,31 @@ export function useReturnRequestAction(getReturnId: () => number | undefined) {
         const rejectHtml = `
             <div class="text-left">
                 <p class="mb-3 text-sm text-red-600 font-medium bg-red-50 p-2 rounded">
-                    This action will deny the refund/exchange and complete the order.
+                    Tindakan ini akan menolak pengembalian dana/penukaran dan menyelesaikan pesanan.
                 </p>
-                <label class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1 block">Rejection Reason (Required)</label>
-                <textarea id="swal-note" class="w-full border-gray-300 rounded-lg text-sm focus:ring-red-500 focus:border-red-500 p-2.5" rows="3" placeholder="Explain why it's rejected (e.g. No video proof)..."></textarea>
+                <label class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1 block">Alasan Penolakan (Wajib)</label>
+                <textarea id="swal-note" class="w-full border-gray-300 rounded-lg text-sm focus:ring-red-500 focus:border-red-500 p-2.5" rows="3" placeholder="Jelaskan alasannya (cth. tidak ada bukti video)…"></textarea>
             </div>
         `;
 
         Swal.fire({
             title: isApprove
-                ? 'Approve Return Request'
-                : 'Reject Return Request',
+                ? 'Setujui Permintaan Pengembalian'
+                : 'Tolak Permintaan Pengembalian',
             html: isApprove ? approveHtml : rejectHtml,
             icon: isApprove ? 'question' : 'warning',
             showCancelButton: true,
-            confirmButtonColor: isApprove ? '#10b981' : '#ef4444',
+            cancelButtonText: 'Batal',
+            customClass: {
+                popup: 'rounded-2xl',
+                confirmButton:
+                    'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+                cancelButton:
+                    'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+            },
             confirmButtonText: isApprove
-                ? 'Confirm Approval'
-                : 'Confirm Rejection',
-            cancelButtonColor: '#6b7280',
+                ? 'Konfirmasi Persetujuan'
+                : 'Konfirmasi Penolakan',
             reverseButtons: true,
             focusConfirm: false,
             preConfirm: () => {
@@ -70,9 +76,7 @@ export function useReturnRequestAction(getReturnId: () => number | undefined) {
 
                 // Validate Note for Rejection
                 if (!isApprove && !note) {
-                    Swal.showValidationMessage(
-                        'Please provide a reason for rejection.',
-                    );
+                    Swal.showValidationMessage('Tulis alasan penolakan.');
                     return false;
                 }
 
