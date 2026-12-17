@@ -3,6 +3,7 @@
 namespace Tests\Feature\Security;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Cache;
 use Tests\TestCase;
 
 /**
@@ -45,6 +46,12 @@ class PublicEndpointRateLimitTest extends TestCase
         $this->post('/forgot-password', [
             'email' => 'tidak-ada@example.test',
         ])->assertStatus(429);
+    }
+
+    protected function tearDown(): void
+    {
+        parent::tearDown();
+        Cache::flush();
     }
 
     public function test_password_reset_submission_is_throttled(): void
