@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Reward;
 use App\Services\Rewards\RewardService; // Inject Service untuk Clear Cache
+use App\Support\UploadRules;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
@@ -36,7 +37,7 @@ class RewardController extends Controller
         $data = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable|string',
-            'image' => 'nullable|image|max:2048', // Validasi Gambar
+            'image' => 'nullable|'.UploadRules::image(),
             'points_required' => 'required|integer|min:0',
 
             // Validasi Logic Diskon
@@ -77,7 +78,7 @@ class RewardController extends Controller
         $data = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable|string',
-            'image' => 'nullable|image|max:2048',
+            'image' => 'nullable|'.UploadRules::image(),
             'points_required' => 'required|integer|min:0',
             'type' => 'required|in:fixed,percent,free_shipping',
             'value' => 'required|integer|min:0',

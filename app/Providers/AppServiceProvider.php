@@ -145,10 +145,11 @@ class AppServiceProvider extends ServiceProvider
                 $currentSanctum[] = $host;
                 config(['sanctum.stateful' => array_values(array_unique($currentSanctum))]);
 
-            } else {
-                // === KONDISI 2: LOCALHOST (HTTP) ===
+            } elseif (in_array($host, ['localhost', '127.0.0.1', '::1'], true) || ! $request->secure()) {
+                // === KONDISI 2: HTTP (biasanya localhost) ===
 
-                // Pastikan secure cookie MATI di localhost agar tidak error 419
+                // Matikan cookie aman hanya untuk HTTP. Host HTTPS produksi
+                // tetap memakai nilai SESSION_SECURE_COOKIE dari env.
                 config([
                     'session.secure' => false,
                 ]);

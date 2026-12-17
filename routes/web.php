@@ -97,8 +97,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::delete('/addresses/{id}', [AddressController::class, 'destroy']);
         Route::patch('/addresses/{id}/set-default', [AddressController::class, 'setDefault']);
         Route::get('/addresses/default', [AddressController::class, 'getDefault']);
-        Route::post('/addresses/geocode', [AddressController::class, 'geocode']);
-        Route::post('/addresses/reverse-geocode', [AddressController::class, 'reverseGeocode']);
+        Route::post('/addresses/geocode', [AddressController::class, 'geocode'])
+            ->middleware('throttle:30,1');
+        Route::post('/addresses/reverse-geocode', [AddressController::class, 'reverseGeocode'])
+            ->middleware('throttle:30,1');
 
         // Region Data
         Route::get('/regions/provinces', [RegionController::class, 'getProvinces']);
@@ -122,7 +124,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::patch('/cart/{variantId}', [CartController::class, 'update'])->name('cart.update');
     Route::delete('/cart/{variantId}', [CartController::class, 'destroy'])->name('cart.destroy');
     Route::get('/checkout', [CheckoutController::class, 'create'])->name('checkout.create');
-    Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
+    Route::post('/checkout', [CheckoutController::class, 'store'])
+        ->middleware('throttle:10,1')
+        ->name('checkout.store');
     Route::get('/checkout/success', [CheckoutController::class, 'success'])->name('checkout.success');
     Route::get('/checkout/payment/{order}', [CheckoutController::class, 'payment'])->name('checkout.payment');
 
@@ -195,6 +199,13 @@ Route::prefix('skinlab-center')->name('admin.')->group(function () {
             Route::get('/messages', [ContactMessageController::class, 'index'])->name('messages.index');
             Route::get('/messages/{message}', [ContactMessageController::class, 'show'])->name('messages.show');
             Route::patch('/messages/{message}/status', [ContactMessageController::class, 'updateStatus'])->name('messages.status');
+
+            // Persetujuan ban hanya untuk super admin (bukan marketing).
+            Route::prefix('ban-requests')->name('ban-requests.')->group(function () {
+                Route::get('/', [BanRequestController::class, 'index'])->name('index');
+                Route::post('/{id}/approve', [BanRequestController::class, 'approve'])->name('approve');
+                Route::post('/{id}/reject', [BanRequestController::class, 'reject'])->name('reject');
+            });
         });
 
         // 3.3 WAREHOUSE AREA (Super Admin + Warehouse)
@@ -274,13 +285,6 @@ Route::prefix('skinlab-center')->name('admin.')->group(function () {
             Route::post('customers/send-gift', [CustomerController::class, 'sendGift'])->name('customers.send-gift');
             Route::post('customers/request-ban', [CustomerController::class, 'requestBan'])->name('customers.request-ban');
             Route::post('customers/unban', [CustomerController::class, 'unban'])->name('customers.unban');
-
-            // Ban Approval
-            Route::prefix('ban-requests')->name('ban-requests.')->group(function () {
-                Route::get('/', [BanRequestController::class, 'index'])->name('index');
-                Route::post('/{id}/approve', [BanRequestController::class, 'approve'])->name('approve');
-                Route::post('/{id}/reject', [BanRequestController::class, 'reject'])->name('reject');
-            });
         });
 
         // 3.5 REPORTING AREA (Shared Access)

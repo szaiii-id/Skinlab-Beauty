@@ -17,18 +17,18 @@ class StoreOrderReturnRequest extends FormRequest
             'reason' => 'required|string',
             'description' => 'required|string|min:10',
             'solution' => 'required|in:refund,exchange',
-            // Validasi file media (Gambar/Video max 50MB)
-            'evidence' => 'required|file|mimes:jpg,jpeg,png,mp4,mov,avi|max:51200',
+            // Gambar mengikuti batas umum; video dibatasi 10MB.
+            'evidence' => 'required|file|mimes:jpg,jpeg,png,webp,mp4,mov,avi|max:10240',
         ];
     }
 
     public function messages(): array
     {
         return [
-            'evidence.required' => 'Evidence (photo/video) is required.',
-            'evidence.mimes' => 'Format must be JPG, PNG, or Video (MP4, MOV).',
-            'evidence.max' => 'Maximum file size is 50MB.',
-            'description.min' => 'Please describe the issue in at least 10 characters.',
+            'evidence.required' => 'Bukti foto atau video wajib diunggah.',
+            'evidence.mimes' => 'Format bukti harus JPG, PNG, WEBP, MP4, atau MOV.',
+            'evidence.max' => 'Ukuran bukti maksimal 10MB.',
+            'description.min' => 'Jelaskan kendala Anda minimal 10 karakter.',
         ];
     }
 }
