@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreCartItemRequest;
+use App\Http\Requests\UpdateCartItemRequest;
 use App\Services\CartService;
-use Illuminate\Http\Request;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
-use Illuminate\Http\RedirectResponse;
 
 class CartController extends Controller
 {
@@ -22,42 +24,41 @@ class CartController extends Controller
         // Panggil getCart dari service agar data disinkronkan dengan DB
         // (Harga terupdate, Stok terupdate)
         $cart = $this->cartService->getCart();
-        
+
         return Inertia::render('Cart/Index', [
-            'cart' => $cart
+            'cart' => $cart,
         ]);
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(StoreCartItemRequest $request): RedirectResponse
     {
-        $request->validate([
-            'variant_id' => 'required|integer',
-            'quantity' => 'required|integer|min:1',
-        ]);
+        $validated = $request->validated();
 
         try {
             $this->cartService->addToCart(
-                $request->variant_id, 
-                $request->quantity
+                $validated['variant_id'],
+                $validated['quantity']
             );
+
             return back()->with('toast_success', 'Berhasil ditambahkan ke keranjang.');
 
-        } catch (\Illuminate\Validation\ValidationException $e) {
-            return back()->withErrors($e->errors())->with('toast_error', $e->getMessage());
+        } catch (ValidationException $e) {
+            $first = collect($e->errors())->flatten()->first();
+
+            return back()
+                ->withErrors($e->errors())
+                ->with('toast_error', $first ?? __('errors.cart'));
         }
     }
 
-    public function update(Request $request, $variantId): RedirectResponse
+    public function update(UpdateCartItemRequest $request, $variantId): RedirectResponse
     {
-        $request->validate([
-            'quantity' => 'required|integer|min:1',
-        ]);
-
         try {
-            $this->cartService->updateQuantity($variantId, $request->quantity);
+            $this->cartService->updateQuantity($variantId, $request->validated()['quantity']);
+
             return back()->with('toast_success', 'Keranjang diperbarui.');
-            
-        } catch (\Illuminate\Validation\ValidationException $e) {
+
+        } catch (ValidationException $e) {
             return back()->with('toast_error', 'Stok tidak mencukupi.');
         }
     }
@@ -65,6 +66,7 @@ class CartController extends Controller
     public function destroy($variantId): RedirectResponse
     {
         $this->cartService->removeFromCart($variantId);
+
         return back()->with('toast_success', 'Item dihapus dari keranjang.');
     }
 }

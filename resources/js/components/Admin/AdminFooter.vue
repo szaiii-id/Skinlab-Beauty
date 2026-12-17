@@ -1,15 +1,20 @@
 <script setup lang="ts">
+const year = new Date().getFullYear();
 </script>
 
 <template>
-    <footer class="border-t border-gray-100 bg-white/50 py-6 px-8 mt-auto">
-        <div class="flex flex-col md:flex-row justify-between items-center gap-4">
-            
-            <div class="text-xs text-gray-400 font-medium">
-                &copy; {{ new Date().getFullYear() }} <span class="text-pink-600 font-bold">Skin Lab Beauty</span>. 
-                <span class="hidden sm:inline">All rights reserved.</span>
-            </div>
-
+    <footer
+        class="mt-auto border-t border-line bg-surface px-4 py-5 sm:px-6 lg:px-8"
+    >
+        <div
+            class="mx-auto flex w-full max-w-[1400px] flex-col items-center justify-between gap-2 text-xs text-ink-soft sm:flex-row"
+        >
+            <p>
+                &copy; {{ year }}
+                <span class="font-semibold text-brand-700">Skinlab Beauty</span>
+                · Pusat Admin
+            </p>
+            <p>Semua hak dilindungi.</p>
         </div>
     </footer>
 </template>

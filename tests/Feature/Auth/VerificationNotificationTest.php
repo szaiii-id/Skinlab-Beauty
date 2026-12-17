@@ -3,31 +3,32 @@
 namespace Tests\Feature\Auth;
 
 use App\Models\User;
-use Illuminate\Auth\Notifications\VerifyEmail;
+use App\Models\VerificationCode;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 
 class VerificationNotificationTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_sends_verification_notification(): void
+    public function test_sends_a_new_verification_code(): void
     {
-        Notification::fake();
+        Mail::fake();
 
         $user = User::factory()->unverified()->create();
 
         $this->actingAs($user)
+            ->withSession(['verification_email' => $user->email])
             ->post(route('verification.send'))
-            ->assertRedirect(route('home'));
+            ->assertSessionHasNoErrors();
 
-        Notification::assertSentTo($user, VerifyEmail::class);
+        $this->assertSame(1, VerificationCode::where('user_id', $user->id)->count());
     }
 
-    public function test_does_not_send_verification_notification_if_email_is_verified(): void
+    public function test_does_not_send_a_code_when_the_email_is_already_verified(): void
     {
-        Notification::fake();
+        Mail::fake();
 
         $user = User::factory()->create();
 
@@ -35,6 +36,6 @@ class VerificationNotificationTest extends TestCase
             ->post(route('verification.send'))
             ->assertRedirect(route('dashboard', absolute: false));
 
-        Notification::assertNothingSent();
+        $this->assertSame(0, VerificationCode::where('user_id', $user->id)->count());
     }
 }

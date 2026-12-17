@@ -35,13 +35,19 @@ return [
         ],
     ],
 
-    'fcm' => [
-        'token' => env('FCM_TOKEN'), 
-        'driver' => 'file', // Kita paksa baca file JSON
+    /*
+    | Path to the Firebase service-account JSON used to obtain FCM access
+    | tokens on the server. The file contains a private key: keep it outside
+    | the web root, never commit it, and restrict its permissions to the
+    | application user only (chmod 600).
+    */
+    'firebase' => [
+        'credentials' => env('FIREBASE_CREDENTIALS_PATH', storage_path('app/firebase_credentials.json')),
     ],
 
-    'firebase' => [
-        'credentials' => storage_path('app/firebase_credentials.json'),
+    'komerce' => [
+        'webhook_token' => env('KOMERCE_WEBHOOK_TOKEN'),
+        'base_url' => env('KOMERCE_API_BASE_URL', 'https://api-sandbox.collaborator.komerce.id/order/api/v1'),
     ],
 
 ];

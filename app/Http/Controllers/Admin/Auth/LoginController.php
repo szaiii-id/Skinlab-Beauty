@@ -15,6 +15,7 @@ class LoginController extends Controller
         if (Auth::guard('admin')->check()) {
             return redirect()->route('admin.dashboard');
         }
+
         return Inertia::render('Admin/Auth/Login');
     }
 

@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Resources\ProductResource;
-use App\Services\ProductService;
+use App\Services\Catalog\ProductService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -23,6 +23,7 @@ class ProductController extends Controller
     public function index(): JsonResponse
     {
         $products = $this->productService->getAllProducts();
+
         return ProductResource::collection($products)->response()->setStatusCode(200);
 
     }
@@ -40,15 +41,15 @@ class ProductController extends Controller
     public function show(int $id): JsonResponse
     {
         $product = $this->productService->getProductById($id);
-        
-        if(!$product) {
+
+        if (! $product) {
             return response()->json(['message' => 'Product not found'], 404);
         }
 
         return (new ProductResource($product))->response()->setStatusCode(200);
     }
     //
-     // /**
+    // /**
     //  * Update the specified resource in storage.
     //  */
     // public function update(Request $request, string $id)

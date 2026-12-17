@@ -38,8 +38,8 @@ return new class extends Migration
             $table->id();
             $table->foreignId('stock_opname_id')->constrained('stock_opnames')->cascadeOnDelete();
             // Relasi ke tabel Anda:
-            $table->foreignId('product_variant_id')->constrained('product_variants'); 
-            
+            $table->foreignId('product_variant_id')->constrained('product_variants');
+
             $table->integer('system_qty'); // Stok komputer saat opname dimulai (Snapshot)
             $table->integer('physical_qty')->nullable(); // Stok fisik (Inputan user)
             $table->timestamps();

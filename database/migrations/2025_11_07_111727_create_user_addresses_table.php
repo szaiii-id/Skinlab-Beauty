@@ -1,4 +1,5 @@
 <?php
+
 // [file name]: database/migrations/2024_01_15_000000_create_user_addresses_tables.php
 
 use Illuminate\Database\Migrations\Migration;

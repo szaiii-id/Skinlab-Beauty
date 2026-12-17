@@ -7,6 +7,43 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/*
+  Clinical-clean brand tokens (see DESIGN.md).
+  Components must use these utilities (bg-brand-600, text-ink-soft,
+  border-line, bg-surface-warm, shadow-card) instead of raw hex values.
+*/
+@theme {
+    --color-brand-50: #fff1f2;
+    --color-brand-100: #ffe4e6;
+    --color-brand-200: #fecdd3;
+    --color-brand-300: #fda4af;
+    --color-brand-400: #fb7185;
+    --color-brand-500: #f43f5e;
+    --color-brand-600: #e11d48;
+    --color-brand-700: #be123c;
+
+    --color-surface: #ffffff;
+    --color-surface-warm: #faf9f6;
+    --color-ink: #1c2420;
+    --color-ink-soft: #5b6660;
+    --color-line: #e3e8e3;
+
+    --font-display:
+        'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+
+    /* Editorial serif is reserved for marketing headlines (Home/About/FAQ/legal). */
+    --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+
+    --radius-card: 0.75rem;
+
+    --shadow-card:
+        0 1px 2px rgb(28 36 32 / 0.06), 0 1px 3px rgb(28 36 32 / 0.04);
+    --shadow-raised:
+        0 4px 16px rgb(28 36 32 / 0.08), 0 2px 4px rgb(28 36 32 / 0.05);
+}
+
 @theme inline {
     --font-sans:
         Instrument Sans, ui-sans-serif, system-ui, sans-serif,
@@ -90,76 +127,76 @@
 }
 
 :root {
-    --background: hsl(0 0% 100%);
-    --foreground: hsl(0 0% 3.9%);
+    --background: hsl(45 20% 97%);
+    --foreground: hsl(150 12% 13%);
     --card: hsl(0 0% 100%);
-    --card-foreground: hsl(0 0% 3.9%);
+    --card-foreground: hsl(150 12% 13%);
     --popover: hsl(0 0% 100%);
-    --popover-foreground: hsl(0 0% 3.9%);
-    --primary: hsl(0 0% 9%);
-    --primary-foreground: hsl(0 0% 98%);
-    --secondary: hsl(0 0% 92.1%);
-    --secondary-foreground: hsl(0 0% 9%);
-    --muted: hsl(0 0% 96.1%);
-    --muted-foreground: hsl(0 0% 45.1%);
-    --accent: hsl(0 0% 96.1%);
-    --accent-foreground: hsl(0 0% 9%);
-    --destructive: hsl(0 84.2% 60.2%);
-    --destructive-foreground: hsl(0 0% 98%);
-    --border: hsl(0 0% 92.8%);
-    --input: hsl(0 0% 89.8%);
-    --ring: hsl(0 0% 3.9%);
-    --chart-1: hsl(12 76% 61%);
-    --chart-2: hsl(173 58% 39%);
-    --chart-3: hsl(197 37% 24%);
-    --chart-4: hsl(43 74% 66%);
-    --chart-5: hsl(27 87% 67%);
+    --popover-foreground: hsl(150 12% 13%);
+    --primary: hsl(348 83% 47%);
+    --primary-foreground: hsl(0 0% 100%);
+    --secondary: hsl(350 60% 96%);
+    --secondary-foreground: hsl(150 12% 13%);
+    --muted: hsl(120 8% 94%);
+    --muted-foreground: hsl(150 6% 38%);
+    --accent: hsl(351 100% 97%);
+    --accent-foreground: hsl(150 12% 13%);
+    --destructive: hsl(0 68% 46%);
+    --destructive-foreground: hsl(0 0% 100%);
+    --border: hsl(30 10% 90%);
+    --input: hsl(30 10% 88%);
+    --ring: hsl(348 83% 47%);
+    --chart-1: hsl(348 83% 47%);
+    --chart-2: hsl(350 89% 72%);
+    --chart-3: hsl(40 55% 48%);
+    --chart-4: hsl(200 18% 42%);
+    --chart-5: hsl(14 35% 52%);
     --radius: 0.5rem;
-    --sidebar-background: hsl(0 0% 98%);
-    --sidebar-foreground: hsl(240 5.3% 26.1%);
-    --sidebar-primary: hsl(0 0% 10%);
-    --sidebar-primary-foreground: hsl(0 0% 98%);
-    --sidebar-accent: hsl(0 0% 94%);
-    --sidebar-accent-foreground: hsl(0 0% 30%);
-    --sidebar-border: hsl(0 0% 91%);
-    --sidebar-ring: hsl(217.2 91.2% 59.8%);
-    --sidebar: hsl(0 0% 98%);
+    --sidebar-background: hsl(350 60% 97%);
+    --sidebar-foreground: hsl(150 6% 30%);
+    --sidebar-primary: hsl(348 83% 47%);
+    --sidebar-primary-foreground: hsl(0 0% 100%);
+    --sidebar-accent: hsl(351 80% 93%);
+    --sidebar-accent-foreground: hsl(150 12% 13%);
+    --sidebar-border: hsl(30 10% 90%);
+    --sidebar-ring: hsl(348 83% 47%);
+    --sidebar: hsl(350 60% 97%);
 }
 
 .dark {
-    --background: hsl(0 0% 3.9%);
-    --foreground: hsl(0 0% 98%);
-    --card: hsl(0 0% 3.9%);
-    --card-foreground: hsl(0 0% 98%);
-    --popover: hsl(0 0% 3.9%);
-    --popover-foreground: hsl(0 0% 98%);
-    --primary: hsl(0 0% 98%);
-    --primary-foreground: hsl(0 0% 9%);
-    --secondary: hsl(0 0% 14.9%);
-    --secondary-foreground: hsl(0 0% 98%);
-    --muted: hsl(0 0% 16.08%);
-    --muted-foreground: hsl(0 0% 63.9%);
-    --accent: hsl(0 0% 14.9%);
-    --accent-foreground: hsl(0 0% 98%);
-    --destructive: hsl(0 84% 60%);
-    --destructive-foreground: hsl(0 0% 98%);
-    --border: hsl(0 0% 14.9%);
-    --input: hsl(0 0% 14.9%);
-    --ring: hsl(0 0% 83.1%);
-    --chart-1: hsl(220 70% 50%);
-    --chart-2: hsl(160 60% 45%);
-    --chart-3: hsl(30 80% 55%);
-    --chart-4: hsl(280 65% 60%);
-    --chart-5: hsl(340 75% 55%);
-    --sidebar-background: hsl(0 0% 7%);
-    --sidebar-foreground: hsl(0 0% 95.9%);
-    --sidebar-primary: hsl(360, 100%, 100%);
-    --sidebar-primary-foreground: hsl(0 0% 100%);
-    --sidebar-accent: hsl(0 0% 15.9%);
-    --sidebar-accent-foreground: hsl(240 4.8% 95.9%);
-    --sidebar-border: hsl(0 0% 15.9%);
-    --sidebar-ring: hsl(217.2 91.2% 59.8%);
-    --sidebar: hsl(240 5.9% 10%);
+    --background: hsl(160 10% 9%);
+    --foreground: hsl(130 15% 94%);
+    --card: hsl(160 10% 11%);
+    --card-foreground: hsl(130 15% 94%);
+    --popover: hsl(160 10% 11%);
+    --popover-foreground: hsl(130 15% 94%);
+    --primary: hsl(350 89% 72%);
+    --primary-foreground: hsl(150 20% 10%);
+    --secondary: hsl(150 8% 18%);
+    --secondary-foreground: hsl(130 15% 94%);
+    --muted: hsl(150 8% 17%);
+    --muted-foreground: hsl(140 10% 70%);
+    --accent: hsl(145 12% 22%);
+    --accent-foreground: hsl(130 15% 94%);
+    --destructive: hsl(0 65% 58%);
+    --destructive-foreground: hsl(0 0% 100%);
+    --border: hsl(140 8% 24%);
+    --input: hsl(140 8% 24%);
+    --ring: hsl(350 89% 72%);
+    --chart-1: hsl(350 89% 72%);
+    --chart-2: hsl(348 83% 47%);
+    --chart-3: hsl(40 55% 62%);
+    --chart-4: hsl(200 20% 65%);
+    --chart-5: hsl(14 40% 65%);
+    --sidebar-background: hsl(160 10% 8%);
+    --sidebar-foreground: hsl(140 10% 80%);
+    --sidebar-primary: hsl(350 89% 72%);
+    --sidebar-primary-foreground: hsl(150 20% 10%);
+    --sidebar-accent: hsl(150 10% 18%);
+    --sidebar-accent-foreground: hsl(130 15% 94%);
+    --sidebar-border: hsl(140 8% 22%);
+    --sidebar-ring: hsl(350 89% 72%);
+    --sidebar: hsl(160 10% 8%);
 }
 
 @layer base {
@@ -168,6 +205,10 @@
     }
     body {
         @apply bg-background text-foreground;
+    }
+    ::selection {
+        background: var(--color-brand-100);
+        color: var(--color-ink);
     }
 }
 
@@ -183,4 +224,75 @@
 
 .leaflet-control-container {
     z-index: 2;
+}
+
+/*
+ * Responsive data tables (see DESIGN.md: "Tabel admin desktop → kartu
+ * ringkas di mobile, bukan scroll horizontal").
+ * Usage: add class="responsive-table" to <table> and data-label="..."
+ * to each <td>. Below lg each row becomes a card with label/value
+ * pairs; from lg up the element is a normal full-width table.
+ */
+@media (max-width: 1023.5px) {
+    .responsive-table {
+        display: block;
+        width: 100%;
+    }
+    .responsive-table thead {
+        display: none;
+    }
+    .responsive-table tbody,
+    .responsive-table tr,
+    .responsive-table td {
+        display: block;
+        width: 100%;
+    }
+    .responsive-table tbody tr {
+        border: 1px solid var(--color-line);
+        border-radius: 0.75rem;
+        background: var(--color-surface);
+        padding: 0.5rem 1rem;
+        margin-bottom: 0.75rem;
+        box-shadow: var(--shadow-card);
+    }
+    .responsive-table td {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.375rem 0;
+        text-align: left;
+        border: none;
+    }
+    .responsive-table td[data-label] {
+        justify-content: space-between;
+    }
+    .responsive-table td > * {
+        min-width: 0;
+    }
+    .responsive-table td[data-label]::before {
+        content: attr(data-label);
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--color-ink-soft);
+        text-align: left;
+        flex-shrink: 0;
+    }
+    /* Form tables (editable inputs): label above the field, not beside it. */
+    .responsive-table-form td {
+        display: block;
+        text-align: left;
+    }
+    /* Dense value cells (e.g. multi-stat blocks): label above the value. */
+    .responsive-table td.responsive-table-stack {
+        display: block;
+        text-align: left;
+    }
+    .responsive-table td.responsive-table-stack[data-label]::before {
+        display: block;
+        margin-bottom: 0.375rem;
+    }
+    .responsive-table-form td[data-label]::before {
+        display: block;
+        margin-bottom: 0.375rem;
+    }
 }

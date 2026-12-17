@@ -3,9 +3,8 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Services\RegionService;
+use App\Services\Addresses\RegionService;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 
 class RegionController extends Controller
 {
@@ -21,11 +20,11 @@ class RegionController extends Controller
         try {
             // Ambil dari Redis via Service
             $provinces = $this->regionService->getProvinces();
-            
+
             return response()->json([
                 'success' => true,
                 'data' => $provinces,
-                'message' => 'Provinces retrieved successfully'
+                'message' => 'Provinces retrieved successfully',
             ]);
         } catch (\Exception $e) {
             return response()->json(['success' => false, 'message' => 'Server Error'], 500);
@@ -34,17 +33,17 @@ class RegionController extends Controller
 
     public function getCities($provinceCode): JsonResponse
     {
-        if (!$provinceCode) {
+        if (! $provinceCode) {
             return response()->json(['success' => false, 'message' => 'Province code required'], 400);
         }
 
         try {
             $cities = $this->regionService->getCities($provinceCode);
-            
+
             return response()->json([
                 'success' => true,
                 'data' => $cities,
-                'message' => 'Cities retrieved successfully'
+                'message' => 'Cities retrieved successfully',
             ]);
         } catch (\Exception $e) {
             return response()->json(['success' => false, 'message' => 'Server Error'], 500);
@@ -53,17 +52,17 @@ class RegionController extends Controller
 
     public function getDistricts($cityCode): JsonResponse
     {
-        if (!$cityCode) {
+        if (! $cityCode) {
             return response()->json(['success' => false, 'message' => 'City code required'], 400);
         }
 
         try {
             $districts = $this->regionService->getDistricts($cityCode);
-            
+
             return response()->json([
                 'success' => true,
                 'data' => $districts,
-                'message' => 'Districts retrieved successfully'
+                'message' => 'Districts retrieved successfully',
             ]);
         } catch (\Exception $e) {
             return response()->json(['success' => false, 'message' => 'Server Error'], 500);

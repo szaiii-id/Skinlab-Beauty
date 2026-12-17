@@ -78,7 +78,7 @@ return [
     |
     */
 
-    'locale' => env('APP_LOCALE', 'en'),
+    'locale' => env('APP_LOCALE', 'id'),
 
     'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
 
@@ -117,6 +117,18 @@ return [
     | Supported drivers: "file", "cache"
     |
     */
+
+    /*
+    |--------------------------------------------------------------------------
+    | Staff Seeder Password
+    |--------------------------------------------------------------------------
+    |
+    | Read at seed time only. Leaving it empty falls back to the demo password
+    | in local/testing; production refuses to seed without it.
+    |
+    */
+
+    'admin_seed_password' => env('ADMIN_SEED_PASSWORD'),
 
     'maintenance' => [
         'driver' => env('APP_MAINTENANCE_DRIVER', 'file'),

@@ -3,10 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Order;
-use App\Services\OrderService;
+use App\Services\Orders\OrderService;
 use Illuminate\Http\Request;
-use Midtrans\Config;
-use Midtrans\Notification;
 use Illuminate\Support\Facades\Log;
 
 class PaymentCallbackController extends Controller
@@ -23,73 +21,78 @@ class PaymentCallbackController extends Controller
     }
 
     /**
-     * Handle Incoming Webhook from Midtrans
+     * Handle Incoming Webhook from Midtrans.
+     *
+     * Authenticity is verified with the documented signature:
+     * sha512(order_id . status_code . gross_amount . server_key)
+     * compared in constant time against the payload's signature_key.
+     * The installed SDK's Notification class does not verify the
+     * signature (it only re-fetches status over the API), so the
+     * check is done explicitly here and fails closed.
      */
     public function handle(Request $request)
     {
-        // 1. Setup Midtrans Configuration
-        Config::$serverKey = config('midtrans.server_key');
-        Config::$isProduction = config('midtrans.is_production');
-        Config::$isSanitized = config('midtrans.is_sanitized');
-        Config::$is3ds = config('midtrans.is_3ds');
+        $serverKey = (string) config('midtrans.server_key');
 
-        try {
-            // 2. Parse Notification Instance
-            $notification = new Notification();
-        } catch (\Exception $e) {
-            Log::error("Midtrans Notification Error: " . $e->getMessage());
+        $orderId = (string) $request->input('order_id', '');
+        $statusCode = (string) $request->input('status_code', '');
+        $grossAmount = (string) $request->input('gross_amount', '');
+        $signatureKey = (string) $request->input('signature_key', '');
+
+        $expectedSignature = $serverKey !== ''
+            ? hash('sha512', $orderId.$statusCode.$grossAmount.$serverKey)
+            : '';
+
+        if ($orderId === '' || $statusCode === '' || $grossAmount === ''
+            || $signatureKey === '' || $expectedSignature === ''
+            || ! hash_equals($expectedSignature, $signatureKey)) {
+            Log::warning('Midtrans callback rejected: invalid signature', [
+                'order_id' => $orderId,
+            ]);
+
             return response(['message' => 'Invalid notification signature'], 400);
         }
 
-        // 3. Extract Data
-        $status = $notification->transaction_status;
-        $type = $notification->payment_type;
-        $orderId = $notification->order_id;
-        $fraud = $notification->fraud_status;
+        $status = (string) $request->input('transaction_status', '');
+        $type = (string) $request->input('payment_type', '');
+        $fraud = (string) $request->input('fraud_status', '');
 
-        // 4. Find Order
-        // We use eager loading 'items.productVariant' because if payment failed, 
-        // the Service needs this data to restore stock.
+        // Eager loading mirrors what the service needs: items for
+        // stock restoration on failure, user for point grants.
         $order = Order::with(['items.productVariant', 'user'])
             ->where('order_number', $orderId)
             ->first();
 
-        if (!$order) {
+        if (! $order) {
             Log::warning("Callback received for unknown Order ID: {$orderId}");
+
             return response(['message' => 'Order not found'], 404);
         }
 
         Log::info("Midtrans Callback: Order #{$orderId} Status: [{$status}]");
 
         try {
-            // 5. Determine Logic based on Status
-            if ($status == 'capture') {
-                if ($type == 'credit_card') {
-                    if ($fraud == 'challenge') {
+            if ($status === 'capture') {
+                if ($type === 'credit_card') {
+                    if ($fraud === 'challenge') {
                         $order->update(['payment_status' => 'pending']);
                     } else {
-                        // SUCCESS: Credit Card
                         $this->orderService->processPaymentSuccess($order);
                     }
                 }
-            } 
-            elseif ($status == 'settlement') {
-                // SUCCESS: Bank Transfer, GoPay, QRIS, etc.
+            } elseif ($status === 'settlement') {
                 $this->orderService->processPaymentSuccess($order);
-            } 
-            elseif ($status == 'pending') {
-                // PENDING: Waiting for payment
+            } elseif ($status === 'pending') {
                 $order->update(['payment_status' => 'pending']);
-            } 
-            elseif ($status == 'deny' || $status == 'expire' || $status == 'cancel') {
-                // FAILED: Payment failed or expired
+            } elseif (in_array($status, ['deny', 'expire', 'cancel'], true)) {
                 $this->orderService->processPaymentFailure($order);
             }
 
             return response(['message' => 'OK']);
 
         } catch (\Exception $e) {
-            Log::error("Error processing callback for Order #{$orderId}: " . $e->getMessage());
+            Log::error("Error processing callback for Order #{$orderId}: ".$e->getMessage());
+
             return response(['message' => 'Internal Server Error'], 500);
         }
     }

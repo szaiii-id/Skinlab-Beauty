@@ -2,12 +2,15 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class SkincareRoutine extends Model
 {
+    use HasFactory;
+
     protected $fillable = [
         'user_id',
         'product_id',
@@ -17,7 +20,7 @@ class SkincareRoutine extends Model
         'note',
         'reminder_time',
         'is_reminder_active',
-        'repeat_frequency'
+        'repeat_frequency',
     ];
 
     public function product(): BelongsTo

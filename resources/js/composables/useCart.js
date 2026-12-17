@@ -1,7 +1,6 @@
 import { useForm } from '@inertiajs/vue3';
 
 export function useCart() {
-    
     const form = useForm({
         variant_id: null,
         quantity: 1,
@@ -18,8 +17,8 @@ export function useCart() {
         });
     };
 
-    return { 
+    return {
         addToCart,
-        isAddingToCart: form.processing
+        isAddingToCart: form.processing,
     };
 }

@@ -1,8 +1,8 @@
 import '../css/app.css';
 
 import 'swiper/css';
-import 'swiper/css/pagination'; 
-import 'swiper/css/navigation'; 
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
 
 // --- BAGIAN BARU: KONFIGURASI AXIOS (UNTUK FIX LOGIN/API) ---
 import axios from 'axios';
@@ -17,7 +17,7 @@ declare global {
 window.axios = axios;
 window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
 // Wajib TRUE agar cookie session terbaca di Ngrok/Localhost
-window.axios.defaults.withCredentials = true; 
+window.axios.defaults.withCredentials = true;
 // ------------------------------------------------------------
 
 import { createInertiaApp } from '@inertiajs/vue3';

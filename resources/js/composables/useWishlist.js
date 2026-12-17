@@ -1,16 +1,17 @@
 import { useForm } from '@inertiajs/vue3';
 
 export function useWishlist() {
-    
     const form = useForm({
         product_variant_id: null,
     });
 
     // Helper untuk dispatch event
     const dispatchWishlistUpdate = (count) => {
-        window.dispatchEvent(new CustomEvent('wishlist-updated', { 
-            detail: { count } 
-        }));
+        window.dispatchEvent(
+            new CustomEvent('wishlist-updated', {
+                detail: { count },
+            }),
+        );
     };
 
     const addToWishlist = (variantId, options = {}) => {
@@ -23,7 +24,7 @@ export function useWishlist() {
                 // Trigger update setelah success
                 const newCount = page.props.wishlistCount || 0;
                 dispatchWishlistUpdate(newCount);
-                
+
                 // Panggil callback jika ada
                 if (options.onSuccess) {
                     options.onSuccess(page);
@@ -43,7 +44,7 @@ export function useWishlist() {
                 // Trigger update setelah success
                 const newCount = page.props.wishlistCount || 0;
                 dispatchWishlistUpdate(newCount);
-                
+
                 // Panggil callback jika ada
                 if (options.onSuccess) {
                     options.onSuccess(page);
@@ -53,10 +54,10 @@ export function useWishlist() {
         });
     };
 
-    return { 
+    return {
         addToWishlist,
         removeFromWishlist,
         isAdding: form.processing,
-        isRemoving: form.processing
+        isRemoving: form.processing,
     };
 }

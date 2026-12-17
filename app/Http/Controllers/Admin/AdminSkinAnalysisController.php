@@ -2,12 +2,14 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Events\Skin\SkinCareRecommendedToUser;
 use App\Http\Controllers\Controller;
-use App\Models\UserSkinProfile;
 use App\Models\Product;
 use App\Models\Reward; // <--- WAJIB IMPORT MODEL INI
+use App\Models\UserSkinProfile;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Inertia\Inertia;
 
 class AdminSkinAnalysisController extends Controller
@@ -29,7 +31,7 @@ class AdminSkinAnalysisController extends Controller
         if ($request->filled('search')) {
             $query->whereHas('user', function ($q) use ($request) {
                 $q->where('name', 'like', "%{$request->search}%")
-                  ->orWhere('email', 'like', "%{$request->search}%");
+                    ->orWhere('email', 'like', "%{$request->search}%");
             });
         }
 
@@ -51,7 +53,7 @@ class AdminSkinAnalysisController extends Controller
                 'dry' => UserSkinProfile::where('skin_type', 'Dry Skin')->count(),
                 'combination' => UserSkinProfile::where('skin_type', 'Combination Skin')->count(),
             ],
-            'giftRewards' => $giftRewards // <--- KIRIM KE VUE (Index.vue)
+            'giftRewards' => $giftRewards, // <--- KIRIM KE VUE (Index.vue)
         ]);
     }
 
@@ -60,25 +62,26 @@ class AdminSkinAnalysisController extends Controller
      */
     public function show($id)
     {
-        $profile = UserSkinProfile::with(['user.orders' => function($q) {
+        $profile = UserSkinProfile::with(['user.orders' => function ($q) {
             $q->where('order_status', 'completed')->latest()->limit(5);
         }])->findOrFail($id);
 
-        $products = Product::with(['variants' => function($q) {
-                $q->where('stock', '>', 0);
-            }])
-            ->whereHas('variants', function($q) {
+        $products = Product::with(['variants' => function ($q) {
+            $q->where('stock', '>', 0);
+        }])
+            ->whereHas('variants', function ($q) {
                 $q->where('stock', '>', 0);
             })
             ->get()
-            ->map(function($product) {
-                $variant = $product->variants->first(); 
+            ->map(function ($product) {
+                $variant = $product->variants->first();
+
                 return [
                     'id' => $product->id,
                     'name' => $product->name,
-                    'price' => $variant ? $variant->price : 0, 
+                    'price' => $variant ? $variant->price : 0,
                     'stock' => $product->variants->sum('stock'),
-                    'image_url' => $product->image_url
+                    'image_url' => $product->image_url,
                 ];
             });
 
@@ -93,11 +96,11 @@ class AdminSkinAnalysisController extends Controller
         return Inertia::render('Admin/SkinAnalysis/Show', [
             'profile' => $profile,
             'products' => $products,
-            'giftRewards' => $giftRewards // <--- KIRIM KE VUE (Show.vue)
+            'giftRewards' => $giftRewards, // <--- KIRIM KE VUE (Show.vue)
         ]);
     }
 
-/**
+    /**
      * Send manual product recommendation.
      * UPDATE: Menggunakan withTrashed() agar produk soft-delete tetap bisa dipilih admin.
      */
@@ -105,30 +108,31 @@ class AdminSkinAnalysisController extends Controller
     {
         $request->validate([
             'product_id' => 'required|exists:products,id',
-            'message' => 'required|string|min:10|max:500'
+            'message' => 'required|string|min:10|max:500',
         ]);
 
         try {
             // 1. Ambil Profile & User
-            $profile = \App\Models\UserSkinProfile::with('user')->findOrFail($id);
+            $profile = UserSkinProfile::with('user')->findOrFail($id);
 
             // Cek apakah User-nya masih ada?
-            if (!$profile->user) {
-                return back()->with('error', "Gagal: User pemilik profil ini sudah dihapus.");
+            if (! $profile->user) {
+                return back()->with('error', 'Gagal: User pemilik profil ini sudah dihapus.');
             }
 
             // 2. Ambil Produk (Termasuk yang Soft Delete agar tidak error 404 jika admin memilih produk lama)
             // Hapus check 'is_active' jika kolom itu memang tidak ada di DB
-            $product = \App\Models\Product::withTrashed()->findOrFail($request->product_id);
+            $product = Product::withTrashed()->findOrFail($request->product_id);
 
             // 3. Kirim Notifikasi (Langsung / Realtime)
-            $profile->user->notify(new \App\Notifications\SkinCareRecommendation($product, $request->message));
-            
+            event(new SkinCareRecommendedToUser($profile->user, $product, $request->message));
+
             return back()->with('success', "Recommendation for '{$product->name}' sent to {$profile->user->name} successfully!");
 
-        } catch (\Exception $e) {
-            \Illuminate\Support\Facades\Log::error("Manual Recommend Error: " . $e->getMessage());
-            return back()->with('error', "Terjadi kesalahan sistem: " . $e->getMessage());
+        } catch (\Throwable $e) {
+            Log::error('Manual recommendation failed', ['exception' => $e]);
+
+            return back()->with('error', __('errors.admin_action'));
         }
     }
 
@@ -136,7 +140,7 @@ class AdminSkinAnalysisController extends Controller
     {
         $request->validate([
             'ids' => 'required|array',
-            'ids.*' => 'exists:user_skin_profiles,id'
+            'ids.*' => 'exists:user_skin_profiles,id',
         ]);
 
         $successCount = 0;
@@ -145,10 +149,12 @@ class AdminSkinAnalysisController extends Controller
         DB::beginTransaction();
         try {
             // Ambil data profil user
-            $profiles = \App\Models\UserSkinProfile::with('user')->whereIn('id', $request->ids)->get();
+            $profiles = UserSkinProfile::with('user')->whereIn('id', $request->ids)->get();
 
             foreach ($profiles as $profile) {
-                if (!$profile->user) continue;
+                if (! $profile->user) {
+                    continue;
+                }
 
                 // 1. GENERATE KEYWORDS (Logic Brute Force)
                 $keywords = [];
@@ -158,25 +164,27 @@ class AdminSkinAnalysisController extends Controller
                     $keywords[] = explode(' ', $profile->skin_type)[0];
                 }
                 // B. Dari Concerns
-                if (!empty($profile->skin_concerns)) {
+                if (! empty($profile->skin_concerns)) {
                     foreach ($profile->skin_concerns as $concern) {
                         $clean = trim(explode('/', $concern)[0]);
                         $firstWord = trim(explode(' ', $clean)[0]);
-                        if (strlen($firstWord) > 2) $keywords[] = $firstWord;
+                        if (strlen($firstWord) > 2) {
+                            $keywords[] = $firstWord;
+                        }
                     }
                 }
                 $keywords = array_unique($keywords);
-                
+
                 // Log Keyword (Opsional, boleh dihapus nanti)
-                \Illuminate\Support\Facades\Log::info("Mencari untuk {$profile->user->name}: " . implode(', ', $keywords));
+                Log::info("Mencari untuk {$profile->user->name}: ".implode(', ', $keywords));
 
                 // 2. QUERY PENCARIAN (VERSI FIX: TANPA IS_ACTIVE)
-                $bestProduct = \App\Models\Product::query() // Hapus where is_active
-                    ->whereHas('variants', function($q) {
+                $bestProduct = Product::query() // Hapus where is_active
+                    ->whereHas('variants', function ($q) {
                         // Pastikan stok ada (paksa baca walau soft delete)
                         $q->where('stock', '>', 0)->withTrashed();
                     })
-                    ->where(function($q) use ($keywords) {
+                    ->where(function ($q) use ($keywords) {
                         foreach ($keywords as $word) {
                             // Cari kata kunci di tags
                             $q->orWhere('suitability_tags', 'LIKE', "%{$word}%");
@@ -188,27 +196,29 @@ class AdminSkinAnalysisController extends Controller
                 // 3. EKSEKUSI
                 if ($bestProduct) {
                     $autoMessage = "Hi {$profile->user->name}! Based on your skin profile, we recommend: {$bestProduct->name}.";
-                    
+
                     // Kirim Notifikasi
-                    $profile->user->notify(new \App\Notifications\SkinCareRecommendation($bestProduct, $autoMessage));
-                    
+                    event(new SkinCareRecommendedToUser($profile->user, $bestProduct, $autoMessage));
+
                     $successCount++;
                 } else {
                     $failedCount++;
                 }
             }
-            
+
             DB::commit();
 
             if ($successCount > 0) {
                 return back()->with('success', "Recommendations sent to {$successCount} users!");
             }
-            
-            return back()->with('warning', "No matching products found. (Stock checked)");
 
-        } catch (\Exception $e) {
+            return back()->with('warning', 'No matching products found. (Stock checked)');
+
+        } catch (\Throwable $e) {
             DB::rollBack();
-            return back()->with('error', 'Error: ' . $e->getMessage());
+            Log::error('Bulk recommendation failed', ['exception' => $e]);
+
+            return back()->with('error', __('errors.admin_action'));
         }
     }
 }

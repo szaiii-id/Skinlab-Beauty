@@ -2,7 +2,7 @@
 <html>
 <head>
     <meta charset="utf-8">
-    <title>Verify Your Email - SkinLab Beauty</title>
+    <title>Verifikasi Email - SkinLab Beauty</title>
     <style>
         /* Tambahkan nilai untuk background */
         body { font-family: Arial, sans-serif; background: #f4f4f4; margin: 0; padding: 0; }
@@ -18,22 +18,22 @@
 <body>
     <div class="container">
         <div class="header">
-            <h1>✨ SkinLab Beauty</h1>
-            <p>Verify Your Email</p>
+            <h1>SkinLab Beauty</h1>
+            <p>Verifikasi Email Kamu</p>
         </div>
         
         <div class="content">
-            <p>Hello!</p>
-            <p>Your verification code is:</p>
+            <p>Halo!</p>
+            <p>Kode verifikasi kamu:</p>
             
             <div class="code">{{ $code }}</div>
             
-            <p>This code will expire in <strong>{{ $expires }} minutes</strong>.</p>
-            <p>If you didn't request this, please ignore this email.</p>
+            <p>Kode ini berlaku selama <strong>{{ $expires }} menit</strong>.</p>
+            <p>Jika kamu tidak meminta ini, abaikan saja email ini.</p>
         </div>
         
         <div class="footer">
-            <p>&copy; {{ date('Y') }} SkinLab Beauty. All rights reserved.</p>
+            <p>&copy; {{ date('Y') }} SkinLab Beauty. Semua hak dilindungi.</p>
         </div>
     </div>
 </body>

@@ -21,9 +21,9 @@ return new class extends Migration
 
             // C. Pasang kunci tamu baru dengan aturan "Set Null jika dihapus"
             $table->foreign('product_variant_id')
-                  ->references('id')
-                  ->on('product_variants')
-                  ->nullOnDelete();
+                ->references('id')
+                ->on('product_variants')
+                ->nullOnDelete();
         });
     }
 
@@ -32,7 +32,7 @@ return new class extends Migration
         Schema::table('order_items', function (Blueprint $table) {
             // Kembalikan ke pengaturan awal (Hati-hati, ini bisa error jika ada data null)
             $table->dropColumn('variant_name');
-            
+
             $table->dropForeign(['product_variant_id']);
             $table->unsignedBigInteger('product_variant_id')->nullable(false)->change();
             $table->foreign('product_variant_id')->references('id')->on('product_variants');

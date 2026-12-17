@@ -13,12 +13,17 @@ class OrderReturn extends Model
         'order_id', 'user_id',
         'reason',
         'description',
-        'evidence_file', 
+        'evidence_file',
         'solution',
         'status',
         'admin_note',
         'is_restocked',
     ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 
     public function order()
     {

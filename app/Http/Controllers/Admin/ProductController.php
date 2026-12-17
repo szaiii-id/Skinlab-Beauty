@@ -4,16 +4,18 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Product;
-use App\Services\ProductService;
-use App\Services\BrandService;
-use App\Services\CategoryService;
+use App\Services\Catalog\BrandService;
+use App\Services\Catalog\CategoryService;
+use App\Services\Catalog\ProductService;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
 class ProductController extends Controller
 {
     protected $productService;
+
     protected $brandService;
+
     protected $categoryService;
 
     public function __construct(
@@ -48,7 +50,7 @@ class ProductController extends Controller
             // Kirim data untuk Dropdown
             'brands' => $this->brandService->getAllBrands(), // Pastikan method ini me-return Collection, bukan Paginator
             'categories' => $this->categoryService->getAllCategories(),
-            
+
             // Kirim opsi Tags standar (Sesuai diskusi Poin 3)
             'skinTypes' => ['Oily', 'Dry', 'Combination', 'Sensitive', 'Normal'],
             'skinConcerns' => ['Acne', 'Aging', 'Dullness', 'Dark Spots', 'Pores', 'Redness'],
@@ -68,7 +70,7 @@ class ProductController extends Controller
             'category_id' => 'required|exists:categories,id',
             'thumbnail' => 'nullable|image|max:2048', // Max 2MB
             'suitability_tags' => 'nullable|array',
-            
+
             // Validasi Array Varian
             'variants' => 'required|array|min:1',
             'variants.*.volume' => 'required|string',
@@ -88,9 +90,9 @@ class ProductController extends Controller
                 $variants[$index]['image_file'] = $variantData['image_file'];
             }
         }
-        
+
         // Buang 'variants' dari data induk agar tidak error saat create Product
-        unset($data['variants']); 
+        unset($data['variants']);
 
         $this->productService->createProduct($data, $thumbnail, $variants);
 
@@ -103,7 +105,7 @@ class ProductController extends Controller
     public function edit(string $id)
     {
         // Ambil produk beserta relasinya
-        $product = \App\Models\Product::with(['variants', 'brand', 'category'])->findOrFail($id);
+        $product = Product::with(['variants', 'brand', 'category'])->findOrFail($id);
 
         return Inertia::render('Admin/Product/Create', [
             'product' => $product,
@@ -121,15 +123,15 @@ class ProductController extends Controller
             'description' => 'required|string',
             'brand_id' => 'required|exists:brands,id',
             'category_id' => 'required|exists:categories,id',
-            'thumbnail' => 'nullable|image|max:2048', 
+            'thumbnail' => 'nullable|image|max:2048',
             'suitability_tags' => 'nullable|array',
-            
+
             'variants' => 'required|array|min:1',
-            
+
             // --- TAMBAHAN WAJIB (AGAR ID TIDAK HILANG) ---
-            'variants.*.id' => 'nullable|integer', 
+            'variants.*.id' => 'nullable|integer',
             // ---------------------------------------------
-            
+
             'variants.*.volume' => 'required|string',
             'variants.*.price' => 'required|numeric|min:0',
             'variants.*.stock' => 'required|integer|min:0',
@@ -137,13 +139,13 @@ class ProductController extends Controller
             'variants.*.image_file' => 'nullable|image|max:2048',
             'variants.*.image_url' => 'nullable|string',
         ]);
-        
+
         $product = Product::findOrFail($id);
         $thumbnail = $request->file('thumbnail');
-        
+
         // Ambil variants dari $data (yang sekarang SUDAH ADA ID-nya)
-        $variants = $data['variants']; 
-        
+        $variants = $data['variants'];
+
         // Mapping file gambar varian (tetap sama)
         foreach ($request->variants as $index => $variantData) {
             if (isset($variantData['image_file'])) {
@@ -151,7 +153,7 @@ class ProductController extends Controller
             }
         }
 
-        unset($data['variants']); 
+        unset($data['variants']);
 
         $this->productService->updateProduct($product->id, $data, $thumbnail, $variants);
 
@@ -164,7 +166,7 @@ class ProductController extends Controller
     public function destroy(string $id)
     {
         // Service akan otomatis hapus varian juga (Cascade DB)
-        $this->productService->deleteProduct((int)$id);
+        $this->productService->deleteProduct((int) $id);
 
         return redirect()->back()->with('success', 'Product deleted.');
     }

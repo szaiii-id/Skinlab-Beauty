@@ -4,25 +4,22 @@ namespace App\Http\Controllers\Admin;
 
 use App\Exports\Reports\Sales\SalesReportExport;
 use App\Http\Controllers\Controller;
+use App\Models\BanRequest;
+use App\Models\Order;
+use App\Models\OrderCancellation;
+// Models (Lengkap Sesuai Kode Asli Anda)
+use App\Models\OrderItem;
+use App\Models\OrderReturn;
+use App\Models\ProductVariant;
+use App\Models\Review;
+use App\Models\StockHistory;
+use App\Models\User;
+use App\Models\UserReward;
+use App\Models\UserSkinProfile;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Auth;
-use Carbon\Carbon;
 use Inertia\Inertia;
-
-// Models (Lengkap Sesuai Kode Asli Anda)
-use App\Models\Order;
-use App\Models\OrderItem;
-use App\Models\ProductVariant;
-use App\Models\StockHistory;
-use App\Models\StockOpname;
-use App\Models\User;
-use App\Models\UserSkinProfile;
-use App\Models\Review;
-use App\Models\OrderReturn;
-use App\Models\OrderCancellation;
-use App\Models\UserReward;
-use App\Models\BanRequest;
 use Maatwebsite\Excel\Facades\Excel;
 
 class ReportController extends Controller
@@ -41,7 +38,7 @@ class ReportController extends Controller
             'filters' => [
                 'start_date' => $startDate->format('Y-m-d'),
                 'end_date' => $endDate->format('Y-m-d'),
-            ]
+            ],
         ]);
     }
 
@@ -67,20 +64,25 @@ class ReportController extends Controller
 
     public function export(Request $request)
     {
-        return back()->with('message', 'Export functionality is ready.');
+        $start = $request->get('start_date') ? Carbon::parse($request->get('start_date'))->startOfDay() : Carbon::now()->startOfMonth();
+        $end = $request->get('end_date') ? Carbon::parse($request->get('end_date'))->endOfDay() : Carbon::now()->endOfMonth();
+
+        $fileName = 'laporan-penjualan-'.$start->format('Y-m-d').'-sampai-'.$end->format('Y-m-d').'.xlsx';
+
+        return Excel::download(new SalesReportExport($start->format('Y-m-d'), $end->format('Y-m-d')), $fileName);
     }
 
     // --- CENTRAL LOGIC ---
     private function getEnterpriseData($tab, $start, $end)
     {
         return match ($tab) {
-            'sales'      => $this->getSalesReport($start, $end),
-            'inventory'  => $this->getInventoryReport($start, $end),
-            'customers'  => $this->getCustomerInsights($start, $end),
-            'loyalty'    => $this->getLoyaltyReport($start, $end),
+            'sales' => $this->getSalesReport($start, $end),
+            'inventory' => $this->getInventoryReport($start, $end),
+            'customers' => $this->getCustomerInsights($start, $end),
+            'loyalty' => $this->getLoyaltyReport($start, $end),
             'operations' => $this->getOperationsReport($start, $end),
-            'audit'      => $this->getAuditReport($start, $end),
-            default      => [],
+            'audit' => $this->getAuditReport($start, $end),
+            default => [],
         };
     }
 
@@ -127,35 +129,35 @@ class ReportController extends Controller
     {
         $assetValue = ProductVariant::sum(DB::raw('stock * price'));
         $totalStockCount = ProductVariant::sum('stock');
-        
+
         $lowStockItems = ProductVariant::with('product')
             ->where('stock', '<=', 10)->orderBy('stock', 'asc')->limit(10)->get()
-            ->map(fn($v) => [
-                'name' => $v->product->name . ' (' . $v->volume . ')',
+            ->map(fn ($v) => [
+                'name' => $v->product->name.' ('.$v->volume.')',
                 'sku' => $v->sku, 'stock' => $v->stock,
             ]);
 
-        $soldVariantIds = OrderItem::whereHas('order', function($q) use ($start, $end) {
+        $soldVariantIds = OrderItem::whereHas('order', function ($q) use ($start, $end) {
             $q->whereBetween('created_at', [$start, $end]);
         })->pluck('product_variant_id')->toArray();
 
         $deadStockItems = ProductVariant::with('product')
             ->where('stock', '>', 50)->whereNotIn('id', $soldVariantIds)->limit(10)->get()
-            ->map(fn($v) => [
+            ->map(fn ($v) => [
                 'sku' => $v->sku,
-                'name' => $v->product->name . ' (' . $v->volume . ')',
+                'name' => $v->product->name.' ('.$v->volume.')',
                 'stock' => $v->stock,
-                'value' => $v->stock * $v->price
+                'value' => $v->stock * $v->price,
             ]);
 
         // --- FIX LOGIKA MUTASI ---
         $mutations = StockHistory::with(['productVariant.product']) // Hapus 'order' agar tidak error
             ->whereBetween('created_at', [$start, $end])
             ->latest()->limit(50)->get()
-            ->map(fn($h) => [
+            ->map(fn ($h) => [
                 'date' => $h->created_at->format('d/m/Y H:i'),
-                'item' => $h->productVariant ? $h->productVariant->product->name . ' (' . $h->productVariant->volume . ')' : 'Deleted Item',
-                
+                'item' => $h->productVariant ? $h->productVariant->product->name.' ('.$h->productVariant->volume.')' : 'Deleted Item',
+
                 // TYPE: IN (Hijau) jika +, OUT (Merah) jika -
                 // DI DALAM FILE ReportController.php
                 // Cari bagian ini:
@@ -163,10 +165,10 @@ class ReportController extends Controller
 
                 // GANTI DENGAN INI (3 Kondisi):
                 'type' => $h->qty_change == 0 ? 'MATCH' : ($h->qty_change > 0 ? 'IN' : 'OUT'),
-                
+
                 // REF: Pakai SKU (Bukan Order No agar aman)
-                'ref'  => $h->productVariant ? $h->productVariant->sku : '-',
-                
+                'ref' => $h->productVariant ? $h->productVariant->sku : '-',
+
                 'change' => $h->qty_change > 0 ? '+'.$h->qty_change : $h->qty_change,
                 'current_stock' => $h->current_stock,
             ]);
@@ -190,7 +192,9 @@ class ReportController extends Controller
             if (is_array($decoded)) {
                 foreach ($decoded as $c) {
                     $key = trim(ucwords($c));
-                    if(!empty($key)) $concernsMap[$key] = ($concernsMap[$key] ?? 0) + 1;
+                    if (! empty($key)) {
+                        $concernsMap[$key] = ($concernsMap[$key] ?? 0) + 1;
+                    }
                 }
             }
         }
@@ -206,8 +210,8 @@ class ReportController extends Controller
                 ->orderByDesc('total')
                 ->limit(9)
                 ->get();
-        } catch (\Exception $e) { 
-            $topCities = collect([]); 
+        } catch (\Exception $e) {
+            $topCities = collect([]);
         }
 
         return compact('skinStats', 'topConcerns', 'topCities');
@@ -216,10 +220,10 @@ class ReportController extends Controller
     // 4. LOYALTY (FITUR LAMA ADA: UserReward)
     private function getLoyaltyReport($start, $end)
     {
-        $topSpenders = User::withSum(['orders as total_spent' => function($q) use ($start, $end) {
-                $q->where('order_status', 'completed')->whereBetween('created_at', [$start, $end]);
-            }], 'total_amount')
-            ->withCount(['orders as freq' => function($q) use ($start, $end) {
+        $topSpenders = User::withSum(['orders as total_spent' => function ($q) use ($start, $end) {
+            $q->where('order_status', 'completed')->whereBetween('created_at', [$start, $end]);
+        }], 'total_amount')
+            ->withCount(['orders as freq' => function ($q) use ($start, $end) {
                 $q->where('order_status', 'completed')->whereBetween('created_at', [$start, $end]);
             }])
             ->orderByDesc('total_spent')->limit(10)->get();
@@ -240,7 +244,7 @@ class ReportController extends Controller
     {
         $cancellations = OrderCancellation::whereBetween('created_at', [$start, $end])
             ->select('reason', DB::raw('count(*) as total'))->groupBy('reason')->orderByDesc('total')->get();
-        
+
         $potentialLoss = Order::where('order_status', 'cancelled')->whereBetween('created_at', [$start, $end])->sum('total_amount');
 
         // Kembalikan Data Returns
@@ -261,7 +265,7 @@ class ReportController extends Controller
             ->whereRaw('physical_qty < system_qty')
             ->selectRaw('SUM((system_qty - physical_qty) * product_variants.price) as loss_value')
             ->value('loss_value') ?? 0;
-        
+
         // Kembalikan Ban Requests
         $bannedUsers = BanRequest::whereBetween('created_at', [$start, $end])
             ->with(['user', 'requester', 'reviewer'])

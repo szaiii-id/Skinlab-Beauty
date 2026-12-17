@@ -1,8 +1,9 @@
-<?php 
+<?php
+
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 
 class UserSkinProfile extends Model
 {
@@ -12,7 +13,7 @@ class UserSkinProfile extends Model
         'user_id',
         'skin_type',
         'skin_concerns',
-        'answers_data'
+        'answers_data',
     ];
 
     protected $casts = [

@@ -1,47 +1,62 @@
-<script setup>
+<script setup lang="ts">
+import { formatIDR } from '@/lib/format';
+import type { ShippingRate } from '@/lib/shipping-types';
+import { Check, ChevronDown, TriangleAlert, Truck } from 'lucide-vue-next';
 import { computed, ref, watch } from 'vue';
-import { ChevronDown, Truck, Check, Package } from 'lucide-vue-next';
 
-const props = defineProps({
-    rates: { type: Array, default: () => [] },
-    isLoading: { type: Boolean, default: false },
-    error: { type: String, default: '' },
-    selectedService: { type: Object, default: null },
-    hasAddress: { type: Boolean, default: false }
-});
+const props = withDefaults(
+    defineProps<{
+        rates?: ShippingRate[];
+        isLoading?: boolean;
+        error?: string;
+        selectedService?: ShippingRate | null;
+        hasAddress?: boolean;
+    }>(),
+    {
+        rates: () => [],
+        isLoading: false,
+        error: '',
+        selectedService: null,
+        hasAddress: false,
+    },
+);
 
-const emit = defineEmits(['select-service']);
+const emit = defineEmits<{
+    'select-service': [service: ShippingRate];
+}>();
 
 // State
 const isOpen = ref(false);
 const activeTab = ref('ALL'); // Default tab
 
 // Helper Format
-const formatCurrency = (val) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(val);
 
 // 1. Get Unique Courier Names for Tabs
 const availableCouriers = computed(() => {
-    const couriers = new Set(props.rates.map(r => r.courier_name));
+    const couriers = new Set(props.rates.map((r) => r.courier_name));
     return ['ALL', ...Array.from(couriers)];
 });
 
 // 2. Filter Services based on Active Tab
 const filteredRates = computed(() => {
     let list = props.rates;
-    
+
     // Filter by Tab
     if (activeTab.value !== 'ALL') {
-        list = list.filter(r => r.courier_name === activeTab.value);
+        list = list.filter((r) => r.courier_name === activeTab.value);
     }
 
     // Sort by price (Cheapest first)
-    return list.sort((a, b) => a.price - b.price);
+    return [...list].sort((a, b) => Number(a.price) - Number(b.price));
 });
 
 // Watcher: Reset tab when rates change
-watch(() => props.rates, () => {
-    activeTab.value = 'ALL';
-});
+watch(
+    () => props.rates,
+    () => {
+        activeTab.value = 'ALL';
+    },
+);
 
 // Actions
 const toggleDropdown = () => {
@@ -49,130 +64,202 @@ const toggleDropdown = () => {
     isOpen.value = !isOpen.value;
 };
 
-const selectOption = (service) => {
+const selectOption = (service: ShippingRate) => {
     emit('select-service', service);
     isOpen.value = false;
 };
 
-const setActiveTab = (courierName) => {
+const setActiveTab = (courierName: string) => {
     activeTab.value = courierName;
 };
 </script>
 
 <template>
-    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 relative">
-        <h2 class="text-lg font-semibold text-gray-900 mb-4">Shipping Method</h2>
-        
-        <div v-if="isLoading" class="py-6 text-center bg-gray-50 rounded-lg border border-dashed border-gray-200">
-            <div class="animate-spin rounded-full h-6 w-6 border-b-2 border-rose-600 mx-auto mb-2"></div>
-            <p class="text-gray-500 text-xs font-medium">Checking courier availability...</p>
+    <div
+        class="relative rounded-lg border border-gray-200 bg-white p-6 shadow-sm"
+    >
+        <h2 class="mb-4 text-lg font-semibold text-gray-900">
+            Metode Pengiriman
+        </h2>
+
+        <div
+            v-if="isLoading"
+            class="rounded-lg border border-dashed border-gray-200 bg-gray-50 py-6 text-center"
+        >
+            <div
+                class="mx-auto mb-2 h-6 w-6 animate-spin rounded-full border-b-2 border-brand-600"
+            ></div>
+            <p class="text-xs font-medium text-gray-500">
+                Memeriksa ketersediaan kurir…
+            </p>
         </div>
 
-        <div v-else-if="error" class="p-3 bg-red-50 text-red-700 text-sm rounded-lg border border-red-100 flex items-center gap-2">
-            ⚠️ {{ error }}
+        <div
+            v-else-if="error"
+            class="flex items-center gap-2 rounded-lg border border-red-100 bg-red-50 p-3 text-sm text-red-700"
+        >
+            <TriangleAlert class="size-5 shrink-0" aria-hidden="true" />
+            <span>{{ error }}</span>
         </div>
 
-        <div v-else-if="!hasAddress" class="text-gray-400 text-center py-6 border border-dashed rounded-lg bg-gray-50 text-sm">
-            Please select a shipping address first.
+        <div
+            v-else-if="!hasAddress"
+            class="rounded-lg border border-dashed bg-gray-50 py-6 text-center text-sm text-gray-400"
+        >
+            Pilih alamat pengiriman terlebih dahulu.
         </div>
 
         <div v-else class="relative">
-            
-            <button 
+            <button
                 @click="toggleDropdown"
-                class="w-full flex items-center justify-between p-4 bg-white border rounded-xl transition-all duration-200 group focus:outline-none"
-                :class="isOpen ? 'border-rose-500 ring-2 ring-rose-100' : 'border-gray-300 hover:border-rose-400 hover:shadow-sm'"
+                class="group flex w-full items-center justify-between rounded-xl border bg-white p-4 transition-all duration-200 focus:outline-none"
+                :class="
+                    isOpen
+                        ? 'border-brand-600 ring-2 ring-brand-100'
+                        : 'border-gray-300 hover:border-brand-600/60 hover:shadow-sm'
+                "
             >
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-full flex items-center justify-center transition-colors"
-                        :class="selectedService ? 'bg-rose-100 text-rose-600' : 'bg-gray-100 text-gray-500'">
-                        <Truck class="w-5 h-5" />
+                    <div
+                        class="flex h-10 w-10 items-center justify-center rounded-full transition-colors"
+                        :class="
+                            selectedService
+                                ? 'bg-brand-100 text-brand-600'
+                                : 'bg-gray-100 text-gray-500'
+                        "
+                    >
+                        <Truck class="h-5 w-5" />
                     </div>
-                    
+
                     <div v-if="selectedService" class="text-left">
                         <div class="flex items-center gap-2">
-                            <span class="font-bold text-gray-900 text-sm">{{ selectedService.courier_name }}</span>
-                            <span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded border border-gray-200 font-medium">
+                            <span class="text-sm font-bold text-gray-900">{{
+                                selectedService.courier_name
+                            }}</span>
+                            <span
+                                class="rounded border border-gray-200 bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600"
+                            >
                                 {{ selectedService.service_type }}
                             </span>
                         </div>
-                        <p class="text-xs text-gray-500 mt-0.5">
+                        <p class="mt-0.5 text-xs text-gray-500">
                             Estimasi: {{ selectedService.duration }}
                         </p>
                     </div>
                     <div v-else class="text-left">
-                        <p class="font-medium text-gray-700 text-sm">Select Shipping Courier</p>
-                        <p class="text-xs text-gray-400">Choose the best rate for you</p>
+                        <p class="text-sm font-medium text-gray-700">
+                            Pilih Kurir Pengiriman
+                        </p>
+                        <p class="text-xs text-gray-400">
+                            Pilih tarif terbaik untukmu
+                        </p>
                     </div>
                 </div>
 
                 <div class="flex items-center gap-3">
-                    <span v-if="selectedService" class="font-bold text-rose-600 text-sm">
-                        {{ formatCurrency(selectedService.price) }}
+                    <span
+                        v-if="selectedService"
+                        class="text-sm font-bold text-brand-600"
+                    >
+                        {{ formatIDR(selectedService.price) }}
                     </span>
-                    <ChevronDown 
-                        class="w-5 h-5 text-gray-400 transition-transform duration-200" 
+                    <ChevronDown
+                        class="h-5 w-5 text-gray-400 duration-200"
                         :class="{ 'rotate-180': isOpen }"
                     />
                 </div>
             </button>
 
-            <div 
+            <div
                 v-if="isOpen"
-                class="absolute z-50 mt-2 w-full bg-white border border-gray-200 rounded-xl shadow-xl overflow-hidden animate-in fade-in slide-in-from-top-2"
+                class="absolute z-50 mt-2 w-full animate-in overflow-hidden rounded-xl border border-gray-200 bg-white shadow-xl fade-in slide-in-from-top-2"
             >
-                <div class="flex items-center gap-2 p-2 bg-gray-50 border-b border-gray-100 overflow-x-auto no-scrollbar">
-                    <button 
-                        v-for="courier in availableCouriers" 
+                <div
+                    class="no-scrollbar flex items-center gap-2 overflow-x-auto border-b border-gray-100 bg-gray-50 p-2"
+                >
+                    <button
+                        v-for="courier in availableCouriers"
                         :key="courier"
                         @click.stop="setActiveTab(courier)"
-                        class="px-3 py-1.5 text-xs font-bold rounded-lg transition-all whitespace-nowrap border"
-                        :class="activeTab === courier 
-                            ? 'bg-rose-600 text-white border-rose-600 shadow-sm' 
-                            : 'bg-white text-gray-600 border-gray-200 hover:border-rose-300 hover:text-rose-600'"
+                        class="rounded-lg border px-3 py-1.5 text-xs font-bold whitespace-nowrap transition-all"
+                        :class="
+                            activeTab === courier
+                                ? 'border-brand-600 bg-brand-600 text-white shadow-sm'
+                                : 'border-gray-200 bg-white text-gray-600 hover:border-brand-300 hover:text-brand-600'
+                        "
                     >
-                        {{ courier }}
+                        {{ courier === 'ALL' ? 'Semua' : courier }}
                     </button>
                 </div>
 
-                <div class="max-h-64 overflow-y-auto custom-scrollbar">
-                    <div v-if="filteredRates.length === 0" class="p-6 text-center text-gray-400 text-xs">
-                        No services available for this courier.
+                <div class="custom-scrollbar max-h-64 overflow-y-auto">
+                    <div
+                        v-if="filteredRates.length === 0"
+                        class="p-6 text-center text-xs text-gray-400"
+                    >
+                        Tidak ada layanan untuk kurir ini.
                     </div>
 
-                    <div 
-                        v-for="service in filteredRates" 
+                    <div
+                        v-for="service in filteredRates"
                         :key="service.id"
                         @click="selectOption(service)"
-                        class="px-4 py-3 cursor-pointer transition-colors border-b border-gray-50 last:border-0 flex justify-between items-center group hover:bg-rose-50/50"
+                        class="group flex cursor-pointer items-center justify-between border-b border-gray-50 px-4 py-3 transition-colors last:border-0 hover:bg-brand-50/50"
                     >
                         <div class="flex items-center gap-3">
-                            <div class="w-8 h-8 rounded-lg flex items-center justify-center text-[10px] font-bold uppercase tracking-tighter"
-                                :class="selectedService?.id === service.id ? 'bg-rose-100 text-rose-700' : 'bg-gray-100 text-gray-500'">
+                            <div
+                                class="flex h-8 w-8 items-center justify-center rounded-lg text-xs font-bold tracking-tighter uppercase"
+                                :class="
+                                    selectedService?.id === service.id
+                                        ? 'bg-brand-100 text-brand-700'
+                                        : 'bg-gray-100 text-gray-500'
+                                "
+                            >
                                 {{ service.courier_name.substring(0, 3) }}
                             </div>
 
                             <div>
-                                <p class="text-sm font-bold text-gray-800" :class="{'text-rose-700': selectedService?.id === service.id}">
+                                <p
+                                    class="text-sm font-bold text-gray-800"
+                                    :class="{
+                                        'text-brand-700':
+                                            selectedService?.id === service.id,
+                                    }"
+                                >
                                     {{ service.service_type }}
                                 </p>
-                                <p class="text-[10px] text-gray-500">Est: {{ service.duration }}</p>
+                                <p class="text-xs text-gray-500">
+                                    Est: {{ service.duration }}
+                                </p>
                             </div>
                         </div>
-                        
+
                         <div class="text-right">
-                            <p class="text-sm font-bold text-gray-700" :class="{'text-rose-600': selectedService?.id === service.id}">
-                                {{ formatCurrency(service.price) }}
+                            <p
+                                class="text-sm font-bold text-gray-700"
+                                :class="{
+                                    'text-brand-600':
+                                        selectedService?.id === service.id,
+                                }"
+                            >
+                                {{ formatIDR(service.price) }}
                             </p>
-                            <span v-if="selectedService?.id === service.id" class="text-[10px] text-rose-600 flex items-center justify-end gap-1">
-                                Selected <Check class="w-3 h-3" />
+                            <span
+                                v-if="selectedService?.id === service.id"
+                                class="flex items-center justify-end gap-1 text-xs text-brand-600"
+                            >
+                                Selected <Check class="h-3 w-3" />
                             </span>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div v-if="isOpen" @click="isOpen = false" class="fixed inset-0 z-40 cursor-default bg-transparent"></div>
+            <div
+                v-if="isOpen"
+                @click="isOpen = false"
+                class="fixed inset-0 z-40 cursor-default bg-transparent"
+            ></div>
         </div>
     </div>
 </template>

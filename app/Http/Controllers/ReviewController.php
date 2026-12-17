@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Exceptions\DomainException;
 use App\Http\Requests\StoreReviewRequest;
 use App\Services\ReviewService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 
 class ReviewController extends Controller
 {
@@ -26,11 +28,17 @@ class ReviewController extends Controller
             // Delegate logic to Service
             $this->reviewService->submitReview(Auth::user(), $request->validated());
 
-            return back()->with('toast_success', 'Review submitted! Points added to your account.');
+            return back()->with('toast_success', 'Ulasan terkirim. Poin sudah ditambahkan ke akun Anda.');
 
-        } catch (\Exception $e) {
-            // Handle Business Logic Errors (Duplicate, Not Completed, etc)
+        } catch (DomainException $e) {
             return back()->with('toast_error', $e->getMessage());
+        } catch (\Throwable $e) {
+            Log::error('Review submission failed', [
+                'user_id' => Auth::id(),
+                'exception' => $e,
+            ]);
+
+            return back()->with('toast_error', __('errors.review'));
         }
     }
 }

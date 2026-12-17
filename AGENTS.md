@@ -7,28 +7,56 @@ treat this file as the setup source of truth, and `docs/refactor/` as the refact
 
 - First setup: `composer run setup` (deps, `.env`, key, migrate, build).
 - Dev all-in-one: `composer run dev` (artisan serve + queue:listen + pail + vite).
-- Docker: `vendor/bin/sail up -d`, then `vendor/bin/sail artisan ...` / `vendor/bin/sail npm ...`.
-  Sail is installed; there is no `compose.yaml` in the repo yet (see `docs/refactor/01-fondasi-docker.md`).
+- Docker: `compose.yaml` (Sail) is the source of truth — MySQL 8, Redis, Mailpit,
+  plus `queue` and `scheduler` workers. `vendor/bin/sail up -d`, then
+  `vendor/bin/sail artisan ...`. Host DB port is 3307 (`FORWARD_DB_PORT`) to avoid
+  clashes with other local MySQL containers.
 - Build: `npm run build` (Vite + Wayfinder + Tailwind 4).
-- Tests: `composer run test` (= `php artisan test`), or one file:
-  `php artisan test tests/Feature/Auth/AuthenticationTest.php`, or `--filter=AuthenticationTest`.
+- Tests: `composer run test` (= `php artisan test`, MySQL `testing` schema via Sail),
+  or one file: `php artisan test tests/Feature/Auth/AuthenticationTest.php`, or
+  `--filter=AuthenticationTest`.
+- Frontend unit/component: `npm run test:unit` (Vitest; lib tests in
+  `resources/js/lib/*.test.ts`, component tests next to components).
+- E2E smoke: stack up + `npm run build`, then `npm run test:e2e` (Playwright,
+  `e2e/smoke.spec.ts`, guest journeys only).
 - Backend style: `vendor/bin/pint` (rewrites files); read-only check is `vendor/bin/pint --test`.
 - Frontend: `npm run lint` runs ESLint **with `--fix`**; `npm run format` runs Prettier
   **with `--write`**. Read-only check: `npm run format:check`.
-- No typecheck or static-analysis script yet (`vue-tsc`/PHPStan planned, PR 1 fondasi).
+- `npm run typecheck` (`vue-tsc --noEmit`) is at **zero errors repo-wide**
+  and is a CI gate (`linter` workflow). Keep it that way: type new props,
+  refs, and API responses instead of casting to `any`. Shared payload types
+  live in `lib/order-types.ts`, `lib/catalog-types.ts`, `lib/reward-types.ts`,
+  `lib/skin-types.ts`, `lib/report-types.ts`, `lib/address-types.ts`,
+  `lib/shipping-types.ts`, and `lib/admin-types.ts`; the global `route`
+  helper and `window.snap` are declared in `resources/js/types/globals.d.ts`.
+  Do not lower TS strictness globally
+  just to make it pass.
 - Python syntax check for recovered export scripts is not a project script; use `php -l` for PHP files.
 
 ## Architecture
 
-- `routes/web.php` holds customer, admin, and internal API routes; `routes/api.php`
+- `routes/web.php` holds customer, admin, and internal API routes (incl. the
+  public contact form `POST /contact`, throttled + honeypot, stored in
+  `contact_messages` and mailed to `mail.contact_address`; inbox at
+  `/skinlab-center/messages` is super_admin-only); `routes/api.php`
   holds public JSON endpoints plus Midtrans and Komerce webhooks.
 - Admin panel is `/skinlab-center` behind guard `admin`, middleware `role:...`,
   roles `super_admin|warehouse|marketing` (`EnsureAdminRole`).
 - Customer shop routes sit behind `auth` + `verified`. Catalog, cart, and checkout are
   **not** public — guests must register and verify email before browsing.
 - Backend flow: Controller -> FormRequest (only some endpoints) -> Service
-  (`app/Services`) -> Repository (`app/Repositories`, products/brands/categories/banners
-  only) -> Model. Several controllers still contain business logic.
+  -> Repository (`app/Repositories`, catalog only) -> Model. Several controllers
+  still contain business logic. Services are grouped by feature under
+  `app/Services/`: `Orders/`, `Catalog/`, `Rewards/`, `Skin/`, `Customers/`,
+  `Addresses/` (new feature services belong in their group; cross-feature
+  collaborators must be imported explicitly — same-namespace resolution no
+  longer applies across groups). Vendor-integration services (Shipping,
+  Payment, Komerce, Fcm, Geocoding-style clients) stay top-level.
+- Frontend feature grouping: components live in per-feature folders
+  (`components/orders/`, `catalog/`, `rewards/`, `skin/`, `addresses/`);
+  shared/admin-wide components stay at the top level or under
+  `components/Admin/`. New feature components should be grouped by feature
+  folder instead of the flat components root.
 - Shared Inertia props live in `app/Http/Middleware/HandleInertiaRequests.php` and
   run several queries per request. Check it first when frontend data is missing.
 - Frontend: `resources/js/pages`, `layouts`, `components` (67 flat files plus `ui/`
@@ -47,37 +75,39 @@ treat this file as the setup source of truth, and `docs/refactor/` as the refact
   restores it in `OrderService::processPaymentFailure`.
 - Midtrans webhook `POST /api/midtrans-callback` is CSRF-exempt and guards against
   double processing via `payment_status === 'paid'`.
-- Komerce shipping uses a **hardcoded sandbox URL** in `app/Services/ShippingService.php`.
-- Order statuses are not enums: `Order` defines 5 constants but code uses ~13 strings
-  (`pickup_scheduled`, `schedule_pickup`, `cancellation_requested`, `return_requested`,
-  `paid`). Reuse existing values when touching old code; the refactor plan replaces
-  them with PHP enums (PR 2).
+- Komerce base URL comes from `KOMERCE_API_BASE_URL` (defaults to the sandbox
+  endpoint in `config/services.php`); set the production URL in real deployments.
+- Order statuses are a PHP enum (`App\Enums\OrderStatus`, cast on
+  `Order::$order_status`); legacy spellings were normalized by migration.
+  Backend code compares enum cases; DB-level queries may still bind values.
+  `Order::STATUS_*` constants delegate to the enum cases.
 - Image paths: products `products/<slug>-<random10>.webp`, variants
   `products/variants/<SKU>-<random6>.webp`. DB stores the relative path; accessors
   wrap it with `Storage::url()`.
 
 ## Error handling (non-negotiable)
 
-- Never return `$e->getMessage()` to users. 16 legacy call sites still do
-  (list in `docs/refactor/05-error-handling.md`); fix them when you touch them.
-- Business errors should be `App\Exceptions\DomainException` subclasses whose
-  message is user-safe by contract. Everything else renders via `withExceptions()`.
+- Never return `$e->getMessage()` to users, except from a caught
+  `App\Exceptions\DomainException` (its message is user-safe by contract).
+  Everything else renders via `withExceptions()` + `ErrorResponder`, logs the
+  detail, and shows a generic message with the `X-Request-Id`.
 - User-facing error copy belongs in `lang/id/errors.php`, not in controllers.
 - Logs may contain detail; responses may not. Never expose SQLSTATE, file paths,
-  class names, provider payloads, or stack traces. Include the request id instead.
-- `APP_DEBUG` must be false outside local. `.env.example` currently sets `true`.
+  class names, provider payloads, stack traces, or one-time codes.
+- `APP_DEBUG` must be false outside local; `.env.example` sets `false`.
 
 ## Environment gotchas
 
-- Current `.env` uses MariaDB `skinlab_beauty`, Redis for session/cache/queue, and
-  `SCOUT_DRIVER=elastic`. Without Redis most pages fail (`Cache::tags` in observers);
-  without Elasticsearch admin search throws. Both are scheduled for removal/replacement
-  (Docker PR 1; Elastic removal in the same PR).
-- `.env` sets `FILESYSTEM_DISK=public` while `.env.example` says `local`.
-- `public/storage` currently exists as a real empty directory; delete it before
-  `php artisan storage:link` or the command fails and images 404.
-- `phpunit.xml` uses SQLite `:memory:`, but queries rely on MySQL-only SQL
-  (`DATE_FORMAT`, `HOUR`, `FIELD`, `whereJsonContains`). Prefer MySQL for integration tests.
+- Elasticsearch/Scout was removed entirely; admin search uses Eloquent `LIKE`.
+  Redis (session/cache/queue) is still required — without it most pages fail
+  (`Cache::tags` in observers).
+- `.env.example` matches the Sail stack (MySQL host `mysql`, Redis, Mailpit,
+  `FILESYSTEM_DISK=public`).
+- `public/storage` is the `storage:link` symlink. If it exists as a real
+  directory, delete it before `php artisan storage:link` or images 404.
+- `phpunit.xml` uses MySQL (`testing` schema) because queries rely on MySQL-only
+  SQL (`DATE_FORMAT`, `HOUR`, `FIELD`, `whereJsonContains`). Run tests through Sail
+  or provide equivalent MySQL env; SQLite will fail.
 - `routes/console.php` schedules a routine reminder every minute and daily
   notification pruning; run `php artisan schedule:work` to exercise them.
 - Queue driver is Redis; notifications implement `ShouldQueue`, so a worker is required.
@@ -93,28 +123,56 @@ treat this file as the setup source of truth, and `docs/refactor/` as the refact
 
 ## Testing state
 
-- Only 13 test files, all auth/settings/dashboard. 33 tests currently fail because
-  Elasticsearch is down; that is environmental, not a code regression.
-- No Vitest, Vue Test Utils, or Playwright setup yet. Target pyramid:
-  `docs/refactor/04-testing-piramida.md`.
-- Factories exist only for Product, ProductVariant, and User.
+- PHP: 286 tests passing (`php artisan test` via Sail; run inside Sail — the
+  host cannot resolve the MySQL service name), including domain suites
+  for checkout/payment/stock, reward redemption, cart, review/return, admin
+  role matrix, and product contract (`tests/Feature/Domain`), plus regression
+  suites for error handling, order-tracking ownership, and shared Inertia
+  props (`tests/Feature/Errors`, `tests/Feature/Security`). Line coverage
+  baseline 54.84% (Services 84.55%) is ratchet-gated in CI by
+  `scripts/coverage_gate.py`; mutation testing (Infection) on Orders+Rewards
+  baselines at MSI 100% gated at 98 (`infection.json5`); per-feature/role
+  coverage matrix lives in `docs/refactor/08-matrik-cakupan-test.md`.
+- Frontend: 157 Vitest tests (`npm run test:unit`; coverage via
+  `npm run test:coverage`, ratchet thresholds in `vitest.config.ts`) — unit
+  for `lib/format`, `lib/order-status`, and composables (`useSalesChart`,
+  `useAdminOrderSelection/DetailActions`, `useCartPage`, `useTaxonomyCrud`,
+  `useWishlistPage`, `useAboutPage`, `useRegions`, `useProductForm`,
+  `useAddressForm`, `useCustomerOrders`, `useNotificationPolling`), component tests
+  for `ProductCard`, `PaginationLinks`, `CustomerOrderCard`,
+  `WishlistItemDesktopCard`, `DashboardStats`, `AdminOrderStatusTabs`,
+  `AdminOrderTable`, `Checkout/Payment`, plus `lib/copy-guard` (emoji +
+  payment-jargon ban). Playwright: 16 journeys (`e2e/smoke.spec.ts`
+  guest smoke, `e2e/authenticated.spec.ts` login → cart → COD checkout +
+  admin login, `e2e/journeys.spec.ts` register→OTP verify via Mailpit,
+  wrong-OTP rejection, catalog search→wishlist→cart, sold-out negative
+  path, admin stock edit + warehouse denial,
+  `e2e/accessibility.spec.ts` axe WCAG scans against
+  `E2ETestSeeder` fixtures, `e2e/admin-mobile.spec.ts` admin drawer +
+  responsive orders on a 390px viewport; `npm run test:e2e`).
+- Pyramid plan: `docs/refactor/04-testing-piramida.md`; coverage matrix:
+  `docs/refactor/08-matrik-cakupan-test.md`.
+- Factories exist for User, Category, Brand, Product, ProductVariant,
+  UserAddress, Order, OrderItem, Reward, UserReward, OrderReturn, Review.
 
 ## CI reality
 
-- `.github/workflows/*` trigger only on `develop` and `main`, but HEAD branch is
-  `Szaiii`, so CI does not run on the current default branch. The plan creates
-  `main` + `develop` (see `docs/refactor/07-github-workflow.md`).
-- The lint workflow runs Pint and Prettier in write mode with auto-commit disabled,
-  so it never fails on style drift. Do not assume CI enforces formatting.
+- `main` + `develop` exist on the remote; work lands via stacked PRs into
+  `develop` (see `docs/refactor/07-github-workflow.md`).
+- Workflows trigger on `develop`/`main` only: `tests` (PHP/MySQL), `lint`
+  (Pint `--test`, Prettier check, ESLint check, Vitest, build), `e2e`
+  (Playwright journeys with MySQL+Redis+Mailpit services). Style gates are read-only.
 
 ## Conventions
 
-- 0 of 142 PHP files use `declare(strict_types=1)`; comments and messages mix
-  Indonesian and English.
-- `HandleInertiaRequests` still shares `Inspiring::quotes()` boilerplate.
-- Emojis appear in UI copy and debug logs; prefer `lucide-vue-next` via
-  `resources/js/components/Icon.vue`.
-- Seeded admin accounts use password `password123` (`AdminSeeder`); must be rotated.
+- PHP files do not use `declare(strict_types=1)`; comments/messages mix
+  Indonesian and English. User-facing copy should be Indonesian.
+- Emojis were removed from UI copy, notifications, and logs. Use
+  `lucide-vue-next` icons; never emoji as iconography.
+- Brand palette lives in CSS tokens (`resources/css/app.css`, `DESIGN.md`);
+  do not add raw hex colors in components touched by a PR.
+- Admin seeder password comes from `ADMIN_SEED_PASSWORD` (required in
+  production; the local demo fallback must be rotated before any real deploy).
 - Frontend imports use the `@/` alias (`resources/js/`).
 
 ## Before claiming work is done

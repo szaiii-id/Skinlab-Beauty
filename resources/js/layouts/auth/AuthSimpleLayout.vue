@@ -10,12 +10,18 @@ defineProps<{
 
 <template>
     <div
-        class="flex min-h-svh flex-col items-center justify-center gap-6 bg-gradient-to-br from-rose-50 to-pink-50 p-6 md:p-10"
+        class="flex min-h-svh flex-col items-center justify-center gap-6 bg-brand-50 p-6 md:p-10"
     >
-        <div class="absolute inset-0 overflow-hidden pointer-events-none">
-            <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-rose-100/20 to-transparent"></div>
-            <div class="absolute top-0 left-0 w-72 h-72 bg-rose-200/30 rounded-full blur-3xl -translate-y-1/2 -translate-x-1/2"></div>
-            <div class="absolute bottom-0 right-0 w-72 h-72 bg-pink-200/30 rounded-full blur-3xl translate-y-1/2 translate-x-1/2"></div>
+        <div class="pointer-events-none absolute inset-0 overflow-hidden">
+            <div
+                class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-brand-100/20 to-transparent"
+            ></div>
+            <div
+                class="absolute top-0 left-0 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-200/30 blur-3xl"
+            ></div>
+            <div
+                class="absolute right-0 bottom-0 h-72 w-72 translate-x-1/2 translate-y-1/2 rounded-full bg-brand-200/30 blur-3xl"
+            ></div>
         </div>
 
         <div class="relative w-full max-w-2xl">
@@ -23,28 +29,42 @@ defineProps<{
                 <div class="flex flex-col items-center gap-6">
                     <Link
                         :href="home()"
-                        class="flex flex-col items-center gap-4 font-medium group"
+                        class="group flex flex-col items-center gap-4 font-medium"
                     >
-                        <div class="text-center space-y-4">
-                            <div class="text-5xl font-light text-rose-800 tracking-wider bg-gradient-to-r from-rose-700 to-pink-600 bg-clip-text text-transparent">
+                        <div class="space-y-4 text-center">
+                            <div
+                                class="text-5xl font-light tracking-wider text-brand-700"
+                            >
                                 SkinLab
                             </div>
-                            <div class="text-lg text-rose-600/80 font-semibold tracking-widest uppercase letter-spacing-2">
+                            <div
+                                class="letter-spacing-2 text-lg font-semibold tracking-widest text-brand-700 uppercase"
+                            >
                                 B E A U T Y
                             </div>
-                            <div class="w-24 h-1.5 bg-gradient-to-r from-rose-400 to-pink-400 rounded-full mx-auto mt-4"></div>
+                            <div
+                                class="mx-auto mt-4 h-1 w-24 rounded-full bg-brand-600"
+                            ></div>
                         </div>
                     </Link>
-                    
+
                     <div class="space-y-4 text-center">
-                        <h1 class="text-3xl font-light text-rose-800 tracking-wide">{{ title }}</h1>
-                        <p class="text-lg text-rose-600/80 leading-relaxed max-w-md mx-auto">
+                        <h1
+                            class="text-brand-800 text-3xl font-light tracking-wide"
+                        >
+                            {{ title }}
+                        </h1>
+                        <p
+                            class="mx-auto max-w-md text-lg leading-relaxed text-brand-700"
+                        >
                             {{ description }}
                         </p>
                     </div>
                 </div>
-                
-                <div class="bg-white rounded-2xl shadow-2xl border border-rose-100/80 p-10 transition-all duration-300 w-full">
+
+                <div
+                    class="w-full rounded-2xl border border-brand-100/80 bg-white p-10 shadow-2xl transition-all duration-300"
+                >
                     <slot />
                 </div>
             </div>

@@ -16,6 +16,17 @@ class VariantObserver
         $this->clearParentCache($variant);
     }
 
+    /**
+     * Stock changes from order flows use increment()/decrement(), which
+     * fire `updated` but NOT `saved` in Eloquent. Without this listener
+     * the cached product detail/list keeps showing the old stock (and
+     * stale sold-out labels) until the cache TTL expires.
+     */
+    public function updated(ProductVariant $variant): void
+    {
+        $this->clearParentCache($variant);
+    }
+
     public function deleted(ProductVariant $variant): void
     {
         $this->clearParentCache($variant);

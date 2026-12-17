@@ -2,13 +2,13 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
 use App\Models\Admin;
 use App\Models\BanRequest;
+use App\Models\User;
+use Carbon\Carbon;
+use Faker\Factory as Faker;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
-use Faker\Factory as Faker;
-use Carbon\Carbon;
 
 class BanSeeder extends Seeder
 {
@@ -23,12 +23,13 @@ class BanSeeder extends Seeder
         // Sesuai model Anda: Marketing atau Warehouse
         $staffAdmins = Admin::whereIn('role', [Admin::ROLE_MARKETING, Admin::ROLE_WAREHOUSE])->get();
 
-        if (!$superAdmin || $staffAdmins->isEmpty()) {
-            $this->command->error("❌ Data Admin tidak lengkap. Pastikan ada Super Admin dan (Marketing/Warehouse) di tabel admins.");
+        if (! $superAdmin || $staffAdmins->isEmpty()) {
+            $this->command->error('❌ Data Admin tidak lengkap. Pastikan ada Super Admin dan (Marketing/Warehouse) di tabel admins.');
+
             return;
         }
 
-        $this->command->info("🚀 Memulai BanSeeder dengan Role Valid (Marketing/Warehouse)...");
+        $this->command->info('🚀 Memulai BanSeeder dengan Role Valid (Marketing/Warehouse)...');
 
         // 3. Ambil User untuk di-ban (Random 50 orang)
         $users = User::where('is_banned', false)->inRandomOrder()->limit(50)->get();
@@ -43,7 +44,7 @@ class BanSeeder extends Seeder
                 BanRequest::REASON_RETURN_ABUSE,
                 BanRequest::REASON_FRAUD,
                 BanRequest::REASON_TOXIC_BEHAVIOR,
-                BanRequest::REASON_PAYMENT_ISSUE
+                BanRequest::REASON_PAYMENT_ISSUE,
             ]);
 
             // LOGIC REALISTIS: Siapa yang request?
@@ -56,7 +57,7 @@ class BanSeeder extends Seeder
             }
 
             // Fallback: Jika admin spesifik tidak ketemu, pakai staff acak yg ada
-            if (!$requester) {
+            if (! $requester) {
                 $requester = $staffAdmins->random();
             }
 
@@ -75,15 +76,15 @@ class BanSeeder extends Seeder
                     'created_at' => $createdAt,
                     'updated_at' => $createdAt,
                 ];
-            } 
-            
+            }
+
             // --- SKENARIO 2: REJECTED REQUEST (20%) ---
             elseif ($scenario <= 40) {
                 $banRequestsBuffer[] = [
                     'user_id' => $user->id,
                     'requested_by' => $requester->id,
                     'reason' => $reason,
-                    'description' => "User sering membatalkan pesanan.",
+                    'description' => 'User sering membatalkan pesanan.',
                     'evidence' => json_encode(['notes' => 'Chat log attached']),
                     'status' => BanRequest::STATUS_REJECTED,
                     'reviewed_by' => $superAdmin->id, // Direview Super Admin
@@ -97,13 +98,13 @@ class BanSeeder extends Seeder
             // --- SKENARIO 3: APPROVED BAN (60% - User BANNED) ---
             else {
                 $reviewedAt = $createdAt->copy()->addHours(rand(1, 24));
-                
+
                 // Masukkan ke tabel Request
                 $banRequestsBuffer[] = [
                     'user_id' => $user->id,
                     'requested_by' => $requester->id,
                     'reason' => $reason,
-                    'description' => "Pelanggaran berat (TOS Violation).",
+                    'description' => 'Pelanggaran berat (TOS Violation).',
                     'evidence' => json_encode(['notes' => 'Bukti valid']),
                     'status' => BanRequest::STATUS_APPROVED,
                     'reviewed_by' => $superAdmin->id,
@@ -118,16 +119,16 @@ class BanSeeder extends Seeder
                     'is_banned' => true,
                     'banned_at' => $reviewedAt,
                     'ban_reason' => $reason,
-                    'banned_by' => $superAdmin->id
+                    'banned_by' => $superAdmin->id,
                 ]);
             }
         }
 
         // Bulk Insert
-        if (!empty($banRequestsBuffer)) {
+        if (! empty($banRequestsBuffer)) {
             DB::table('ban_requests')->insert($banRequestsBuffer);
         }
 
-        $this->command->info("✅ BanSeeder Selesai. Data request dibuat oleh Marketing & Warehouse.");
+        $this->command->info('✅ BanSeeder Selesai. Data request dibuat oleh Marketing & Warehouse.');
     }
 }

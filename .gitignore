@@ -1,4 +1,5 @@
 /.phpunit.cache
+/build
 /bootstrap/ssr
 /node_modules
 /public/build
@@ -32,4 +33,8 @@ frankenphp
 frankenphp-worker.php
 
 # Local tooling / recovery working files
+/screenshots
+/coverage
 /.serena
+/test-results/
+/playwright-report/

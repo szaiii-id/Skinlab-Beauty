@@ -2,15 +2,14 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\StoreRoutineRequest;
-use App\Models\SkincareRoutine;
 use App\Models\Product;
-use App\Services\SkincareService;
+use App\Models\SkincareRoutine;
+use App\Services\Skin\SkincareService;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Inertia\Inertia;
 use Inertia\Response;
-use Illuminate\Http\RedirectResponse;
 
 class SkincareRoutineController extends Controller
 {
@@ -27,10 +26,10 @@ class SkincareRoutineController extends Controller
 
         // 1. AMBIL DATA ROUTINE (EAGER LOAD SEMUA RELASI)
         $routines = SkincareRoutine::with([
-                'product.brand',        // Load Brand
-                'product.category',     // Load Category
-                'currentMonthCompletion' // Load Checklist
-            ])
+            'product.brand',        // Load Brand
+            'product.category',     // Load Category
+            'currentMonthCompletion', // Load Checklist
+        ])
             ->where('user_id', $user->id)
             ->orderBy('step_order', 'asc')
             ->orderBy('reminder_time', 'asc')
@@ -45,18 +44,18 @@ class SkincareRoutineController extends Controller
             ->select('id', 'name', 'thumbnail', 'brand_id')
             ->limit(50)
             ->get()
-            ->map(function($p) {
+            ->map(function ($p) {
                 return [
                     'id' => $p->id,
                     'name' => $p->name,
                     'image_url' => $p->thumbnail, // Pastikan Accessor di Model Product jalan
-                    'brand_name' => $p->brand ? $p->brand->name : null
+                    'brand_name' => $p->brand ? $p->brand->name : null,
                 ];
             });
 
         return Inertia::render('SkincareRoutine/Index', [
             'routines' => $routines,
-            'storeProducts' => $storeProducts
+            'storeProducts' => $storeProducts,
         ]);
     }
 
@@ -71,10 +70,11 @@ class SkincareRoutineController extends Controller
             'reminder_times' => 'array', // Terima Array
             'is_reminder_active' => 'boolean',
             'repeat_frequency' => 'required|integer',
-            'timezone_input' => 'nullable|string'
+            'timezone_input' => 'nullable|string',
         ]);
 
         $this->skincareService->createRoutine(Auth::user(), $data);
+
         return back()->with('success', 'Routine added successfully!');
     }
 
@@ -88,7 +88,7 @@ class SkincareRoutineController extends Controller
             'reminder_times' => 'array', // TERIMA ARRAY (Bukan single string)
             'is_reminder_active' => 'boolean',
             'repeat_frequency' => 'required|integer',
-            'timezone_input' => 'nullable|string'
+            'timezone_input' => 'nullable|string',
         ]);
 
         // Panggil Service khusus Update Group
@@ -100,6 +100,7 @@ class SkincareRoutineController extends Controller
     public function destroy($id): RedirectResponse
     {
         SkincareRoutine::where('user_id', Auth::id())->findOrFail($id)->delete();
+
         return back()->with('success', 'Routine deleted.');
     }
 
@@ -122,6 +123,7 @@ class SkincareRoutineController extends Controller
     public function toggleCheck($id): RedirectResponse
     {
         $this->skincareService->toggleCompletion(Auth::user(), (int) $id);
+
         return back();
     }
 }

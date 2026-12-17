@@ -2,12 +2,16 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Enums\OrderStatus;
+use App\Events\Orders\ReturnRequestApprovedByAdmin;
+use App\Events\Orders\ReturnRequestRejectedByAdmin;
 use App\Http\Controllers\Controller;
-use App\Models\OrderReturn;
 use App\Models\Order;
+use App\Models\OrderReturn;
 use App\Models\ProductVariant;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Inertia\Inertia;
 
 class AdminReturnController extends Controller
@@ -37,8 +41,8 @@ class AdminReturnController extends Controller
             'returns' => $returns,
             'filters' => [
                 'status' => $status,
-                'search' => $search
-            ]
+                'search' => $search,
+            ],
         ]);
     }
 
@@ -48,12 +52,12 @@ class AdminReturnController extends Controller
     public function show($id)
     {
         $returnRequest = OrderReturn::with([
-            'order.user', 
-            'order.items.productVariant.product'
+            'order.user',
+            'order.items.productVariant.product',
         ])->findOrFail($id);
 
         return Inertia::render('Admin/Returns/Show', [
-            'returnRequest' => $returnRequest
+            'returnRequest' => $returnRequest,
         ]);
     }
 
@@ -65,7 +69,7 @@ class AdminReturnController extends Controller
         $request->validate([
             'action' => 'required|in:approve,reject',
             'admin_note' => 'nullable|string',
-            'restock' => 'boolean' // Menerima input checkbox dari Frontend
+            'restock' => 'boolean', // Menerima input checkbox dari Frontend
         ]);
 
         $returnRequest = OrderReturn::with('order.items')->findOrFail($id);
@@ -73,6 +77,8 @@ class AdminReturnController extends Controller
         if ($returnRequest->status !== 'pending') {
             return back()->with('error', 'This request has already been processed.');
         }
+
+        $eventToDispatch = null;
 
         DB::beginTransaction();
         try {
@@ -86,18 +92,11 @@ class AdminReturnController extends Controller
                 $returnRequest->update([
                     'status' => 'approved',
                     'admin_note' => $request->admin_note,
-                    'is_restocked' => $shouldRestock
+                    'is_restocked' => $shouldRestock,
                 ]);
 
                 // 3. Update Order Status
-                // Gunakan withoutSyncingToSearch untuk mencegah error jika Elasticsearch mati
-                if (method_exists(Order::class, 'withoutSyncingToSearch')) {
-                    Order::withoutSyncingToSearch(function () use ($order) {
-                        $order->update(['order_status' => 'returned']);
-                    });
-                } else {
-                    $order->update(['order_status' => 'returned']);
-                }
+                $order->update(['order_status' => OrderStatus::Returned]);
 
                 // 4. LOGIKA RESTOCK
                 // Hanya jalankan jika Admin mencentang checkbox "Return to Stock?"
@@ -113,42 +112,39 @@ class AdminReturnController extends Controller
                     $message = 'Request approved. Item marked as damaged (No stock restore).';
                 }
 
-                if ($order->user) {
-                    $order->user->notify(new \App\Notifications\ReturnRequestApproved($returnRequest));
-                }
+                $eventToDispatch = new ReturnRequestApprovedByAdmin($returnRequest);
 
             } else {
                 // --- REJECT LOGIC ---
-                
+
                 // 1. Update Return Status
                 $returnRequest->update([
                     'status' => 'rejected',
                     'admin_note' => $request->admin_note,
-                    'is_restocked' => false // Tidak direstock karena ditolak (barang masih di user)
+                    'is_restocked' => false, // Tidak direstock karena ditolak (barang masih di user)
                 ]);
 
                 // 2. Kembalikan Status Order ke Completed
-                if (method_exists(Order::class, 'withoutSyncingToSearch')) {
-                    Order::withoutSyncingToSearch(function () use ($order) {
-                        $order->update(['order_status' => 'completed']);
-                    });
-                } else {
-                    $order->update(['order_status' => 'completed']);
-                }
+                $order->update(['order_status' => OrderStatus::Completed]);
 
                 $message = 'Return request rejected. Order reverted to completed.';
 
-                if ($order->user) {
-                    $order->user->notify(new \App\Notifications\ReturnRequestRejected($returnRequest));
-                }
+                $eventToDispatch = new ReturnRequestRejectedByAdmin($returnRequest);
             }
 
             DB::commit();
+
+            if ($eventToDispatch) {
+                event($eventToDispatch);
+            }
+
             return redirect()->back()->with('success', $message);
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             DB::rollBack();
-            return back()->with('error', 'Error processing return: ' . $e->getMessage());
+            Log::error('Return processing failed', ['exception' => $e]);
+
+            return back()->with('error', __('errors.return'));
         }
     }
 }

@@ -53,7 +53,7 @@ class FortifyServiceProvider extends ServiceProvider
 
         Fortify::registerView(fn () => Inertia::render('auth/Register'));
 
-        // ❌ HAPUS/COMMENT verifyEmailView karena kita pakai custom
+        // HAPUS/COMMENT verifyEmailView karena kita pakai custom
         // Fortify::verifyEmailView(fn () => Inertia::render('auth/VerifyEmail'));
 
         Fortify::twoFactorChallengeView(fn () => Inertia::render('auth/TwoFactorChallenge'));

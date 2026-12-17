@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Events\Reviews\ReviewHiddenByAdmin;
+use App\Events\Reviews\ReviewRepliedByAdmin;
 use App\Http\Controllers\Controller;
 use App\Models\Review;
 use Illuminate\Http\Request;
@@ -20,8 +22,8 @@ class AdminReviewController extends Controller
         $reviews = Review::with(['user', 'product']) // Eager load agar performa cepat
             ->when($search, function ($q) use ($search) {
                 $q->where('comment', 'like', "%{$search}%")
-                  ->orWhereHas('user', fn($u) => $u->where('name', 'like', "%{$search}%"))
-                  ->orWhereHas('product', fn($p) => $p->where('name', 'like', "%{$search}%"));
+                    ->orWhereHas('user', fn ($u) => $u->where('name', 'like', "%{$search}%"))
+                    ->orWhereHas('product', fn ($p) => $p->where('name', 'like', "%{$search}%"));
             })
             ->when($rating !== 'all', function ($q) use ($rating) {
                 return $q->where('rating', $rating);
@@ -34,8 +36,8 @@ class AdminReviewController extends Controller
             'reviews' => $reviews,
             'filters' => [
                 'search' => $search,
-                'rating' => $rating
-            ]
+                'rating' => $rating,
+            ],
         ]);
     }
 
@@ -46,17 +48,17 @@ class AdminReviewController extends Controller
     public function toggleHidden($id)
     {
         $review = Review::findOrFail($id);
-        
+
         // Toggle nilai boolean (true <-> false)
         // Pastikan di database kolomnya 'is_hidden' (sesuai migrasi Anda)
         $review->update([
-            'is_hidden' => !$review->is_hidden
+            'is_hidden' => ! $review->is_hidden,
         ]);
 
         $status = $review->is_hidden ? 'hidden' : 'visible';
 
-        if ($review->is_hidden && $review->user) {
-            $review->user->notify(new \App\Notifications\ReviewHidden($review));
+        if ($review->is_hidden) {
+            event(new ReviewHiddenByAdmin($review));
         }
 
         return back()->with('success', "Review is now {$status}.");
@@ -79,19 +81,17 @@ class AdminReviewController extends Controller
     public function reply(Request $request, $id)
     {
         $request->validate([
-            'reply' => 'required|string|max:1000'
+            'reply' => 'required|string|max:1000',
         ]);
 
         $review = Review::findOrFail($id);
 
         $review->update([
             'admin_reply' => $request->reply,
-            'reply_at' => now()
+            'reply_at' => now(),
         ]);
 
-        if ($review->user) {
-            $review->user->notify(new \App\Notifications\ReviewReplied($review));
-        }
+        event(new ReviewRepliedByAdmin($review));
 
         return back()->with('success', 'Balasan berhasil dikirim.');
     }

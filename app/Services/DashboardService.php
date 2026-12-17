@@ -3,10 +3,10 @@
 namespace App\Services;
 
 use App\Models\Order;
+use App\Models\RoutineCompletion;
+use App\Models\SkincareRoutine;
 use App\Models\User;
 use App\Models\UserReward;
-use App\Models\SkincareRoutine;
-use App\Models\RoutineCompletion;
 use App\Models\UserSkinProfile;
 use Illuminate\Support\Collection;
 
@@ -34,7 +34,7 @@ class DashboardService
         // 2. Hitung Voucher Aktif
         $voucherCount = UserReward::where('user_id', $user->id)
             ->where('is_used', false)
-            ->where(function($q) {
+            ->where(function ($q) {
                 // Opsional: Cek expired jika ada kolom expires_at
                 $q->whereNull('expires_at')->orWhere('expires_at', '>', now());
             })
@@ -48,7 +48,7 @@ class DashboardService
             'voucher_count' => $voucherCount,
             'skin_type' => $skinProfile ? $skinProfile->skin_type : null,
             'routine_progress' => $routineData['percentage'],
-            'routine_count' => $routineData['text_count']
+            'routine_count' => $routineData['text_count'],
         ];
     }
 
@@ -58,24 +58,24 @@ class DashboardService
     private function calculateRoutineProgress(int $userId): array
     {
         $totalRoutines = SkincareRoutine::where('user_id', $userId)->count();
-        
+
         if ($totalRoutines === 0) {
             return ['percentage' => 0, 'text_count' => '0/0'];
         }
 
         // Ambil ID rutin milik user
         $routineIds = SkincareRoutine::where('user_id', $userId)->pluck('id');
-        
+
         // Hitung berapa yang sudah dicentang HARI INI
         $completedToday = RoutineCompletion::whereIn('skincare_routine_id', $routineIds)
             ->where('year_month', now()->format('Y-m'))
             // Pastikan database support JSON query, jika tidak, logic ini harus diubah sedikit
-            ->whereJsonContains('completed_days', (int) now()->day) 
+            ->whereJsonContains('completed_days', (int) now()->day)
             ->count();
 
         return [
             'percentage' => round(($completedToday / $totalRoutines) * 100),
-            'text_count' => "{$completedToday}/{$totalRoutines}"
+            'text_count' => "{$completedToday}/{$totalRoutines}",
         ];
     }
 }

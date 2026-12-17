@@ -10,6 +10,7 @@ class SalesReportExport implements WithMultipleSheets
     use Exportable;
 
     protected $startDate;
+
     protected $endDate;
 
     public function __construct($startDate, $endDate)
@@ -23,7 +24,7 @@ class SalesReportExport implements WithMultipleSheets
         return [
             // Sheet 1: Detail Transaksi
             new DailyTransactionSheet($this->startDate, $this->endDate),
-            
+
             // Sheet 2: Ranking Produk
             new ProductRankSheet($this->startDate, $this->endDate),
         ];

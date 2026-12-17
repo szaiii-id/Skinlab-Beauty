@@ -2,19 +2,21 @@
 
 namespace App\Http\Middleware;
 
-use App\Services\CategoryService;
-use App\Services\BrandService;
-use App\Services\PromoBannerService;
-use App\Services\WhislistService;
-use Illuminate\Foundation\Inspiring;
+use App\Models\BanRequest;
+use App\Models\ContactMessage;
+use App\Models\Order;
+use App\Models\OrderReturn;
+use App\Models\Review;
+use App\Models\SkincareRoutine;
+use App\Models\User;
+use App\Models\UserReward;
+use App\Models\UserSkinProfile;
+use App\Services\Catalog\BrandService;
+use App\Services\Catalog\CategoryService;
+use App\Services\Catalog\PromoBannerService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Inertia\Middleware;
-// IMPORT MODEL LENGKAP
-use App\Models\Order;
-use App\Models\UserReward;
-use App\Models\SkincareRoutine;
-use App\Models\UserSkinProfile; // <--- TAMBAHAN BARU
 
 class HandleInertiaRequests extends Middleware
 {
@@ -27,8 +29,6 @@ class HandleInertiaRequests extends Middleware
 
     public function share(Request $request): array
     {
-        [$message, $author] = str(Inspiring::quotes()->random())->explode('-');
-
         $user = $request->user();
 
         // 1. LOGIKA CART & WISHLIST
@@ -43,7 +43,7 @@ class HandleInertiaRequests extends Middleware
         $hasRoutine = false;
         $hasSkinAnalysis = false; // Default false
 
-        if ($user && $user instanceof \App\Models\User) {
+        if ($user && $user instanceof User) {
             // Order Status
             $activeOrderStatus = Order::where('user_id', $user->id)
                 ->whereIn('order_status', ['pending', 'processing', 'pickup_scheduled', 'shipped'])
@@ -54,7 +54,7 @@ class HandleInertiaRequests extends Middleware
             $hasRewards = UserReward::where('user_id', $user->id)
                 ->where('is_used', false)
                 ->exists();
-            
+
             // Routine (Badge Setup)
             $hasRoutine = SkincareRoutine::where('user_id', $user->id)->exists();
 
@@ -65,61 +65,65 @@ class HandleInertiaRequests extends Middleware
         return [
             ...parent::share($request),
             'name' => config('app.name'),
-            'quote' => ['message' => trim($message), 'author' => trim($author)],
-            
+
             // --- GLOBAL DATA ---
             'categories' => fn () => resolve(CategoryService::class)->getAllCategories(),
             'brands' => fn () => resolve(BrandService::class)->getAllBrands(),
             'promoBanners' => fn () => resolve(PromoBannerService::class)->getActiveBanners(),
-            
+
             // --- COUNTER HEADER ---
             'cartCount' => $cartCount,
             'wishlistCount' => $wishlistCount,
-            
+
             'pendingOrdersCount' => function () use ($request) {
-                if ($request->user() && $request->user() instanceof \App\Models\User) {
-                    return \App\Models\Order::where('user_id', $request->user()->id)
+                if ($request->user() && $request->user() instanceof User) {
+                    return Order::where('user_id', $request->user()->id)
                         ->whereIn('order_status', ['pending', 'paid', 'shipped'])
                         ->count();
                 }
+
                 return 0;
             },
 
             // --- DATA SIDEBAR BADGES (LENGKAP SEMUA FITUR) ---
             'sidebar_badges' => [
-                'cart_count'        => $cartCount,
-                'wishlist_count'    => $wishlistCount,
-                'order_status'      => $activeOrderStatus,
-                'has_rewards'       => $hasRewards,
-                'has_routine'       => $hasRoutine,      // Setup Badge
+                'cart_count' => $cartCount,
+                'wishlist_count' => $wishlistCount,
+                'order_status' => $activeOrderStatus,
+                'has_rewards' => $hasRewards,
+                'has_routine' => $hasRoutine,      // Setup Badge
                 'has_skin_analysis' => $hasSkinAnalysis, // Start Badge (Baru)
             ],
 
-            'counts' => function () use ($user) {
-                if (!$user) return [];
+            // Admin-only operational counters. Customers must never receive
+            // store-wide order/return/ban/review totals.
+            'counts' => function () {
+                if (! Auth::guard('admin')->check()) {
+                    return [];
+                }
 
                 return [
                     'open_orders' => Order::whereIn('order_status', [
-                        'pending',          // COD / Menunggu Konfirmasi
-                        'processing',       // Sudah Bayar / Packing
-                        'schedule_pickup',  // Siap Request Pickup
-                        'pickup_scheduled', // Menunggu Kurir
-                        'PICKUP_SCHEDULED',  // Variasi huruf besar
-                        'cancellation_requested'
+                        'pending',
+                        'processing',
+                        'pickup_scheduled',
+                        'shipped',
+                        'cancellation_requested',
                     ])->count(),
 
-                    'pending_returns' => \App\Models\OrderReturn::where('status', 'pending')->count(),
-                    'pending_bans' => \App\Models\BanRequest::where('status', 'pending')->count(),
-                    'pending_reviews' => \App\Models\Review::whereNull('admin_reply')->count(),
+                    'pending_returns' => OrderReturn::where('status', 'pending')->count(),
+                    'pending_bans' => BanRequest::where('status', 'pending')->count(),
+                    'pending_reviews' => Review::whereNull('admin_reply')->count(),
+                    'pending_messages' => ContactMessage::where('status', 'new')->count(),
                 ];
             },
 
             // --- AUTH ---
             'auth' => [
                 'user' => $user ? (
-                    $user instanceof \App\Models\User 
-                        ? $user->load(['membership', 'skinProfile']) 
-                        : $user 
+                    $user instanceof User
+                        ? $user->load(['membership', 'skinProfile'])
+                        : $user
                 ) : null,
             ],
 

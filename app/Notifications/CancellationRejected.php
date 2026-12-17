@@ -2,16 +2,17 @@
 
 namespace App\Notifications;
 
-use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue; // Wajib agar tidak bikin loading lama
-use Illuminate\Notifications\Messages\MailMessage;
-use Illuminate\Notifications\Notification;
-// Import Custom Channel Anda
 use App\Channels\FcmChannel;
+use Illuminate\Bus\Queueable; // Wajib agar tidak bikin loading lama
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Notifications\Messages\MailMessage;
+// Import Custom Channel Anda
+use Illuminate\Notifications\Notification;
 
 class CancellationRejected extends Notification implements ShouldQueue
 {
     use Queueable;
+
     protected $order;
 
     /**
@@ -38,9 +39,9 @@ class CancellationRejected extends Notification implements ShouldQueue
     public function toFcm($notifiable)
     {
         return [
-            'title' => 'Cancellation Rejected ❌',
-            'body'  => 'Your request to cancel Order #' . $this->order->order_number . ' has been rejected. The order will be processed.',
-            'link'  => url('/user/orders/' . $this->order->id)
+            'title' => 'Pembatalan Ditolak',
+            'body' => 'Permintaan pembatalan Pesanan #'.$this->order->order_number.' ditolak. Pesanan akan tetap diproses.',
+            'link' => url('/user/orders/'.$this->order->id),
         ];
     }
 
@@ -56,12 +57,12 @@ class CancellationRejected extends Notification implements ShouldQueue
 
         return (new MailMessage)
             ->error() // Warna Merah (Penting)
-            ->subject('Update: Cancellation Request Rejected')
-            ->greeting('Hello ' . $notifiable->name . ',')
-            ->line('We are writing to inform you that your request to cancel Order #' . $this->order->order_number . ' has been **REJECTED**.')
-            ->line('**Reason:** ' . $reason)
+            ->subject('Pembaruan: Permintaan Pembatalan Ditolak')
+            ->greeting('Hello '.$notifiable->name.',')
+            ->line('We are writing to inform you that your request to cancel Order #'.$this->order->order_number.' has been **REJECTED**.')
+            ->line('**Reason:** '.$reason)
             ->line('Your order status has been reverted to **Processing** and will be prepared for shipment shortly.')
-            ->action('View Order Details', url('/user/orders/' . $this->order->id))
+            ->action('View Order Details', url('/user/orders/'.$this->order->id))
             ->line('If you have any questions, please contact our support.');
     }
 
@@ -71,11 +72,11 @@ class CancellationRejected extends Notification implements ShouldQueue
     public function toArray($notifiable)
     {
         return [
-            'title'    => 'Cancellation Rejected',
-            'message'  => 'Your cancel request for Order #' . $this->order->order_number . ' was rejected.',
+            'title' => 'Pembatalan Ditolak',
+            'message' => 'Permintaan pembatalan Pesanan #'.$this->order->order_number.' ditolak.',
             'order_id' => $this->order->id,
-            'link'     => '/user/orders/' . $this->order->id,
-            'type'     => 'order_update' // Tipe icon/kategori
+            'link' => '/user/orders/'.$this->order->id,
+            'type' => 'order_update', // Tipe icon/kategori
         ];
     }
 }

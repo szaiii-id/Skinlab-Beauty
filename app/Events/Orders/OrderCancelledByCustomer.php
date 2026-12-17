@@ -1,0 +1,13 @@
+<?php
+
+namespace App\Events\Orders;
+
+use App\Models\Order;
+
+class OrderCancelledByCustomer
+{
+    public function __construct(
+        public Order $order,
+        public string $reason,
+    ) {}
+}

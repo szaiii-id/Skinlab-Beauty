@@ -21,18 +21,18 @@ interface AuthConfigContent {
 const authConfigContent = computed<AuthConfigContent>(() => {
     if (showRecoveryInput.value) {
         return {
-            title: 'Recovery Code',
+            title: 'Kode Pemulihan',
             description:
-                'Please confirm access to your account by entering one of your emergency recovery codes.',
-            toggleText: 'login using an authentication code',
+                'Konfirmasi akses akunmu dengan memasukkan salah satu kode pemulihan darurat.',
+            toggleText: 'masuk dengan kode autentikasi',
         };
     }
 
     return {
-        title: 'Authentication Code',
+        title: 'Kode Autentikasi',
         description:
-            'Enter the authentication code provided by your authenticator application.',
-        toggleText: 'login using a recovery code',
+            'Masukkan kode autentikasi dari aplikasi authenticator kamu.',
+        toggleText: 'masuk dengan kode pemulihan',
     };
 });
 
@@ -53,7 +53,7 @@ const codeValue = computed<string>(() => code.value.join(''));
         :title="authConfigContent.title"
         :description="authConfigContent.description"
     >
-        <Head title="Two-Factor Authentication" />
+        <Head title="Autentikasi Dua Faktor" />
 
         <div class="space-y-6">
             <template v-if="!showRecoveryInput">
@@ -75,7 +75,7 @@ const codeValue = computed<string>(() => code.value.join(''));
                                 v-model="code"
                                 type="number"
                                 otp
-                                class="text-rose-600"
+                                class="text-brand-600"
                             >
                                 <PinInputGroup>
                                     <PinInputSlot
@@ -84,25 +84,25 @@ const codeValue = computed<string>(() => code.value.join(''));
                                         :index="index"
                                         :disabled="processing"
                                         autofocus
-                                        class="border-gray-300 focus:border-rose-500 focus:ring-rose-500"
+                                        class="border-gray-300 focus:border-brand-500 focus:ring-brand-500"
                                     />
                                 </PinInputGroup>
                             </PinInput>
                         </div>
                         <InputError :message="errors.code" />
                     </div>
-                    <Button 
-                        type="submit" 
-                        class="w-full bg-rose-600 hover:bg-rose-700 text-white font-medium py-3 px-4 rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg" 
+                    <Button
+                        type="submit"
+                        class="w-full rounded-lg bg-brand-600 px-4 py-3 font-medium text-white shadow-lg transition-all duration-300 hover:bg-brand-700"
                         :disabled="processing"
                     >
                         Continue
                     </Button>
                     <div class="text-center text-sm text-gray-600">
-                        <span>or you can </span>
+                        <span>atau </span>
                         <button
                             type="button"
-                            class="text-rose-600 hover:text-rose-700 font-medium underline"
+                            class="font-medium text-brand-600 underline hover:text-brand-700"
                             @click="() => toggleRecoveryMode(clearErrors)"
                         >
                             {{ authConfigContent.toggleText }}
@@ -124,22 +124,22 @@ const codeValue = computed<string>(() => code.value.join(''));
                         placeholder="Enter recovery code"
                         :autofocus="showRecoveryInput"
                         required
-                        class="border-gray-300 focus:border-rose-500 focus:ring-rose-500"
+                        class="border-gray-300 focus:border-brand-500 focus:ring-brand-500"
                     />
                     <InputError :message="errors.recovery_code" />
-                    <Button 
-                        type="submit" 
-                        class="w-full bg-rose-600 hover:bg-rose-700 text-white font-medium py-3 px-4 rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg" 
+                    <Button
+                        type="submit"
+                        class="w-full rounded-lg bg-brand-600 px-4 py-3 font-medium text-white shadow-lg transition-all duration-300 hover:bg-brand-700"
                         :disabled="processing"
                     >
                         Continue
                     </Button>
 
                     <div class="text-center text-sm text-gray-600">
-                        <span>or you can </span>
+                        <span>atau </span>
                         <button
                             type="button"
-                            class="text-rose-600 hover:text-rose-700 font-medium underline"
+                            class="font-medium text-brand-600 underline hover:text-brand-700"
                             @click="() => toggleRecoveryMode(clearErrors)"
                         >
                             {{ authConfigContent.toggleText }}

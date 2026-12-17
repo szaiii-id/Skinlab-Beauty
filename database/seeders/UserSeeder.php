@@ -3,9 +3,9 @@
 namespace Database\Seeders;
 
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
-use Carbon\Carbon;
 
 class UserSeeder extends Seeder
 {
@@ -13,31 +13,31 @@ class UserSeeder extends Seeder
     {
         User::unsetEventDispatcher();
 
-        $password = Hash::make('password123'); 
-        
+        $password = Hash::make('password123');
+
         $totalUsers = 50000;
-        $chunkSize = 1000; 
+        $chunkSize = 1000;
 
         $this->command->info("🚀 Memulai seeding {$totalUsers} users (Safe Mode)...");
         $startTime = microtime(true);
 
         for ($i = 0; $i < ($totalUsers / $chunkSize); $i++) {
-            
+
             $users = User::factory()->count($chunkSize)->make([
                 'password' => $password,
                 // Kita tidak set email di sini, biarkan factory yang buat
             ]);
 
-            $users->makeVisible(['password', 'remember_token']); 
-            
+            $users->makeVisible(['password', 'remember_token']);
+
             $usersArray = $users->toArray();
 
             foreach ($usersArray as &$user) {
                 // Manipulasi Tanggal
                 $randomDate = Carbon::now()
-                                ->subDays(rand(0, 730)) 
-                                ->subMinutes(rand(0, 1440))
-                                ->format('Y-m-d H:i:s');
+                    ->subDays(rand(0, 730))
+                    ->subMinutes(rand(0, 1440))
+                    ->format('Y-m-d H:i:s');
 
                 $user['created_at'] = $randomDate;
                 $user['updated_at'] = $randomDate;
@@ -49,7 +49,7 @@ class UserSeeder extends Seeder
             // Gunakan insertOrIgnore agar jika ada email kembar, tidak error/crash
             User::insertOrIgnore($usersArray);
 
-            $this->command->info("✅ Chunk " . ($i + 1) . " selesai.");
+            $this->command->info('✅ Chunk '.($i + 1).' selesai.');
         }
 
         $duration = round(microtime(true) - $startTime, 2);

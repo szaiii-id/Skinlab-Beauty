@@ -10,9 +10,6 @@
     "license": "MIT",
     "require": {
         "php": "^8.2",
-        "babenkoivan/elastic-migrations": "^3.0",
-        "babenkoivan/elastic-scout-driver": "^3.0",
-        "elasticsearch/elasticsearch": "8.11.*",
         "google/apiclient": "^2.18",
         "inertiajs/inertia-laravel": "^2.0",
         "laravel-notification-channels/fcm": "^6.0",
@@ -20,7 +17,6 @@
         "laravel/framework": "^12.0",
         "laravel/octane": "^2.13",
         "laravel/sanctum": "^4.2",
-        "laravel/scout": "^10.22",
         "laravel/tinker": "^2.10.1",
         "laravel/wayfinder": "^0.1.9",
         "laravolt/indonesia": "^0.38.0",
@@ -31,6 +27,8 @@
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
+        "infection/infection": "^0.35.16",
+        "larastan/larastan": "^3.16",
         "laravel/pail": "^1.2.2",
         "laravel/pint": "^1.24",
         "laravel/sail": "^1.41",
@@ -102,7 +100,8 @@
         "sort-packages": true,
         "allow-plugins": {
             "pestphp/pest-plugin": true,
-            "php-http/discovery": true
+            "php-http/discovery": true,
+            "infection/extension-installer": true
         }
     },
     "minimum-stability": "stable",

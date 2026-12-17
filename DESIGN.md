@@ -1,10 +1,12 @@
-# DESIGN.md — Brief Visual Clinical Clean (Target PR 4)
+# DESIGN.md — Visual Clinical Clean
 
-Status: **brief target**, belum diterapkan. Kondisi kode sekarang masih tema grayscale default shadcn (`resources/css/app.css`: `--primary: hsl(0 0% 9%)`) dengan 47 file berisi hex hardcoded. Dokumen ini adalah kontrak untuk PR 4 agar redesign tidak mulai dari selera bebas.
+Status: **aktif di seluruh aplikasi** (batch polish `polish/ui-shell-design-system` menyapu token, shell admin, tabel, dan warna dekoratif). Token brand/surface/ink/line, radius kartu, dan shadow token aktif di `resources/css/app.css` dan dipakai permukaan toko maupun admin. Tabel admin menjadi kartu ringkas di mobile via `.responsive-table` + `data-label` (bukan scroll horizontal). Komponen baru dan yang disentuh wajib memakai token, jangan menambah hex baru. Rencana & audit: `docs/refactor/09-audit-ui-ux.md`, `10-perbaikan-ui-ux.md`, `11-panduan-bahasa-ui.md`.
+
+Dokumen ini adalah kontrak desain agar redesign tidak mulai dari selera bebas.
 
 ## Arah
 
-Clinical clean: permukaan putih/putih kehijauan, sage green sebagai warna brand, netral hangat tipis, tipografi tegas, ruang napas lega, bayangan sangat tipis. Kesan yang dikejar: "klinik skincare yang rapi dan dapat dipercaya", kontras dengan marketplace ramai dan template AI pastel/gradien.
+Clinical clean: permukaan putih bersih, rose sebagai warna brand yang konsisten di storefront dan admin, netral hangat tipis, tipografi tegas, ruang napas lega, bayangan sangat tipis. Hijau hanya untuk status semantik sukses. Kesan yang dikejar: "klinik skincare yang rapi dan dapat dipercaya", kontras dengan marketplace ramai dan template AI pastel/gradien.
 
 Mode permukaan (skill impeccable): katalog & halaman produk = *Persuade* (foto produk asli mendominasi, CTA jelas); checkout, orders, dashboard, admin = *Operate* (scanability, konsistensi, hierarki tabel/form di atas dekorasi).
 
@@ -14,16 +16,17 @@ Nilai di bawah adalah titik awal brief; implementasi PR 4 wajib lolos kontras WC
 
 | Token | Nilai awal | Pemakaian |
 |---|---|---|
-| `--color-brand-600` | sage dalam, mis. `#4C7A5B` | CTA utama, link aktif, indikator terpilih |
-| `--color-brand-700` | `#3E6449` | Hover/pressed CTA |
-| `--color-brand-50` | `#F2F7F2` | Latar seksi lembut, chip terpilih |
+| `--color-brand-600` | rose dalam `#E11D48` | CTA utama, link aktif, indikator terpilih |
+| `--color-brand-700` | `#BE123C` | Hover/pressed CTA |
+| `--color-brand-50` | `#FFF1F2` | Latar seksi lembut, chip terpilih |
 | `--color-surface` | `#FFFFFF` | Kartu, panel |
 | `--color-surface-warm` | `#FAF9F6` | Latar halaman |
 | `--color-ink` | `#1C2420` | Teks utama |
 | `--color-ink-soft` | `#5B6660` | Teks sekunder (wajib lolos 4.5:1 di atas surface) |
 | `--color-line` | `#E3E8E3` | Border tipis |
-| `--color-success/warning/danger/info` | Hijau/kuning/merah/biru token, selalu + ikon + label | Status order/payment/retur (tidak pernah warna sendirian) |
-| `--font-display` | Sans tegas (mulai dari Instrument Sans yang sudah dipakai, naikkan bobot hierarki) | Judul katalog/detail |
+| Semantik status | `emerald-*` sukses · `amber-*` menunggu/peringatan · `red-*` gagal/danger (selalu + ikon + label) | Status order/payment/retur (tidak pernah warna sendirian). Warna dekoratif di luar brand + semantik dilarang (`violet/purple/indigo/blue/sky/cyan/teal/orange`) |
+| `--font-display` | Instrument Sans | Judul aplikasi (admin & customer) |
+| `--font-serif` | Instrument Serif | Hanya heading marketing: Home, About, FAQ, legal |
 | `--font-sans` | Instrument Sans (existing) | Body/UI |
 | `--radius-*` | 0.5rem dasar existing, kartu 0.75rem | Konsisten, tidak campur rounded ekstrem |
 | Shadow | Satu shadow tipis + satu menengah | Hilangkan `shadow-2xl` dekoratif |

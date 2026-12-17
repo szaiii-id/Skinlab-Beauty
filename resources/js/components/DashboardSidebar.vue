@@ -1,38 +1,57 @@
 <script setup lang="ts">
+import MemberCardModal from '@/components/rewards/MemberCardModal.vue';
+import type { SidebarBadges } from '@/lib/admin-types';
+import type { OrderUser } from '@/lib/order-types';
 import { router, usePage } from '@inertiajs/vue3';
-import { computed, ref } from 'vue';
-import { 
-    LayoutDashboard, 
-    Package, 
-    ShoppingCart, 
-    Heart,
+import {
     Calendar,
-    Scan,
+    Crown,
     Gift,
+    Heart,
+    LayoutDashboard,
+    Package,
+    Scan,
+    ShoppingCart,
     User,
-    Crown 
 } from 'lucide-vue-next';
-import MemberCardModal from '@/components/MemberCardModal.vue';
+import { computed, ref } from 'vue';
 
 const page = usePage();
 
 // --- 1. DATA USER ---
-const user = computed(() => page.props.auth.user);
+const user = computed(
+    () =>
+        (page.props.auth as { user?: OrderUser | null } | undefined)?.user ??
+        null,
+);
 const userTier = computed(() => user.value?.membership?.tier || 'Bronze');
 
 // Helper Warna Membership
 const membershipColor = computed(() => {
     switch (userTier.value) {
-        case 'Gold': return 'bg-yellow-100 text-yellow-700 border border-yellow-300';
-        case 'Silver': return 'bg-slate-100 text-slate-600 border border-slate-300';
-        default: return 'bg-orange-50 text-orange-700 border border-orange-200'; 
+        case 'Gold':
+            return 'bg-amber-100 text-amber-700 border border-amber-300';
+        case 'Silver':
+            return 'bg-gray-100 text-gray-600 border border-gray-300';
+        default:
+            return 'bg-amber-50 text-amber-700 border border-amber-200';
     }
 });
 
 const showCard = ref(false);
 
 // --- 2. DATA BADGES (Dari Middleware) ---
-const badges = computed(() => page.props.sidebar_badges || {});
+const badges = computed<SidebarBadges>(
+    () =>
+        (page.props.sidebar_badges as SidebarBadges | undefined) || {
+            cart_count: 0,
+            wishlist_count: 0,
+            order_status: null,
+            has_rewards: false,
+            has_routine: false,
+            has_skin_analysis: false,
+        },
+);
 
 // --- 3. LOGIC ORDER BADGE (BENTUK PILL / LONJONG) ---
 const getOrderBadge = () => {
@@ -40,16 +59,26 @@ const getOrderBadge = () => {
     if (!status) return null;
 
     // Style dasar Pill
-    const baseClass = "px-2 py-0.5 rounded-full font-extrabold uppercase tracking-wider border shadow-sm text-[9px]";
+    const baseClass =
+        'px-2 py-0.5 rounded-full font-extrabold uppercase tracking-wider border shadow-sm text-xs';
 
     if (status === 'shipped') {
-        return { text: 'ON WAY', class: `${baseClass} bg-emerald-100 text-emerald-700 border-emerald-200` };
+        return {
+            text: 'ON WAY',
+            class: `${baseClass} bg-emerald-100 text-emerald-700 border-emerald-200`,
+        };
     }
     if (status === 'pickup_scheduled' || status === 'processing') {
-        return { text: 'PACKING', class: `${baseClass} bg-blue-100 text-blue-700 border-blue-200` };
+        return {
+            text: 'PACKING',
+            class: `${baseClass} bg-brand-100 text-brand-700 border-brand-200`,
+        };
     }
     if (status === 'pending') {
-        return { text: 'UNPAID', class: `${baseClass} bg-orange-100 text-orange-700 border-orange-200` };
+        return {
+            text: 'UNPAID',
+            class: `${baseClass} bg-amber-100 text-amber-700 border-amber-200`,
+        };
     }
     return null;
 };
@@ -58,9 +87,9 @@ const getOrderBadge = () => {
 const getCartBadge = () => {
     const count = badges.value.cart_count;
     if (count > 0) {
-        return { 
-            text: count, 
-            class: "bg-rose-600 text-white font-bold text-[10px] min-w-[18px] h-[18px] flex items-center justify-center rounded-full shadow-sm px-1" 
+        return {
+            text: count,
+            class: 'bg-brand-600 text-white font-bold text-xs min-w-[18px] h-[18px] flex items-center justify-center rounded-full shadow-sm px-1',
         };
     }
     return null;
@@ -70,9 +99,9 @@ const getCartBadge = () => {
 const getWishlistBadge = () => {
     const count = badges.value.wishlist_count;
     if (count > 0) {
-        return { 
-            text: count, 
-            class: "bg-pink-500 text-white font-bold text-[10px] min-w-[18px] h-[18px] flex items-center justify-center rounded-full shadow-sm px-1" 
+        return {
+            text: count,
+            class: 'bg-brand-500 text-white font-bold text-xs min-w-[18px] h-[18px] flex items-center justify-center rounded-full shadow-sm px-1',
         };
     }
     return null;
@@ -82,11 +111,11 @@ const getWishlistBadge = () => {
 const getRoutineBadge = () => {
     // Jika TRUE (sudah punya), return null (badge hilang)
     // Jika FALSE (belum punya), tampilkan "SETUP"
-    if (badges.value.has_routine) return null; 
-    
-    return { 
-        text: 'SETUP', 
-        class: "px-2 py-0.5 rounded-full font-extrabold uppercase tracking-wider border shadow-sm text-[9px] bg-violet-100 text-violet-700 border-violet-200" 
+    if (badges.value.has_routine) return null;
+
+    return {
+        text: 'SETUP',
+        class: 'px-2 py-0.5 rounded-full font-extrabold uppercase tracking-wider border shadow-sm text-xs bg-brand-100 text-brand-700 border-brand-200',
     };
 };
 
@@ -95,18 +124,18 @@ const getAnalysisBadge = () => {
     // Jika TRUE (sudah analisa), return null
     if (badges.value.has_skin_analysis) return null;
 
-    return { 
-        text: 'START', 
-        class: "px-2 py-0.5 rounded-full font-extrabold uppercase tracking-wider border shadow-sm text-[9px] bg-indigo-100 text-indigo-700 border-indigo-200" 
+    return {
+        text: 'START',
+        class: 'px-2 py-0.5 rounded-full font-extrabold uppercase tracking-wider border shadow-sm text-xs bg-brand-100 text-brand-700 border-brand-200',
     };
 };
 
 // --- 8. LOGIKA REWARD BADGE (BENTUK DOT / TITIK) ---
 const getRewardBadge = () => {
     if (badges.value.has_rewards) {
-        return { 
-            text: '', 
-            class: "bg-amber-400 w-2.5 h-2.5 rounded-full shadow-sm" 
+        return {
+            text: '',
+            class: 'bg-amber-400 w-2.5 h-2.5 rounded-full shadow-sm',
         };
     }
     return null;
@@ -115,50 +144,50 @@ const getRewardBadge = () => {
 // --- 9. MENU DEFINITION ---
 const userMenu = computed(() => [
     { label: 'Dashboard', icon: LayoutDashboard, route: '/dashboard' },
-    
-    { 
-        label: 'My Orders', 
-        icon: Package, 
+
+    {
+        label: 'Pesanan Saya',
+        icon: Package,
         route: '/orders',
-        badge: getOrderBadge() 
+        badge: getOrderBadge(),
     },
-    
-    { 
-        label: 'Shopping Cart', 
-        icon: ShoppingCart, 
+
+    {
+        label: 'Keranjang',
+        icon: ShoppingCart,
         route: '/cart',
-        badge: getCartBadge() 
+        badge: getCartBadge(),
     },
-    
-    { 
-        label: 'My Wishlist', 
-        icon: Heart, 
+
+    {
+        label: 'Wishlist Saya',
+        icon: Heart,
         route: '/wishlist',
-        badge: getWishlistBadge() 
+        badge: getWishlistBadge(),
     },
-    
-    { 
-        label: 'Skincare Routine', 
-        icon: Calendar, 
+
+    {
+        label: 'Rutinitas Skincare',
+        icon: Calendar,
         route: '/my-routine',
-        badge: getRoutineBadge() 
+        badge: getRoutineBadge(),
     },
-    
-    { 
-        label: 'Skin Analysis', 
-        icon: Scan, 
+
+    {
+        label: 'Analisis Kulit',
+        icon: Scan,
         route: '/skin-analysis',
-        badge: getAnalysisBadge() 
+        badge: getAnalysisBadge(),
     },
-    
-    { 
-        label: 'Points & Rewards', 
-        icon: Gift, 
+
+    {
+        label: 'Poin & Reward',
+        icon: Gift,
         route: '/rewards',
-        badge: getRewardBadge() 
+        badge: getRewardBadge(),
     },
-    
-    { label: 'My Profile', icon: User, route: '/settings/profile' } 
+
+    { label: 'Profil Saya', icon: User, route: '/settings/profile' },
 ]);
 
 const currentPath = computed(() => page.url);
@@ -170,91 +199,104 @@ const navigateTo = (route: string) => router.get(route);
 </script>
 
 <template>
-    <aside class="hidden lg:flex w-64 bg-white border-r border-rose-200 shadow-sm flex-col h-screen sticky top-0">
-        <div class="p-6 border-b border-rose-100">
-            <div class="text-center cursor-pointer" @click="router.get('/')">
-                <div class="text-2xl font-light text-rose-800 bg-gradient-to-r from-rose-600 to-pink-600 bg-clip-text text-transparent">
-                    SkinLab
-                </div>
-                <div class="text-xs text-rose-500 font-medium tracking-wider uppercase mt-1">
+    <aside
+        class="sticky top-0 hidden h-screen w-64 flex-col border-r border-brand-200 bg-white shadow-sm lg:flex"
+    >
+        <div class="border-b border-brand-100 p-6">
+            <div class="cursor-pointer text-center" @click="router.get('/')">
+                <div class="text-2xl font-semibold text-brand-700">SkinLab</div>
+                <div
+                    class="mt-1 text-xs font-medium tracking-wider text-brand-500 uppercase"
+                >
                     BEAUTY
                 </div>
             </div>
-            
-            <div 
-                class="mt-4 p-3 bg-rose-50 rounded-lg border border-rose-200 cursor-pointer hover:bg-rose-100 hover:shadow-sm transition-all group relative"
+
+            <div
+                class="group relative mt-4 cursor-pointer rounded-lg border border-brand-200 bg-brand-50 p-3 transition-all hover:bg-brand-100 hover:shadow-sm"
                 @click="showCard = true"
             >
-                <div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-10">
+                <div
+                    class="pointer-events-none absolute -top-8 left-1/2 z-10 -translate-x-1/2 rounded bg-gray-800 px-2 py-1 text-xs whitespace-nowrap text-white opacity-0 transition-opacity group-hover:opacity-100"
+                >
                     Klik untuk lihat kartu
-                    <div class="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-gray-800"></div>
+                    <div
+                        class="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-gray-800"
+                    ></div>
                 </div>
 
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 bg-gradient-to-r from-rose-500 to-pink-500 rounded-full flex items-center justify-center text-white font-medium text-lg shrink-0">
-                        {{ user?.name ? user.name.charAt(0).toUpperCase() : 'U' }}
+                    <div
+                        class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-500 text-lg font-medium text-white"
+                    >
+                        {{
+                            user?.name ? user.name.charAt(0).toUpperCase() : 'U'
+                        }}
                     </div>
-                    <div class="flex-1 min-w-0">
-                        <p class="text-sm font-medium text-rose-800 truncate">
+                    <div class="min-w-0 flex-1">
+                        <p class="text-brand-800 truncate text-sm font-medium">
                             {{ user?.name || 'Guest User' }}
                         </p>
-                        <p class="text-xs text-rose-600 truncate mb-1">
+                        <p class="mb-1 truncate text-xs text-brand-600">
                             {{ user?.email || '' }}
                         </p>
-                        
-                        <span 
-                            class="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wide w-fit"
+
+                        <span
+                            class="inline-flex w-fit items-center gap-1 rounded-full px-2 py-0.5 text-xs font-bold tracking-wide uppercase"
                             :class="membershipColor"
                         >
-                            <Crown class="w-3 h-3" /> {{ userTier }}
+                            <Crown class="h-3 w-3" /> {{ userTier }}
                         </span>
                     </div>
                 </div>
             </div>
         </div>
 
-        <nav class="flex-1 flex flex-col space-y-1 p-4 overflow-y-auto">
+        <nav class="flex flex-1 flex-col space-y-1 overflow-y-auto p-4">
             <button
                 v-for="item in userMenu"
                 :key="item.label"
                 @click="navigateTo(item.route)"
                 :class="[
-                    'flex items-center gap-3 px-3 py-3 rounded-lg text-sm font-medium w-full text-left transition-colors relative',
+                    'relative flex w-full items-center gap-3 rounded-lg px-3 py-3 text-left text-sm font-medium transition-colors',
                     isActive(item.route)
-                        ? 'bg-rose-50 text-rose-600 border border-rose-200'
-                        : 'text-gray-700 hover:bg-rose-50 hover:text-rose-600'
+                        ? 'border border-brand-200 bg-brand-50 text-brand-600'
+                        : 'text-gray-700 hover:bg-brand-50 hover:text-brand-600',
                 ]"
             >
-                <component 
-                    :is="item.icon" 
-                    class="w-5 h-5"
-                    :class="isActive(item.route) ? 'text-rose-600' : 'text-gray-500'"
+                <component
+                    :is="item.icon"
+                    class="h-5 w-5"
+                    :class="
+                        isActive(item.route)
+                            ? 'text-brand-600'
+                            : 'text-gray-500'
+                    "
                 />
-                
+
                 <span>{{ item.label }}</span>
-                
-                <div 
+
+                <div
                     v-if="item.badge"
-                    class="ml-auto animate-in fade-in zoom-in duration-300"
+                    class="ml-auto animate-in duration-300 fade-in zoom-in"
                     :class="item.badge.class"
                 >
                     {{ item.badge.text }}
                 </div>
 
-                <div 
+                <div
                     v-if="isActive(item.route) && !item.badge"
-                    class="ml-auto w-2 h-2 bg-rose-500 rounded-full"
+                    class="ml-auto h-2 w-2 rounded-full bg-brand-500"
                 ></div>
             </button>
         </nav>
-        
-        <MemberCardModal 
-            v-if="user"
-            :show="showCard" 
-            :user="user" 
-            :tier="userTier"
-            @close="showCard = false" 
-        />
 
+        <MemberCardModal
+            v-if="user"
+            :show="showCard"
+            :user="user"
+            :tier="userTier"
+            @close="showCard = false"
+        />
     </aside>
 </template>

@@ -1,29 +1,29 @@
-<script setup>
-import { Link, router } from '@inertiajs/vue3';
+<script setup lang="ts">
 import AdminLayout from '@/layouts/AdminLayout.vue';
+import type { StockOpnameRow } from '@/lib/admin-types';
+import { Link, router } from '@inertiajs/vue3';
 import Swal from 'sweetalert2';
 
-const props = defineProps({
-    opnames: Array
-});
+defineProps<{
+    opnames: StockOpnameRow[];
+}>();
 
 // --- ACTION: START SESSION ---
 const startNewSession = () => {
     Swal.fire({
-        title: 'New Stock Audit',
-        text: "System will freeze the current stock levels. Are you ready to start?",
+        title: 'Opname baru',
+        text: 'Sistem akan membekukan stok saat ini. Siap memulai sesi?',
         icon: 'question',
         showCancelButton: true,
-        confirmButtonColor: '#fb7185', // Soft Rose
-        cancelButtonColor: '#94a3b8',  // Soft Slate
-        confirmButtonText: 'Start Session',
-        background: '#fff',
+        cancelButtonText: 'Batal',
+        confirmButtonText: 'Mulai sesi',
         customClass: {
-            popup: 'rounded-3xl font-sans',
-            title: 'text-slate-800',
-            confirmButton: 'rounded-full px-6 shadow-lg',
-            cancelButton: 'rounded-full px-6'
-        }
+            popup: 'rounded-2xl',
+            confirmButton:
+                'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+            cancelButton:
+                'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+        },
     }).then((result) => {
         if (result.isConfirmed) {
             router.post(route('admin.stock-opname.store'));
@@ -32,20 +32,21 @@ const startNewSession = () => {
 };
 
 // --- ACTION: DELETE SESSION ---
-const deleteOpname = (id) => {
+const deleteOpname = (id: number) => {
     Swal.fire({
-        title: 'Delete Session?',
-        text: "Are you sure you want to delete this draft? It cannot be undone.",
+        title: 'Hapus sesi?',
+        text: 'Yakin ingin menghapus draft ini? Tindakan tidak dapat dibatalkan.',
         icon: 'warning',
         showCancelButton: true,
-        confirmButtonColor: '#e11d48', // Red
-        cancelButtonColor: '#64748b',
-        confirmButtonText: 'Yes, Delete',
+        cancelButtonText: 'Batal',
         customClass: {
-            popup: 'rounded-3xl font-sans',
-            confirmButton: 'rounded-full px-6 shadow-lg',
-            cancelButton: 'rounded-full px-6'
-        }
+            popup: 'rounded-2xl',
+            confirmButton:
+                'rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white',
+            cancelButton:
+                'rounded-xl border border-line px-5 py-2.5 text-sm font-semibold text-ink',
+        },
+        confirmButtonText: 'Ya, hapus',
     }).then((result) => {
         if (result.isConfirmed) {
             router.delete(route('admin.stock-opname.destroy', id));
@@ -53,54 +54,94 @@ const deleteOpname = (id) => {
     });
 };
 
-const formatDate = (dateString) => {
+const formatDate = (dateString?: string | null) => {
+    if (!dateString) return '-';
     return new Date(dateString).toLocaleDateString('en-US', {
-        day: 'numeric', month: 'long', year: 'numeric'
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
     });
 };
 </script>
 
 <template>
     <AdminLayout title="Stock Opname">
-        <div class="font-sans text-slate-600 space-y-8">
-            
-            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+        <div class="space-y-8 font-sans text-gray-600">
+            <div
+                class="flex flex-col items-center justify-between gap-6 md:flex-row"
+            >
                 <div>
-                    <h1 class="text-3xl font-bold text-slate-800 tracking-tight">Stock Opname</h1>
-                    <p class="text-slate-500 mt-2 text-lg font-light">Monitor and validate your inventory accuracy.</p>
+                    <h1 class="text-3xl font-bold tracking-tight text-gray-800">
+                        Stock Opname
+                    </h1>
+                    <p class="mt-2 text-lg font-light text-gray-500">
+                        Pantau dan validasi akurasi inventarismu.
+                    </p>
                 </div>
-                
-                <button 
+
+                <button
                     @click="startNewSession"
-                    class="group relative px-8 py-3 bg-gradient-to-r from-rose-400 to-rose-500 text-white rounded-full font-bold shadow-lg shadow-rose-200 hover:shadow-rose-300 transition-all transform hover:-translate-y-1"
+                    class="group relative rounded-full bg-brand-600 px-8 py-3 font-bold text-white shadow-lg shadow-brand-100 transition-all hover:-translate-y-1 hover:shadow-brand-100"
                 >
                     <span class="flex items-center gap-2">
-                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                        <svg
+                            class="h-5 w-5"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M12 6v6m0 0v6m0-6h6m-6 0H6"
+                            />
                         </svg>
-                        New Session
+                        Sesi Baru
                     </span>
                 </button>
             </div>
 
             <div class="grid gap-4">
-                <div 
-                    v-for="opname in opnames" 
+                <div
+                    v-for="opname in opnames"
                     :key="opname.id"
-                    class="bg-white p-6 rounded-3xl shadow-sm border border-slate-50 hover:shadow-md transition-all duration-300 flex flex-col md:flex-row items-center justify-between gap-6"
+                    class="flex flex-col items-center justify-between gap-6 rounded-2xl border border-gray-50 bg-white p-6 shadow-sm transition-all duration-300 hover:shadow-md md:flex-row"
                 >
-                    <div class="flex items-center gap-5 w-full md:w-auto">
-                        <div class="h-16 w-16 rounded-2xl bg-rose-50 text-rose-500 flex items-center justify-center flex-shrink-0">
-                            <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                    <div class="flex w-full items-center gap-5 md:w-auto">
+                        <div
+                            class="flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-600"
+                        >
+                            <svg
+                                class="h-8 w-8"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                            >
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="1.5"
+                                    d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
+                                />
                             </svg>
                         </div>
                         <div>
-                            <h3 class="text-xl font-bold text-slate-800">{{ opname.opname_number }}</h3>
-                            <div class="flex flex-wrap items-center gap-3 mt-1 text-sm text-slate-500 font-medium">
-                                <span>{{ formatDate(opname.opname_date) }}</span>
-                                <span class="hidden sm:inline w-1 h-1 bg-slate-300 rounded-full"></span>
-                                <span class="uppercase text-xs tracking-wider bg-slate-100 px-2 py-0.5 rounded text-slate-600">
+                            <h3 class="text-xl font-bold text-gray-800">
+                                {{ opname.opname_number }}
+                            </h3>
+                            <div
+                                class="mt-1 flex flex-wrap items-center gap-3 text-sm font-medium text-gray-500"
+                            >
+                                <span>{{
+                                    formatDate(opname.opname_date)
+                                }}</span>
+                                <span
+                                    class="hidden h-1 w-1 rounded-full bg-gray-300 sm:inline"
+                                ></span>
+                                <span
+                                    class="rounded bg-gray-100 px-2 py-0.5 text-xs tracking-wider text-gray-600 uppercase"
+                                >
                                     {{ opname.created_by || 'ADMIN' }}
                                 </span>
                             </div>
@@ -108,54 +149,97 @@ const formatDate = (dateString) => {
                     </div>
 
                     <div class="flex-shrink-0">
-                        <span 
-                            class="px-5 py-2 rounded-full text-xs font-bold tracking-wide uppercase border"
+                        <span
+                            class="rounded-full border px-5 py-2 text-xs font-bold tracking-wide uppercase"
                             :class="{
-                                'bg-amber-50 text-amber-600 border-amber-100': opname.status === 'processing',
-                                'bg-emerald-50 text-emerald-600 border-emerald-100': opname.status === 'completed',
-                                'bg-slate-50 text-slate-500 border-slate-100': opname.status === 'draft'
+                                'border-amber-100 bg-amber-50 text-amber-600':
+                                    opname.status === 'processing',
+                                'border-emerald-100 bg-emerald-50 text-emerald-600':
+                                    opname.status === 'completed',
+                                'border-gray-100 bg-gray-50 text-gray-500':
+                                    opname.status === 'draft',
                             }"
                         >
-                            {{ opname.status === 'processing' ? 'In Progress' : (opname.status === 'completed' ? 'Completed' : 'Draft') }}
+                            {{
+                                opname.status === 'processing'
+                                    ? 'Berlangsung'
+                                    : opname.status === 'completed'
+                                      ? 'Selesai'
+                                      : 'Draft'
+                            }}
                         </span>
                     </div>
 
-                    <div class="w-full md:w-auto flex items-center gap-2">
-                        
-                        <button 
+                    <div class="flex w-full items-center gap-2 md:w-auto">
+                        <button
                             v-if="opname.status !== 'completed'"
                             @click="deleteOpname(opname.id)"
-                            class="h-10 w-10 flex items-center justify-center rounded-full border border-rose-100 text-rose-400 hover:bg-rose-50 hover:text-rose-600 transition"
-                            title="Delete Session"
+                            class="flex h-10 w-10 items-center justify-center rounded-full border border-brand-100 text-brand-600 transition hover:bg-brand-50 hover:text-brand-700"
+                            title="Hapus Sesi"
                         >
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                class="h-5 w-5"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                            >
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+                                />
                             </svg>
                         </button>
 
-                        <Link 
-                            :href="route('admin.stock-opname.edit', opname.id)" 
-                            class="block w-full md:w-auto text-center px-8 py-3 rounded-full font-bold text-sm transition-all border shadow-sm"
-                            :class="opname.status === 'completed' 
-                                ? 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50 hover:text-slate-800' 
-                                : 'bg-rose-50 text-rose-600 border-rose-100 hover:bg-rose-100 hover:shadow-md'"
+                        <Link
+                            :href="route('admin.stock-opname.edit', opname.id)"
+                            class="block w-full rounded-full border px-8 py-3 text-center text-sm font-bold shadow-sm transition-all md:w-auto"
+                            :class="
+                                opname.status === 'completed'
+                                    ? 'border-gray-200 bg-white text-gray-600 hover:bg-gray-50 hover:text-gray-800'
+                                    : 'border-brand-100 bg-brand-50 text-brand-700 hover:bg-brand-100 hover:shadow-md'
+                            "
                         >
-                            {{ opname.status === 'completed' ? 'View Report' : 'Continue Checking' }}
+                            {{
+                                opname.status === 'completed'
+                                    ? 'Lihat Laporan'
+                                    : 'Lanjutkan Pengecekan'
+                            }}
                         </Link>
                     </div>
                 </div>
 
-                <div v-if="opnames.length === 0" class="text-center py-24 bg-white rounded-3xl border border-dashed border-slate-200">
-                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-slate-50 mb-4">
-                        <svg class="w-8 h-8 text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
+                <div
+                    v-if="opnames.length === 0"
+                    class="rounded-2xl border border-dashed border-gray-200 bg-white py-24 text-center"
+                >
+                    <div
+                        class="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-gray-50"
+                    >
+                        <svg
+                            class="h-8 w-8 text-gray-300"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"
+                            />
                         </svg>
                     </div>
-                    <h3 class="text-lg font-bold text-slate-700">No Audit History</h3>
-                    <p class="mt-1 text-slate-400">Start a new session to verify your stock.</p>
+                    <h3 class="text-lg font-bold text-gray-700">
+                        Belum Ada Riwayat Audit
+                    </h3>
+                    <p class="mt-1 text-gray-400">
+                        Mulai sesi baru untuk memverifikasi stokmu.
+                    </p>
                 </div>
             </div>
-
         </div>
     </AdminLayout>
 </template>

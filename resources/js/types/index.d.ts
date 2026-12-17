@@ -31,6 +31,9 @@ export interface User {
     name: string;
     email: string;
     avatar?: string;
+    skin_profile?: { skin_type?: string | null } | null;
+    is_banned?: boolean;
+    membership?: { tier?: string } | null;
     email_verified_at: string | null;
     created_at: string;
     updated_at: string;

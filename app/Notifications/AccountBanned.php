@@ -2,17 +2,19 @@
 
 namespace App\Notifications;
 
+use App\Channels\FcmChannel;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
-use Illuminate\Notifications\Notification;
 // Import Custom Channel yang sudah sukses tadi
-use App\Channels\FcmChannel;
+use Illuminate\Notifications\Notification;
 
 class AccountBanned extends Notification implements ShouldQueue
 {
     use Queueable;
+
     protected $reason;
+
     protected $description;
 
     public function __construct($reason, $description)
@@ -25,7 +27,7 @@ class AccountBanned extends Notification implements ShouldQueue
     {
         // Karena user MASIH BISA LOGIN, kita kirim ke semua channel
         // Agar notif muncul di HP dan di Lonceng notifikasi web
-        return ['mail', 'database', FcmChannel::class]; 
+        return ['mail', 'database', FcmChannel::class];
     }
 
     /**
@@ -35,9 +37,9 @@ class AccountBanned extends Notification implements ShouldQueue
     public function toFcm($notifiable)
     {
         return [
-            'title' => 'Account Restricted ⚠️',
-            'body'  => 'Your account has been restricted. You cannot checkout at this time.',
-            'link'  => url('/') // Arahkan ke home atau halaman support
+            'title' => 'Akun Dibatasi',
+            'body' => 'Akunmu telah dibatasi. Kamu tidak dapat checkout saat ini.',
+            'link' => url('/'), // Arahkan ke home atau halaman support
         ];
     }
 
@@ -48,10 +50,10 @@ class AccountBanned extends Notification implements ShouldQueue
     public function toArray($notifiable)
     {
         return [
-            'title'   => 'Account Restricted',
-            'message' => 'Your purchasing privileges have been suspended due to: ' . $this->reason,
-            'type'    => 'account_ban',
-            'link'    => '#' 
+            'title' => 'Akun Dibatasi',
+            'message' => 'Kamu tidak dapat berbelanja karena: '.$this->reason,
+            'type' => 'account_ban',
+            'link' => '#',
         ];
     }
 
@@ -66,12 +68,12 @@ class AccountBanned extends Notification implements ShouldQueue
 
         return (new MailMessage)
             ->error() // Warna merah tanda bahaya
-            ->subject('URGENT: Your Account Has Been Restricted')
-            ->greeting('Dear ' . $notifiable->name . ',')
+            ->subject('PENTING: Akunmu Telah Dibatasi')
+            ->greeting('Dear '.$notifiable->name.',')
             ->line('Your account has been restricted due to a violation of our Terms of Service.')
             ->line('You can still log in, but you will not be able to checkout or make purchases.')
-            ->line('**Reason:** ' . $formattedReason)
-            ->line('**Description:** ' . $this->description)
+            ->line('**Reason:** '.$formattedReason)
+            ->line('**Description:** '.$this->description)
             ->line('If you believe this is a mistake, please contact our support team.');
     }
 }

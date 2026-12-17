@@ -1,47 +1,98 @@
 <script setup lang="ts">
 import { usePage } from '@inertiajs/vue3';
+import { ExternalLink, Menu } from 'lucide-vue-next';
 import { computed } from 'vue';
 
-const user = usePage().props.auth.user;
+const emit = defineEmits<{ toggleSidebar: [] }>();
 
-// Logic sapaan berdasarkan waktu
+const user = computed(
+    () =>
+        (
+            usePage().props.auth as
+                | { user?: { name: string; role?: string } | null }
+                | undefined
+        )?.user ?? { name: '', role: undefined },
+);
+
+const roleLabels: Record<string, string> = {
+    super_admin: 'Super Admin',
+    warehouse: 'Gudang',
+    marketing: 'Pemasaran',
+};
+
+const roleLabel = computed(() => {
+    if (!user.value.role) return '';
+    return roleLabels[user.value.role] ?? user.value.role;
+});
+
 const greeting = computed(() => {
     const hours = new Date().getHours();
-    if (hours < 12) return 'Good Morning';
-    if (hours < 18) return 'Good Afternoon';
-    return 'Good Evening';
+    if (hours < 11) return 'Selamat pagi';
+    if (hours < 15) return 'Selamat siang';
+    if (hours < 19) return 'Selamat sore';
+    return 'Selamat malam';
 });
+
+const firstName = computed(() => user.value.name.split(' ')[0] ?? '');
 </script>
 
 <template>
-    <header class="bg-white/80 backdrop-blur-md border-b border-gray-200 h-20 flex items-center justify-between px-8 sticky top-0 z-20">
-        
-        <div>
-            <h2 class="text-xl font-bold text-gray-800 tracking-tight">
-                {{ greeting }}, {{ user.name.split(' ')[0] }}!
-            </h2>
-            <p class="text-xs text-gray-500 font-medium mt-0.5">
-                Here is what's happening with your store today.
-            </p>
+    <header
+        class="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-line bg-surface px-4 sm:px-6 lg:px-8"
+    >
+        <div class="flex min-w-0 items-center gap-3">
+            <button
+                type="button"
+                class="-ml-1 inline-flex h-11 w-11 items-center justify-center rounded-xl text-ink-soft transition-colors hover:bg-brand-50 hover:text-brand-700 lg:hidden"
+                aria-label="Buka menu navigasi"
+                @click="emit('toggleSidebar')"
+            >
+                <Menu class="h-5 w-5" />
+            </button>
+
+            <div class="min-w-0">
+                <h1
+                    class="truncate text-base font-semibold text-ink sm:text-lg"
+                >
+                    {{ greeting }}, {{ firstName }}
+                </h1>
+                <p class="hidden truncate text-xs text-ink-soft sm:block">
+                    Ringkasan aktivitas toko hari ini.
+                </p>
+            </div>
         </div>
-        
-        <div class="flex items-center gap-6">
-            
-            <a href="/" target="_blank" class="hidden md:flex items-center text-xs font-semibold text-gray-500 hover:text-pink-600 transition-colors">
-                <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-                Visit Store
+
+        <div class="flex shrink-0 items-center gap-3 sm:gap-4">
+            <a
+                href="/"
+                target="_blank"
+                rel="noopener"
+                class="hidden items-center gap-1.5 text-xs font-medium text-ink-soft transition-colors hover:text-brand-700 md:flex"
+            >
+                <ExternalLink class="h-4 w-4" />
+                Lihat Toko
             </a>
 
-            <div class="h-8 w-px bg-gray-200 hidden md:block"></div>
+            <div class="hidden h-8 w-px bg-line md:block"></div>
 
-            <div class="flex items-center gap-3">
-                <div class="text-right hidden sm:block">
-                    <p class="text-sm font-bold text-gray-800">{{ user.name }}</p>
-                    <span class="inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-pink-700 bg-pink-100 rounded-full">
-                        {{ user.role }}
-                    </span>
+            <div class="flex items-center gap-2.5">
+                <div class="hidden text-right sm:block">
+                    <p
+                        class="max-w-[12rem] truncate text-sm font-semibold text-ink"
+                    >
+                        {{ user.name }}
+                    </p>
+                    <p
+                        v-if="roleLabel"
+                        class="text-xs font-medium text-brand-700"
+                    >
+                        {{ roleLabel }}
+                    </p>
                 </div>
-                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-pink-500 to-rose-600 flex items-center justify-center text-white font-bold text-sm shadow-md shadow-pink-200 ring-2 ring-white">
+                <div
+                    class="flex h-9 w-9 items-center justify-center rounded-full bg-brand-600 text-sm font-semibold text-white"
+                    aria-hidden="true"
+                >
                     {{ user.name.charAt(0) }}
                 </div>
             </div>

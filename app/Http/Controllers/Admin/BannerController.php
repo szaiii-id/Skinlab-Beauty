@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Services\PromoBannerService;
+use App\Models\ProductVariant;
 use App\Models\PromoBanner;
-use App\Models\ProductVariant; // Import Model Varian
+use App\Services\Catalog\PromoBannerService; // Import Model Varian
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -13,7 +13,8 @@ class BannerController extends Controller
 {
     protected PromoBannerService $service;
 
-    public function __construct(PromoBannerService $service) {
+    public function __construct(PromoBannerService $service)
+    {
         $this->service = $service;
     }
 
@@ -21,16 +22,17 @@ class BannerController extends Controller
     {
         // 1. Ambil Banner beserta relasi Varian
         $banners = PromoBanner::with('variants')->latest()->paginate(10);
-        
+
         // 2. Transformasi data agar Vue mudah membaca ID dan Diskon yang tersimpan (Pivot)
         // Hasil: selected_variants = { "15": { "discount_type": "percent", "discount_value": 20 }, ... }
         $banners->getCollection()->transform(function ($b) {
             $b->selected_variants = $b->variants->mapWithKeys(function ($v) {
                 return [$v->id => [
                     'discount_type' => $v->pivot->discount_type,
-                    'discount_value' => $v->pivot->discount_value
+                    'discount_value' => $v->pivot->discount_value,
                 ]];
             });
+
             return $b;
         });
 
@@ -42,7 +44,7 @@ class BannerController extends Controller
             ->map(function ($v) {
                 return [
                     'id' => $v->id,
-                    'full_name' => $v->product ? ($v->product->name . ' (' . $v->volume . ')') : 'Unknown Product',
+                    'full_name' => $v->product ? ($v->product->name.' ('.$v->volume.')') : 'Unknown Product',
                     'price' => $v->price,
                     'thumbnail' => $v->product ? $v->product->thumbnail : null, // Pakai gambar induk
                 ];
@@ -50,7 +52,7 @@ class BannerController extends Controller
 
         return Inertia::render('Admin/Banner/Index', [
             'banners' => $banners,
-            'availableVariants' => $availableVariants
+            'availableVariants' => $availableVariants,
         ]);
     }
 
@@ -61,8 +63,8 @@ class BannerController extends Controller
             'subtitle' => 'nullable|string|max:255',
             'image' => 'required|image|max:2048',
             'start_date' => 'nullable|date',
-            'end_date'   => 'nullable|date|after_or_equal:start_date',
-            
+            'end_date' => 'nullable|date|after_or_equal:start_date',
+
             // Validasi Array Varian & Diskon
             'variants' => 'nullable|array',
             'variants.*.id' => 'exists:product_variants,id',
@@ -72,7 +74,7 @@ class BannerController extends Controller
 
         // Format data untuk sync() Laravel: [ ID => ['col' => val], ... ]
         $syncData = [];
-        if (!empty($request->variants)) {
+        if (! empty($request->variants)) {
             foreach ($request->variants as $item) {
                 $syncData[$item['id']] = [
                     'discount_type' => $item['discount_type'],
@@ -82,6 +84,7 @@ class BannerController extends Controller
         }
 
         $this->service->createBanner($data, $request->file('image'), $syncData);
+
         return redirect()->back()->with('success', 'Campaign created successfully.');
     }
 
@@ -92,8 +95,8 @@ class BannerController extends Controller
             'subtitle' => 'nullable|string|max:255',
             'image' => 'nullable|image|max:2048', // Gambar boleh kosong saat update
             'start_date' => 'nullable|date',
-            'end_date'   => 'nullable|date|after_or_equal:start_date',
-            
+            'end_date' => 'nullable|date|after_or_equal:start_date',
+
             // Validasi Varian
             'variants' => 'nullable|array',
             'variants.*.id' => 'exists:product_variants,id',
@@ -103,7 +106,7 @@ class BannerController extends Controller
 
         // Format data sync
         $syncData = [];
-        if (!empty($request->variants)) {
+        if (! empty($request->variants)) {
             foreach ($request->variants as $item) {
                 $syncData[$item['id']] = [
                     'discount_type' => $item['discount_type'],
@@ -112,19 +115,22 @@ class BannerController extends Controller
             }
         }
 
-        $this->service->updateBanner((int)$id, $data, $request->file('image'), $syncData);
+        $this->service->updateBanner((int) $id, $data, $request->file('image'), $syncData);
+
         return redirect()->back()->with('success', 'Campaign updated successfully.');
     }
 
-    public function destroy(string $id) 
+    public function destroy(string $id)
     {
-        $this->service->deleteBanner((int)$id);
+        $this->service->deleteBanner((int) $id);
+
         return redirect()->back()->with('success', 'Campaign deleted.');
     }
-    
-    public function toggle(string $id) 
+
+    public function toggle(string $id)
     {
-        $this->service->toggleActive((int)$id);
+        $this->service->toggleActive((int) $id);
+
         return redirect()->back()->with('success', 'Status updated.');
     }
 }

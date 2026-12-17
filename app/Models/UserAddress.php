@@ -1,4 +1,5 @@
 <?php
+
 // [file name]: app/Models/UserAddress.php
 
 namespace App\Models;
@@ -7,6 +8,9 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Laravolt\Indonesia\Models\City;
+use Laravolt\Indonesia\Models\District;
+use Laravolt\Indonesia\Models\Province;
 
 class UserAddress extends Model
 {
@@ -21,8 +25,8 @@ class UserAddress extends Model
         'district_code',
         'full_address',
         'postal_code',
-        'latitude',      
-        'longitude',     
+        'latitude',
+        'longitude',
         'type',
         'is_default',
         'is_active',
@@ -32,23 +36,23 @@ class UserAddress extends Model
     protected $casts = [
         'is_default' => 'boolean',
         'is_active' => 'boolean',
-        'latitude' => 'decimal:8',   
-        'longitude' => 'decimal:8',  
+        'latitude' => 'decimal:8',
+        'longitude' => 'decimal:8',
     ];
 
     public function province(): BelongsTo
     {
-        return $this->belongsTo(\Laravolt\Indonesia\Models\Province::class, 'province_code', 'code');
+        return $this->belongsTo(Province::class, 'province_code', 'code');
     }
 
     public function city(): BelongsTo
     {
-        return $this->belongsTo(\Laravolt\Indonesia\Models\City::class, 'city_code', 'code');
+        return $this->belongsTo(City::class, 'city_code', 'code');
     }
 
     public function district(): BelongsTo
     {
-        return $this->belongsTo(\Laravolt\Indonesia\Models\District::class, 'district_code', 'code');
+        return $this->belongsTo(District::class, 'district_code', 'code');
     }
 
     public function user(): BelongsTo
@@ -69,10 +73,10 @@ class UserAddress extends Model
     public function scopeNearby($query, $latitude, $longitude, $radiusKm = 10)
     {
         return $query->selectRaw(
-            "*, (6371 * acos(cos(radians(?)) * cos(radians(latitude)) * cos(radians(longitude) - radians(?)) + sin(radians(?)) * sin(radians(latitude)))) AS distance",
+            '*, (6371 * acos(cos(radians(?)) * cos(radians(latitude)) * cos(radians(longitude) - radians(?)) + sin(radians(?)) * sin(radians(latitude)))) AS distance',
             [$latitude, $longitude, $latitude]
         )->having('distance', '<', $radiusKm)
-         ->orderBy('distance');
+            ->orderBy('distance');
     }
 
     public function getCoordinatesAttribute()
@@ -80,9 +84,10 @@ class UserAddress extends Model
         if ($this->latitude && $this->longitude) {
             return [
                 'lat' => (float) $this->latitude,
-                'lng' => (float) $this->longitude
+                'lng' => (float) $this->longitude,
             ];
         }
+
         return null;
     }
 
@@ -91,6 +96,7 @@ class UserAddress extends Model
         if ($this->latitude && $this->longitude) {
             return "https://www.openstreetmap.org/?mlat={$this->latitude}&mlon={$this->longitude}#map=15/{$this->latitude}/{$this->longitude}";
         }
+
         return null;
     }
 

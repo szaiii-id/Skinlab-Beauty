@@ -4,8 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Http\Resources\ProductResource;
 use App\Http\Resources\PromoBannerResource;
-use App\Services\ProductService;
-use App\Services\PromoBannerService;
+use App\Services\Catalog\ProductService;
+use App\Services\Catalog\PromoBannerService;
 use Illuminate\Support\Facades\Auth;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -13,6 +13,7 @@ use Inertia\Response;
 class HomeController extends Controller
 {
     protected ProductService $productService;
+
     protected PromoBannerService $promoBannerService;
 
     public function __construct(ProductService $productService, PromoBannerService $promoBannerService)
@@ -35,7 +36,7 @@ class HomeController extends Controller
         // 3. Ambil rekomendasi personal (Cached per User di Service)
         if (Auth::check()) {
             $recommendationData = $this->productService->getPersonalizedRecommendations(Auth::user());
-            
+
             $recommendedProducts = $recommendationData['products'];
             $userSkinType = $recommendationData['skin_type'];
         }
@@ -45,7 +46,7 @@ class HomeController extends Controller
             'bestSellers' => ProductResource::collection($bestSellers),
             'promoBanners' => PromoBannerResource::collection($promoBanners),
             'recommendedProducts' => ProductResource::collection($recommendedProducts),
-            'userSkinType' => $userSkinType
+            'userSkinType' => $userSkinType,
         ]);
     }
 }

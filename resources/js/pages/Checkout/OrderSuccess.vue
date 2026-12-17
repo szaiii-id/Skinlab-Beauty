@@ -1,15 +1,22 @@
-<script setup>
-import { Head, Link, router } from '@inertiajs/vue3';
+<script setup lang="ts">
 import AppNavbarLayout from '@/layouts/app/AppNavbarLayout.vue';
-import { ref, onMounted, onUnmounted } from 'vue';
+import { Head, Link, router, usePage } from '@inertiajs/vue3';
+import { computed, onMounted, onUnmounted, ref } from 'vue';
 
 defineOptions({
-    layout: AppNavbarLayout
+    layout: AppNavbarLayout,
 });
+
+const page = usePage();
+const orderId = computed(
+    () =>
+        (page.props.flash as { order_id?: number } | undefined)?.order_id ??
+        null,
+);
 
 // --- AUTO REDIRECT LOGIC ---
 const countdown = ref(5); // 5 Seconds delay
-let intervalId = null;
+let intervalId: number | undefined;
 
 const redirectToDashboard = () => {
     router.visit('/dashboard');
@@ -35,43 +42,70 @@ onUnmounted(() => {
 </script>
 
 <template>
-    <Head title="Order Successful - SkinLab Beauty" />
+    <Head title="Pesanan Berhasil - SkinLab Beauty" />
 
-    <div class="min-h-screen bg-rose-50 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 font-sans">
-        <div class="max-w-md w-full bg-white p-10 rounded-2xl shadow-xl border border-rose-100 text-center transform transition-all relative overflow-hidden">
-            
-            <div class="mx-auto flex items-center justify-center h-24 w-24 rounded-full bg-green-100 mb-6 animate-bounce-slow">
-                <svg class="h-12 w-12 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+    <div
+        class="flex min-h-screen items-center justify-center bg-brand-50 px-4 py-12 font-sans sm:px-6 lg:px-8"
+    >
+        <div
+            class="relative w-full max-w-md overflow-hidden rounded-2xl border border-brand-100 bg-white p-10 text-center shadow-xl transition-all"
+        >
+            <div
+                class="animate-success-pop mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-emerald-100"
+            >
+                <svg
+                    class="h-12 w-12 text-emerald-600"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                >
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="3"
+                        d="M5 13l4 4L19 7"
+                    ></path>
                 </svg>
             </div>
 
-            <h2 class="text-3xl font-bold text-gray-900 mb-2">
-                Order Successful!
+            <h2 class="mb-2 text-3xl font-bold text-gray-900">
+                Pesanan Berhasil!
             </h2>
-            
-            <p class="text-gray-600 mb-6 leading-relaxed">
-                Thank you for shopping at <span class="font-semibold text-rose-600">SkinLab Beauty</span>. 
-                <br>
-                Your order is being processed. Please check your dashboard for payment and shipping status.
+
+            <p class="mb-6 leading-relaxed text-gray-600">
+                Terima kasih sudah berbelanja di
+                <span class="font-semibold text-brand-600">SkinLab Beauty</span
+                >.
+                <br />
+                Pesananmu sedang diproses. Pantau status pembayaran dan
+                pengiriman di dasbor.
             </p>
 
-            <p class="text-sm text-gray-400 mb-8 italic">
-                Redirecting to dashboard in {{ countdown }}s...
+            <p class="mb-8 text-sm text-gray-400 italic">
+                Mengalihkan ke dasbor dalam {{ countdown }} detik…
             </p>
 
             <div class="space-y-4">
-                <button 
+                <Link
+                    v-if="orderId"
+                    :href="`/checkout/payment/${orderId}`"
+                    class="flex w-full items-center justify-center gap-2 rounded-xl border-2 border-brand-600 bg-white px-4 py-3.5 text-base font-bold text-brand-700 transition-all hover:bg-brand-50"
+                >
+                    Lihat Instruksi Pembayaran
+                </Link>
+
+                <button
                     @click="redirectToDashboard"
-                    class="w-full flex justify-center items-center gap-2 py-3.5 px-4 border border-transparent text-base font-bold rounded-xl text-white bg-rose-600 hover:bg-rose-700 transition-all shadow-lg shadow-rose-200 hover:shadow-rose-300"
+                    class="flex w-full items-center justify-center gap-2 rounded-xl border border-transparent bg-brand-600 px-4 py-3.5 text-base font-bold text-white shadow-lg shadow-brand-200 transition-all hover:bg-brand-700 hover:shadow-brand-300"
                 >
-                    View My Orders Now
+                    Lihat Pesananku Sekarang
                 </button>
-                
-                <Link href="/catalog" 
-                    class="w-full flex justify-center items-center gap-2 py-3.5 px-4 border-2 border-gray-200 text-base font-bold rounded-xl text-gray-700 bg-white hover:bg-gray-50 hover:text-rose-600 hover:border-rose-200 transition-all"
+
+                <Link
+                    href="/catalog"
+                    class="flex w-full items-center justify-center gap-2 rounded-xl border-2 border-gray-200 bg-white px-4 py-3.5 text-base font-bold text-gray-700 transition-all hover:border-brand-200 hover:bg-gray-50 hover:text-brand-600"
                 >
-                    Continue Shopping
+                    Lanjut Berbelanja
                 </Link>
             </div>
         </div>
@@ -79,11 +113,16 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
-.animate-bounce-slow {
-    animation: bounce 2s infinite;
+.animate-success-pop {
+    animation: success-pop 2s ease-out infinite;
 }
-@keyframes bounce {
-    0%, 100% { transform: translateY(-5%); animation-timing-function: cubic-bezier(0.8, 0, 1, 1); }
-    50% { transform: translateY(0); animation-timing-function: cubic-bezier(0, 0, 0.2, 1); }
+@keyframes success-pop {
+    0%,
+    100% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-4px) scale(1.03);
+    }
 }
 </style>

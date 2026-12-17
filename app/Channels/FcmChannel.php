@@ -2,8 +2,8 @@
 
 namespace App\Channels;
 
-use Illuminate\Notifications\Notification;
 use App\Services\FcmService;
+use Illuminate\Notifications\Notification;
 use Illuminate\Support\Facades\Log;
 
 class FcmChannel
@@ -22,7 +22,7 @@ class FcmChannel
     public function send($notifiable, Notification $notification)
     {
         // 1. Cek apakah notifikasi punya method 'toFcm'
-        if (!method_exists($notification, 'toFcm')) {
+        if (! method_exists($notification, 'toFcm')) {
             return;
         }
 
@@ -37,13 +37,13 @@ class FcmChannel
         // $notifiable->id otomatis mengambil ID User penerima
         try {
             $this->fcmService->sendToUser(
-                $notifiable->id, 
-                $data['title'], 
-                $data['body'], 
-                $data['link'] ?? '/' 
+                $notifiable->id,
+                $data['title'],
+                $data['body'],
+                $data['link'] ?? '/'
             );
         } catch (\Exception $e) {
-            Log::error("FcmChannel Error: " . $e->getMessage());
+            Log::error('FcmChannel Error: '.$e->getMessage());
         }
     }
 }

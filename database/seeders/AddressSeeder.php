@@ -2,9 +2,9 @@
 
 namespace Database\Seeders;
 
+use Faker\Factory as Faker;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
-use Faker\Factory as Faker;
 
 class AddressSeeder extends Seeder
 {
@@ -28,15 +28,16 @@ class AddressSeeder extends Seeder
             ->get();
 
         if ($validLocations->isEmpty()) {
-            $this->command->error("❌ Data Wilayah Kosong! Seed Laravolt dulu.");
+            $this->command->error('❌ Data Wilayah Kosong! Seed Laravolt dulu.');
+
             return;
         }
 
-        $this->command->info("🚀 Seeding Addresses (100% User coverage)...");
+        $this->command->info('🚀 Seeding Addresses (100% User coverage)...');
 
         // Ambil semua user, chunk per 1000
         DB::table('users')->orderBy('id')->chunk(1000, function ($users) use ($faker, $validLocations) {
-            
+
             $buffer = [];
             $now = now();
 
@@ -44,22 +45,22 @@ class AddressSeeder extends Seeder
                 $loc = $validLocations->random();
 
                 $buffer[] = [
-                    'user_id'       => $user->id,
+                    'user_id' => $user->id,
                     'receiver_name' => $user->name,
-                    'phone_number'  => '08' . $faker->numerify('##########'),
+                    'phone_number' => '08'.$faker->numerify('##########'),
                     'province_code' => $loc->province_code,
-                    'city_code'     => $loc->city_code,
+                    'city_code' => $loc->city_code,
                     'district_code' => $loc->district_code,
-                    'full_address'  => $faker->streetAddress . ", " . $loc->city_name,
-                    'postal_code'   => $faker->postcode,
-                    'latitude'      => $faker->latitude(-10, 5),
-                    'longitude'     => $faker->longitude(95, 140),
+                    'full_address' => $faker->streetAddress.', '.$loc->city_name,
+                    'postal_code' => $faker->postcode,
+                    'latitude' => $faker->latitude(-10, 5),
+                    'longitude' => $faker->longitude(95, 140),
                     'komerce_destination_id' => rand(1000, 20000),
-                    'type'          => 'home',
-                    'is_default'    => true, // Wajib true
-                    'is_active'     => true,
-                    'created_at'    => $now,
-                    'updated_at'    => $now,
+                    'type' => 'home',
+                    'is_default' => true, // Wajib true
+                    'is_active' => true,
+                    'created_at' => $now,
+                    'updated_at' => $now,
                 ];
             }
 

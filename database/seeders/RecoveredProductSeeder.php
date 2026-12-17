@@ -49,18 +49,18 @@ class RecoveredProductSeeder extends Seeder
 
     /** [regex pada slug, nama kategori] — urutan penting, yang spesifik duluan. */
     private array $categoryRules = [
-        ['/sunscreen|spf/' , 'Sunscreen'],
-        ['/hair/' , 'Hair Care'],
-        ['/deodorant|antiperspirant|body-wash|body-scrub|body-lotion|hand-body/' , 'Body Care'],
-        ['/eau-de-toilette|parfum|perfume|fragrance/' , 'Parfum'],
-        ['/collagen-drink|supplement|detox-tea/' , 'Suplemen'],
-        ['/sheet-mask|clay-mask|-mask($|-)/' , 'Masker'],
-        ['/lip-|lipstick|tinted|foundation|cushion/' , 'Makeup'],
-        ['/micellar-water|cleanser|cleansing|facial-wash|face-wash/' , 'Cleanser'],
-        ['/serum/' , 'Serum'],
-        ['/toner|face-tonic/' , 'Toner'],
-        ['/moisturizer|-cream|cream-/' , 'Moisturizer'],
-        ['/oil/' , 'Treatment'],
+        ['/sunscreen|spf/', 'Sunscreen'],
+        ['/hair/', 'Hair Care'],
+        ['/deodorant|antiperspirant|body-wash|body-scrub|body-lotion|hand-body/', 'Body Care'],
+        ['/eau-de-toilette|parfum|perfume|fragrance/', 'Parfum'],
+        ['/collagen-drink|supplement|detox-tea/', 'Suplemen'],
+        ['/sheet-mask|clay-mask|-mask($|-)/', 'Masker'],
+        ['/lip-|lipstick|tinted|foundation|cushion/', 'Makeup'],
+        ['/micellar-water|cleanser|cleansing|facial-wash|face-wash/', 'Cleanser'],
+        ['/serum/', 'Serum'],
+        ['/toner|face-tonic/', 'Toner'],
+        ['/moisturizer|-cream|cream-/', 'Moisturizer'],
+        ['/oil/', 'Treatment'],
     ];
 
     public function run(): void
@@ -73,19 +73,14 @@ class RecoveredProductSeeder extends Seeder
 
         $this->command?->info("Memulihkan {$files->count()} produk dari storage/app/public/products ...");
 
-        // Scout driver di .env adalah elastic; jangan index saat pemulihan massal.
-        // Product, Brand, dan Category sama-sama Searchable, matikan ketiganya.
-        Brand::disableSearchSyncing();
-        Category::disableSearchSyncing();
-        Product::disableSearchSyncing();
         try {
             foreach ($files as $file) {
                 $filename = $file->getFilename();
-                $thumbnail = 'products/' . $filename;
+                $thumbnail = 'products/'.$filename;
 
                 // Buang "-<random 10>" di akhir nama file -> slug nama asli.
                 $slugBase = preg_replace('/-[A-Za-z0-9]{10}$/', '', pathinfo($filename, PATHINFO_FILENAME));
-                $sku = 'SLB-REC-' . strtoupper(substr(md5($slugBase), 0, 8));
+                $sku = 'SLB-REC-'.strtoupper(substr(md5($slugBase), 0, 8));
 
                 $existing = Product::where('thumbnail', $thumbnail)->first();
                 if ($existing) {
@@ -99,6 +94,7 @@ class RecoveredProductSeeder extends Seeder
                             'sku' => $sku,
                         ]);
                     }
+
                     continue;
                 }
 
@@ -117,7 +113,7 @@ class RecoveredProductSeeder extends Seeder
                     'name' => $this->productName($slugBase),
                     'description' => 'Hasil pemulihan otomatis dari file gambar lama. Deskripsi asli belum tersedia, silakan lengkapi di panel admin.',
                     'thumbnail' => $thumbnail,
-                    'slug' => $slugBase . '-' . substr(md5($slugBase), 0, 4),
+                    'slug' => $slugBase.'-'.substr(md5($slugBase), 0, 4),
                 ]);
 
                 ProductVariant::create([
@@ -128,13 +124,9 @@ class RecoveredProductSeeder extends Seeder
                     'sku' => $sku,
                 ]);
             }
-        } finally {
-            Brand::enableSearchSyncing();
-            Category::enableSearchSyncing();
-            Product::enableSearchSyncing();
         }
 
-        $this->command?->info('Pemulihan selesai: ' . Product::count() . ' produk di database.');
+        $this->command?->info('Pemulihan selesai: '.Product::count().' produk di database.');
     }
 
     private function brandName(string $slugBase): string

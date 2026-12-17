@@ -1,34 +1,44 @@
-<script setup>
-import { ref, onMounted, computed } from 'vue';
-import { useAddress } from '@/composables/useAddress';
-import AddressFormModal from '@/components/AddressFormModal.vue';
+<script setup lang="ts">
+import AddressFormModal from '@/components/addresses/AddressFormModal.vue';
 import DeleteConfirmationModal from '@/components/DeleteConfirmationModal.vue';
-import { MapPin, Plus, Pencil, Trash2, Home, Briefcase, Star, ChevronDown, ChevronUp, CheckCircle2 } from 'lucide-vue-next';
+import { useAddress } from '@/composables/useAddress';
+import type { UserAddressRow } from '@/lib/address-types';
+import {
+    Briefcase,
+    ChevronDown,
+    ChevronUp,
+    Home,
+    MapPin,
+    Pencil,
+    Plus,
+    Star,
+    Trash2,
+} from 'lucide-vue-next';
+import { computed, onMounted, ref } from 'vue';
 
 // Use Composable
-const { 
-    addresses, 
-    loading, 
-    loadAddresses, 
-    deleteAddress, 
-    setDefaultAddress 
-} = useAddress();
+const { addresses, loading, loadAddresses, deleteAddress, setDefaultAddress } =
+    useAddress();
 
 // State
 const showForm = ref(false);
-const editingAddress = ref(null);
+const editingAddress = ref<UserAddressRow | null>(null);
 const showDeleteModal = ref(false);
-const deletingAddress = ref(null);
+const deletingAddress = ref<UserAddressRow | null>(null);
 const showAllAddresses = ref(false);
 
 // --- COMPUTED PROPERTIES ---
 const defaultAddress = computed(() => {
-    return addresses.value.find(addr => addr.is_default) || addresses.value[0];
+    return (
+        addresses.value.find((addr) => addr.is_default) || addresses.value[0]
+    );
 });
 
 const otherAddresses = computed(() => {
     if (!defaultAddress.value) return [];
-    return addresses.value.filter(addr => addr.id !== defaultAddress.value.id);
+    return addresses.value.filter(
+        (addr) => addr.id !== defaultAddress.value.id,
+    );
 });
 
 // --- MODAL HANDLERS ---
@@ -37,7 +47,7 @@ const openCreateForm = () => {
     showForm.value = true;
 };
 
-const openEditForm = (address) => {
+const openEditForm = (address: UserAddressRow) => {
     editingAddress.value = address;
     showForm.value = true;
 };
@@ -53,7 +63,7 @@ const handleSaved = () => {
 };
 
 // --- DELETE HANDLERS ---
-const openDeleteModal = (address) => {
+const openDeleteModal = (address: UserAddressRow) => {
     deletingAddress.value = address;
     showDeleteModal.value = true;
 };
@@ -63,7 +73,7 @@ const closeDeleteModal = () => {
     deletingAddress.value = null;
 };
 
-const handleDeleteConfirmed = async (address) => {
+const handleDeleteConfirmed = async (address: UserAddressRow) => {
     const result = await deleteAddress(address.id);
     if (result.success) {
         closeDeleteModal();
@@ -72,7 +82,7 @@ const handleDeleteConfirmed = async (address) => {
 };
 
 // --- SET DEFAULT HANDLER ---
-const handleSetDefault = async (id) => {
+const handleSetDefault = async (id: number) => {
     await setDefaultAddress(id);
     await loadAddresses();
 };
@@ -87,177 +97,266 @@ onMounted(() => {
 </script>
 
 <template>
-    <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-gray-100">
-        
-        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4 border-b border-gray-100 pb-4">
+    <div
+        class="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:p-6"
+    >
+        <div
+            class="mb-6 flex flex-col items-start justify-between gap-4 border-b border-gray-100 pb-4 sm:flex-row sm:items-center"
+        >
             <div class="flex items-center gap-3">
-                <div class="p-2 bg-rose-100 text-rose-600 rounded-lg">
-                    <MapPin class="w-5 h-5" />
+                <div class="rounded-lg bg-brand-100 p-2 text-brand-600">
+                    <MapPin class="h-5 w-5" />
                 </div>
                 <div>
-                    <h2 class="text-base sm:text-lg font-bold text-gray-900">Address Book</h2>
-                    <p class="text-xs text-gray-500">Manage your shipping addresses.</p>
+                    <h2 class="text-base font-bold text-gray-900 sm:text-lg">
+                        Buku Alamat
+                    </h2>
+                    <p class="text-xs text-gray-500">
+                        Kelola alamat pengirimanmu.
+                    </p>
                 </div>
             </div>
-            <button 
+            <button
                 @click="openCreateForm"
-                class="w-full sm:w-auto flex justify-center items-center gap-2 bg-rose-600 text-white px-4 py-2.5 rounded-xl text-sm font-bold hover:bg-rose-700 transition shadow-md hover:shadow-lg active:scale-95 sm:active:scale-100"
+                class="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-bold text-white shadow-md transition hover:bg-brand-700 hover:shadow-lg active:scale-95 sm:w-auto sm:active:scale-100"
             >
-                <Plus class="w-4 h-4" />
-                <span>Add Address</span>
+                <Plus class="h-4 w-4" />
+                <span>Tambah Alamat</span>
             </button>
         </div>
 
         <div v-if="loading" class="py-12 text-center">
-            <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-rose-600 mx-auto mb-3"></div>
-            <p class="text-sm text-gray-500">Loading addresses...</p>
+            <div
+                class="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-b-2 border-brand-600"
+            ></div>
+            <p class="text-sm text-gray-500">Memuat alamat…</p>
         </div>
 
-        <div v-else-if="addresses.length === 0" class="text-center py-12 border-2 border-dashed border-gray-100 rounded-2xl bg-gray-50/50">
-            <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center mx-auto mb-3 shadow-sm border border-gray-100">
-                <MapPin class="w-6 h-6 text-gray-300" />
+        <div
+            v-else-if="addresses.length === 0"
+            class="rounded-2xl border-2 border-dashed border-gray-100 bg-gray-50/50 py-12 text-center"
+        >
+            <div
+                class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full border border-gray-100 bg-white shadow-sm"
+            >
+                <MapPin class="h-6 w-6 text-gray-300" />
             </div>
-            <p class="text-gray-900 font-bold mb-1">No saved addresses</p>
-            <p class="text-xs text-gray-400 mb-4">Add an address for faster checkout.</p>
-            <button @click="openCreateForm" class="text-rose-600 text-sm font-bold hover:underline">
-                Add Address Now
+            <p class="mb-1 font-bold text-gray-900">
+                Belum ada alamat tersimpan
+            </p>
+            <p class="mb-4 text-xs text-gray-400">
+                Tambahkan alamat agar checkout lebih cepat.
+            </p>
+            <button
+                @click="openCreateForm"
+                class="text-sm font-bold text-brand-600 hover:underline"
+            >
+                Tambah alamat sekarang
             </button>
         </div>
 
         <div v-else class="space-y-6">
-            
-            <div v-if="defaultAddress" class="relative border rounded-2xl p-5 transition-all hover:shadow-md border-rose-200 bg-rose-50/30">
-                
+            <div
+                v-if="defaultAddress"
+                class="relative rounded-2xl border border-brand-200 bg-brand-50/30 p-5 transition-all hover:shadow-md"
+            >
                 <div class="absolute top-4 right-4">
-                    <span class="flex items-center gap-1 bg-rose-100 text-rose-700 text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wide">
-                        <Star class="w-3 h-3 fill-rose-700" /> Default
+                    <span
+                        class="flex items-center gap-1 rounded-full bg-brand-100 px-2 py-1 text-xs font-bold tracking-wide text-brand-700 uppercase"
+                    >
+                        <Star class="h-3 w-3 fill-brand-700" /> Default
                     </span>
                 </div>
 
                 <div class="flex items-start gap-4">
-                    <div class="mt-1 p-2 rounded-full bg-white text-rose-600 shadow-sm border border-rose-100 shrink-0">
-                        <Home v-if="defaultAddress.type === 'home'" class="w-5 h-5" />
-                        <Briefcase v-else-if="defaultAddress.type === 'office'" class="w-5 h-5" />
-                        <MapPin v-else class="w-5 h-5" />
+                    <div
+                        class="mt-1 shrink-0 rounded-full border border-brand-100 bg-white p-2 text-brand-600 shadow-sm"
+                    >
+                        <Home
+                            v-if="defaultAddress.type === 'home'"
+                            class="h-5 w-5"
+                        />
+                        <Briefcase
+                            v-else-if="defaultAddress.type === 'office'"
+                            class="h-5 w-5"
+                        />
+                        <MapPin v-else class="h-5 w-5" />
                     </div>
 
-                    <div class="flex-1 pr-16 min-w-0">
-                        <div class="flex items-center gap-2 mb-1">
-                            <span class="text-[10px] font-bold uppercase text-gray-500 bg-white px-2 py-0.5 rounded border border-gray-200 tracking-wider">
+                    <div class="min-w-0 flex-1 pr-16">
+                        <div class="mb-1 flex items-center gap-2">
+                            <span
+                                class="rounded border border-gray-200 bg-white px-2 py-0.5 text-xs font-bold tracking-wider text-gray-500 uppercase"
+                            >
                                 {{ defaultAddress.type }}
                             </span>
                         </div>
-                        <h4 class="font-bold text-gray-900 text-base mb-1 truncate">{{ defaultAddress.receiver_name }}</h4>
-                        <p class="text-sm text-gray-600 mb-2 font-medium">{{ defaultAddress.phone_number }}</p>
-                        <p class="text-sm text-gray-600 leading-relaxed line-clamp-2">
+                        <h4
+                            class="mb-1 truncate text-base font-bold text-gray-900"
+                        >
+                            {{ defaultAddress.receiver_name }}
+                        </h4>
+                        <p class="mb-2 text-sm font-medium text-gray-600">
+                            {{ defaultAddress.phone_number }}
+                        </p>
+                        <p
+                            class="line-clamp-2 text-sm leading-relaxed text-gray-600"
+                        >
                             {{ defaultAddress.full_address }}
                         </p>
-                        <p class="text-xs text-gray-500 mt-1">
-                            {{ defaultAddress.district?.name }}, {{ defaultAddress.city?.name }}, {{ defaultAddress.province?.name }} - {{ defaultAddress.postal_code }}
+                        <p class="mt-1 text-xs text-gray-500">
+                            {{ defaultAddress.district?.name }},
+                            {{ defaultAddress.city?.name }},
+                            {{ defaultAddress.province?.name }} -
+                            {{ defaultAddress.postal_code }}
                         </p>
                     </div>
                 </div>
 
-                <div class="mt-4 pt-4 border-t border-rose-100">
-                    <button @click="openEditForm(defaultAddress)" class="sm:hidden w-full flex items-center justify-center gap-2 text-sm bg-white border border-rose-200 text-rose-600 font-bold py-2.5 rounded-xl hover:bg-rose-50 transition active:scale-95 shadow-sm">
-                        <Pencil class="w-4 h-4" /> Edit Address
+                <div class="mt-4 border-t border-brand-100 pt-4">
+                    <button
+                        @click="openEditForm(defaultAddress)"
+                        class="flex w-full items-center justify-center gap-2 rounded-xl border border-brand-200 bg-white py-2.5 text-sm font-bold text-brand-600 shadow-sm transition hover:bg-brand-50 active:scale-95 sm:hidden"
+                    >
+                        <Pencil class="h-4 w-4" /> Ubah Alamat
                     </button>
 
-                    <div class="hidden sm:flex justify-end">
-                        <button @click="openEditForm(defaultAddress)" class="flex items-center gap-1 text-sm text-blue-600 hover:text-blue-700 font-bold px-3 py-1.5 rounded hover:bg-blue-50 transition">
-                            <Pencil class="w-3.5 h-3.5" /> Edit
+                    <div class="hidden justify-end sm:flex">
+                        <button
+                            @click="openEditForm(defaultAddress)"
+                            class="flex items-center gap-1 rounded px-3 py-1.5 text-sm font-bold text-brand-600 transition hover:bg-brand-50 hover:text-brand-700"
+                        >
+                            <Pencil class="h-3.5 w-3.5" /> Edit
                         </button>
                     </div>
                 </div>
             </div>
 
             <div v-if="otherAddresses.length > 0">
-                <button 
+                <button
                     @click="toggleShowAll"
-                    class="w-full flex items-center justify-between px-4 py-3 bg-gray-50 hover:bg-gray-100 rounded-xl border border-gray-200 text-sm font-bold text-gray-600 transition-colors mb-4"
+                    class="mb-4 flex w-full items-center justify-between rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm font-bold text-gray-600 transition-colors hover:bg-gray-100"
                 >
-                    <span>{{ showAllAddresses ? 'Hide Other Addresses' : `Show ${otherAddresses.length} Other Addresses` }}</span>
-                    <component :is="showAllAddresses ? ChevronUp : ChevronDown" class="w-4 h-4 text-gray-500" />
+                    <span>{{
+                        showAllAddresses
+                            ? 'Hide Other Addresses'
+                            : `Show ${otherAddresses.length} Other Addresses`
+                    }}</span>
+                    <component
+                        :is="showAllAddresses ? ChevronUp : ChevronDown"
+                        class="h-4 w-4 text-gray-500"
+                    />
                 </button>
 
-                <div v-if="showAllAddresses" class="space-y-4 animate-in slide-in-from-top-2 fade-in duration-300">
-                    <div 
-                        v-for="address in otherAddresses" 
+                <div
+                    v-if="showAllAddresses"
+                    class="animate-in space-y-4 duration-300 fade-in slide-in-from-top-2"
+                >
+                    <div
+                        v-for="address in otherAddresses"
                         :key="address.id"
-                        class="relative border border-gray-200 bg-white rounded-2xl p-5 transition-all hover:shadow-md hover:border-gray-300"
+                        class="relative rounded-2xl border border-gray-200 bg-white p-5 transition-all hover:border-gray-300 hover:shadow-md"
                     >
                         <div class="flex items-start gap-4">
-                            <div class="mt-1 p-2 rounded-full bg-gray-50 text-gray-500 shrink-0">
-                                <Home v-if="address.type === 'home'" class="w-5 h-5" />
-                                <Briefcase v-else-if="address.type === 'office'" class="w-5 h-5" />
-                                <MapPin v-else class="w-5 h-5" />
+                            <div
+                                class="mt-1 shrink-0 rounded-full bg-gray-50 p-2 text-gray-500"
+                            >
+                                <Home
+                                    v-if="address.type === 'home'"
+                                    class="h-5 w-5"
+                                />
+                                <Briefcase
+                                    v-else-if="address.type === 'office'"
+                                    class="h-5 w-5"
+                                />
+                                <MapPin v-else class="h-5 w-5" />
                             </div>
 
-                            <div class="flex-1 min-w-0">
-                                <div class="flex items-center gap-2 mb-1">
-                                    <span class="text-[10px] font-bold uppercase text-gray-500 bg-gray-100 px-2 py-0.5 rounded border border-gray-200 tracking-wider">
+                            <div class="min-w-0 flex-1">
+                                <div class="mb-1 flex items-center gap-2">
+                                    <span
+                                        class="rounded border border-gray-200 bg-gray-100 px-2 py-0.5 text-xs font-bold tracking-wider text-gray-500 uppercase"
+                                    >
                                         {{ address.type }}
                                     </span>
                                 </div>
-                                <h4 class="font-bold text-gray-900 text-base mb-1 truncate">{{ address.receiver_name }}</h4>
-                                <p class="text-sm text-gray-600 mb-2">{{ address.phone_number }}</p>
-                                <p class="text-sm text-gray-600 leading-relaxed line-clamp-2">
+                                <h4
+                                    class="mb-1 truncate text-base font-bold text-gray-900"
+                                >
+                                    {{ address.receiver_name }}
+                                </h4>
+                                <p class="mb-2 text-sm text-gray-600">
+                                    {{ address.phone_number }}
+                                </p>
+                                <p
+                                    class="line-clamp-2 text-sm leading-relaxed text-gray-600"
+                                >
                                     {{ address.full_address }}
                                 </p>
-                                <p class="text-xs text-gray-500 mt-1">
-                                    {{ address.district?.name }}, {{ address.city?.name }}, {{ address.province?.name }} - {{ address.postal_code }}
+                                <p class="mt-1 text-xs text-gray-500">
+                                    {{ address.district?.name }},
+                                    {{ address.city?.name }},
+                                    {{ address.province?.name }} -
+                                    {{ address.postal_code }}
                                 </p>
                             </div>
                         </div>
 
-                        <div class="mt-4 pt-4 border-t border-gray-100">
-                            
+                        <div class="mt-4 border-t border-gray-100 pt-4">
                             <div class="grid grid-cols-3 gap-2 sm:hidden">
-                                <button 
+                                <button
                                     @click="handleSetDefault(address.id)"
-                                    class="col-span-1 flex flex-col items-center justify-center gap-1 bg-gray-50 hover:bg-gray-100 text-gray-600 rounded-lg py-2 border border-gray-200 active:scale-95 transition"
+                                    class="col-span-1 flex flex-col items-center justify-center gap-1 rounded-lg border border-gray-200 bg-gray-50 py-2 text-gray-600 transition hover:bg-gray-100 active:scale-95"
                                 >
-                                    <Star class="w-4 h-4" />
-                                    <span class="text-[10px] font-bold">Default</span>
+                                    <Star class="h-4 w-4" />
+                                    <span class="text-xs font-bold"
+                                        >Default</span
+                                    >
                                 </button>
-                                <button 
+                                <button
                                     @click="openEditForm(address)"
-                                    class="col-span-1 flex flex-col items-center justify-center gap-1 bg-blue-50 hover:bg-blue-100 text-blue-600 rounded-lg py-2 border border-blue-100 active:scale-95 transition"
+                                    class="col-span-1 flex flex-col items-center justify-center gap-1 rounded-lg border border-brand-100 bg-brand-50 py-2 text-brand-600 transition hover:bg-brand-100 active:scale-95"
                                 >
-                                    <Pencil class="w-4 h-4" />
-                                    <span class="text-[10px] font-bold">Edit</span>
+                                    <Pencil class="h-4 w-4" />
+                                    <span class="text-xs font-bold">Ubah</span>
                                 </button>
-                                <button 
+                                <button
                                     @click="openDeleteModal(address)"
-                                    class="col-span-1 flex flex-col items-center justify-center gap-1 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg py-2 border border-red-100 active:scale-95 transition"
+                                    class="col-span-1 flex flex-col items-center justify-center gap-1 rounded-lg border border-red-100 bg-red-50 py-2 text-red-600 transition hover:bg-red-100 active:scale-95"
                                 >
-                                    <Trash2 class="w-4 h-4" />
-                                    <span class="text-[10px] font-bold">Delete</span>
+                                    <Trash2 class="h-4 w-4" />
+                                    <span class="text-xs font-bold">Hapus</span>
                                 </button>
                             </div>
 
-                            <div class="hidden sm:flex justify-end items-center gap-3">
-                                <button 
+                            <div
+                                class="hidden items-center justify-end gap-3 sm:flex"
+                            >
+                                <button
                                     @click="handleSetDefault(address.id)"
-                                    class="text-xs font-bold text-gray-400 hover:text-rose-600 mr-auto transition-colors uppercase tracking-wide flex items-center gap-1"
+                                    class="mr-auto flex items-center gap-1 text-xs font-bold tracking-wide text-gray-400 uppercase transition-colors hover:text-brand-600"
                                 >
-                                    <Star class="w-3 h-3" /> Set Default
+                                    <Star class="h-3 w-3" /> Set Default
                                 </button>
 
-                                <button @click="openEditForm(address)" class="flex items-center gap-1 text-sm text-blue-600 hover:text-blue-700 font-bold px-3 py-1.5 rounded hover:bg-blue-50 transition">
-                                    <Pencil class="w-3.5 h-3.5" /> Edit
+                                <button
+                                    @click="openEditForm(address)"
+                                    class="flex items-center gap-1 rounded px-3 py-1.5 text-sm font-bold text-brand-600 transition hover:bg-brand-50 hover:text-brand-700"
+                                >
+                                    <Pencil class="h-3.5 w-3.5" /> Edit
                                 </button>
 
-                                <button @click="openDeleteModal(address)" class="flex items-center gap-1 text-sm text-red-600 hover:text-red-700 font-bold px-3 py-1.5 rounded hover:bg-red-50 transition">
-                                    <Trash2 class="w-3.5 h-3.5" /> Delete
+                                <button
+                                    @click="openDeleteModal(address)"
+                                    class="flex items-center gap-1 rounded px-3 py-1.5 text-sm font-bold text-red-600 transition hover:bg-red-50 hover:text-red-700"
+                                >
+                                    <Trash2 class="h-3.5 w-3.5" /> Delete
                                 </button>
                             </div>
-
                         </div>
                     </div>
                 </div>
             </div>
-
         </div>
 
         <AddressFormModal

@@ -1,4 +1,5 @@
 <?php
+
 // [file name]: database/migrations/2024_01_15_000001_add_coordinates_to_user_addresses_table.php
 
 use Illuminate\Database\Migrations\Migration;
@@ -12,7 +13,7 @@ return new class extends Migration
         Schema::table('user_addresses', function (Blueprint $table) {
             $table->decimal('latitude', 10, 8)->nullable()->after('postal_code');
             $table->decimal('longitude', 11, 8)->nullable()->after('latitude');
-            
+
             $table->index(['latitude', 'longitude']);
         });
     }

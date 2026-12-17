@@ -2,10 +2,10 @@
 
 namespace App\Services;
 
-use Midtrans\Config;
-use Midtrans\Snap;
 use App\Models\Order;
 use App\Models\User;
+use Midtrans\Config;
+use Midtrans\Snap;
 
 class PaymentService
 {
