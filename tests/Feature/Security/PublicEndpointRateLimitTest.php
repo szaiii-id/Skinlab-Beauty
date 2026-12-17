@@ -19,6 +19,8 @@ class PublicEndpointRateLimitTest extends TestCase
     {
         parent::setUp();
 
+        Cache::flush();
+
         config([
             'security.rate_limits.register' => 2,
             'security.rate_limits.forgot_password' => 2,
