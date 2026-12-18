@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Listeners\Reviews;
 
 use App\Events\Reviews\ReviewSubmitted;

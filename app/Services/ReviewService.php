@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Services;
 
 use App\Events\Reviews\ReviewSubmitted;
@@ -22,13 +24,16 @@ class ReviewService
      */
     public function submitReview(User $user, array $data): void
     {
+        $orderId = (int) $data['order_id'];
+        $productId = (int) $data['product_id'];
+
         // 1. Business Logic Validation
-        $this->validateReviewEligibility($user, $data['order_id'], $data['product_id']);
+        $this->validateReviewEligibility($user, $orderId, $productId);
 
         // 2. Execute Transaction
         $createdReview = null;
 
-        DB::transaction(function () use ($user, $data, &$createdReview) {
+        DB::transaction(function () use ($user, $data, $orderId, $productId, &$createdReview) {
 
             $imagePath = null;
             if (isset($data['image']) && $data['image'] instanceof UploadedFile) {
@@ -37,8 +42,8 @@ class ReviewService
             // A. Create Review Record
             $review = Review::create([
                 'user_id' => $user->id,
-                'product_id' => $data['product_id'],
-                'order_id' => $data['order_id'],
+                'product_id' => $productId,
+                'order_id' => $orderId,
                 'rating' => $data['rating'],
                 'comment' => $data['comment'] ?? null,
                 'image' => $imagePath,

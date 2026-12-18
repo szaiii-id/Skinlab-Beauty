@@ -1,11 +1,15 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Models;
 
 use App\Models\Concerns\NormalizesStoredImageUrl;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -46,7 +50,10 @@ class ProductVariant extends Model
         return $this->hasMany(OrderItem::class);
     }
 
-    public function promoBanners()
+    /**
+     * @return BelongsToMany<PromoBanner, $this>
+     */
+    public function promoBanners(): BelongsToMany
     {
         return $this->belongsToMany(PromoBanner::class, 'product_promo_banner', 'product_variant_id', 'promo_banner_id')
             ->withPivot(['discount_type', 'discount_value'])
@@ -66,22 +73,35 @@ class ProductVariant extends Model
         return $this->image_url; // Ambil value dari accessor di atas
     }
 
+    /**
+     * Resolve promos once per variant (uses the eager-loaded relation when present).
+     *
+     * @return Collection<int, PromoBanner>
+     */
+    private function resolvedPromoBanners(): Collection
+    {
+        if (! $this->relationLoaded('promoBanners')) {
+            $this->load('promoBanners');
+        }
+
+        return $this->promoBanners;
+    }
+
     // --- 3. LOGIC HARGA CORET ---
     public function getFinalPriceAttribute()
     {
         // Cek apakah ada promo aktif untuk varian ini
-        // Sesuaikan 'promoBanners' dengan nama relasi Anda ke tabel promo
-        $activePromo = $this->promoBanners()
-            ->where('start_date', '<=', now())
-            ->where('end_date', '>=', now())
-            ->first();
+        $activePromo = $this->resolvedPromoBanners()->first(fn ($banner) => $banner->is_live);
 
         if ($activePromo) {
-            if ($activePromo->pivot->discount_type === 'percent') {
-                return $this->price - ($this->price * ($activePromo->pivot->discount_value / 100));
-            } else {
-                return $this->price - $activePromo->pivot->discount_value;
+            $discountType = $activePromo->pivot->getAttribute('discount_type');
+            $discountValue = (float) $activePromo->pivot->getAttribute('discount_value');
+
+            if ($discountType === 'percent') {
+                return $this->price - ($this->price * ($discountValue / 100));
             }
+
+            return $this->price - $discountValue;
         }
 
         // Jika tidak ada promo, kembalikan null atau harga asli
@@ -91,14 +111,14 @@ class ProductVariant extends Model
 
     public function getDiscountInfoAttribute()
     {
-        $activePromo = $this->promoBanners->first(fn ($b) => $b->is_live);
+        $activePromo = $this->resolvedPromoBanners()->first(fn ($banner) => $banner->is_live);
         if (! $activePromo) {
             return null;
         }
 
         return [
-            'type' => $activePromo->pivot->discount_type,
-            'value' => $activePromo->pivot->discount_value,
+            'type' => $activePromo->pivot->getAttribute('discount_type'),
+            'value' => $activePromo->pivot->getAttribute('discount_value'),
         ];
     }
 }

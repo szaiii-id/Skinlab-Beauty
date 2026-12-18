@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Services\Catalog;
 
 use App\Models\Product;
@@ -139,7 +141,9 @@ class ProductService
             }
 
             // Query berat dipindah kesini
-            $query = Product::with(['variants', 'category', 'brand'])
+            $query = Product::with(['variants.promoBanners', 'category', 'brand'])
+                ->withCount('reviews')
+                ->withAvg('reviews', 'rating')
                 ->whereJsonContains('suitability_tags', $profile->skin_type);
 
             if (! empty($profile->skin_concerns)) {

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers;
 
 use App\Http\Resources\ProductResource;
@@ -108,7 +110,8 @@ class ProductPageController extends Controller
     public function search(Request $request): Response
     {
         try {
-            $query = $request->input('q');
+            $rawQuery = $request->input('q');
+            $query = is_string($rawQuery) ? $rawQuery : '';
 
             $products = $this->productService->searchProducts($query);
 
@@ -138,7 +141,7 @@ class ProductPageController extends Controller
             'variants.product.category',
             'variants.product.brand',
             'variants.product.variants.promoBanners', // Vital untuk harga diskon
-            'variants.product.reviews',
+            'variants.product.reviews.user',
         ])
             ->where('id', $id)
             ->where('is_active', true)

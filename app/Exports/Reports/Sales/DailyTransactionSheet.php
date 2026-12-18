@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Exports\Reports\Sales;
 
 use App\Models\Order;
@@ -124,10 +126,11 @@ class DailyTransactionSheet implements FromQuery, ShouldAutoSize, WithColumnWidt
         return [
             AfterSheet::class => function (AfterSheet $event) {
                 $sheet = $event->sheet;
-                $gross = $this->summary->gross_revenue ?? 0;
-                $orders = $this->summary->total_orders ?? 0;
-                $aov = $this->summary->aov ?? 0;
-                $ship = $this->summary->shipping ?? 0;
+                // Aggregate columns come back from MySQL as strings.
+                $gross = (float) ($this->summary->gross_revenue ?? 0);
+                $orders = (int) ($this->summary->total_orders ?? 0);
+                $aov = (float) ($this->summary->aov ?? 0);
+                $ship = (float) ($this->summary->shipping ?? 0);
 
                 // 1. BACKGROUND HEADER PINK (Baris 1-7)
                 $sheet->getDelegate()->getStyle('A1:F7')->applyFromArray([
@@ -153,7 +156,7 @@ class DailyTransactionSheet implements FromQuery, ShouldAutoSize, WithColumnWidt
                 // --- CARD 1: GROSS REVENUE (Cell A10) ---
                 $sheet->setCellValue('A10', "GROSS REVENUE\nRp ".number_format($gross, 0, ',', '.'));
                 $sheet->getDelegate()->getStyle('A10')->applyFromArray($this->cardStyle());
-                $sheet->getDelegate()->getRowDimension('10')->setRowHeight(50); // Tinggi Card
+                $sheet->getDelegate()->getRowDimension(10)->setRowHeight(50); // Tinggi Card
 
                 // --- CARD 2: TOTAL ORDERS (Cell B10) ---
                 $sheet->setCellValue('B10', "TOTAL ORDERS\n".number_format($orders));
