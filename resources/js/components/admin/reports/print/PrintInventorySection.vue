@@ -14,15 +14,19 @@ defineProps<{
 
 <template>
     <div>
-        <div class="mb-8 rounded-2xl bg-gray-800 p-8 text-white shadow-lg">
-            <div class="flex items-center justify-between">
+        <div
+            class="mb-6 rounded-2xl bg-gray-800 p-5 text-white shadow-lg sm:p-8 md:mb-8"
+        >
+            <div class="flex items-center justify-between gap-4">
                 <div>
                     <p
                         class="mb-1 text-sm font-bold tracking-widest text-gray-400 uppercase"
                     >
                         Total Asset Valuation (Gudang)
                     </p>
-                    <h2 class="font-serif text-5xl tracking-tight">
+                    <h2
+                        class="font-serif text-3xl tracking-tight sm:text-4xl md:text-5xl"
+                    >
                         {{ formatIDR(data.assetValue || 0) }}
                     </h2>
                     <p class="mt-2 text-sm text-gray-400">
@@ -30,11 +34,15 @@ defineProps<{
                         {{ data.totalStockCount }} item fisik.
                     </p>
                 </div>
-                <Package class="h-16 w-16 text-gray-600 opacity-50" />
+                <Package
+                    class="h-10 w-10 shrink-0 text-gray-600 opacity-50 sm:h-16 sm:w-16"
+                />
             </div>
         </div>
 
-        <div class="mb-12 grid grid-cols-2 gap-8">
+        <div
+            class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-8 md:mb-12"
+        >
             <div class="overflow-hidden rounded-2xl border border-gray-200">
                 <div class="border-b border-gray-100 bg-gray-50 px-6 py-4">
                     <h3

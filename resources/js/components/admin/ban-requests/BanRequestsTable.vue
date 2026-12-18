@@ -45,7 +45,7 @@ defineEmits<{
                     <th
                         class="px-6 py-4 text-left text-xs font-bold tracking-wider text-gray-400 uppercase"
                     >
-                        Requested By
+                        Diminta Oleh
                     </th>
                     <th
                         class="px-6 py-4 text-left text-xs font-bold tracking-wider text-gray-400 uppercase"
@@ -87,7 +87,7 @@ defineEmits<{
 
                     <td
                         data-label="Alasan & Deskripsi"
-                        class="max-w-xs px-6 py-4"
+                        class="responsive-table-stack max-w-xs px-6 py-4"
                     >
                         <span
                             class="mb-1 inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-bold tracking-wider uppercase"
@@ -112,7 +112,10 @@ defineEmits<{
                         </p>
                     </td>
 
-                    <td data-label="Requested By" class="px-6 py-4">
+                    <td
+                        data-label="Diminta Oleh"
+                        class="responsive-table-stack px-6 py-4"
+                    >
                         <div class="text-sm font-bold text-gray-900">
                             {{ req.requester?.name }}
                         </div>
@@ -149,11 +152,11 @@ defineEmits<{
                         </span>
                     </td>
 
-                    <td class="px-6 py-4 text-right">
+                    <td data-label="Aksi" class="px-6 py-4 text-right">
                         <button
                             @click="$emit('detail', req)"
                             class="group/btn inline-flex items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-xs font-bold text-gray-700 shadow-sm transition-all hover:border-brand-100 hover:bg-brand-50 hover:text-brand-700"
-                            title="Review Request"
+                            title="Tinjau permintaan"
                         >
                             <FileText
                                 class="h-3.5 w-3.5 text-gray-500 transition-colors group-hover/btn:text-brand-700"

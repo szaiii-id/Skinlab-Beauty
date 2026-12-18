@@ -86,7 +86,7 @@ const downloadExcel = () => {
         class="min-h-screen bg-gray-100 font-sans text-gray-800 print:min-h-0 print:bg-white"
     >
         <div
-            class="fixed top-0 right-0 left-0 z-50 flex items-center justify-between bg-brand-600 px-6 py-3 text-white shadow-lg print:hidden"
+            class="fixed top-0 right-0 left-0 z-50 flex flex-wrap items-center justify-between gap-2 bg-brand-600 px-4 py-3 text-white shadow-lg sm:px-6 print:hidden"
         >
             <div class="flex items-center gap-4">
                 <button
@@ -120,7 +120,7 @@ const downloadExcel = () => {
         </div>
 
         <div
-            class="mx-auto mt-20 mb-10 max-w-[297mm] bg-white shadow-2xl print:mt-0 print:mb-0 print:max-w-none print:shadow-none"
+            class="print-paper mx-auto mt-20 mb-10 w-full max-w-none bg-white shadow-2xl lg:max-w-[297mm] print:mt-0 print:mb-0 print:max-w-none print:shadow-none"
         >
             <div
                 class="page-section relative print:flex print:min-h-screen print:flex-col"
@@ -133,7 +133,9 @@ const downloadExcel = () => {
                     :user="user"
                 />
 
-                <div class="flex flex-1 flex-col px-12 py-10">
+                <div
+                    class="flex flex-1 flex-col px-5 py-6 sm:px-8 sm:py-8 md:px-12 md:py-10"
+                >
                     <PrintSalesSection
                         v-if="activeTab === 'sales'"
                         :data="data"
@@ -162,7 +164,7 @@ const downloadExcel = () => {
                     />
 
                     <div
-                        class="mt-auto flex justify-end gap-16 pt-16 text-gray-600 print:flex"
+                        class="mt-auto flex justify-end gap-8 pt-8 text-gray-600 md:gap-16 md:pt-16 print:flex"
                     >
                         <div class="w-48 text-center">
                             <p

@@ -46,9 +46,9 @@ export function useBanRequests(initialStatus?: string | null) {
 
     // Filter Logic
     const tabs = [
-        { id: 'pending', label: 'Pending Review', icon: Clock },
-        { id: 'approved', label: 'Approved (Banned)', icon: CheckCircle2 },
-        { id: 'rejected', label: 'Rejected', icon: XCircle },
+        { id: 'pending', label: 'Menunggu Tinjauan', icon: Clock },
+        { id: 'approved', label: 'Disetujui (Diblokir)', icon: CheckCircle2 },
+        { id: 'rejected', label: 'Ditolak', icon: XCircle },
     ];
 
     const changeTab = (tabId: string) => {

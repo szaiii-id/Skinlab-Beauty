@@ -179,6 +179,7 @@ defineEmits<{
                     "
                     :disabled="item.quantity <= 1"
                     class="flex h-8 w-8 items-center justify-center rounded-lg text-gray-600 transition-colors hover:bg-brand-50 hover:text-brand-600 disabled:opacity-30"
+                    aria-label="Kurangi jumlah"
                 >
                     <Minus class="h-4 w-4" />
                 </button>
@@ -191,6 +192,7 @@ defineEmits<{
                     "
                     :disabled="item.quantity >= item.stock"
                     class="flex h-8 w-8 items-center justify-center rounded-lg text-gray-600 transition-colors hover:bg-brand-50 hover:text-brand-600 disabled:opacity-30"
+                    aria-label="Tambah jumlah"
                 >
                     <Plus class="h-4 w-4" />
                 </button>

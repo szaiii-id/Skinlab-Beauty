@@ -94,8 +94,10 @@ const payNow = () => {
 <template>
     <Head title="Pembayaran Pesanan — SkinLab Beauty" />
 
-    <div class="min-h-screen bg-brand-50 px-4 py-8 pb-28 md:py-12 md:pb-12">
-        <div class="mx-auto w-full max-w-2xl space-y-6">
+    <div
+        class="flex min-h-screen flex-col bg-brand-50 px-4 py-8 pb-28 md:py-12 md:pb-12"
+    >
+        <div class="mx-auto flex w-full max-w-2xl flex-1 flex-col space-y-6">
             <header class="text-center">
                 <h1
                     class="text-2xl font-semibold tracking-tight text-ink md:text-3xl"
@@ -256,7 +258,9 @@ const payNow = () => {
                 </dl>
             </section>
 
-            <div class="flex flex-col gap-3 sm:flex-row">
+            <div
+                class="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] z-10 mt-auto flex flex-col gap-3 bg-brand-50 pt-3 sm:flex-row md:static md:pt-0"
+            >
                 <Link
                     href="/orders"
                     class="inline-flex flex-1 items-center justify-center rounded-xl bg-brand-600 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-700"

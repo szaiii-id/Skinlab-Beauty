@@ -250,7 +250,8 @@ const toggleStatus = (staff: StaffRow) => {
                             <button
                                 @click="openIdCard(staff)"
                                 class="rounded-xl p-2 text-gray-400 transition hover:bg-brand-50 hover:text-brand-500"
-                                title="View ID Card"
+                                title="Lihat ID Card"
+                                :aria-label="'Lihat ID Card staf ' + staff.name"
                             >
                                 <svg
                                     class="h-5 w-5"
@@ -270,6 +271,8 @@ const toggleStatus = (staff: StaffRow) => {
                             <Link
                                 :href="route('admin.staff.edit', staff.id)"
                                 class="rounded-xl p-2 text-gray-400 transition hover:bg-brand-50 hover:text-brand-600"
+                                :aria-label="'Edit staf ' + staff.name"
+                                :title="'Edit staf ' + staff.name"
                             >
                                 <svg
                                     class="h-5 w-5"
@@ -290,6 +293,8 @@ const toggleStatus = (staff: StaffRow) => {
                                 v-if="staff.id !== $page.props.auth.user.id"
                                 @click="deleteStaff(staff.id, staff.name)"
                                 class="rounded-xl p-2 text-gray-400 transition hover:bg-brand-50 hover:text-brand-600"
+                                :aria-label="'Hapus staf ' + staff.name"
+                                :title="'Hapus staf ' + staff.name"
                             >
                                 <svg
                                     class="h-5 w-5"
