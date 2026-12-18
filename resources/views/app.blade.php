@@ -58,11 +58,11 @@
         <meta name="twitter:card" content="summary">
         <meta name="twitter:title" content="{{ $seo['title'] }}">
         <meta name="twitter:description" content="{{ $seo['description'] }}">
-        <script type="application/ld+json">{!! json_encode($seoOrgLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
-        <script type="application/ld+json">{!! json_encode($seoSiteLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+        <script nonce="{{ request()->attributes->get('csp-nonce') }}" type="application/ld+json">{!! json_encode($seoOrgLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+        <script nonce="{{ request()->attributes->get('csp-nonce') }}" type="application/ld+json">{!! json_encode($seoSiteLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
         @if (! empty($seo['jsonLd']))
             @foreach ((array) $seo['jsonLd'] as $seoLd)
-                <script type="application/ld+json">{!! json_encode($seoLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+                <script nonce="{{ request()->attributes->get('csp-nonce') }}" type="application/ld+json">{!! json_encode($seoLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
             @endforeach
         @endif
 
@@ -78,7 +78,7 @@
             // Jika tidak Ngrok, biarkan Laravel menggunakan config APP_URL default
         @endphp
 
-        <script>
+        <script nonce="{{ request()->attributes->get('csp-nonce') }}">
             (function() {
                 const appearance = '{{ $appearance ?? "system" }}';
                 if (appearance === 'system') {
@@ -90,7 +90,7 @@
             })();
         </script>
 
-        <style>
+        <style nonce="{{ request()->attributes->get('csp-nonce') }}">
             html {
                 background-color: oklch(1 0 0);
             }

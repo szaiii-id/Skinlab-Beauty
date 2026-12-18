@@ -34,7 +34,7 @@ class VerificationNotificationTest extends TestCase
 
         $this->actingAs($user)
             ->post(route('verification.send'))
-            ->assertRedirect(route('dashboard', absolute: false));
+            ->assertRedirect(route('login', absolute: false));
 
         $this->assertSame(0, VerificationCode::where('user_id', $user->id)->count());
     }

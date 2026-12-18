@@ -15,7 +15,8 @@ use Illuminate\Support\Facades\Route;
 */
 
 // Public Routes (No Auth Required)
-Route::get('/instant-search', [InstantSearchController::class, 'index']);
+Route::get('/instant-search', [InstantSearchController::class, 'index'])
+    ->middleware('throttle:60,1');
 
 // Authenticated customer routes
 Route::middleware('auth:sanctum')->group(function () {

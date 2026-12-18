@@ -58,26 +58,36 @@ class VerificationController extends Controller
     {
         $request->validate([
             'code' => 'required|string|size:6',
-            'email' => 'required|email',
         ]);
 
-        // Never log the one-time code: it is a credential while it is valid.
-        Log::info('Verification attempt', ['email' => $request->email]);
+        // The email is bound to the verification session, never to request
+        // input: otherwise anyone could submit a verified user's address
+        // and be logged in without knowing their one-time code.
+        $email = session('verification_email');
 
-        $user = User::where('email', $request->email)->first();
+        if (! $email) {
+            return back()->withErrors([
+                'code' => __('errors.verification_session_missing'),
+            ]);
+        }
+
+        // Never log the one-time code: it is a credential while it is valid.
+        Log::info('Verification attempt', ['email' => $email]);
+
+        $user = User::where('email', $email)->first();
 
         if (! $user) {
-            Log::warning('User not found for verification', ['email' => $request->email]);
+            Log::warning('User not found for verification', ['email' => $email]);
 
-            return back()->withErrors(['code' => 'User not found. Please register again.']);
+            return back()->withErrors(['code' => __('errors.verification_invalid')]);
         }
 
         if (! is_null($user->email_verified_at)) {
-            Log::info('User already verified, logging in', ['email' => $user->email]);
-            Auth::login($user);
+            Log::info('Verification attempted for an already verified account', ['email' => $user->email]);
 
-            return redirect()->intended('/dashboard')
-                ->with('status', 'Email already verified!');
+            return back()->withErrors([
+                'code' => __('errors.verification_already_verified'),
+            ]);
         }
 
         $verificationCode = VerificationCode::where('user_id', $user->id)
@@ -154,11 +164,11 @@ class VerificationController extends Controller
             return redirect()->route('register');
         }
 
-        // CEK VERIFIED MANUAL
+        // A verified account never gets logged in from the verification
+        // endpoints; it must authenticate through the normal login flow.
         if (! is_null($user->email_verified_at)) {
-            Auth::login($user);
-
-            return redirect()->intended('/dashboard');
+            return redirect()->route('login')
+                ->with('status', __('errors.verification_already_verified'));
         }
 
         // Delete existing codes

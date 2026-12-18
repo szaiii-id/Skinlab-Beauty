@@ -7,6 +7,7 @@ use App\Models\ProductVariant;
 use App\Models\User;
 use App\Models\UserSkinProfile;
 use App\Repositories\Catalog\ProductRepository;
+use App\Support\UploadRules;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\UploadedFile;
@@ -180,7 +181,7 @@ class ProductService
 
         // Handle Thumbnail
         if ($thumbnail) {
-            $filename = Str::slug($data['name']).'-'.Str::random(10).'.'.$thumbnail->getClientOriginalExtension();
+            $filename = Str::slug($data['name']).'-'.Str::random(10).'.'.UploadRules::extension($thumbnail);
             // Simpan PATH saja ke database, bukan URL
             $path = $thumbnail->storeAs('products', $filename, $disk);
             $data['thumbnail'] = $path;
@@ -194,7 +195,7 @@ class ProductService
                 $variant['sku'] = 'SLB-'.date('y').strtoupper(Str::random(5));
             }
             if (isset($variant['image_file']) && $variant['image_file'] instanceof UploadedFile) {
-                $vFilename = $variant['sku'].'-'.Str::random(6).'.'.$variant['image_file']->getClientOriginalExtension();
+                $vFilename = $variant['sku'].'-'.Str::random(6).'.'.UploadRules::extension($variant['image_file']);
                 $vPath = $variant['image_file']->storeAs('products/variants', $vFilename, $disk);
                 $variant['image_url'] = $vPath; // Simpan Path
             }
@@ -223,7 +224,7 @@ class ProductService
             }
 
             // Upload gambar baru
-            $filename = Str::slug($data['name']).'-'.Str::random(10).'.'.$thumbnail->getClientOriginalExtension();
+            $filename = Str::slug($data['name']).'-'.Str::random(10).'.'.UploadRules::extension($thumbnail);
             $data['thumbnail'] = $thumbnail->storeAs('products', $filename, $disk);
         } else {
             unset($data['thumbnail']); // Jangan update jika tidak ada file baru
@@ -261,7 +262,7 @@ class ProductService
                 }
 
                 // Upload gambar baru
-                $vFilename = $variant['sku'].'-'.Str::random(6).'.'.$variant['image_file']->getClientOriginalExtension();
+                $vFilename = $variant['sku'].'-'.Str::random(6).'.'.UploadRules::extension($variant['image_file']);
                 $vPath = $variant['image_file']->storeAs('products/variants', $vFilename, $disk);
                 $variant['image_url'] = $vPath;
             }

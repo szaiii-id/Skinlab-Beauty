@@ -4,6 +4,7 @@ namespace App\Services\Catalog;
 
 use App\Models\PromoBanner;
 use App\Repositories\Catalog\PromoBannerRepository;
+use App\Support\UploadRules;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
@@ -41,7 +42,7 @@ class PromoBannerService
 
         // Upload Gambar
         if ($image) {
-            $filename = 'banner-'.Str::random(10).'.'.$image->getClientOriginalExtension();
+            $filename = 'banner-'.Str::random(10).'.'.UploadRules::extension($image);
             // Simpan Path fisik
             $data['image_url'] = $image->storeAs('banners', $filename, $disk);
         }
@@ -78,7 +79,7 @@ class PromoBannerService
             }
 
             // Upload file baru
-            $filename = 'banner-'.Str::random(10).'.'.$image->getClientOriginalExtension();
+            $filename = 'banner-'.Str::random(10).'.'.UploadRules::extension($image);
             $data['image_url'] = $image->storeAs('banners', $filename, $disk);
         } else {
             // Jika tidak upload baru, jangan update kolom image

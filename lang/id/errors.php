@@ -22,6 +22,10 @@ return [
     'too_many_attempts' => 'Terlalu banyak percobaan. Silakan coba lagi dalam :seconds detik.',
     'request_timeout' => 'Permintaan memakan waktu terlalu lama. Silakan coba lagi.',
 
+    'verification_invalid' => 'Kode verifikasi tidak valid. Periksa kembali atau minta kode baru.',
+    'verification_session_missing' => 'Sesi verifikasi tidak ditemukan. Silakan buka kembali halaman verifikasi.',
+    'verification_already_verified' => 'Email ini sudah terverifikasi. Silakan masuk dengan akun Anda.',
+
     'cart' => 'Keranjang tidak dapat diperbarui. Silakan coba lagi.',
     'checkout' => 'Pesanan gagal dibuat. Silakan periksa kembali data Anda.',
     'order' => 'Pesanan tidak dapat diproses. Silakan coba lagi.',

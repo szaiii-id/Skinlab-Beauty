@@ -49,7 +49,7 @@ final class ErrorResponder
             404, 405 => __('errors.not_found'),
             408 => __('errors.request_timeout'),
             419 => __('errors.session_expired'),
-            429 => __('errors.too_many_attempts', ['seconds' => 30]),
+            429 => __('errors.too_many_attempts', ['seconds' => 60]),
             503 => __('errors.service_unavailable'),
             default => __('errors.server'),
         };
