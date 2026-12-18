@@ -18,7 +18,7 @@ defineProps<{
 
 <template>
     <div
-        class="flex items-center justify-between border-b border-brand-100 px-12 py-10"
+        class="flex flex-col gap-6 border-b border-brand-100 px-5 py-8 sm:px-8 md:flex-row md:items-center md:justify-between md:px-12 md:py-10"
         :class="
             activeTab === 'inventory'
                 ? 'bg-gray-900 text-white'
@@ -39,7 +39,7 @@ defineProps<{
                 </span>
             </div>
             <h1
-                class="mb-3 font-serif text-4xl tracking-tight"
+                class="mb-3 font-serif text-2xl tracking-tight sm:text-3xl md:text-4xl"
                 :class="
                     activeTab === 'inventory' ? 'text-white' : 'text-brand-700'
                 "
@@ -50,7 +50,9 @@ defineProps<{
                 {{ reportSubtitle }}
             </p>
 
-            <div class="flex items-center gap-6 text-sm opacity-70">
+            <div
+                class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm opacity-70"
+            >
                 <div class="flex items-center gap-2">
                     <CalendarDays class="h-4 w-4" /><span class="font-medium"
                         >{{ filters.start_date }} — {{ filters.end_date }}</span
@@ -62,17 +64,17 @@ defineProps<{
             </div>
         </div>
         <div
-            class="border-opacity-20 rounded-2xl border-2 bg-white/40 p-2 shadow-sm"
+            class="self-center rounded-2xl border-2 bg-white/40 p-2 shadow-sm md:self-auto"
             :class="
                 activeTab === 'inventory'
-                    ? 'border-gray-500'
-                    : 'border-brand-700'
+                    ? 'border-opacity-20 border-gray-500'
+                    : 'border-opacity-20 border-brand-700'
             "
         >
             <img
                 src="/images/logo.png"
                 alt="Skin Lab"
-                class="h-20 w-auto rounded-xl object-contain opacity-90 mix-blend-multiply"
+                class="h-16 w-auto rounded-xl object-contain opacity-90 mix-blend-multiply md:h-20"
             />
         </div>
     </div>

@@ -97,6 +97,7 @@ const {
     </div>
 
     <div
+        v-if="show"
         class="fixed inset-x-0 bottom-0 z-[101] flex max-h-[90vh] animate-in flex-col duration-300 slide-in-from-bottom md:hidden"
     >
         <div

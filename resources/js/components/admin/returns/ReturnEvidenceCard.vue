@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Download, ImageIcon, Video } from 'lucide-vue-next';
+import { ref } from 'vue';
 
 /**
  * Evidence proof card of the admin return detail page:
@@ -10,6 +11,8 @@ import { Download, ImageIcon, Video } from 'lucide-vue-next';
 defineProps<{
     evidenceFile: string;
 }>();
+
+const imgError = ref(false);
 
 // Detect whether the evidence file is a playable video.
 const isVideo = (path?: string | null) => {
@@ -29,7 +32,7 @@ const isVideo = (path?: string | null) => {
                 class="h-5 w-5 text-amber-600"
             />
             <Video v-else class="h-5 w-5 text-amber-600" />
-            Evidence Proof
+            Bukti Retur
         </h3>
 
         <div
@@ -47,9 +50,24 @@ const isVideo = (path?: string | null) => {
 
             <div v-else class="w-full p-2">
                 <img
+                    v-if="!imgError"
                     :src="`/storage/${evidenceFile}`"
                     class="h-auto max-h-[500px] w-full rounded-lg object-contain"
+                    alt="Bukti retur dari pelanggan"
+                    @error="imgError = true"
                 />
+                <div
+                    v-else
+                    class="flex min-h-[280px] flex-col items-center justify-center gap-2 rounded-lg bg-gray-50 p-6 text-center"
+                >
+                    <ImageIcon class="h-8 w-8 text-gray-300" />
+                    <p class="text-sm font-semibold text-gray-500">
+                        Gambar bukti tidak tersedia
+                    </p>
+                    <p class="text-xs text-gray-400">
+                        Berkas tidak ditemukan di penyimpanan.
+                    </p>
+                </div>
             </div>
         </div>
 
@@ -60,7 +78,7 @@ const isVideo = (path?: string | null) => {
                 target="_blank"
                 class="inline-flex items-center gap-2 rounded-lg bg-gray-100 px-4 py-2 text-sm font-bold text-gray-700 transition-colors hover:bg-gray-200"
             >
-                <Download class="h-4 w-4" /> Download Original
+                <Download class="h-4 w-4" /> Unduh Berkas Asli
             </a>
         </div>
     </div>

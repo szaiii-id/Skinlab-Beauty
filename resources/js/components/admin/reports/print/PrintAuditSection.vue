@@ -35,57 +35,63 @@ defineProps<{
             <ShieldAlert class="h-4 w-4" /> Audit Keamanan: Pengguna
             Diblokir/Ditandai
         </h3>
-        <table class="w-full border border-gray-200 text-sm">
-            <thead class="bg-gray-50">
-                <tr>
-                    <th class="p-3 text-left">Tanggal</th>
-                    <th class="p-3 text-left">Pengguna Target</th>
-                    <th class="p-3 text-left">Alasan</th>
-                    <th class="p-3 text-left">Diajukan Oleh</th>
-                    <th class="p-3 text-center">Status</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr
-                    v-for="ban in data.bannedUsers"
-                    :key="ban.id"
-                    class="border-b border-gray-100"
-                >
-                    <td class="p-3 font-mono text-xs text-gray-500">
-                        {{ formatDate(ban.created_at) }}
-                    </td>
-                    <td class="p-3 font-bold text-gray-800">
-                        {{ ban.user?.name }}
-                    </td>
-                    <td class="p-3 text-brand-700">
-                        {{ ban.reason }}
-                    </td>
-                    <td class="p-3 text-xs">
-                        {{ ban.requester?.name || 'System' }}
-                    </td>
-                    <td class="p-3 text-center">
-                        <span
-                            class="rounded border px-2 py-1 text-xs font-bold uppercase"
-                            :class="
-                                ban.status === 'approved'
-                                    ? 'border-brand-100 bg-brand-100 text-brand-700'
-                                    : 'bg-gray-100 text-gray-600'
-                            "
-                        >
-                            {{ ban.status }}
-                        </span>
-                    </td>
-                </tr>
-                <tr v-if="!data.bannedUsers || data.bannedUsers.length === 0">
-                    <td
-                        colspan="5"
-                        class="p-8 text-center text-gray-400 italic"
+        <div class="overflow-x-auto">
+            <table class="w-full border border-gray-200 text-sm">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="p-3 text-left">Tanggal</th>
+                        <th class="p-3 text-left">Pengguna Target</th>
+                        <th class="p-3 text-left">Alasan</th>
+                        <th class="p-3 text-left">Diajukan Oleh</th>
+                        <th class="p-3 text-center">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr
+                        v-for="ban in data.bannedUsers"
+                        :key="ban.id"
+                        class="border-b border-gray-100"
                     >
-                        No security incidents or ban requests found in this
-                        period.
-                    </td>
-                </tr>
-            </tbody>
-        </table>
+                        <td class="p-3 font-mono text-xs text-gray-500">
+                            {{ formatDate(ban.created_at) }}
+                        </td>
+                        <td class="p-3 font-bold text-gray-800">
+                            {{ ban.user?.name }}
+                        </td>
+                        <td class="p-3 text-brand-700">
+                            {{ ban.reason }}
+                        </td>
+                        <td class="p-3 text-xs">
+                            {{ ban.requester?.name || 'System' }}
+                        </td>
+                        <td class="p-3 text-center">
+                            <span
+                                class="rounded border px-2 py-1 text-xs font-bold uppercase"
+                                :class="
+                                    ban.status === 'approved'
+                                        ? 'border-brand-100 bg-brand-100 text-brand-700'
+                                        : 'bg-gray-100 text-gray-600'
+                                "
+                            >
+                                {{ ban.status }}
+                            </span>
+                        </td>
+                    </tr>
+                    <tr
+                        v-if="
+                            !data.bannedUsers || data.bannedUsers.length === 0
+                        "
+                    >
+                        <td
+                            colspan="5"
+                            class="p-8 text-center text-gray-400 italic"
+                        >
+                            No security incidents or ban requests found in this
+                            period.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 </template>

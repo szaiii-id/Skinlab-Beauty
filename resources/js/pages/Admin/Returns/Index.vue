@@ -74,10 +74,10 @@ const formatDate = (date: string) =>
     });
 
 const tabs = [
-    { id: 'all', label: 'All Requests' },
-    { id: 'pending', label: 'Pending Review' },
-    { id: 'approved', label: 'Approved' },
-    { id: 'rejected', label: 'Rejected' },
+    { id: 'all', label: 'Semua' },
+    { id: 'pending', label: 'Menunggu' },
+    { id: 'approved', label: 'Disetujui' },
+    { id: 'rejected', label: 'Ditolak' },
 ];
 </script>
 
@@ -113,7 +113,9 @@ const tabs = [
             </div>
         </div>
 
-        <div class="no-scrollbar mb-6 flex gap-2 overflow-x-auto pb-2">
+        <div
+            class="no-scrollbar mb-6 grid grid-cols-2 gap-2 md:flex md:overflow-x-auto md:pb-2"
+        >
             <button
                 v-for="tab in tabs"
                 :key="tab.id"
@@ -168,7 +170,10 @@ const tabs = [
                         :key="ret.id"
                         class="transition-colors hover:bg-gray-50"
                     >
-                        <td data-label="Pesanan" class="px-6 py-4">
+                        <td
+                            data-label="Pesanan"
+                            class="responsive-table-stack px-6 py-4"
+                        >
                             <span class="font-mono font-bold text-gray-900"
                                 >#{{ ret.order?.order_number }}</span
                             >
@@ -176,7 +181,10 @@ const tabs = [
                                 {{ formatDate(ret.created_at) }}
                             </p>
                         </td>
-                        <td data-label="Pelanggan" class="px-6 py-4">
+                        <td
+                            data-label="Pelanggan"
+                            class="responsive-table-stack px-6 py-4"
+                        >
                             <p class="text-sm font-bold text-gray-900">
                                 {{ ret.order?.user?.name }}
                             </p>
@@ -184,7 +192,10 @@ const tabs = [
                                 {{ ret.order?.user?.email }}
                             </p>
                         </td>
-                        <td data-label="Alasan & Solusi" class="px-6 py-4">
+                        <td
+                            data-label="Alasan & Solusi"
+                            class="responsive-table-stack px-6 py-4"
+                        >
                             <div class="flex flex-col gap-1">
                                 <span
                                     class="text-sm font-medium text-gray-900"
@@ -219,7 +230,7 @@ const tabs = [
                                 {{ ret.status }}
                             </span>
                         </td>
-                        <td class="px-6 py-4 text-right">
+                        <td data-label="Aksi" class="px-6 py-4 text-right">
                             <Link
                                 :href="route('admin.returns.show', ret.id)"
                                 class="inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-sm font-bold text-gray-700 transition-all hover:border-amber-200 hover:bg-amber-50 hover:text-amber-600"

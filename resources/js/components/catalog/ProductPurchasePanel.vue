@@ -291,6 +291,7 @@ defineEmits<{
                         @click="$emit('decrement')"
                         :disabled="quantity <= 1 || isOutOfStock"
                         class="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-gray-100 bg-white text-gray-600 transition-all hover:border-brand-300 hover:text-brand-600 active:scale-95"
+                        aria-label="Kurangi jumlah"
                     >
                         <Minus class="h-4 w-4" />
                     </button>
@@ -308,6 +309,7 @@ defineEmits<{
                             isOutOfStock
                         "
                         class="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-gray-100 bg-white text-gray-600 transition-all hover:border-brand-300 hover:text-brand-600 active:scale-95"
+                        aria-label="Tambah jumlah"
                     >
                         <Plus class="h-4 w-4" />
                     </button>
@@ -359,6 +361,7 @@ defineEmits<{
                         @click="$emit('decrement')"
                         :disabled="quantity <= 1 || isOutOfStock"
                         class="flex h-8 w-8 items-center justify-center rounded-lg border border-gray-200 bg-white text-gray-600 shadow-sm active:scale-95"
+                        aria-label="Kurangi jumlah"
                     >
                         <Minus class="h-4 w-4" />
                     </button>
@@ -374,6 +377,7 @@ defineEmits<{
                             isOutOfStock
                         "
                         class="flex h-8 w-8 items-center justify-center rounded-lg border border-gray-200 bg-white text-gray-600 shadow-sm active:scale-95"
+                        aria-label="Tambah jumlah"
                     >
                         <Plus class="h-4 w-4" />
                     </button>
@@ -383,7 +387,7 @@ defineEmits<{
     </div>
 
     <div
-        class="fixed right-0 bottom-0 left-0 z-[60] flex gap-3 border-t border-gray-200 bg-white px-4 pt-3 pb-6 shadow-[0_-4px_20px_rgba(0,0,0,0.1)] md:hidden"
+        class="fixed right-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] left-0 z-[60] flex gap-3 border-t border-gray-200 bg-white px-4 pt-3 pb-6 shadow-[0_-4px_20px_rgba(0,0,0,0.1)] md:hidden"
     >
         <button
             @click="$emit('wishlist')"

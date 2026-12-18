@@ -140,6 +140,8 @@ defineEmits<{
                 <button
                     @click="$emit('remove', variantId)"
                     class="p-1.5 text-gray-400 hover:text-red-500"
+                    aria-label="Hapus item dari keranjang"
+                    title="Hapus item dari keranjang"
                 >
                     <Trash2 class="h-4 w-4" />
                 </button>
@@ -157,6 +159,7 @@ defineEmits<{
                         "
                         :disabled="item.quantity <= 1"
                         class="flex h-7 w-7 items-center justify-center rounded bg-white text-gray-600 shadow-sm disabled:opacity-50"
+                        aria-label="Kurangi jumlah"
                     >
                         <Minus class="h-3 w-3" />
                     </button>
@@ -174,6 +177,7 @@ defineEmits<{
                         "
                         :disabled="item.quantity >= item.stock"
                         class="flex h-7 w-7 items-center justify-center rounded bg-white text-gray-600 shadow-sm disabled:opacity-50"
+                        aria-label="Tambah jumlah"
                     >
                         <Plus class="h-3 w-3" />
                     </button>

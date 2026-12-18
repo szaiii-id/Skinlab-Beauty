@@ -47,6 +47,8 @@ const {
                     <button
                         @click="isMobileMenuOpen = true"
                         class="-ml-2 rounded-full p-2 text-gray-600 hover:text-brand-700 active:bg-brand-50 md:hidden"
+                        aria-label="Buka menu navigasi"
+                        title="Buka menu navigasi"
                     >
                         <Menu class="h-6 w-6" />
                     </button>

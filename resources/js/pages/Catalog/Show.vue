@@ -82,7 +82,7 @@ const {
     />
 
     <div
-        class="relative min-h-screen overflow-hidden bg-brand-50 py-8 pb-32 md:py-16 md:pb-16"
+        class="relative min-h-screen overflow-hidden bg-brand-50 py-8 pb-48 md:py-16 md:pb-16"
     >
         <div
             class="pointer-events-none absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjEiIGZpbGw9IiM5OTkwOTkiIGZpbGwtb3BhY2l0eT0iMC4wNSIvPjwvc3ZnPg==')] opacity-50"
