@@ -65,7 +65,7 @@ class OrderService
             // 1. Calculate Temporary Subtotal
             $tempSubtotal = 0;
             foreach ($data['items'] as $item) {
-                $variant = ProductVariant::find($item['variant_id']);
+                $variant = ProductVariant::with('promoBanners')->find($item['variant_id']);
                 if ($variant) {
                     $price = $variant->final_price ?? $variant->price;
                     $tempSubtotal += $price * $item['quantity'];
@@ -93,7 +93,7 @@ class OrderService
 
                 // Cek Minimal Belanja
                 if ($tempSubtotal < $voucherCandidate->reward->min_spend) {
-                    throw new DomainException('Total belanja belum memenuhi minimum voucher (Rp '.number_format($voucherCandidate->reward->min_spend, 0, ',', '.').').');
+                    throw new DomainException('Total belanja belum memenuhi minimum voucher (Rp '.number_format((float) $voucherCandidate->reward->min_spend, 0, ',', '.').').');
                 }
 
                 // Jika lolos validasi, baru set variable $usedVoucher
@@ -137,7 +137,7 @@ class OrderService
             $realSubtotal = 0;
 
             foreach ($data['items'] as $item) {
-                $variant = ProductVariant::where('id', $item['variant_id'])->lockForUpdate()->first();
+                $variant = ProductVariant::with('promoBanners')->where('id', $item['variant_id'])->lockForUpdate()->first();
 
                 if (! $variant || $variant->stock < $item['quantity']) {
                     throw new DomainException(__('errors.stock'));

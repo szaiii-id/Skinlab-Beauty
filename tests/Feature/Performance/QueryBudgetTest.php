@@ -9,6 +9,7 @@ use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\Product;
 use App\Models\ProductVariant;
+use App\Models\PromoBanner;
 use App\Models\Review;
 use App\Models\User;
 use App\Repositories\Catalog\ProductRepository;
@@ -23,19 +24,44 @@ class QueryBudgetTest extends TestCase
     public function test_product_listing_resource_does_not_query_reviews_per_product(): void
     {
         $products = Product::factory()->count(5)->create();
+        $variants = [];
 
         foreach ($products as $index => $product) {
-            ProductVariant::factory()->for($product)->create(['sku' => 'QB-'.$index]);
+            $variants[] = ProductVariant::factory()->for($product)->create([
+                'sku' => 'QB-'.$index,
+                'price' => 100000,
+            ]);
 
             Review::factory()->for($product)->create(['rating' => 5]);
             Review::factory()->for($product)->create(['rating' => 4]);
         }
 
+        $banner = PromoBanner::create([
+            'title' => 'Query Budget Promo',
+            'image_url' => 'banners/query-budget.webp',
+            'is_active' => true,
+            'start_date' => now()->subDay(),
+            'end_date' => now()->addDay(),
+        ]);
+
+        $banner->variants()->attach(
+            collect($variants)->pluck('id')->all(),
+            ['discount_type' => 'percent', 'discount_value' => 10],
+        );
+
         $paginator = app(ProductRepository::class)->getAllProductsWithVariants();
 
         DB::flushQueryLog();
         DB::enableQueryLog();
-        $payload = ProductResource::collection($paginator->getCollection()->take(3))->resolve();
+        $payload = json_decode(
+            json_encode(
+                ProductResource::collection($paginator->getCollection()->take(3)),
+                JSON_THROW_ON_ERROR
+            ),
+            true,
+            512,
+            JSON_THROW_ON_ERROR
+        );
         $queries = DB::getQueryLog();
         DB::disableQueryLog();
 
@@ -45,6 +71,9 @@ class QueryBudgetTest extends TestCase
         foreach ($payload as $card) {
             $this->assertSame(2, $card['review_count']);
             $this->assertEqualsWithDelta(4.5, $card['rating'], 0.01);
+            $this->assertNotEmpty($card['variants']);
+            $this->assertSame('percent', $card['variants'][0]['discount_info']['type']);
+            $this->assertEqualsWithDelta(90000, (float) $card['variants'][0]['final_price'], 0.01);
         }
     }
 

@@ -141,7 +141,7 @@ class ProductService
             }
 
             // Query berat dipindah kesini
-            $query = Product::with(['variants', 'category', 'brand'])
+            $query = Product::with(['variants.promoBanners', 'category', 'brand'])
                 ->withCount('reviews')
                 ->withAvg('reviews', 'rating')
                 ->whereJsonContains('suitability_tags', $profile->skin_type);

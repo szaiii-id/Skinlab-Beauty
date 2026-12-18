@@ -20,33 +20,35 @@ Role: `G` guest, `C` customer, `SA` super_admin, `WH` warehouse, `MK` marketing.
 
 ## Baseline coverage terukur
 
-Diukur 2026-12-16 dari suite yang sama (PHP: PCOV; frontend: Vitest v8,
-lingkup `lib/` + `composables/`). Angka PHP adalah sesudah Bundel 3.
+Diukur 2026-12-18 dari suite yang sama (PHP: PCOV; frontend: Vitest v8,
+lingkup `lib/` + `composables/`). Angka PHP sesudah PR 6 (311 test).
 
 PHP per direktori `app/` (line coverage):
 
 | Direktori           | %      | Catatan                                                     |
 | ------------------- | ------ | ----------------------------------------------------------- |
-| `app/Services`      | 84.55  | gate floor 83                                               |
-| `app/Repositories`  | 89.92  | report-only                                                 |
+| `app/Services`      | 84.42  | gate floor 83.5                                             |
+| `app/Repositories`  | 93.98  | report-only                                                 |
 | `app/Observers`     | 100.00 | report-only                                                 |
 | `app/Policies`      | 100.00 | report-only                                                 |
 | `app/Exports`       | 100.00 | report-only; workbook nyata teruji sejak Bundel 3           |
-| `app/Http`          | 30.99  | gate floor 30; controller tipis, logika didorong ke service |
-| `app/Models`        | 39.57  | report-only; accessor sebagian ter-cover                    |
+| `app/Http`          | 38.84  | gate floor 37; controller tipis, logika didorong ke service |
+| `app/Models`        | 45.30  | report-only; accessor sebagian ter-cover                    |
 | `app/Notifications` | 31.20  | report-only; konten notifikasi sebagian                     |
-| TOTAL               | 54.80  | gate floor 53                                               |
+| TOTAL               | 57.50  | gate floor 56                                               |
 
 Frontend per direktori (line coverage):
 
 | Direktori                  | %     | Catatan                                                                |
 | -------------------------- | ----- | ---------------------------------------------------------------------- |
-| `resources/js/lib`         | 93.88 | gate per-glob 91                                                       |
-| `resources/js/composables` | 25.74 | gate per-glob 23; naik dari 14.74 setelah 4 composable tambahan teruji |
-| Global (lib+composables)   | 27.55 | gate 25                                                                |
+| `resources/js/lib`         | 98.73 | gate per-glob 96                                                       |
+| `resources/js/composables` | 26.08 | gate per-glob 24; naik dari 14.74 setelah 4 composable tambahan teruji |
+| Global (lib+composables)   | 29.13 | gate 27                                                                |
 
-PHPStan level 5 berjalan sebagai gate regresi terhadap baseline 186 error legacy
-(`phpstan-baseline.neon`); itu verifikasi statik, bukan pengganti test.
+PHPStan level 6 berjalan sebagai gate regresi terhadap baseline 783 error legacy
+(728 entri, `phpstan-baseline.neon`); itu verifikasi statik, bukan pengganti test.
+Semua file PHP di `app/` memakai `declare(strict_types=1)`; nilai dari request,
+route, dan agregat DB di-cast eksplisit di batas agar tidak memicu `TypeError`.
 
 ## 1. Auth & onboarding
 
@@ -70,7 +72,7 @@ PHPStan level 5 berjalan sebagai gate regresi terhadap baseline 186 error legacy
 | Listing/search katalog                                 | G→C (wajib login) | happy, guest redirect | Ter-cover | `CatalogServicesTest.php`, `e2e/smoke.spec.ts`, journey search                                                |
 | Instant search dropdown                                | C                 | happy                 | Ter-cover | `e2e/journeys.spec.ts`                                                                                        |
 | Detail produk & varian                                 | C                 | happy                 | Ter-cover | journey catalog, `ProductResourceContractTest.php`                                                            |
-| Harga promo / `final_price` tanpa promo aktif (`null`) | C                 | happy + tepi          | Ter-cover | `PromoBannerServiceTest.php`                                                                                  |
+| Harga promo / `final_price` tanpa promo aktif (`null`) | C                 | happy + tepi          | Ter-cover | `PromoBannerServiceTest.php`, `QueryBudgetTest.php` (listing card memakai relasi `promoBanners` eager-loaded) |
 | Produk sold-out: status & aksi beli nonaktif           | C                 | negatif               | Ter-cover | `e2e/journeys.spec.ts`                                                                                        |
 | Kategori/brand (admin CRUD, slug, pencarian admin)     | SA                | happy + hapus         | Ter-cover | `CatalogServicesTest.php` (kategori & brand), unit `useTaxonomyCrud` (debounce, modal, delete confirm/cancel) |
 
@@ -179,7 +181,7 @@ PHPStan level 5 berjalan sebagai gate regresi terhadap baseline 186 error legacy
 | Copy guard: tanpa emoji; tanpa jargon Midtrans/Snap/gateway di permukaan pelanggan | Ter-cover | `lib/copy-guard.test.ts` (PR 2) |
 | Komponen lain                                                                                                                                                                                                                                                                                                                                                                                                                                                         | **Belum** (component test) | mayoritas presentasional; journey kritis ditutup E2E                                  |
 
-## 12. E2E & aksesibilitas (14 journey)
+## 12. E2E & aksesibilitas (16 test E2E)
 
 | Journey                                                                       | Status                              |
 | ----------------------------------------------------------------------------- | ----------------------------------- |
@@ -205,6 +207,8 @@ PHPStan level 5 berjalan sebagai gate regresi terhadap baseline 186 error legacy
 | Validasi FormRequest di endpoint                                                                                                                             | Ter-cover | `FormRequestEndpointsTest.php`                                                                                            |
 | Enum status order & migrasi normalisasi                                                                                                                      | Ter-cover | `tests/Unit/OrderStatusTest.php`, `OrderStatusMigrationTest.php`                                                          |
 | Branch coverage (cabang if/else)                                                                                                                             | Parsial   | PCOV hanya line coverage; sensitivitas cabang modul kritis diukur mutation testing                                        |
+| Query budget: listing produk/order-list tanpa query per-item, accessor rating memakai statistik eager-loaded, index DB hot listing (products.slug, orders, notifications) | Ter-cover | `tests/Feature/Performance/QueryBudgetTest.php` (4 test)                                                                  |
+| Batas `strict_types`: nilai request/route/agregat DB di-cast eksplisit sebelum masuk parameter bertipe | Ter-cover | PHPStan level 6 (`phpstan-baseline.neon` 783 error legacy), `QueryBudgetTest.php`, E2E dashboard/OTP/wishlist move-to-cart |
 | Mutation testing Orders+Rewards (Infection)                                                                                                                  | Ter-cover | Baseline 2026-12-16: 492 mutant, MSI & covered-MSI 100%; gate CI pada 98/98 (`infection.json5`), step di workflow `tests` |
 | Push notification (FCM): tanpa token, tanpa kredensial, tanpa project, kirim per device, token UNREGISTERED dihapus, error lain & koneksi putus ditelan aman | Ter-cover | `FcmServiceTest.php` (`Http::fake`; seam `protected` untuk getAccessToken/getProjectId)                                   |
 | Coverage % sebagai gate                                                                                                                                      | Ter-cover | floor ratchet PHP (`scripts/coverage_gate.py`) + Vitest thresholds                                                        |
@@ -216,5 +220,5 @@ PHPStan level 5 berjalan sebagai gate regresi terhadap baseline 186 error legacy
 
 1. Journey E2E login 2FA (backend-nya sudah ter-cover) dan reset password.
 2. Unit composable tersisa yang berlogika padat (`useMapPicker`, `useProductDetail`, `useRoutineForm`, `useRewardForm`, `useReturnOrderForm`, `useReviewForm`, `useTwoFactorAuth`), lalu sisanya per kompleksitas; naikkan floor composables setiap kali bertambah.
-3. `app/Http` (30.99%), `app/Models` (39.57%), `app/Notifications` (31.20%) tetap report-only sampai feature test endpoint/accessor/notification-content ditambah atas dasar risiko.
+3. `app/Http` (38.84%), `app/Models` (45.30%), `app/Notifications` (31.20%) tetap report-only di luar floor gate sampai feature test endpoint/accessor/notification-content ditambah atas dasar risiko.
 4. ~~Mutation testing (Infection) pada `app/Services/Orders` + `app/Services/Rewards`~~ — selesai (Bundel 4): baseline MSI 100% (492 mutant), gate 98/98 di CI. Kandidat lanjutan: perluas scope ke Catalog pricing bila diinginkan.

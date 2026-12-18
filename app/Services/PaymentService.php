@@ -25,7 +25,7 @@ class PaymentService
         $params = [
             'transaction_details' => [
                 'order_id' => $order->order_number,
-                'gross_amount' => (int) ceil($order->total_amount),
+                'gross_amount' => (int) ceil((float) $order->total_amount),
             ],
             'customer_details' => [
                 'first_name' => $user->name,

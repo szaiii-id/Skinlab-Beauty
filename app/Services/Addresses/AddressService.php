@@ -52,7 +52,7 @@ class AddressService
 
         return DB::transaction(function () use ($address, $data) {
             if (! empty($data['is_default'])) {
-                $this->resetDefaultAddress($address->user_id, $address->id);
+                $this->resetDefaultAddress((int) $address->user_id, (int) $address->id);
             }
 
             return $address->update($data);

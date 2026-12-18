@@ -55,7 +55,7 @@ class User extends Authenticatable implements MustVerifyEmail
      */
     public function getTotalSpendAttribute(): int
     {
-        return Cache::remember(
+        return (int) Cache::remember(
             "user_{$this->id}_total_spend",
             3600,
             fn () => $this->orders()->where('order_status', 'completed')->sum('total_amount') ?? 0 // PERBAIKAN
@@ -67,7 +67,7 @@ class User extends Authenticatable implements MustVerifyEmail
      */
     public function getOrderCountAttribute(): int
     {
-        return Cache::remember(
+        return (int) Cache::remember(
             "user_{$this->id}_order_count",
             3600,
             fn () => $this->orders()->count()
@@ -161,7 +161,7 @@ class User extends Authenticatable implements MustVerifyEmail
      */
     public function getWishlistCountAttribute(): int
     {
-        return Cache::remember(
+        return (int) Cache::remember(
             "user_{$this->id}_wishlist_count",
             300,
             fn () => $this->wishlist()->count()

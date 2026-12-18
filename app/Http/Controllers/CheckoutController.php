@@ -50,7 +50,7 @@ class CheckoutController extends Controller
         foreach ($itemIds as $variantId) {
             // Eager Load 'product.brand' agar nama brand muncul
             // Pastikan model ProductVariant Anda memiliki Accessor 'final_price'
-            $variant = ProductVariant::with(['product.brand'])->find($variantId);
+            $variant = ProductVariant::with(['product.brand', 'promoBanners'])->find($variantId);
 
             if ($variant && $variant->stock > 0) {
                 $itemQuantity = is_array($quantities) ? ($quantities[$variantId] ?? 1) : $quantities;

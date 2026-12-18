@@ -65,7 +65,7 @@ class CustomerController extends Controller
 
     public function sendGift(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'user_ids' => 'required|array|min:1',
             'user_ids.*' => 'integer|exists:users,id',
             'reward_id' => 'required|exists:rewards,id',
@@ -73,8 +73,8 @@ class CustomerController extends Controller
 
         try {
             $result = $this->customerService->sendGiftToUsers(
-                $request->user_ids,
-                $request->reward_id
+                $validated['user_ids'],
+                (int) $validated['reward_id']
             );
 
             // KASUS 1: Sukses Sebagian atau Semua

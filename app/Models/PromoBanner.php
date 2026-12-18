@@ -8,7 +8,11 @@ use App\Models\Concerns\NormalizesStoredImageUrl;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\Pivot;
 
+/**
+ * @property-read Pivot $pivot
+ */
 class PromoBanner extends Model
 {
     use HasFactory;

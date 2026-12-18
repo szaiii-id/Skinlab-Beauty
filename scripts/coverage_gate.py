@@ -10,6 +10,8 @@ Floors are a RATCHET: they only ever go up. History (PCOV driver):
   -> floors 49.0 / 77.0 / 30.0.
 - 2026-12-16 after gap-closing bundle (257 tests): TOTAL 54.80,
   Services 84.55, Http 30.99 -> floors 53.0 / 83.0 / 30.0.
+- 2026-12-18 after strict_types/PHPStan L6/N+1/index work (311 tests):
+  TOTAL 57.50, Services 84.42, Http 38.84 -> floors 56.0 / 83.5 / 37.0.
 The ~1-1.5pt gap below each baseline absorbs minor driver differences
 between local Sail and CI. When a PR raises coverage, raise the matching
 floor in the same PR.
@@ -26,9 +28,9 @@ from collections import defaultdict
 
 # directory under app/ -> minimum line coverage percent
 FLOORS = {
-    "TOTAL": 53.0,
-    "app/Services": 83.0,
-    "app/Http": 30.0,
+    "TOTAL": 56.0,
+    "app/Services": 83.5,
+    "app/Http": 37.0,
 }
 
 

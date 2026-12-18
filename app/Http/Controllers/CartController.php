@@ -38,8 +38,8 @@ class CartController extends Controller
 
         try {
             $this->cartService->addToCart(
-                $validated['variant_id'],
-                $validated['quantity']
+                (int) $validated['variant_id'],
+                (int) $validated['quantity']
             );
 
             return back()->with('toast_success', 'Berhasil ditambahkan ke keranjang.');
@@ -56,7 +56,10 @@ class CartController extends Controller
     public function update(UpdateCartItemRequest $request, $variantId): RedirectResponse
     {
         try {
-            $this->cartService->updateQuantity($variantId, $request->validated()['quantity']);
+            $this->cartService->updateQuantity(
+                (int) $variantId,
+                (int) $request->validated()['quantity']
+            );
 
             return back()->with('toast_success', 'Keranjang diperbarui.');
 
@@ -67,7 +70,7 @@ class CartController extends Controller
 
     public function destroy($variantId): RedirectResponse
     {
-        $this->cartService->removeFromCart($variantId);
+        $this->cartService->removeFromCart((int) $variantId);
 
         return back()->with('toast_success', 'Item dihapus dari keranjang.');
     }

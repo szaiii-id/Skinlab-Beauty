@@ -39,12 +39,12 @@ class WishlistController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
-        $request->validate([
+        $validated = $request->validate([
             'product_variant_id' => 'required|integer',
         ]);
 
         try {
-            $this->wishlistService->addToWishlist($request->product_variant_id);
+            $this->wishlistService->addToWishlist((int) $validated['product_variant_id']);
 
             return back()->with('toast_success', 'Berhasil ditambahkan ke Wishlist!');
 
@@ -55,7 +55,7 @@ class WishlistController extends Controller
 
     public function destroy($variantId): RedirectResponse
     {
-        $this->wishlistService->removeFromWishlist($variantId);
+        $this->wishlistService->removeFromWishlist((int) $variantId);
 
         return back()->with('toast_success', 'Dihapus dari Wishlist.');
     }
@@ -66,6 +66,8 @@ class WishlistController extends Controller
     public function moveToCart(Request $request, $variantId): RedirectResponse
     {
         try {
+            $variantId = (int) $variantId;
+
             // 1. Coba masukkan ke Cart dulu (CartService akan cek Stok real-time)
             // Jika stok habis, CartService akan throw Exception, code berhenti disini.
             $this->cartService->addToCart($variantId, 1);

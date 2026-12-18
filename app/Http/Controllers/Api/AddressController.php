@@ -139,7 +139,7 @@ class AddressController extends Controller
                 return response()->json(['success' => false, 'message' => 'Address not found'], 404);
             }
 
-            $deleted = $this->addressService->deleteAddress($request->user()->id, $id);
+            $deleted = $this->addressService->deleteAddress($request->user()->id, (int) $id);
 
             if (! $deleted) {
                 return response()->json(['success' => false, 'message' => 'Address not found'], 404);
@@ -165,7 +165,7 @@ class AddressController extends Controller
                 return response()->json(['success' => false, 'message' => 'Address not found'], 404);
             }
 
-            $success = $this->addressService->setAsDefault($request->user()->id, $id);
+            $success = $this->addressService->setAsDefault($request->user()->id, (int) $id);
 
             if (! $success) {
                 return response()->json(['success' => false, 'message' => 'Address not found'], 404);
@@ -217,7 +217,8 @@ class AddressController extends Controller
         }
 
         try {
-            $results = $this->geocodingService->search($request->address);
+            $validated = $validator->validated();
+            $results = $this->geocodingService->search((string) $validated['address']);
 
             return response()->json([
                 'success' => true,
@@ -246,7 +247,11 @@ class AddressController extends Controller
         }
 
         try {
-            $result = $this->geocodingService->reverse($request->lat, $request->lng);
+            $validated = $validator->validated();
+            $result = $this->geocodingService->reverse(
+                (float) $validated['lat'],
+                (float) $validated['lng']
+            );
 
             return response()->json([
                 'success' => true,

@@ -17,8 +17,9 @@ treat this file as the setup source of truth, and `docs/refactor/` as the refact
   `--filter=AuthenticationTest`.
 - Frontend unit/component: `npm run test:unit` (Vitest; lib tests in
   `resources/js/lib/*.test.ts`, component tests next to components).
-- E2E smoke: stack up + `npm run build`, then `npm run test:e2e` (Playwright,
-  `e2e/smoke.spec.ts`, guest journeys only).
+- E2E: stack up + `npm run build`, then `npm run test:e2e` (Playwright, 16
+  journeys across `e2e/smoke.spec.ts`, `e2e/authenticated.spec.ts`,
+  `e2e/journeys.spec.ts`, `e2e/accessibility.spec.ts`, `e2e/admin-mobile.spec.ts`).
 - Backend style: `vendor/bin/pint` (rewrites files); read-only check is `vendor/bin/pint --test`.
 - Frontend: `npm run lint` runs ESLint **with `--fix`**; `npm run format` runs Prettier
   **with `--write`**. Read-only check: `npm run format:check`.
@@ -123,17 +124,23 @@ treat this file as the setup source of truth, and `docs/refactor/` as the refact
 
 ## Testing state
 
-- PHP: 286 tests passing (`php artisan test` via Sail; run inside Sail — the
+- PHP: 311 tests passing (`php artisan test` via Sail; run inside Sail — the
   host cannot resolve the MySQL service name), including domain suites
   for checkout/payment/stock, reward redemption, cart, review/return, admin
   role matrix, and product contract (`tests/Feature/Domain`), plus regression
   suites for error handling, order-tracking ownership, and shared Inertia
-  props (`tests/Feature/Errors`, `tests/Feature/Security`). Line coverage
-  baseline 54.84% (Services 84.55%) is ratchet-gated in CI by
-  `scripts/coverage_gate.py`; mutation testing (Infection) on Orders+Rewards
-  baselines at MSI 100% gated at 98 (`infection.json5`); per-feature/role
-  coverage matrix lives in `docs/refactor/08-matrik-cakupan-test.md`.
-- Frontend: 157 Vitest tests (`npm run test:unit`; coverage via
+  props (`tests/Feature/Errors`, `tests/Feature/Security`), and N+1/query
+  index regressions (`tests/Feature/Performance/QueryBudgetTest.php`). All
+  PHP files under `app/` use `declare(strict_types=1)`; cast request/route
+  and DB aggregate values explicitly at boundaries. Line coverage baseline
+  57.50% TOTAL (Services 84.42%, Http 38.84%) is ratchet-gated in CI by
+  `scripts/coverage_gate.py` with floors 56 / 83.5 / 37. PHPStan runs at
+  level 6 with a 783-error legacy baseline (`phpstan-baseline.neon`, also a
+  ratchet: fix, do not add, new errors); mutation testing (Infection) on
+  Orders+Rewards baselines at MSI 100% gated at 98 (`infection.json5`);
+  per-feature/role coverage matrix lives in
+  `docs/refactor/08-matrik-cakupan-test.md`.
+- Frontend: 171 Vitest tests (`npm run test:unit`; coverage via
   `npm run test:coverage`, ratchet thresholds in `vitest.config.ts`) — unit
   for `lib/format`, `lib/order-status`, and composables (`useSalesChart`,
   `useAdminOrderSelection/DetailActions`, `useCartPage`, `useTaxonomyCrud`,
@@ -165,7 +172,8 @@ treat this file as the setup source of truth, and `docs/refactor/` as the refact
 
 ## Conventions
 
-- PHP files do not use `declare(strict_types=1)`; comments/messages mix
+- PHP files under `app/` use `declare(strict_types=1)`; cast request/route/DB
+  aggregate values explicitly at boundaries. Comments/messages mix
   Indonesian and English. User-facing copy should be Indonesian.
 - Emojis were removed from UI copy, notifications, and logs. Use
   `lucide-vue-next` icons; never emoji as iconography.

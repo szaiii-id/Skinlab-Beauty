@@ -20,6 +20,8 @@ class VerificationCode extends Model
     ];
 
     protected $casts = [
+        'user_id' => 'integer',
+        'attempts' => 'integer',
         'expires_at' => 'datetime',
     ];
 
@@ -38,7 +40,9 @@ class VerificationCode extends Model
 
     public function incrementAttempts(): bool
     {
-        return $this->increment('attempts');
+        $this->increment('attempts');
+
+        return true;
     }
 
     public static function cleanupExpired(): void

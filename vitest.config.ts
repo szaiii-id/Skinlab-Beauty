@@ -25,22 +25,25 @@ export default defineConfig({
             // 2026-12-16: lib lines 93.88 / branches 90.24; composables
             // lines 14.74 / branches 11.44 initially, then 25.74 / 23.36
             // after useRegions/useProductForm/useAddressForm/
-            // useCustomerOrders tests landed the same day. Floors sit
-            // ~2pts below the latest baseline and rise as more
-            // composables get unit tests (see docs/refactor/08-*.md).
+            // useCustomerOrders tests landed the same day.
+            // 2026-12-18 (PR 6, 171 tests): global lines 29.13 / branches
+            // 29.71 / functions 29.26; lib 98.73 / 95.52 / 100;
+            // composables 26.08 / 24.56 / 25.66. Floors sit ~2pts below
+            // the latest baseline and rise as more tests land (see
+            // docs/refactor/08-*.md).
             thresholds: {
-                lines: 25,
-                branches: 24,
-                functions: 25,
+                lines: 27,
+                branches: 27,
+                functions: 27,
                 'resources/js/lib/**': {
-                    lines: 91,
-                    branches: 88,
-                    functions: 80,
+                    lines: 96,
+                    branches: 93,
+                    functions: 95,
                 },
                 'resources/js/composables/**': {
-                    lines: 23,
-                    branches: 21,
-                    functions: 23,
+                    lines: 24,
+                    branches: 22,
+                    functions: 24,
                 },
             },
         },

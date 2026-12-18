@@ -2179,12 +2179,6 @@ parameters:
 			path: app/Models/Product.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\ProductVariant\:\:\$promoBanners\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Models/ProductVariant.php
-
-		-
 			message: '#^Class App\\Models\\ProductVariant uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
 			identifier: missingType.generics
 			count: 1
@@ -2229,12 +2223,6 @@ parameters:
 		-
 			message: '#^Method App\\Models\\ProductVariant\:\:product\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
 			identifier: missingType.generics
-			count: 1
-			path: app/Models/ProductVariant.php
-
-		-
-			message: '#^Method App\\Models\\ProductVariant\:\:promoBanners\(\) has no return type specified\.$#'
-			identifier: missingType.return
 			count: 1
 			path: app/Models/ProductVariant.php
 
@@ -3655,12 +3643,6 @@ parameters:
 			path: app/Services/CartService.php
 
 		-
-			message: '#^Relation ''promoBanners'' is not found in App\\Models\\ProductVariant model\.$#'
-			identifier: larastan.relationExistence
-			count: 1
-			path: app/Services/CartService.php
-
-		-
 			message: '#^Method App\\Services\\Catalog\\BrandService\:\:createBrand\(\) has parameter \$data with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
@@ -4057,12 +4039,6 @@ parameters:
 			path: app/Services/Orders/OrderService.php
 
 		-
-			message: '#^Parameter \#1 \$num of function ceil expects float\|int, string given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Services/PaymentService.php
-
-		-
 			message: '#^Method App\\Services\\ReviewService\:\:submitReview\(\) has parameter \$data with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
@@ -4377,12 +4353,6 @@ parameters:
 		-
 			message: '#^Method App\\Services\\WishlistService\:\:getWishlist\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
-			count: 1
-			path: app/Services/WishlistService.php
-
-		-
-			message: '#^Relation ''promoBanners'' is not found in App\\Models\\ProductVariant model\.$#'
-			identifier: larastan.relationExistence
 			count: 1
 			path: app/Services/WishlistService.php
 

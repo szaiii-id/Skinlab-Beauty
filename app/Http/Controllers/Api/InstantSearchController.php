@@ -24,7 +24,7 @@ class InstantSearchController extends Controller
     public function index(Request $request): JsonResponse
     {
         $query = $request->query('q');
-        if (empty($query)) {
+        if (! is_string($query) || trim($query) === '') {
             return response()->json([]);
         }
 

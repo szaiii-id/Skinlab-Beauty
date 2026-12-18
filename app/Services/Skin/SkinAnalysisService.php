@@ -72,7 +72,7 @@ class SkinAnalysisService
             return new Collection;
         }
 
-        $query = Product::with(['variants', 'category', 'brand'])
+        $query = Product::with(['variants.promoBanners', 'category', 'brand'])
             ->withCount('reviews')
             ->withAvg('reviews', 'rating');
 

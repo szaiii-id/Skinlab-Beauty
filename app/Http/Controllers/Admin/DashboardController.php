@@ -36,7 +36,7 @@ class DashboardController extends Controller
                 $orderBy = 'HOUR(created_at)';
                 // Format PHP nanti: 13:00
                 $labelFormat = function ($val) {
-                    return str_pad($val, 2, '0', STR_PAD_LEFT).':00';
+                    return str_pad((string) $val, 2, '0', STR_PAD_LEFT).':00';
                 };
                 break;
 
@@ -68,7 +68,7 @@ class DashboardController extends Controller
                 $orderBy = 'DATE_FORMAT(created_at, "%Y-%m")';
                 // Format PHP nanti: Dec 2024
                 $labelFormat = function ($val) {
-                    return Carbon::parse($val.'-01')->format('M Y');
+                    return Carbon::parse(((string) $val).'-01')->format('M Y');
                 };
                 break;
 
@@ -104,7 +104,7 @@ class DashboardController extends Controller
             'revenue_total' => Order::where('order_status', 'completed')->sum('total_amount'),
             'orders_total' => Order::where('order_status', 'completed')->count(),
             'total_campaigns' => PromoBanner::count(),
-            'avg_rating' => number_format(Review::avg('rating') ?? 0, 1),
+            'avg_rating' => number_format((float) (Review::avg('rating') ?? 0), 1),
             'total_customers' => User::count(),
             'total_reviews' => Review::count(),
         ];
