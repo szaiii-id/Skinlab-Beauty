@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Services\Skin;
 
 use App\Models\Product;
@@ -70,7 +72,9 @@ class SkinAnalysisService
             return new Collection;
         }
 
-        $query = Product::with(['variants', 'category', 'brand']);
+        $query = Product::with(['variants.promoBanners', 'category', 'brand'])
+            ->withCount('reviews')
+            ->withAvg('reviews', 'rating');
 
         // Filter 1: Skin Type (Mandatory Match)
         $query->whereJsonContains('suitability_tags', $profile->skin_type);

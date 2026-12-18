@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Middleware;
 
 use Closure;
@@ -27,7 +29,7 @@ class EnsureAdminRole
         if (! in_array($request->user()->role, $roles)) {
 
             // If the role is NOT allowed, show 403 Forbidden error
-            abort(403, 'UNAUTHORIZED ACCESS: Your role ('.$request->user()->role.') is not permitted to view this page.');
+            abort(403);
         }
 
         // 3. If allowed, proceed to the page

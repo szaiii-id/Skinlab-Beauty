@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
@@ -22,7 +24,7 @@ class InstantSearchController extends Controller
     public function index(Request $request): JsonResponse
     {
         $query = $request->query('q');
-        if (empty($query)) {
+        if (! is_string($query) || trim($query) === '') {
             return response()->json([]);
         }
 

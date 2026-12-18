@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
@@ -7,6 +9,7 @@ use App\Models\Product;
 use App\Services\Catalog\BrandService;
 use App\Services\Catalog\CategoryService;
 use App\Services\Catalog\ProductService;
+use App\Support\UploadRules;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -68,7 +71,7 @@ class ProductController extends Controller
             'description' => 'required|string',
             'brand_id' => 'required|exists:brands,id',
             'category_id' => 'required|exists:categories,id',
-            'thumbnail' => 'nullable|image|max:2048', // Max 2MB
+            'thumbnail' => 'nullable|'.UploadRules::image(),
             'suitability_tags' => 'nullable|array',
 
             // Validasi Array Varian
@@ -76,8 +79,8 @@ class ProductController extends Controller
             'variants.*.volume' => 'required|string',
             'variants.*.price' => 'required|numeric|min:0',
             'variants.*.stock' => 'required|integer|min:0',
-            'variants.*.sku' => 'nullable|string', // Boleh kosong (Auto-gen)
-            'variants.*.image_file' => 'nullable|image|max:2048',
+            'variants.*.sku' => 'nullable|string|max:64|regex:/^[A-Za-z0-9_-]+$/', // Dipakai sebagai nama berkas
+            'variants.*.image_file' => 'nullable|'.UploadRules::image(),
         ]);
 
         // Panggil Service
@@ -123,7 +126,7 @@ class ProductController extends Controller
             'description' => 'required|string',
             'brand_id' => 'required|exists:brands,id',
             'category_id' => 'required|exists:categories,id',
-            'thumbnail' => 'nullable|image|max:2048',
+            'thumbnail' => 'nullable|'.UploadRules::image(),
             'suitability_tags' => 'nullable|array',
 
             'variants' => 'required|array|min:1',
@@ -135,8 +138,8 @@ class ProductController extends Controller
             'variants.*.volume' => 'required|string',
             'variants.*.price' => 'required|numeric|min:0',
             'variants.*.stock' => 'required|integer|min:0',
-            'variants.*.sku' => 'nullable|string',
-            'variants.*.image_file' => 'nullable|image|max:2048',
+            'variants.*.sku' => 'nullable|string|max:64|regex:/^[A-Za-z0-9_-]+$/',
+            'variants.*.image_file' => 'nullable|'.UploadRules::image(),
             'variants.*.image_url' => 'nullable|string',
         ]);
 

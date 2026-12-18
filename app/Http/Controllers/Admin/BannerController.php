@@ -1,11 +1,14 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\ProductVariant;
 use App\Models\PromoBanner;
 use App\Services\Catalog\PromoBannerService; // Import Model Varian
+use App\Support\UploadRules;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -61,7 +64,7 @@ class BannerController extends Controller
         $data = $request->validate([
             'title' => 'required|string|max:255',
             'subtitle' => 'nullable|string|max:255',
-            'image' => 'required|image|max:2048',
+            'image' => 'required|'.UploadRules::image(),
             'start_date' => 'nullable|date',
             'end_date' => 'nullable|date|after_or_equal:start_date',
 
@@ -93,7 +96,7 @@ class BannerController extends Controller
         $data = $request->validate([
             'title' => 'required|string|max:255',
             'subtitle' => 'nullable|string|max:255',
-            'image' => 'nullable|image|max:2048', // Gambar boleh kosong saat update
+            'image' => 'nullable|'.UploadRules::image(),
             'start_date' => 'nullable|date',
             'end_date' => 'nullable|date|after_or_equal:start_date',
 

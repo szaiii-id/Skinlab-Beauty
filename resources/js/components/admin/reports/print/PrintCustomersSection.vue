@@ -13,7 +13,9 @@ defineProps<{
 
 <template>
     <div>
-        <div class="mb-8 grid grid-cols-2 gap-10">
+        <div
+            class="mb-6 grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-10 md:mb-8"
+        >
             <div>
                 <h3
                     class="mb-6 border-b pb-2 font-bold tracking-widest text-gray-800 uppercase"
@@ -72,7 +74,7 @@ defineProps<{
             >
                 <MapPin class="h-4 w-4" /> Top Cities Distribution
             </h3>
-            <div class="grid grid-cols-4 gap-4">
+            <div class="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
                 <div
                     v-for="city in data.topCities"
                     :key="city.name"

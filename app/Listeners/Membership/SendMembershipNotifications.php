@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Listeners\Membership;
 
 use App\Events\Membership\MembershipUpgraded;

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers;
 
 use App\Models\Product;
@@ -92,7 +94,7 @@ class SkincareRoutineController extends Controller
         ]);
 
         // Panggil Service khusus Update Group
-        $this->skincareService->updateRoutineGroup(Auth::user(), $id, $data);
+        $this->skincareService->updateRoutineGroup(Auth::user(), (int) $id, $data);
 
         return back()->with('success', 'Routine updated!');
     }

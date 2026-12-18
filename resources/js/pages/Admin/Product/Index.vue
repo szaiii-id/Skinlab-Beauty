@@ -230,6 +230,10 @@ const deleteProduct = (id: number) => {
                                             )
                                         "
                                         class="rounded-lg p-2 text-gray-400 transition-all hover:bg-brand-50 hover:text-brand-700"
+                                        :aria-label="
+                                            'Edit produk ' + product.name
+                                        "
+                                        :title="'Edit produk ' + product.name"
                                     >
                                         <svg
                                             class="h-4 w-4"
@@ -248,6 +252,10 @@ const deleteProduct = (id: number) => {
                                     <button
                                         @click="deleteProduct(product.id)"
                                         class="rounded-lg p-2 text-gray-400 transition-all hover:bg-red-50 hover:text-red-600"
+                                        :aria-label="
+                                            'Hapus produk ' + product.name
+                                        "
+                                        :title="'Hapus produk ' + product.name"
                                     >
                                         <svg
                                             class="h-4 w-4"

@@ -56,6 +56,24 @@ class AdminRoleMatrixTest extends TestCase
             ->assertOk();
     }
 
+    public function test_marketing_cannot_approve_ban_requests(): void
+    {
+        $marketing = $this->admin(Admin::ROLE_MARKETING);
+
+        $this->actingAs($marketing, 'admin')
+            ->get(route('admin.ban-requests.index'))
+            ->assertForbidden();
+    }
+
+    public function test_super_admin_can_open_ban_requests(): void
+    {
+        $superAdmin = $this->admin(Admin::ROLE_SUPER_ADMIN);
+
+        $this->actingAs($superAdmin, 'admin')
+            ->get(route('admin.ban-requests.index'))
+            ->assertOk();
+    }
+
     public function test_guest_cannot_open_admin_panel(): void
     {
         $this->get(route('admin.products.index'))

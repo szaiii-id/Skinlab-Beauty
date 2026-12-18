@@ -1,9 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Admin;
+use App\Support\PasswordRules;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -56,7 +59,7 @@ class AdminController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:admins,email',
             'role' => 'required|in:super_admin,warehouse,marketing',
-            'password' => 'required|min:6',
+            'password' => PasswordRules::staff(),
         ]);
 
         Admin::create([
@@ -94,7 +97,7 @@ class AdminController extends Controller
             // Unique email validation, ignoring the current staff's ID
             'email' => ['required', 'email', Rule::unique('admins')->ignore($staff->id)],
             'role' => 'required|in:super_admin,warehouse,marketing',
-            'password' => 'nullable|min:6', // Password is optional during update
+            'password' => PasswordRules::optionalStaff(), // Password is optional during update
         ]);
 
         // SAFETY: Prevent user from changing their own role (Anti-Lockout)

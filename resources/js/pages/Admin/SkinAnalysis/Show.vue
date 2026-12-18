@@ -33,7 +33,7 @@ const {
 </script>
 
 <template>
-    <Head title="Analysis Detail" />
+    <Head title="Detail Analisis Kulit" />
 
     <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <Link
@@ -45,7 +45,7 @@ const {
             >
                 <ChevronLeft class="h-5 w-5" />
             </div>
-            Back to Database
+            Kembali ke Database
         </Link>
 
         <div class="grid grid-cols-1 gap-8 xl:grid-cols-3">

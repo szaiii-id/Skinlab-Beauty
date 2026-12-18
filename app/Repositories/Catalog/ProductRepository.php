@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Repositories\Catalog;
 
 use App\Models\Product;
@@ -11,7 +13,9 @@ class ProductRepository
 {
     public function getAllProductsWithVariants(): LengthAwarePaginator
     {
-        return Product::with(['variants', 'category', 'brand'])
+        return Product::with(['variants.promoBanners', 'category', 'brand'])
+            ->withCount('reviews')
+            ->withAvg('reviews', 'rating')
             ->orderBy('name', 'asc')
             ->paginate(12)
             ->appends(request()->query());
@@ -21,7 +25,7 @@ class ProductRepository
     {
         // Eager load reviews juga agar efisien
         return Product::with([
-            'variants',
+            'variants.promoBanners',
             'category',
             'brand',
             'reviews' => function ($q) {
@@ -33,7 +37,9 @@ class ProductRepository
 
     public function getNewReleases(int $limit = 4): Collection
     {
-        return Product::with(['variants', 'category', 'brand'])
+        return Product::with(['variants.promoBanners', 'category', 'brand'])
+            ->withCount('reviews')
+            ->withAvg('reviews', 'rating')
             ->latest()
             ->take($limit)
             ->get();
@@ -41,7 +47,9 @@ class ProductRepository
 
     public function getBestSellers(int $limit = 4): Collection
     {
-        return Product::with(['variants', 'category', 'brand'])
+        return Product::with(['variants.promoBanners', 'category', 'brand'])
+            ->withCount('reviews')
+            ->withAvg('reviews', 'rating')
             ->oldest()
             ->take($limit)
             ->get();
@@ -49,7 +57,9 @@ class ProductRepository
 
     public function getProductsByCategoryId(int $categoryId): LengthAwarePaginator
     {
-        return Product::with(['variants', 'category', 'brand'])
+        return Product::with(['variants.promoBanners', 'category', 'brand'])
+            ->withCount('reviews')
+            ->withAvg('reviews', 'rating')
             ->where('category_id', $categoryId)
             ->orderBy('name', 'asc')
             ->paginate(12)
@@ -58,7 +68,9 @@ class ProductRepository
 
     public function getProductsByBrandId(int $brandId): LengthAwarePaginator
     {
-        return Product::with(['variants', 'category', 'brand'])
+        return Product::with(['variants.promoBanners', 'category', 'brand'])
+            ->withCount('reviews')
+            ->withAvg('reviews', 'rating')
             ->where('brand_id', $brandId)
             ->orderBy('name', 'asc')
             ->paginate(12)
@@ -67,7 +79,9 @@ class ProductRepository
 
     public function searchProducts(string $query): LengthAwarePaginator
     {
-        return Product::with(['variants', 'category', 'brand'])
+        return Product::with(['variants.promoBanners', 'category', 'brand'])
+            ->withCount('reviews')
+            ->withAvg('reviews', 'rating')
             ->where(function ($q) use ($query) {
                 $q->where('name', 'LIKE', '%'.$query.'%')
                     ->orWhere('description', 'LIKE', '%'.$query.'%');
@@ -85,7 +99,9 @@ class ProductRepository
 
     public function getInstantSearchResult(string $query, int $limit = 8): Collection
     {
-        return Product::with(['variants', 'category', 'brand'])
+        return Product::with(['variants.promoBanners', 'category', 'brand'])
+            ->withCount('reviews')
+            ->withAvg('reviews', 'rating')
             ->where(function ($q) use ($query) {
                 $q->where('name', 'LIKE', '%'.$query.'%')
                     ->orWhere('description', 'LIKE', '%'.$query.'%');
