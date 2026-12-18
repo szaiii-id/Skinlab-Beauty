@@ -1,14 +1,116 @@
 parameters:
 	ignoreErrors:
 		-
+			message: '#^Method App\\Actions\\Fortify\\CreateNewUser\:\:create\(\) has parameter \$input with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Actions/Fortify/CreateNewUser.php
+
+		-
+			message: '#^Method App\\Channels\\FcmChannel\:\:send\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Channels/FcmChannel.php
+
+		-
+			message: '#^Method App\\Channels\\FcmChannel\:\:send\(\) has parameter \$notifiable with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Channels/FcmChannel.php
+
+		-
+			message: '#^Property App\\Channels\\FcmChannel\:\:\$fcmService has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Channels/FcmChannel.php
+
+		-
+			message: '#^Class App\\Exports\\Reports\\Sales\\DailyTransactionSheet implements generic interface Maatwebsite\\Excel\\Concerns\\WithMapping but does not specify its types\: RowType$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Exports/Reports/Sales/DailyTransactionSheet.php
+
+		-
+			message: '#^Method App\\Exports\\Reports\\Sales\\DailyTransactionSheet\:\:__construct\(\) has parameter \$end with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Exports/Reports/Sales/DailyTransactionSheet.php
+
+		-
+			message: '#^Method App\\Exports\\Reports\\Sales\\DailyTransactionSheet\:\:__construct\(\) has parameter \$start with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Exports/Reports/Sales/DailyTransactionSheet.php
+
+		-
+			message: '#^Method App\\Exports\\Reports\\Sales\\DailyTransactionSheet\:\:cardStyle\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Exports/Reports/Sales/DailyTransactionSheet.php
+
+		-
+			message: '#^Method App\\Exports\\Reports\\Sales\\DailyTransactionSheet\:\:columnWidths\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Exports/Reports/Sales/DailyTransactionSheet.php
+
+		-
+			message: '#^Method App\\Exports\\Reports\\Sales\\DailyTransactionSheet\:\:headings\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Exports/Reports/Sales/DailyTransactionSheet.php
+
+		-
+			message: '#^Method App\\Exports\\Reports\\Sales\\DailyTransactionSheet\:\:map\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Exports/Reports/Sales/DailyTransactionSheet.php
+
+		-
 			message: '#^Method App\\Exports\\Reports\\Sales\\DailyTransactionSheet\:\:query\(\) has invalid return type Laravel\\Scout\\Builder\.$#'
 			identifier: class.notFound
 			count: 1
 			path: app/Exports/Reports/Sales/DailyTransactionSheet.php
 
 		-
-			message: '#^Parameter \#1 \$row of method PhpOffice\\PhpSpreadsheet\\Worksheet\\Worksheet\:\:getRowDimension\(\) expects int, string given\.$#'
-			identifier: argument.type
+			message: '#^Method App\\Exports\\Reports\\Sales\\DailyTransactionSheet\:\:query\(\) return type with generic class Illuminate\\Database\\Eloquent\\Builder does not specify its types\: TModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Exports/Reports/Sales/DailyTransactionSheet.php
+
+		-
+			message: '#^Method App\\Exports\\Reports\\Sales\\DailyTransactionSheet\:\:query\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\Relation does not specify its types\: TRelatedModel, TDeclaringModel, TResult$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Exports/Reports/Sales/DailyTransactionSheet.php
+
+		-
+			message: '#^Method App\\Exports\\Reports\\Sales\\DailyTransactionSheet\:\:registerEvents\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Exports/Reports/Sales/DailyTransactionSheet.php
+
+		-
+			message: '#^Method App\\Exports\\Reports\\Sales\\DailyTransactionSheet\:\:styles\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Exports/Reports/Sales/DailyTransactionSheet.php
+
+		-
+			message: '#^Property App\\Exports\\Reports\\Sales\\DailyTransactionSheet\:\:\$endDate has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Exports/Reports/Sales/DailyTransactionSheet.php
+
+		-
+			message: '#^Property App\\Exports\\Reports\\Sales\\DailyTransactionSheet\:\:\$startDate has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Exports/Reports/Sales/DailyTransactionSheet.php
+
+		-
+			message: '#^Property App\\Exports\\Reports\\Sales\\DailyTransactionSheet\:\:\$summary has no type specified\.$#'
+			identifier: missingType.property
 			count: 1
 			path: app/Exports/Reports/Sales/DailyTransactionSheet.php
 
@@ -19,10 +121,280 @@ parameters:
 			path: app/Exports/Reports/Sales/DailyTransactionSheet.php
 
 		-
+			message: '#^Class App\\Exports\\Reports\\Sales\\ProductRankSheet implements generic interface Maatwebsite\\Excel\\Concerns\\WithMapping but does not specify its types\: RowType$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Exports/Reports/Sales/ProductRankSheet.php
+
+		-
+			message: '#^Method App\\Exports\\Reports\\Sales\\ProductRankSheet\:\:__construct\(\) has parameter \$end with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Exports/Reports/Sales/ProductRankSheet.php
+
+		-
+			message: '#^Method App\\Exports\\Reports\\Sales\\ProductRankSheet\:\:__construct\(\) has parameter \$start with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Exports/Reports/Sales/ProductRankSheet.php
+
+		-
+			message: '#^Method App\\Exports\\Reports\\Sales\\ProductRankSheet\:\:headings\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Exports/Reports/Sales/ProductRankSheet.php
+
+		-
+			message: '#^Method App\\Exports\\Reports\\Sales\\ProductRankSheet\:\:map\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Exports/Reports/Sales/ProductRankSheet.php
+
+		-
 			message: '#^Method App\\Exports\\Reports\\Sales\\ProductRankSheet\:\:query\(\) has invalid return type Laravel\\Scout\\Builder\.$#'
 			identifier: class.notFound
 			count: 1
 			path: app/Exports/Reports/Sales/ProductRankSheet.php
+
+		-
+			message: '#^Method App\\Exports\\Reports\\Sales\\ProductRankSheet\:\:query\(\) return type with generic class Illuminate\\Database\\Eloquent\\Builder does not specify its types\: TModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Exports/Reports/Sales/ProductRankSheet.php
+
+		-
+			message: '#^Method App\\Exports\\Reports\\Sales\\ProductRankSheet\:\:query\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\Relation does not specify its types\: TRelatedModel, TDeclaringModel, TResult$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Exports/Reports/Sales/ProductRankSheet.php
+
+		-
+			message: '#^Method App\\Exports\\Reports\\Sales\\ProductRankSheet\:\:styles\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Exports/Reports/Sales/ProductRankSheet.php
+
+		-
+			message: '#^Property App\\Exports\\Reports\\Sales\\ProductRankSheet\:\:\$endDate has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Exports/Reports/Sales/ProductRankSheet.php
+
+		-
+			message: '#^Property App\\Exports\\Reports\\Sales\\ProductRankSheet\:\:\$startDate has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Exports/Reports/Sales/ProductRankSheet.php
+
+		-
+			message: '#^Method App\\Exports\\Reports\\Sales\\SalesReportExport\:\:__construct\(\) has parameter \$endDate with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Exports/Reports/Sales/SalesReportExport.php
+
+		-
+			message: '#^Method App\\Exports\\Reports\\Sales\\SalesReportExport\:\:__construct\(\) has parameter \$startDate with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Exports/Reports/Sales/SalesReportExport.php
+
+		-
+			message: '#^Method App\\Exports\\Reports\\Sales\\SalesReportExport\:\:sheets\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Exports/Reports/Sales/SalesReportExport.php
+
+		-
+			message: '#^Property App\\Exports\\Reports\\Sales\\SalesReportExport\:\:\$endDate has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Exports/Reports/Sales/SalesReportExport.php
+
+		-
+			message: '#^Property App\\Exports\\Reports\\Sales\\SalesReportExport\:\:\$startDate has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Exports/Reports/Sales/SalesReportExport.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminController\:\:create\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/AdminController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminController\:\:destroy\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/AdminController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminController\:\:destroy\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/Admin/AdminController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminController\:\:edit\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/AdminController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminController\:\:edit\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/Admin/AdminController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminController\:\:index\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/AdminController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminController\:\:store\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/AdminController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminController\:\:toggleStatus\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/AdminController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminController\:\:toggleStatus\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/Admin/AdminController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminController\:\:update\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/AdminController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminController\:\:update\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/Admin/AdminController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminOrderController\:\:book\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/AdminOrderController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminOrderController\:\:book\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/Admin/AdminOrderController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminOrderController\:\:bulkBook\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/AdminOrderController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminOrderController\:\:bulkCancel\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/AdminOrderController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminOrderController\:\:bulkPrintLabels\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/AdminOrderController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminOrderController\:\:bulkSchedulePickup\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/AdminOrderController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminOrderController\:\:bulkUpdateStatus\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/AdminOrderController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminOrderController\:\:cancel\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/AdminOrderController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminOrderController\:\:cancel\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/Admin/AdminOrderController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminOrderController\:\:index\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/AdminOrderController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminOrderController\:\:printLabel\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/AdminOrderController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminOrderController\:\:printLabel\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/Admin/AdminOrderController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminOrderController\:\:rejectCancellation\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/AdminOrderController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminOrderController\:\:rejectCancellation\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/Admin/AdminOrderController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminOrderController\:\:schedulePickup\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/AdminOrderController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminOrderController\:\:show\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/AdminOrderController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminOrderController\:\:show\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/Admin/AdminOrderController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminOrderController\:\:update\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/AdminOrderController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminOrderController\:\:update\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/Admin/AdminOrderController.php
 
 		-
 			message: '#^Relation ''cancellation'' is not found in App\\Models\\Order model\.$#'
@@ -67,10 +439,82 @@ parameters:
 			path: app/Http/Controllers/Admin/AdminReturnController.php
 
 		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminReturnController\:\:index\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/AdminReturnController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminReturnController\:\:show\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/AdminReturnController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminReturnController\:\:show\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/Admin/AdminReturnController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminReturnController\:\:update\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/AdminReturnController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminReturnController\:\:update\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/Admin/AdminReturnController.php
+
+		-
 			message: '#^Relation ''order'' is not found in App\\Models\\OrderReturn model\.$#'
 			identifier: larastan.relationExistence
 			count: 4
 			path: app/Http/Controllers/Admin/AdminReturnController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminReviewController\:\:destroy\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/AdminReviewController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminReviewController\:\:destroy\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/Admin/AdminReviewController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminReviewController\:\:index\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/AdminReviewController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminReviewController\:\:reply\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/AdminReviewController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminReviewController\:\:reply\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/Admin/AdminReviewController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminReviewController\:\:toggleHidden\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/AdminReviewController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminReviewController\:\:toggleHidden\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/Admin/AdminReviewController.php
 
 		-
 			message: '#^Relation ''product'' is not found in App\\Models\\Review model\.$#'
@@ -115,6 +559,42 @@ parameters:
 			path: app/Http/Controllers/Admin/AdminSkinAnalysisController.php
 
 		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminSkinAnalysisController\:\:bulkRecommend\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/AdminSkinAnalysisController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminSkinAnalysisController\:\:index\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/AdminSkinAnalysisController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminSkinAnalysisController\:\:sendRecommendation\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/AdminSkinAnalysisController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminSkinAnalysisController\:\:sendRecommendation\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/Admin/AdminSkinAnalysisController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminSkinAnalysisController\:\:show\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/AdminSkinAnalysisController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminSkinAnalysisController\:\:show\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/Admin/AdminSkinAnalysisController.php
+
+		-
 			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\Product\>\:\:map\(\) contains unresolvable type\.$#'
 			identifier: argument.unresolvableType
 			count: 1
@@ -127,8 +607,62 @@ parameters:
 			path: app/Http/Controllers/Admin/AdminSkinAnalysisController.php
 
 		-
+			message: '#^Return type of call to method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\Product\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: method.unresolvableReturnType
+			count: 1
+			path: app/Http/Controllers/Admin/AdminSkinAnalysisController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\Auth\\LoginController\:\:login\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/Auth/LoginController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\Auth\\LoginController\:\:logout\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/Auth/LoginController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\Auth\\LoginController\:\:showLoginForm\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/Auth/LoginController.php
+
+		-
 			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:ban\(\)\.$#'
 			identifier: method.notFound
+			count: 1
+			path: app/Http/Controllers/Admin/BanRequestController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\BanRequestController\:\:approve\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/BanRequestController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\BanRequestController\:\:approve\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/Admin/BanRequestController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\BanRequestController\:\:index\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/BanRequestController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\BanRequestController\:\:reject\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/BanRequestController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\BanRequestController\:\:reject\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
 			count: 1
 			path: app/Http/Controllers/Admin/BanRequestController.php
 
@@ -163,6 +697,36 @@ parameters:
 			path: app/Http/Controllers/Admin/BannerController.php
 
 		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\BannerController\:\:destroy\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/BannerController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\BannerController\:\:index\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/BannerController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\BannerController\:\:store\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/BannerController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\BannerController\:\:toggle\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/BannerController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\BannerController\:\:update\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/BannerController.php
+
+		-
 			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\ProductVariant\>\:\:map\(\) contains unresolvable type\.$#'
 			identifier: argument.unresolvableType
 			count: 1
@@ -175,6 +739,114 @@ parameters:
 			path: app/Http/Controllers/Admin/BannerController.php
 
 		-
+			message: '#^Return type of call to method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\ProductVariant\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: method.unresolvableReturnType
+			count: 1
+			path: app/Http/Controllers/Admin/BannerController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\BrandController\:\:destroy\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/BrandController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\BrandController\:\:index\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/BrandController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\BrandController\:\:store\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/BrandController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\BrandController\:\:update\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/BrandController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\CategoryController\:\:destroy\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/CategoryController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\CategoryController\:\:index\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/CategoryController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\CategoryController\:\:store\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/CategoryController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\CategoryController\:\:update\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/CategoryController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\ContactMessageController\:\:updateStatus\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/ContactMessageController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\CustomerController\:\:createBanRequest\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/CustomerController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\CustomerController\:\:createBanRequest\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Http/Controllers/Admin/CustomerController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\CustomerController\:\:index\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/CustomerController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\CustomerController\:\:processDirectBan\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/CustomerController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\CustomerController\:\:processDirectBan\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Http/Controllers/Admin/CustomerController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\CustomerController\:\:requestBan\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/CustomerController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\CustomerController\:\:sendGift\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/CustomerController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\CustomerController\:\:unban\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/CustomerController.php
+
+		-
 			message: '#^Access to an undefined property App\\Models\\Order\:\:\$date_group\.$#'
 			identifier: property.notFound
 			count: 1
@@ -185,6 +857,66 @@ parameters:
 			identifier: property.notFound
 			count: 1
 			path: app/Http/Controllers/Admin/DashboardController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\DashboardController\:\:index\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/DashboardController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\ProductController\:\:create\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/ProductController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\ProductController\:\:destroy\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/ProductController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\ProductController\:\:edit\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/ProductController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\ProductController\:\:index\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/ProductController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\ProductController\:\:store\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/ProductController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\ProductController\:\:update\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/ProductController.php
+
+		-
+			message: '#^Property App\\Http\\Controllers\\Admin\\ProductController\:\:\$brandService has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Http/Controllers/Admin/ProductController.php
+
+		-
+			message: '#^Property App\\Http\\Controllers\\Admin\\ProductController\:\:\$categoryService has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Http/Controllers/Admin/ProductController.php
+
+		-
+			message: '#^Property App\\Http\\Controllers\\Admin\\ProductController\:\:\$productService has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Http/Controllers/Admin/ProductController.php
 
 		-
 			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
@@ -217,6 +949,156 @@ parameters:
 			path: app/Http/Controllers/Admin/ReportController.php
 
 		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\ReportController\:\:export\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/ReportController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\ReportController\:\:getAuditReport\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/ReportController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\ReportController\:\:getAuditReport\(\) has parameter \$end with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/Admin/ReportController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\ReportController\:\:getAuditReport\(\) has parameter \$start with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/Admin/ReportController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\ReportController\:\:getCustomerInsights\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/ReportController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\ReportController\:\:getCustomerInsights\(\) has parameter \$end with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/Admin/ReportController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\ReportController\:\:getCustomerInsights\(\) has parameter \$start with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/Admin/ReportController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\ReportController\:\:getEnterpriseData\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/ReportController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\ReportController\:\:getEnterpriseData\(\) has parameter \$end with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/Admin/ReportController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\ReportController\:\:getEnterpriseData\(\) has parameter \$start with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/Admin/ReportController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\ReportController\:\:getEnterpriseData\(\) has parameter \$tab with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/Admin/ReportController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\ReportController\:\:getInventoryReport\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/ReportController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\ReportController\:\:getInventoryReport\(\) has parameter \$end with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/Admin/ReportController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\ReportController\:\:getInventoryReport\(\) has parameter \$start with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/Admin/ReportController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\ReportController\:\:getLoyaltyReport\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/ReportController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\ReportController\:\:getLoyaltyReport\(\) has parameter \$end with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/Admin/ReportController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\ReportController\:\:getLoyaltyReport\(\) has parameter \$start with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/Admin/ReportController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\ReportController\:\:getOperationsReport\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/ReportController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\ReportController\:\:getOperationsReport\(\) has parameter \$end with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/Admin/ReportController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\ReportController\:\:getOperationsReport\(\) has parameter \$start with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/Admin/ReportController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\ReportController\:\:getSalesReport\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/ReportController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\ReportController\:\:getSalesReport\(\) has parameter \$end with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/Admin/ReportController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\ReportController\:\:getSalesReport\(\) has parameter \$start with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/Admin/ReportController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\ReportController\:\:index\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/ReportController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\ReportController\:\:print\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/ReportController.php
+
+		-
 			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\StockHistory\>\:\:map\(\) contains unresolvable type\.$#'
 			identifier: argument.unresolvableType
 			count: 1
@@ -239,6 +1121,48 @@ parameters:
 			identifier: larastan.relationExistence
 			count: 1
 			path: app/Http/Controllers/Admin/ReportController.php
+
+		-
+			message: '#^Return type of call to method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\StockHistory\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: method.unresolvableReturnType
+			count: 1
+			path: app/Http/Controllers/Admin/ReportController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\RewardController\:\:destroy\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/RewardController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\RewardController\:\:destroy\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/Admin/RewardController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\RewardController\:\:index\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/RewardController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\RewardController\:\:store\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/RewardController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\RewardController\:\:update\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/RewardController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\RewardController\:\:update\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/Admin/RewardController.php
 
 		-
 			message: '#^Access to an undefined property App\\Models\\StockOpname\:\:\$physical_qty\.$#'
@@ -265,14 +1189,164 @@ parameters:
 			path: app/Http/Controllers/Admin/StockOpnameController.php
 
 		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\StockOpnameController\:\:destroy\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/StockOpnameController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\StockOpnameController\:\:destroy\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/Admin/StockOpnameController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\StockOpnameController\:\:edit\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/StockOpnameController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\StockOpnameController\:\:edit\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/Admin/StockOpnameController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\StockOpnameController\:\:finish\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/StockOpnameController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\StockOpnameController\:\:finish\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/Admin/StockOpnameController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\StockOpnameController\:\:index\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/StockOpnameController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\StockOpnameController\:\:store\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/StockOpnameController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\StockOpnameController\:\:update\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/StockOpnameController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\StockOpnameController\:\:update\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/Admin/StockOpnameController.php
+
+		-
 			message: '#^Relation ''items'' is not found in App\\Models\\StockOpname model\.$#'
 			identifier: larastan.relationExistence
 			count: 2
 			path: app/Http/Controllers/Admin/StockOpnameController.php
 
 		-
+			message: '#^Method App\\Http\\Controllers\\Api\\AddressController\:\:destroy\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/Api/AddressController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Api\\AddressController\:\:setDefault\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/Api/AddressController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Api\\AddressController\:\:update\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/Api/AddressController.php
+
+		-
+			message: '#^Property App\\Http\\Controllers\\api\\CategoryController\:\:\$categoryService has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Http/Controllers/Api/CategoryController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Api\\FcmController\:\:store\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Api/FcmController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Api\\RegionController\:\:getCities\(\) has parameter \$provinceCode with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/Api/RegionController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Api\\RegionController\:\:getDistricts\(\) has parameter \$cityCode with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/Api/RegionController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Auth\\VerificationController\:\:handleInvalidCode\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Auth/VerificationController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Auth\\VerificationController\:\:notice\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Auth/VerificationController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Auth\\VerificationController\:\:send\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Auth/VerificationController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Auth\\VerificationController\:\:verify\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Auth/VerificationController.php
+
+		-
+			message: '#^Property App\\Models\\User\:\:\$email_verified_at \(string\|null\) does not accept Illuminate\\Support\\Carbon\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Http/Controllers/Auth/VerificationController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\CartController\:\:destroy\(\) has parameter \$variantId with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/CartController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\CartController\:\:update\(\) has parameter \$variantId with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/CartController.php
+
+		-
 			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
 			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/CheckoutController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\CheckoutController\:\:store\(\) has no return type specified\.$#'
+			identifier: missingType.return
 			count: 1
 			path: app/Http/Controllers/CheckoutController.php
 
@@ -283,8 +1357,92 @@ parameters:
 			path: app/Http/Controllers/CheckoutController.php
 
 		-
+			message: '#^Method App\\Http\\Controllers\\ContactController\:\:store\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/ContactController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\DashboardController\:\:index\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/DashboardController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\NotificationController\:\:destroy\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/NotificationController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\NotificationController\:\:index\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/NotificationController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\NotificationController\:\:markAllRead\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/NotificationController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\NotificationController\:\:markAsRead\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/NotificationController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\NotificationController\:\:markAsRead\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/NotificationController.php
+
+		-
 			message: '#^Access to an undefined property App\\Models\\Order\:\:\$items\.$#'
 			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/OrderController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\OrderController\:\:cancel\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/OrderController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\OrderController\:\:cancel\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/OrderController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\OrderController\:\:complete\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/OrderController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\OrderController\:\:complete\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/OrderController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\OrderController\:\:index\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/OrderController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\OrderController\:\:track\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/OrderController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\OrderController\:\:track\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
 			count: 1
 			path: app/Http/Controllers/OrderController.php
 
@@ -313,6 +1471,18 @@ parameters:
 			path: app/Http/Controllers/OrderController.php
 
 		-
+			message: '#^Method App\\Http\\Controllers\\OrderReturnController\:\:store\(\) has parameter \$orderId with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/OrderReturnController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\PaymentCallbackController\:\:handle\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/PaymentCallbackController.php
+
+		-
 			message: '#^Relation ''items'' is not found in App\\Models\\Order model\.$#'
 			identifier: larastan.relationExistence
 			count: 1
@@ -331,6 +1501,30 @@ parameters:
 			path: app/Http/Controllers/ProductPageController.php
 
 		-
+			message: '#^Method App\\Http\\Controllers\\ProductPageController\:\:catalogSeo\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Http/Controllers/ProductPageController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\ProductPageController\:\:productSeo\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Http/Controllers/ProductPageController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\ProductPageController\:\:promo\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/ProductPageController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\ProductPageController\:\:promo\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/ProductPageController.php
+
+		-
 			message: '#^Relation ''variants'' is not found in App\\Models\\PromoBanner model\.$#'
 			identifier: larastan.relationExistence
 			count: 1
@@ -343,8 +1537,50 @@ parameters:
 			path: app/Http/Controllers/RewardController.php
 
 		-
+			message: '#^Method App\\Http\\Controllers\\RewardController\:\:redeem\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/RewardController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\ShippingController\:\:checkRates\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/ShippingController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\ShippingController\:\:handleWebhook\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/ShippingController.php
+
+		-
 			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
 			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/SkincareRoutineController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\SkincareRoutineController\:\:destroy\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/SkincareRoutineController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\SkincareRoutineController\:\:destroyGroup\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/SkincareRoutineController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\SkincareRoutineController\:\:toggleCheck\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/SkincareRoutineController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\SkincareRoutineController\:\:update\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
 			count: 1
 			path: app/Http/Controllers/SkincareRoutineController.php
 
@@ -353,6 +1589,96 @@ parameters:
 			identifier: argument.unresolvableType
 			count: 1
 			path: app/Http/Controllers/SkincareRoutineController.php
+
+		-
+			message: '#^Return type of call to method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\Product\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: method.unresolvableReturnType
+			count: 1
+			path: app/Http/Controllers/SkincareRoutineController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\WishlistController\:\:destroy\(\) has parameter \$variantId with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/WishlistController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\WishlistController\:\:moveToCart\(\) has parameter \$variantId with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/WishlistController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\WishlistController\:\:status\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/WishlistController.php
+
+		-
+			message: '#^Method App\\Http\\Middleware\\AddSecurityHeaders\:\:handle\(\) has parameter \$request with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Middleware/AddSecurityHeaders.php
+
+		-
+			message: '#^Method App\\Http\\Requests\\Auth\\AdminLoginRequest\:\:rules\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Http/Requests/Auth/AdminLoginRequest.php
+
+		-
+			message: '#^Method App\\Http\\Requests\\CancelOrderRequest\:\:rules\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Http/Requests/CancelOrderRequest.php
+
+		-
+			message: '#^Method App\\Http\\Requests\\StoreCartItemRequest\:\:rules\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Http/Requests/StoreCartItemRequest.php
+
+		-
+			message: '#^Method App\\Http\\Requests\\StoreContactMessageRequest\:\:rules\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Http/Requests/StoreContactMessageRequest.php
+
+		-
+			message: '#^Method App\\Http\\Requests\\StoreFcmTokenRequest\:\:rules\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Http/Requests/StoreFcmTokenRequest.php
+
+		-
+			message: '#^Method App\\Http\\Requests\\StoreOrderReturnRequest\:\:rules\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Http/Requests/StoreOrderReturnRequest.php
+
+		-
+			message: '#^Method App\\Http\\Requests\\StoreReviewRequest\:\:rules\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Http/Requests/StoreReviewRequest.php
+
+		-
+			message: '#^Method App\\Http\\Requests\\StoreRoutineRequest\:\:rules\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Http/Requests/StoreRoutineRequest.php
+
+		-
+			message: '#^Method App\\Http\\Requests\\StoreSkinAnalysisRequest\:\:rules\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Http/Requests/StoreSkinAnalysisRequest.php
+
+		-
+			message: '#^Method App\\Http\\Requests\\UpdateCartItemRequest\:\:rules\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Http/Requests/UpdateCartItemRequest.php
 
 		-
 			message: '#^Access to an undefined property App\\Http\\Resources\\AdminProductResource\:\:\$brand_id\.$#'
@@ -393,6 +1719,12 @@ parameters:
 		-
 			message: '#^Access to an undefined property App\\Http\\Resources\\AdminProductResource\:\:\$variants\.$#'
 			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/AdminProductResource.php
+
+		-
+			message: '#^Method App\\Http\\Resources\\AdminProductResource\:\:toArray\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
 			count: 1
 			path: app/Http/Resources/AdminProductResource.php
 
@@ -471,6 +1803,18 @@ parameters:
 		-
 			message: '#^Access to an undefined property App\\Http\\Resources\\ProductResource\:\:\$variants\.$#'
 			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/ProductResource.php
+
+		-
+			message: '#^Call to an undefined method App\\Http\\Resources\\ProductResource\:\:relationLoaded\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: app/Http/Resources/ProductResource.php
+
+		-
+			message: '#^Method App\\Http\\Resources\\ProductResource\:\:toArray\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
 			count: 1
 			path: app/Http/Resources/ProductResource.php
 
@@ -577,14 +1921,260 @@ parameters:
 			path: app/Listeners/Reviews/SendReviewModerationNotifications.php
 
 		-
+			message: '#^Class App\\Models\\Admin uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Admin.php
+
+		-
+			message: '#^Method App\\Models\\Admin\:\:banRequests\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/Admin.php
+
+		-
+			message: '#^Method App\\Models\\Admin\:\:bannedUsers\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/Admin.php
+
+		-
+			message: '#^Method App\\Models\\Admin\:\:reviewedBanRequests\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/Admin.php
+
+		-
 			message: '#^Match arm comparison between ''rejected'' and ''rejected'' is always true\.$#'
 			identifier: match.alwaysTrue
 			count: 1
 			path: app/Models/BanRequest.php
 
 		-
-			message: '#^Expression on left side of \?\? is not nullable\.$#'
-			identifier: nullCoalesce.expr
+			message: '#^Method App\\Models\\BanRequest\:\:requester\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/BanRequest.php
+
+		-
+			message: '#^Method App\\Models\\BanRequest\:\:reviewer\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/BanRequest.php
+
+		-
+			message: '#^Method App\\Models\\BanRequest\:\:user\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/BanRequest.php
+
+		-
+			message: '#^Class App\\Models\\Brand uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Brand.php
+
+		-
+			message: '#^Method App\\Models\\Brand\:\:products\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\HasMany does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Brand.php
+
+		-
+			message: '#^Class App\\Models\\Category uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Category.php
+
+		-
+			message: '#^Method App\\Models\\Category\:\:products\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\HasMany does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Category.php
+
+		-
+			message: '#^Class App\\Models\\ContactMessage uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/ContactMessage.php
+
+		-
+			message: '#^Method App\\Models\\ContactMessage\:\:user\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/ContactMessage.php
+
+		-
+			message: '#^Class App\\Models\\Order uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Order.php
+
+		-
+			message: '#^Method App\\Models\\Order\:\:cancellation\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/Order.php
+
+		-
+			message: '#^Method App\\Models\\Order\:\:items\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/Order.php
+
+		-
+			message: '#^Method App\\Models\\Order\:\:returnRequest\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/Order.php
+
+		-
+			message: '#^Method App\\Models\\Order\:\:returns\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/Order.php
+
+		-
+			message: '#^Method App\\Models\\Order\:\:reviews\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/Order.php
+
+		-
+			message: '#^Method App\\Models\\Order\:\:scopeFilter\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/Order.php
+
+		-
+			message: '#^Method App\\Models\\Order\:\:scopeFilter\(\) has parameter \$filters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Models/Order.php
+
+		-
+			message: '#^Method App\\Models\\Order\:\:scopeFilter\(\) has parameter \$query with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Models/Order.php
+
+		-
+			message: '#^Method App\\Models\\Order\:\:shippingAddress\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/Order.php
+
+		-
+			message: '#^Method App\\Models\\Order\:\:user\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/Order.php
+
+		-
+			message: '#^Class App\\Models\\OrderCancellation uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/OrderCancellation.php
+
+		-
+			message: '#^Method App\\Models\\OrderCancellation\:\:order\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/OrderCancellation.php
+
+		-
+			message: '#^Class App\\Models\\OrderItem uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/OrderItem.php
+
+		-
+			message: '#^Method App\\Models\\OrderItem\:\:order\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/OrderItem.php
+
+		-
+			message: '#^Method App\\Models\\OrderItem\:\:productVariant\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/OrderItem.php
+
+		-
+			message: '#^Class App\\Models\\OrderReturn uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/OrderReturn.php
+
+		-
+			message: '#^Method App\\Models\\OrderReturn\:\:order\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/OrderReturn.php
+
+		-
+			message: '#^Method App\\Models\\OrderReturn\:\:user\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/OrderReturn.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Product\:\:\$reviews\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Models/Product.php
+
+		-
+			message: '#^Class App\\Models\\Product uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Product.php
+
+		-
+			message: '#^Method App\\Models\\Product\:\:brand\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Product.php
+
+		-
+			message: '#^Method App\\Models\\Product\:\:category\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Product.php
+
+		-
+			message: '#^Method App\\Models\\Product\:\:getRatingAttribute\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/Product.php
+
+		-
+			message: '#^Method App\\Models\\Product\:\:getReviewCountAttribute\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/Product.php
+
+		-
+			message: '#^Method App\\Models\\Product\:\:getThumbnailAttribute\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/Product.php
+
+		-
+			message: '#^Method App\\Models\\Product\:\:getThumbnailAttribute\(\) has parameter \$value with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Models/Product.php
+
+		-
+			message: '#^Method App\\Models\\Product\:\:reviews\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/Product.php
+
+		-
+			message: '#^Method App\\Models\\Product\:\:variants\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\HasMany does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
 			count: 1
 			path: app/Models/Product.php
 
@@ -595,8 +2185,200 @@ parameters:
 			path: app/Models/ProductVariant.php
 
 		-
+			message: '#^Class App\\Models\\ProductVariant uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/ProductVariant.php
+
+		-
+			message: '#^Method App\\Models\\ProductVariant\:\:getDiscountInfoAttribute\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/ProductVariant.php
+
+		-
+			message: '#^Method App\\Models\\ProductVariant\:\:getFinalPriceAttribute\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/ProductVariant.php
+
+		-
+			message: '#^Method App\\Models\\ProductVariant\:\:getImageAttribute\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/ProductVariant.php
+
+		-
+			message: '#^Method App\\Models\\ProductVariant\:\:getImageUrlAttribute\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/ProductVariant.php
+
+		-
+			message: '#^Method App\\Models\\ProductVariant\:\:getImageUrlAttribute\(\) has parameter \$value with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Models/ProductVariant.php
+
+		-
+			message: '#^Method App\\Models\\ProductVariant\:\:orderItems\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\HasMany does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/ProductVariant.php
+
+		-
+			message: '#^Method App\\Models\\ProductVariant\:\:product\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/ProductVariant.php
+
+		-
+			message: '#^Method App\\Models\\ProductVariant\:\:promoBanners\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/ProductVariant.php
+
+		-
+			message: '#^Class App\\Models\\PromoBanner uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/PromoBanner.php
+
+		-
+			message: '#^Method App\\Models\\PromoBanner\:\:getImageAttribute\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/PromoBanner.php
+
+		-
+			message: '#^Method App\\Models\\PromoBanner\:\:getImageUrlAttribute\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/PromoBanner.php
+
+		-
+			message: '#^Method App\\Models\\PromoBanner\:\:getImageUrlAttribute\(\) has parameter \$value with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Models/PromoBanner.php
+
+		-
+			message: '#^Method App\\Models\\PromoBanner\:\:getIsLiveAttribute\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/PromoBanner.php
+
+		-
+			message: '#^Method App\\Models\\PromoBanner\:\:getStatusLabelAttribute\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/PromoBanner.php
+
+		-
+			message: '#^Method App\\Models\\PromoBanner\:\:variants\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/PromoBanner.php
+
+		-
+			message: '#^Class App\\Models\\Review uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Review.php
+
+		-
+			message: '#^Method App\\Models\\Review\:\:getImageUrlAttribute\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/Review.php
+
+		-
+			message: '#^Method App\\Models\\Review\:\:order\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/Review.php
+
+		-
+			message: '#^Method App\\Models\\Review\:\:product\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/Review.php
+
+		-
+			message: '#^Method App\\Models\\Review\:\:user\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/Review.php
+
+		-
+			message: '#^Class App\\Models\\Reward uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Reward.php
+
+		-
+			message: '#^Class App\\Models\\SkincareRoutine uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/SkincareRoutine.php
+
+		-
+			message: '#^Method App\\Models\\SkincareRoutine\:\:currentMonthCompletion\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\HasOne does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/SkincareRoutine.php
+
+		-
+			message: '#^Method App\\Models\\SkincareRoutine\:\:product\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/SkincareRoutine.php
+
+		-
+			message: '#^Method App\\Models\\StockHistory\:\:admin\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/StockHistory.php
+
+		-
+			message: '#^Method App\\Models\\StockHistory\:\:productVariant\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/StockHistory.php
+
+		-
+			message: '#^Method App\\Models\\StockOpname\:\:items\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/StockOpname.php
+
+		-
+			message: '#^Method App\\Models\\StockOpnameItem\:\:variant\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/StockOpnameItem.php
+
+		-
+			message: '#^Class App\\Models\\Transaction uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Transaction.php
+
+		-
+			message: '#^Method App\\Models\\Transaction\:\:order\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Transaction.php
+
+		-
 			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$created_at\.$#'
 			identifier: property.notFound
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^Class App\\Models\\User uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
 			count: 1
 			path: app/Models/User.php
 
@@ -607,16 +2389,1180 @@ parameters:
 			path: app/Models/User.php
 
 		-
+			message: '#^Method App\\Models\\User\:\:addresses\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\HasMany does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^Method App\\Models\\User\:\:banRequests\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\HasMany does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^Method App\\Models\\User\:\:bannedBy\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^Method App\\Models\\User\:\:completedOrders\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\HasMany does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^Method App\\Models\\User\:\:fcm_tokens\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^Method App\\Models\\User\:\:getLastOrderDateAttribute\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^Method App\\Models\\User\:\:latestOrder\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\HasOne does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^Method App\\Models\\User\:\:membership\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\HasOne does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^Method App\\Models\\User\:\:orders\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\HasMany does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^Method App\\Models\\User\:\:routeNotificationForFcm\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^Method App\\Models\\User\:\:routeNotificationForFcm\(\) has parameter \$notification with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^Method App\\Models\\User\:\:scopeActive\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^Method App\\Models\\User\:\:scopeActive\(\) has parameter \$query with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^Method App\\Models\\User\:\:scopeFirstTimeBuyers\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^Method App\\Models\\User\:\:scopeFirstTimeBuyers\(\) has parameter \$query with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^Method App\\Models\\User\:\:scopeLoyal\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^Method App\\Models\\User\:\:scopeLoyal\(\) has parameter \$query with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^Method App\\Models\\User\:\:scopeSleeping\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^Method App\\Models\\User\:\:scopeSleeping\(\) has parameter \$query with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^Method App\\Models\\User\:\:scopeWithWishlistCount\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^Method App\\Models\\User\:\:scopeWithWishlistCount\(\) has parameter \$query with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^Method App\\Models\\User\:\:skinProfile\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\HasOne does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^Method App\\Models\\User\:\:verificationCodes\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\HasMany does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^Method App\\Models\\User\:\:wishlist\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsToMany does not specify its types\: TRelatedModel, TDeclaringModel, TPivotModel, TAccessor \(2\-4 required\)$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^Unable to resolve the template type TCacheValue in call to static method Illuminate\\Cache\\Repository\:\:remember\(\)$#'
+			identifier: argument.templateType
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^Class App\\Models\\UserAddress uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/UserAddress.php
+
+		-
+			message: '#^Method App\\Models\\UserAddress\:\:city\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/UserAddress.php
+
+		-
+			message: '#^Method App\\Models\\UserAddress\:\:district\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/UserAddress.php
+
+		-
+			message: '#^Method App\\Models\\UserAddress\:\:getCoordinatesAttribute\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/UserAddress.php
+
+		-
+			message: '#^Method App\\Models\\UserAddress\:\:getMapUrlAttribute\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/UserAddress.php
+
+		-
+			message: '#^Method App\\Models\\UserAddress\:\:province\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/UserAddress.php
+
+		-
+			message: '#^Method App\\Models\\UserAddress\:\:scopeActive\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/UserAddress.php
+
+		-
+			message: '#^Method App\\Models\\UserAddress\:\:scopeActive\(\) has parameter \$query with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Models/UserAddress.php
+
+		-
+			message: '#^Method App\\Models\\UserAddress\:\:scopeDefault\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/UserAddress.php
+
+		-
+			message: '#^Method App\\Models\\UserAddress\:\:scopeDefault\(\) has parameter \$query with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Models/UserAddress.php
+
+		-
+			message: '#^Method App\\Models\\UserAddress\:\:scopeNearby\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/UserAddress.php
+
+		-
+			message: '#^Method App\\Models\\UserAddress\:\:scopeNearby\(\) has parameter \$latitude with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Models/UserAddress.php
+
+		-
+			message: '#^Method App\\Models\\UserAddress\:\:scopeNearby\(\) has parameter \$longitude with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Models/UserAddress.php
+
+		-
+			message: '#^Method App\\Models\\UserAddress\:\:scopeNearby\(\) has parameter \$query with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Models/UserAddress.php
+
+		-
+			message: '#^Method App\\Models\\UserAddress\:\:scopeNearby\(\) has parameter \$radiusKm with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Models/UserAddress.php
+
+		-
+			message: '#^Method App\\Models\\UserAddress\:\:user\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/UserAddress.php
+
+		-
+			message: '#^Method App\\Models\\UserMembership\:\:user\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/UserMembership.php
+
+		-
+			message: '#^Class App\\Models\\UserReward uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/UserReward.php
+
+		-
+			message: '#^Method App\\Models\\UserReward\:\:reward\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/UserReward.php
+
+		-
+			message: '#^Method App\\Models\\UserReward\:\:user\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/UserReward.php
+
+		-
+			message: '#^Class App\\Models\\UserSkinProfile uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/UserSkinProfile.php
+
+		-
+			message: '#^Method App\\Models\\UserSkinProfile\:\:user\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/UserSkinProfile.php
+
+		-
+			message: '#^Class App\\Models\\VerificationCode uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/VerificationCode.php
+
+		-
+			message: '#^Method App\\Models\\VerificationCode\:\:user\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/VerificationCode.php
+
+		-
+			message: '#^Method App\\Notifications\\AccountBanned\:\:__construct\(\) has parameter \$description with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/AccountBanned.php
+
+		-
+			message: '#^Method App\\Notifications\\AccountBanned\:\:__construct\(\) has parameter \$reason with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/AccountBanned.php
+
+		-
+			message: '#^Method App\\Notifications\\AccountBanned\:\:toArray\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Notifications/AccountBanned.php
+
+		-
+			message: '#^Method App\\Notifications\\AccountBanned\:\:toArray\(\) has parameter \$notifiable with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/AccountBanned.php
+
+		-
+			message: '#^Method App\\Notifications\\AccountBanned\:\:toFcm\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Notifications/AccountBanned.php
+
+		-
+			message: '#^Method App\\Notifications\\AccountBanned\:\:toFcm\(\) has parameter \$notifiable with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/AccountBanned.php
+
+		-
+			message: '#^Method App\\Notifications\\AccountBanned\:\:toMail\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Notifications/AccountBanned.php
+
+		-
+			message: '#^Method App\\Notifications\\AccountBanned\:\:toMail\(\) has parameter \$notifiable with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/AccountBanned.php
+
+		-
+			message: '#^Method App\\Notifications\\AccountBanned\:\:via\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Notifications/AccountBanned.php
+
+		-
+			message: '#^Method App\\Notifications\\AccountBanned\:\:via\(\) has parameter \$notifiable with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/AccountBanned.php
+
+		-
+			message: '#^Property App\\Notifications\\AccountBanned\:\:\$description has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Notifications/AccountBanned.php
+
+		-
+			message: '#^Property App\\Notifications\\AccountBanned\:\:\$reason has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Notifications/AccountBanned.php
+
+		-
+			message: '#^Method App\\Notifications\\AccountRestored\:\:toArray\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Notifications/AccountRestored.php
+
+		-
+			message: '#^Method App\\Notifications\\AccountRestored\:\:toArray\(\) has parameter \$notifiable with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/AccountRestored.php
+
+		-
+			message: '#^Method App\\Notifications\\AccountRestored\:\:toFcm\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Notifications/AccountRestored.php
+
+		-
+			message: '#^Method App\\Notifications\\AccountRestored\:\:toFcm\(\) has parameter \$notifiable with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/AccountRestored.php
+
+		-
+			message: '#^Method App\\Notifications\\AccountRestored\:\:toMail\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Notifications/AccountRestored.php
+
+		-
+			message: '#^Method App\\Notifications\\AccountRestored\:\:toMail\(\) has parameter \$notifiable with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/AccountRestored.php
+
+		-
+			message: '#^Method App\\Notifications\\AccountRestored\:\:via\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Notifications/AccountRestored.php
+
+		-
+			message: '#^Method App\\Notifications\\AccountRestored\:\:via\(\) has parameter \$notifiable with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/AccountRestored.php
+
+		-
+			message: '#^Method App\\Notifications\\CancellationRejected\:\:__construct\(\) has parameter \$order with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/CancellationRejected.php
+
+		-
+			message: '#^Method App\\Notifications\\CancellationRejected\:\:toArray\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Notifications/CancellationRejected.php
+
+		-
+			message: '#^Method App\\Notifications\\CancellationRejected\:\:toArray\(\) has parameter \$notifiable with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/CancellationRejected.php
+
+		-
+			message: '#^Method App\\Notifications\\CancellationRejected\:\:toFcm\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Notifications/CancellationRejected.php
+
+		-
+			message: '#^Method App\\Notifications\\CancellationRejected\:\:toFcm\(\) has parameter \$notifiable with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/CancellationRejected.php
+
+		-
+			message: '#^Method App\\Notifications\\CancellationRejected\:\:toMail\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Notifications/CancellationRejected.php
+
+		-
+			message: '#^Method App\\Notifications\\CancellationRejected\:\:toMail\(\) has parameter \$notifiable with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/CancellationRejected.php
+
+		-
+			message: '#^Method App\\Notifications\\CancellationRejected\:\:via\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Notifications/CancellationRejected.php
+
+		-
+			message: '#^Method App\\Notifications\\CancellationRejected\:\:via\(\) has parameter \$notifiable with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/CancellationRejected.php
+
+		-
+			message: '#^Property App\\Notifications\\CancellationRejected\:\:\$order has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Notifications/CancellationRejected.php
+
+		-
+			message: '#^Method App\\Notifications\\GiftReceived\:\:__construct\(\) has parameter \$reward with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/GiftReceived.php
+
+		-
+			message: '#^Method App\\Notifications\\GiftReceived\:\:toArray\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Notifications/GiftReceived.php
+
+		-
+			message: '#^Method App\\Notifications\\GiftReceived\:\:toArray\(\) has parameter \$notifiable with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/GiftReceived.php
+
+		-
+			message: '#^Method App\\Notifications\\GiftReceived\:\:toFcm\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Notifications/GiftReceived.php
+
+		-
+			message: '#^Method App\\Notifications\\GiftReceived\:\:toFcm\(\) has parameter \$notifiable with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/GiftReceived.php
+
+		-
+			message: '#^Method App\\Notifications\\GiftReceived\:\:via\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Notifications/GiftReceived.php
+
+		-
+			message: '#^Method App\\Notifications\\GiftReceived\:\:via\(\) has parameter \$notifiable with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/GiftReceived.php
+
+		-
+			message: '#^Property App\\Notifications\\GiftReceived\:\:\$reward has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Notifications/GiftReceived.php
+
+		-
+			message: '#^Method App\\Notifications\\GiftReceivedNotification\:\:__construct\(\) has parameter \$code with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/GiftReceivedNotification.php
+
+		-
+			message: '#^Method App\\Notifications\\GiftReceivedNotification\:\:__construct\(\) has parameter \$rewardName with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/GiftReceivedNotification.php
+
+		-
+			message: '#^Method App\\Notifications\\GiftReceivedNotification\:\:toArray\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Notifications/GiftReceivedNotification.php
+
+		-
+			message: '#^Method App\\Notifications\\GiftReceivedNotification\:\:toArray\(\) has parameter \$notifiable with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/GiftReceivedNotification.php
+
+		-
+			message: '#^Method App\\Notifications\\GiftReceivedNotification\:\:via\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Notifications/GiftReceivedNotification.php
+
+		-
+			message: '#^Method App\\Notifications\\GiftReceivedNotification\:\:via\(\) has parameter \$notifiable with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/GiftReceivedNotification.php
+
+		-
+			message: '#^Property App\\Notifications\\GiftReceivedNotification\:\:\$code has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Notifications/GiftReceivedNotification.php
+
+		-
+			message: '#^Property App\\Notifications\\GiftReceivedNotification\:\:\$rewardName has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Notifications/GiftReceivedNotification.php
+
+		-
+			message: '#^Method App\\Notifications\\NewBanRequestCreated\:\:__construct\(\) has parameter \$count with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/NewBanRequestCreated.php
+
+		-
+			message: '#^Method App\\Notifications\\NewBanRequestCreated\:\:__construct\(\) has parameter \$requestingAdmin with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/NewBanRequestCreated.php
+
+		-
+			message: '#^Method App\\Notifications\\NewBanRequestCreated\:\:toArray\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Notifications/NewBanRequestCreated.php
+
+		-
+			message: '#^Method App\\Notifications\\NewBanRequestCreated\:\:toArray\(\) has parameter \$notifiable with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/NewBanRequestCreated.php
+
+		-
+			message: '#^Method App\\Notifications\\NewBanRequestCreated\:\:toFcm\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Notifications/NewBanRequestCreated.php
+
+		-
+			message: '#^Method App\\Notifications\\NewBanRequestCreated\:\:toFcm\(\) has parameter \$notifiable with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/NewBanRequestCreated.php
+
+		-
+			message: '#^Method App\\Notifications\\NewBanRequestCreated\:\:toMail\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Notifications/NewBanRequestCreated.php
+
+		-
+			message: '#^Method App\\Notifications\\NewBanRequestCreated\:\:toMail\(\) has parameter \$notifiable with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/NewBanRequestCreated.php
+
+		-
+			message: '#^Method App\\Notifications\\NewBanRequestCreated\:\:via\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Notifications/NewBanRequestCreated.php
+
+		-
+			message: '#^Method App\\Notifications\\NewBanRequestCreated\:\:via\(\) has parameter \$notifiable with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/NewBanRequestCreated.php
+
+		-
+			message: '#^Property App\\Notifications\\NewBanRequestCreated\:\:\$count has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Notifications/NewBanRequestCreated.php
+
+		-
+			message: '#^Property App\\Notifications\\NewBanRequestCreated\:\:\$requestingAdmin has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Notifications/NewBanRequestCreated.php
+
+		-
+			message: '#^Method App\\Notifications\\OrderCancelled\:\:__construct\(\) has parameter \$order with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/OrderCancelled.php
+
+		-
+			message: '#^Method App\\Notifications\\OrderCancelled\:\:toArray\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Notifications/OrderCancelled.php
+
+		-
+			message: '#^Method App\\Notifications\\OrderCancelled\:\:toArray\(\) has parameter \$notifiable with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/OrderCancelled.php
+
+		-
+			message: '#^Method App\\Notifications\\OrderCancelled\:\:toFcm\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Notifications/OrderCancelled.php
+
+		-
+			message: '#^Method App\\Notifications\\OrderCancelled\:\:toFcm\(\) has parameter \$notifiable with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/OrderCancelled.php
+
+		-
+			message: '#^Method App\\Notifications\\OrderCancelled\:\:toMail\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Notifications/OrderCancelled.php
+
+		-
+			message: '#^Method App\\Notifications\\OrderCancelled\:\:toMail\(\) has parameter \$notifiable with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/OrderCancelled.php
+
+		-
+			message: '#^Method App\\Notifications\\OrderCancelled\:\:via\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Notifications/OrderCancelled.php
+
+		-
+			message: '#^Method App\\Notifications\\OrderCancelled\:\:via\(\) has parameter \$notifiable with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/OrderCancelled.php
+
+		-
+			message: '#^Property App\\Notifications\\OrderCancelled\:\:\$order has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Notifications/OrderCancelled.php
+
+		-
+			message: '#^Method App\\Notifications\\OrderStatusUpdated\:\:__construct\(\) has parameter \$order with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/OrderStatusUpdated.php
+
+		-
+			message: '#^Method App\\Notifications\\OrderStatusUpdated\:\:toArray\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Notifications/OrderStatusUpdated.php
+
+		-
+			message: '#^Method App\\Notifications\\OrderStatusUpdated\:\:toArray\(\) has parameter \$notifiable with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/OrderStatusUpdated.php
+
+		-
+			message: '#^Method App\\Notifications\\OrderStatusUpdated\:\:toFcm\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Notifications/OrderStatusUpdated.php
+
+		-
+			message: '#^Method App\\Notifications\\OrderStatusUpdated\:\:toFcm\(\) has parameter \$notifiable with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/OrderStatusUpdated.php
+
+		-
+			message: '#^Method App\\Notifications\\OrderStatusUpdated\:\:via\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Notifications/OrderStatusUpdated.php
+
+		-
+			message: '#^Method App\\Notifications\\OrderStatusUpdated\:\:via\(\) has parameter \$notifiable with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/OrderStatusUpdated.php
+
+		-
+			message: '#^Property App\\Notifications\\OrderStatusUpdated\:\:\$order has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Notifications/OrderStatusUpdated.php
+
+		-
+			message: '#^Method App\\Notifications\\ReturnRequestApproved\:\:__construct\(\) has parameter \$returnRequest with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/ReturnRequestApproved.php
+
+		-
+			message: '#^Method App\\Notifications\\ReturnRequestApproved\:\:toArray\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Notifications/ReturnRequestApproved.php
+
+		-
+			message: '#^Method App\\Notifications\\ReturnRequestApproved\:\:toArray\(\) has parameter \$notifiable with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/ReturnRequestApproved.php
+
+		-
+			message: '#^Method App\\Notifications\\ReturnRequestApproved\:\:toFcm\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Notifications/ReturnRequestApproved.php
+
+		-
+			message: '#^Method App\\Notifications\\ReturnRequestApproved\:\:toFcm\(\) has parameter \$notifiable with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/ReturnRequestApproved.php
+
+		-
+			message: '#^Method App\\Notifications\\ReturnRequestApproved\:\:toMail\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Notifications/ReturnRequestApproved.php
+
+		-
+			message: '#^Method App\\Notifications\\ReturnRequestApproved\:\:toMail\(\) has parameter \$notifiable with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/ReturnRequestApproved.php
+
+		-
+			message: '#^Method App\\Notifications\\ReturnRequestApproved\:\:via\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Notifications/ReturnRequestApproved.php
+
+		-
+			message: '#^Method App\\Notifications\\ReturnRequestApproved\:\:via\(\) has parameter \$notifiable with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/ReturnRequestApproved.php
+
+		-
+			message: '#^Property App\\Notifications\\ReturnRequestApproved\:\:\$returnRequest has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Notifications/ReturnRequestApproved.php
+
+		-
+			message: '#^Method App\\Notifications\\ReturnRequestRejected\:\:__construct\(\) has parameter \$returnRequest with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/ReturnRequestRejected.php
+
+		-
+			message: '#^Method App\\Notifications\\ReturnRequestRejected\:\:toArray\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Notifications/ReturnRequestRejected.php
+
+		-
+			message: '#^Method App\\Notifications\\ReturnRequestRejected\:\:toArray\(\) has parameter \$notifiable with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/ReturnRequestRejected.php
+
+		-
+			message: '#^Method App\\Notifications\\ReturnRequestRejected\:\:toFcm\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Notifications/ReturnRequestRejected.php
+
+		-
+			message: '#^Method App\\Notifications\\ReturnRequestRejected\:\:toFcm\(\) has parameter \$notifiable with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/ReturnRequestRejected.php
+
+		-
+			message: '#^Method App\\Notifications\\ReturnRequestRejected\:\:toMail\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Notifications/ReturnRequestRejected.php
+
+		-
+			message: '#^Method App\\Notifications\\ReturnRequestRejected\:\:toMail\(\) has parameter \$notifiable with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/ReturnRequestRejected.php
+
+		-
+			message: '#^Method App\\Notifications\\ReturnRequestRejected\:\:via\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Notifications/ReturnRequestRejected.php
+
+		-
+			message: '#^Method App\\Notifications\\ReturnRequestRejected\:\:via\(\) has parameter \$notifiable with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/ReturnRequestRejected.php
+
+		-
+			message: '#^Property App\\Notifications\\ReturnRequestRejected\:\:\$returnRequest has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Notifications/ReturnRequestRejected.php
+
+		-
+			message: '#^Method App\\Notifications\\ReviewHidden\:\:__construct\(\) has parameter \$review with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/ReviewHidden.php
+
+		-
+			message: '#^Method App\\Notifications\\ReviewHidden\:\:toArray\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Notifications/ReviewHidden.php
+
+		-
+			message: '#^Method App\\Notifications\\ReviewHidden\:\:toArray\(\) has parameter \$notifiable with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/ReviewHidden.php
+
+		-
+			message: '#^Method App\\Notifications\\ReviewHidden\:\:toFcm\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Notifications/ReviewHidden.php
+
+		-
+			message: '#^Method App\\Notifications\\ReviewHidden\:\:toFcm\(\) has parameter \$notifiable with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/ReviewHidden.php
+
+		-
+			message: '#^Method App\\Notifications\\ReviewHidden\:\:via\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Notifications/ReviewHidden.php
+
+		-
+			message: '#^Method App\\Notifications\\ReviewHidden\:\:via\(\) has parameter \$notifiable with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/ReviewHidden.php
+
+		-
+			message: '#^Property App\\Notifications\\ReviewHidden\:\:\$review has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Notifications/ReviewHidden.php
+
+		-
+			message: '#^Method App\\Notifications\\ReviewReplied\:\:__construct\(\) has parameter \$review with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/ReviewReplied.php
+
+		-
+			message: '#^Method App\\Notifications\\ReviewReplied\:\:toArray\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Notifications/ReviewReplied.php
+
+		-
+			message: '#^Method App\\Notifications\\ReviewReplied\:\:toArray\(\) has parameter \$notifiable with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/ReviewReplied.php
+
+		-
+			message: '#^Method App\\Notifications\\ReviewReplied\:\:toFcm\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Notifications/ReviewReplied.php
+
+		-
+			message: '#^Method App\\Notifications\\ReviewReplied\:\:toFcm\(\) has parameter \$notifiable with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/ReviewReplied.php
+
+		-
+			message: '#^Method App\\Notifications\\ReviewReplied\:\:via\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Notifications/ReviewReplied.php
+
+		-
+			message: '#^Method App\\Notifications\\ReviewReplied\:\:via\(\) has parameter \$notifiable with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/ReviewReplied.php
+
+		-
+			message: '#^Property App\\Notifications\\ReviewReplied\:\:\$review has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Notifications/ReviewReplied.php
+
+		-
+			message: '#^Method App\\Notifications\\SkinCareRecommendation\:\:__construct\(\) has parameter \$message with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/SkinCareRecommendation.php
+
+		-
+			message: '#^Method App\\Notifications\\SkinCareRecommendation\:\:__construct\(\) has parameter \$product with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/SkinCareRecommendation.php
+
+		-
+			message: '#^Method App\\Notifications\\SkinCareRecommendation\:\:toArray\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Notifications/SkinCareRecommendation.php
+
+		-
+			message: '#^Method App\\Notifications\\SkinCareRecommendation\:\:toArray\(\) has parameter \$notifiable with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/SkinCareRecommendation.php
+
+		-
+			message: '#^Method App\\Notifications\\SkinCareRecommendation\:\:toFcm\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Notifications/SkinCareRecommendation.php
+
+		-
+			message: '#^Method App\\Notifications\\SkinCareRecommendation\:\:toFcm\(\) has parameter \$notifiable with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/SkinCareRecommendation.php
+
+		-
+			message: '#^Method App\\Notifications\\SkinCareRecommendation\:\:via\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Notifications/SkinCareRecommendation.php
+
+		-
+			message: '#^Method App\\Notifications\\SkinCareRecommendation\:\:via\(\) has parameter \$notifiable with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Notifications/SkinCareRecommendation.php
+
+		-
+			message: '#^Property App\\Notifications\\SkinCareRecommendation\:\:\$message has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Notifications/SkinCareRecommendation.php
+
+		-
+			message: '#^Property App\\Notifications\\SkinCareRecommendation\:\:\$product has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Notifications/SkinCareRecommendation.php
+
+		-
+			message: '#^Property App\\Observers\\ProductObserver\:\:\$afterCommit has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Observers/ProductObserver.php
+
+		-
+			message: '#^Property App\\Observers\\VariantObserver\:\:\$afterCommit has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Observers/VariantObserver.php
+
+		-
 			message: '#^Called ''env'' outside of the config directory which returns null when the config is cached, use ''config''\.$#'
 			identifier: larastan.noEnvCallsOutsideOfConfig
 			count: 2
 			path: app/Providers/AppServiceProvider.php
 
 		-
-			message: '#^Relation ''reviews'' is not found in App\\Models\\Product model\.$#'
-			identifier: larastan.relationExistence
+			message: '#^Method App\\Repositories\\Catalog\\BrandRepository\:\:create\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Repositories/Catalog/BrandRepository.php
+
+		-
+			message: '#^Method App\\Repositories\\Catalog\\BrandRepository\:\:getAllBrands\(\) return type with generic class Illuminate\\Database\\Eloquent\\Collection does not specify its types\: TKey, TModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Repositories/Catalog/BrandRepository.php
+
+		-
+			message: '#^Method App\\Repositories\\Catalog\\BrandRepository\:\:update\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Repositories/Catalog/BrandRepository.php
+
+		-
+			message: '#^Method App\\Repositories\\Catalog\\CategoryRepository\:\:create\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Repositories/Catalog/CategoryRepository.php
+
+		-
+			message: '#^Method App\\Repositories\\Catalog\\CategoryRepository\:\:getAllCategories\(\) return type with generic class Illuminate\\Database\\Eloquent\\Collection does not specify its types\: TKey, TModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Repositories/Catalog/CategoryRepository.php
+
+		-
+			message: '#^Method App\\Repositories\\Catalog\\CategoryRepository\:\:update\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Repositories/Catalog/CategoryRepository.php
+
+		-
+			message: '#^Method App\\Repositories\\Catalog\\ProductRepository\:\:createProductWithVariants\(\) has parameter \$productData with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
 			count: 1
 			path: app/Repositories/Catalog/ProductRepository.php
+
+		-
+			message: '#^Method App\\Repositories\\Catalog\\ProductRepository\:\:createProductWithVariants\(\) has parameter \$variantsData with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Repositories/Catalog/ProductRepository.php
+
+		-
+			message: '#^Method App\\Repositories\\Catalog\\ProductRepository\:\:getAllProductsWithVariants\(\) return type with generic interface Illuminate\\Contracts\\Pagination\\LengthAwarePaginator does not specify its types\: TKey, TValue$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Repositories/Catalog/ProductRepository.php
+
+		-
+			message: '#^Method App\\Repositories\\Catalog\\ProductRepository\:\:getBestSellers\(\) return type with generic class Illuminate\\Database\\Eloquent\\Collection does not specify its types\: TKey, TModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Repositories/Catalog/ProductRepository.php
+
+		-
+			message: '#^Method App\\Repositories\\Catalog\\ProductRepository\:\:getInstantSearchResult\(\) return type with generic class Illuminate\\Database\\Eloquent\\Collection does not specify its types\: TKey, TModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Repositories/Catalog/ProductRepository.php
+
+		-
+			message: '#^Method App\\Repositories\\Catalog\\ProductRepository\:\:getNewReleases\(\) return type with generic class Illuminate\\Database\\Eloquent\\Collection does not specify its types\: TKey, TModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Repositories/Catalog/ProductRepository.php
+
+		-
+			message: '#^Method App\\Repositories\\Catalog\\ProductRepository\:\:getProductsByBrandId\(\) return type with generic interface Illuminate\\Contracts\\Pagination\\LengthAwarePaginator does not specify its types\: TKey, TValue$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Repositories/Catalog/ProductRepository.php
+
+		-
+			message: '#^Method App\\Repositories\\Catalog\\ProductRepository\:\:getProductsByCategoryId\(\) return type with generic interface Illuminate\\Contracts\\Pagination\\LengthAwarePaginator does not specify its types\: TKey, TValue$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Repositories/Catalog/ProductRepository.php
+
+		-
+			message: '#^Method App\\Repositories\\Catalog\\ProductRepository\:\:searchProducts\(\) return type with generic interface Illuminate\\Contracts\\Pagination\\LengthAwarePaginator does not specify its types\: TKey, TValue$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Repositories/Catalog/ProductRepository.php
+
+		-
+			message: '#^Method App\\Repositories\\Catalog\\ProductRepository\:\:updateProductWithVariants\(\) has parameter \$productData with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Repositories/Catalog/ProductRepository.php
+
+		-
+			message: '#^Method App\\Repositories\\Catalog\\ProductRepository\:\:updateProductWithVariants\(\) has parameter \$variantsData with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Repositories/Catalog/ProductRepository.php
+
+		-
+			message: '#^Relation ''reviews'' is not found in App\\Models\\Product model\.$#'
+			identifier: larastan.relationExistence
+			count: 15
+			path: app/Repositories/Catalog/ProductRepository.php
+
+		-
+			message: '#^Method App\\Repositories\\Catalog\\PromoBannerRepository\:\:create\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Repositories/Catalog/PromoBannerRepository.php
+
+		-
+			message: '#^Method App\\Repositories\\Catalog\\PromoBannerRepository\:\:getActiveBanners\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Repositories/Catalog/PromoBannerRepository.php
+
+		-
+			message: '#^Method App\\Repositories\\Catalog\\PromoBannerRepository\:\:getForDataTable\(\) return type with generic interface Illuminate\\Contracts\\Pagination\\LengthAwarePaginator does not specify its types\: TKey, TValue$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Repositories/Catalog/PromoBannerRepository.php
+
+		-
+			message: '#^Method App\\Repositories\\Catalog\\PromoBannerRepository\:\:update\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Repositories/Catalog/PromoBannerRepository.php
 
 		-
 			message: '#^Access to an undefined property Laravolt\\Indonesia\\Models\\City\:\:\$name\.$#'
@@ -629,6 +3575,60 @@ parameters:
 			identifier: property.notFound
 			count: 1
 			path: app/Services/Addresses/AddressService.php
+
+		-
+			message: '#^Method App\\Services\\Addresses\\AddressService\:\:createAddress\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Addresses/AddressService.php
+
+		-
+			message: '#^Method App\\Services\\Addresses\\AddressService\:\:resolveKomerceId\(\) has parameter \$cityCode with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Services/Addresses/AddressService.php
+
+		-
+			message: '#^Method App\\Services\\Addresses\\AddressService\:\:resolveKomerceId\(\) has parameter \$districtCode with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Services/Addresses/AddressService.php
+
+		-
+			message: '#^Method App\\Services\\Addresses\\AddressService\:\:updateAddress\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Addresses/AddressService.php
+
+		-
+			message: '#^Method App\\Services\\Addresses\\GeocodingService\:\:reverse\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Addresses/GeocodingService.php
+
+		-
+			message: '#^Method App\\Services\\Addresses\\GeocodingService\:\:search\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Addresses/GeocodingService.php
+
+		-
+			message: '#^Method App\\Services\\Addresses\\RegionService\:\:getCities\(\) return type with generic class Illuminate\\Database\\Eloquent\\Collection does not specify its types\: TKey, TModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Services/Addresses/RegionService.php
+
+		-
+			message: '#^Method App\\Services\\Addresses\\RegionService\:\:getDistricts\(\) return type with generic class Illuminate\\Database\\Eloquent\\Collection does not specify its types\: TKey, TModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Services/Addresses/RegionService.php
+
+		-
+			message: '#^Method App\\Services\\Addresses\\RegionService\:\:getProvinces\(\) return type with generic class Illuminate\\Database\\Eloquent\\Collection does not specify its types\: TKey, TModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Services/Addresses/RegionService.php
 
 		-
 			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
@@ -649,16 +3649,304 @@ parameters:
 			path: app/Services/CartService.php
 
 		-
+			message: '#^Method App\\Services\\CartService\:\:getCart\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/CartService.php
+
+		-
 			message: '#^Relation ''promoBanners'' is not found in App\\Models\\ProductVariant model\.$#'
 			identifier: larastan.relationExistence
 			count: 1
 			path: app/Services/CartService.php
 
 		-
+			message: '#^Method App\\Services\\Catalog\\BrandService\:\:createBrand\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Catalog/BrandService.php
+
+		-
+			message: '#^Method App\\Services\\Catalog\\BrandService\:\:getAllBrands\(\) return type with generic class Illuminate\\Database\\Eloquent\\Collection does not specify its types\: TKey, TModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Services/Catalog/BrandService.php
+
+		-
+			message: '#^Method App\\Services\\Catalog\\BrandService\:\:searchForAdmin\(\) return type with generic interface Illuminate\\Contracts\\Pagination\\LengthAwarePaginator does not specify its types\: TKey, TValue$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Services/Catalog/BrandService.php
+
+		-
+			message: '#^Method App\\Services\\Catalog\\BrandService\:\:updateBrand\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Catalog/BrandService.php
+
+		-
+			message: '#^Method App\\Services\\Catalog\\CategoryService\:\:createCategory\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Catalog/CategoryService.php
+
+		-
+			message: '#^Method App\\Services\\Catalog\\CategoryService\:\:getAllCategories\(\) return type with generic class Illuminate\\Database\\Eloquent\\Collection does not specify its types\: TKey, TModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Services/Catalog/CategoryService.php
+
+		-
+			message: '#^Method App\\Services\\Catalog\\CategoryService\:\:searchForAdmin\(\) return type with generic interface Illuminate\\Contracts\\Pagination\\LengthAwarePaginator does not specify its types\: TKey, TValue$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Services/Catalog/CategoryService.php
+
+		-
+			message: '#^Method App\\Services\\Catalog\\CategoryService\:\:updateCategory\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Catalog/CategoryService.php
+
+		-
+			message: '#^Method App\\Services\\Catalog\\ProductService\:\:createProduct\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Catalog/ProductService.php
+
+		-
+			message: '#^Method App\\Services\\Catalog\\ProductService\:\:createProduct\(\) has parameter \$variants with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Catalog/ProductService.php
+
+		-
+			message: '#^Method App\\Services\\Catalog\\ProductService\:\:getAllProducts\(\) return type with generic interface Illuminate\\Contracts\\Pagination\\LengthAwarePaginator does not specify its types\: TKey, TValue$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Services/Catalog/ProductService.php
+
+		-
+			message: '#^Method App\\Services\\Catalog\\ProductService\:\:getBestSellers\(\) return type with generic class Illuminate\\Database\\Eloquent\\Collection does not specify its types\: TKey, TModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Services/Catalog/ProductService.php
+
+		-
+			message: '#^Method App\\Services\\Catalog\\ProductService\:\:getInstantSearchResult\(\) return type with generic class Illuminate\\Database\\Eloquent\\Collection does not specify its types\: TKey, TModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Services/Catalog/ProductService.php
+
+		-
+			message: '#^Method App\\Services\\Catalog\\ProductService\:\:getNewReleases\(\) return type with generic class Illuminate\\Database\\Eloquent\\Collection does not specify its types\: TKey, TModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Services/Catalog/ProductService.php
+
+		-
+			message: '#^Method App\\Services\\Catalog\\ProductService\:\:getPersonalizedRecommendations\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Catalog/ProductService.php
+
+		-
+			message: '#^Method App\\Services\\Catalog\\ProductService\:\:getProductsByBrandId\(\) return type with generic interface Illuminate\\Contracts\\Pagination\\LengthAwarePaginator does not specify its types\: TKey, TValue$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Services/Catalog/ProductService.php
+
+		-
+			message: '#^Method App\\Services\\Catalog\\ProductService\:\:getProductsByCategoryId\(\) return type with generic interface Illuminate\\Contracts\\Pagination\\LengthAwarePaginator does not specify its types\: TKey, TValue$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Services/Catalog/ProductService.php
+
+		-
+			message: '#^Method App\\Services\\Catalog\\ProductService\:\:searchForAdmin\(\) return type with generic interface Illuminate\\Contracts\\Pagination\\LengthAwarePaginator does not specify its types\: TKey, TValue$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Services/Catalog/ProductService.php
+
+		-
+			message: '#^Method App\\Services\\Catalog\\ProductService\:\:searchProducts\(\) return type with generic interface Illuminate\\Contracts\\Pagination\\LengthAwarePaginator does not specify its types\: TKey, TValue$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Services/Catalog/ProductService.php
+
+		-
+			message: '#^Method App\\Services\\Catalog\\ProductService\:\:updateProduct\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Catalog/ProductService.php
+
+		-
+			message: '#^Method App\\Services\\Catalog\\ProductService\:\:updateProduct\(\) has parameter \$variants with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Catalog/ProductService.php
+
+		-
+			message: '#^Relation ''reviews'' is not found in App\\Models\\Product model\.$#'
+			identifier: larastan.relationExistence
+			count: 2
+			path: app/Services/Catalog/ProductService.php
+
+		-
+			message: '#^Method App\\Services\\Catalog\\PromoBannerService\:\:createBanner\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Catalog/PromoBannerService.php
+
+		-
+			message: '#^Method App\\Services\\Catalog\\PromoBannerService\:\:createBanner\(\) has parameter \$syncVariants with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Catalog/PromoBannerService.php
+
+		-
+			message: '#^Method App\\Services\\Catalog\\PromoBannerService\:\:getActiveBanners\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Services/Catalog/PromoBannerService.php
+
+		-
+			message: '#^Method App\\Services\\Catalog\\PromoBannerService\:\:invalidateCache\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Services/Catalog/PromoBannerService.php
+
+		-
+			message: '#^Method App\\Services\\Catalog\\PromoBannerService\:\:updateBanner\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Catalog/PromoBannerService.php
+
+		-
+			message: '#^Method App\\Services\\Catalog\\PromoBannerService\:\:updateBanner\(\) has parameter \$syncVariants with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Catalog/PromoBannerService.php
+
+		-
 			message: '#^Access to an undefined property App\\Models\\UserReward\:\:\$reward\.$#'
 			identifier: property.notFound
 			count: 1
 			path: app/Services/Customers/CustomerService.php
+
+		-
+			message: '#^Method App\\Services\\Customers\\CustomerService\:\:getFilteredUsersOptimized\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Services/Customers/CustomerService.php
+
+		-
+			message: '#^Method App\\Services\\Customers\\CustomerService\:\:getFilteredUsersOptimized\(\) has parameter \$filter with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Services/Customers/CustomerService.php
+
+		-
+			message: '#^Method App\\Services\\Customers\\CustomerService\:\:getFilteredUsersOptimized\(\) has parameter \$search with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Services/Customers/CustomerService.php
+
+		-
+			message: '#^Method App\\Services\\Customers\\CustomerService\:\:sendGiftToUsers\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Services/Customers/CustomerService.php
+
+		-
+			message: '#^Method App\\Services\\Customers\\CustomerService\:\:sendGiftToUsers\(\) has parameter \$userIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Customers/CustomerService.php
+
+		-
+			message: '#^Method App\\Services\\DashboardService\:\:calculateRoutineProgress\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/DashboardService.php
+
+		-
+			message: '#^Method App\\Services\\DashboardService\:\:getRecentOrders\(\) return type with generic class Illuminate\\Support\\Collection does not specify its types\: TKey, TValue$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Services/DashboardService.php
+
+		-
+			message: '#^Method App\\Services\\DashboardService\:\:getUserStats\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/DashboardService.php
+
+		-
+			message: '#^Method App\\Services\\FcmService\:\:getAccessToken\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Services/FcmService.php
+
+		-
+			message: '#^Method App\\Services\\FcmService\:\:getProjectId\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Services/FcmService.php
+
+		-
+			message: '#^Method App\\Services\\FcmService\:\:sendRequest\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Services/FcmService.php
+
+		-
+			message: '#^Method App\\Services\\FcmService\:\:sendRequest\(\) has parameter \$accessToken with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Services/FcmService.php
+
+		-
+			message: '#^Method App\\Services\\FcmService\:\:sendRequest\(\) has parameter \$body with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Services/FcmService.php
+
+		-
+			message: '#^Method App\\Services\\FcmService\:\:sendRequest\(\) has parameter \$link with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Services/FcmService.php
+
+		-
+			message: '#^Method App\\Services\\FcmService\:\:sendRequest\(\) has parameter \$projectId with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Services/FcmService.php
+
+		-
+			message: '#^Method App\\Services\\FcmService\:\:sendRequest\(\) has parameter \$title with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Services/FcmService.php
+
+		-
+			message: '#^Method App\\Services\\FcmService\:\:sendRequest\(\) has parameter \$token with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Services/FcmService.php
+
+		-
+			message: '#^Method App\\Services\\FcmService\:\:sendToUser\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Services/FcmService.php
+
+		-
+			message: '#^Method App\\Services\\FcmService\:\:sendToUser\(\) has parameter \$userId with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Services/FcmService.php
 
 		-
 			message: '#^Access to an undefined property App\\Models\\Order\:\:\$cancellation\.$#'
@@ -669,6 +3957,18 @@ parameters:
 		-
 			message: '#^Access to an undefined property App\\Models\\Order\:\:\$items\.$#'
 			identifier: property.notFound
+			count: 1
+			path: app/Services/Orders/AdminOrderService.php
+
+		-
+			message: '#^Method App\\Services\\Orders\\AdminOrderService\:\:bulkUpdateStatus\(\) has parameter \$ids with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Orders/AdminOrderService.php
+
+		-
+			message: '#^Method App\\Services\\Orders\\AdminOrderService\:\:search\(\) return type with generic interface Illuminate\\Contracts\\Pagination\\LengthAwarePaginator does not specify its types\: TKey, TValue$#'
+			identifier: missingType.generics
 			count: 1
 			path: app/Services/Orders/AdminOrderService.php
 
@@ -689,6 +3989,12 @@ parameters:
 			identifier: larastan.relationExistence
 			count: 2
 			path: app/Services/Orders/AdminOrderService.php
+
+		-
+			message: '#^Method App\\Services\\Orders\\OrderReturnService\:\:createReturnRequest\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Orders/OrderReturnService.php
 
 		-
 			message: '#^Access to an undefined property App\\Models\\Order\:\:\$items\.$#'
@@ -721,14 +4027,26 @@ parameters:
 			path: app/Services/Orders/OrderService.php
 
 		-
-			message: '#^Offset ''status'' on array\{status\: ''requested'', message\: ''Cancellation…''\}\|array\{status\: App\\Enums\\OrderStatus\:\:Cancelled, message\: ''Order successfully…''\} on left side of \?\? always exists and is not nullable\.$#'
-			identifier: nullCoalesce.offset
+			message: '#^Method App\\Services\\Orders\\OrderService\:\:cancelOrder\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
 			count: 1
 			path: app/Services/Orders/OrderService.php
 
 		-
-			message: '#^Parameter \#2 \$newTransactionAmount of method App\\Services\\Rewards\\MembershipService\:\:checkAndUpgradeLevel\(\) expects float, string given\.$#'
-			identifier: argument.type
+			message: '#^Method App\\Services\\Orders\\OrderService\:\:createOrder\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Orders/OrderService.php
+
+		-
+			message: '#^Method App\\Services\\Orders\\OrderService\:\:createOrderWithUniqueNumber\(\) has parameter \$attributes with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Orders/OrderService.php
+
+		-
+			message: '#^Offset ''status'' on array\{status\: ''requested'', message\: ''Cancellation…''\}\|array\{status\: App\\Enums\\OrderStatus\:\:Cancelled, message\: ''Order successfully…''\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
 			count: 1
 			path: app/Services/Orders/OrderService.php
 
@@ -745,10 +4063,70 @@ parameters:
 			path: app/Services/PaymentService.php
 
 		-
+			message: '#^Method App\\Services\\ReviewService\:\:submitReview\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/ReviewService.php
+
+		-
+			message: '#^Method App\\Services\\Rewards\\MembershipService\:\:checkAndUpgradeLevel\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Services/Rewards/MembershipService.php
+
+		-
+			message: '#^Method App\\Services\\Rewards\\PointService\:\:addPoints\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Services/Rewards/PointService.php
+
+		-
+			message: '#^Method App\\Services\\Rewards\\RewardService\:\:getCatalog\(\) return type with generic class Illuminate\\Support\\Collection does not specify its types\: TKey, TValue$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Services/Rewards/RewardService.php
+
+		-
+			message: '#^Method App\\Services\\Rewards\\RewardService\:\:getPointHistory\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Rewards/RewardService.php
+
+		-
+			message: '#^Method App\\Services\\Rewards\\RewardService\:\:getUserVouchers\(\) return type with generic class Illuminate\\Support\\Collection does not specify its types\: TKey, TValue$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Services/Rewards/RewardService.php
+
+		-
 			message: '#^Relation ''reward'' is not found in App\\Models\\UserReward model\.$#'
 			identifier: larastan.relationExistence
 			count: 1
 			path: app/Services/Rewards/RewardService.php
+
+		-
+			message: '#^Method App\\Services\\Shipping\\KomerceClient\:\:bookingGet\(\) has parameter \$query with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Shipping/KomerceClient.php
+
+		-
+			message: '#^Method App\\Services\\Shipping\\KomerceClient\:\:bookingPost\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Shipping/KomerceClient.php
+
+		-
+			message: '#^Method App\\Services\\Shipping\\KomerceClient\:\:bookingPut\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Shipping/KomerceClient.php
+
+		-
+			message: '#^Method App\\Services\\Shipping\\KomerceClient\:\:ratesPost\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Shipping/KomerceClient.php
 
 		-
 			message: '#^Access to an undefined property App\\Models\\Order\:\:\$items\.$#'
@@ -781,6 +4159,36 @@ parameters:
 			path: app/Services/Shipping/ShipmentBookingService.php
 
 		-
+			message: '#^Method App\\Services\\Shipping\\ShipmentBookingService\:\:bookShipment\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Shipping/ShipmentBookingService.php
+
+		-
+			message: '#^Method App\\Services\\Shipping\\ShipmentBookingService\:\:getOrderDetail\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Shipping/ShipmentBookingService.php
+
+		-
+			message: '#^Method App\\Services\\Shipping\\ShipmentBookingService\:\:prepareBookingPayload\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Shipping/ShipmentBookingService.php
+
+		-
+			message: '#^Method App\\Services\\Shipping\\ShipmentBookingService\:\:schedulePickup\(\) has parameter \$orderIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Shipping/ShipmentBookingService.php
+
+		-
+			message: '#^Method App\\Services\\Shipping\\ShipmentBookingService\:\:schedulePickup\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Shipping/ShipmentBookingService.php
+
+		-
 			message: '#^Offset 0 on non\-empty\-list\<string\> on left side of \?\? always exists and is not nullable\.$#'
 			identifier: nullCoalesce.offset
 			count: 1
@@ -797,6 +4205,66 @@ parameters:
 			identifier: larastan.relationExistence
 			count: 1
 			path: app/Services/Shipping/ShipmentBookingService.php
+
+		-
+			message: '#^Method App\\Services\\Shipping\\ShipmentRatesService\:\:calculateRates\(\) has parameter \$items with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Shipping/ShipmentRatesService.php
+
+		-
+			message: '#^Method App\\Services\\Shipping\\ShipmentRatesService\:\:calculateRates\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Shipping/ShipmentRatesService.php
+
+		-
+			message: '#^Method App\\Services\\Shipping\\ShipmentTrackingService\:\:getOrderDetail\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Shipping/ShipmentTrackingService.php
+
+		-
+			message: '#^Method App\\Services\\Shipping\\ShipmentTrackingService\:\:trackShipment\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Shipping/ShipmentTrackingService.php
+
+		-
+			message: '#^Method App\\Services\\Shipping\\ShipmentTrackingService\:\:updateStatusFromWebhook\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Shipping/ShipmentTrackingService.php
+
+		-
+			message: '#^Method App\\Services\\Skin\\SkinAnalysisService\:\:analyzeAndSaveProfile\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Skin/SkinAnalysisService.php
+
+		-
+			message: '#^Method App\\Services\\Skin\\SkinAnalysisService\:\:determineSkinType\(\) has parameter \$answers with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Skin/SkinAnalysisService.php
+
+		-
+			message: '#^Method App\\Services\\Skin\\SkinAnalysisService\:\:extractConcernsFromText\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Skin/SkinAnalysisService.php
+
+		-
+			message: '#^Method App\\Services\\Skin\\SkinAnalysisService\:\:getRecommendations\(\) return type with generic class Illuminate\\Database\\Eloquent\\Collection does not specify its types\: TKey, TModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Services/Skin/SkinAnalysisService.php
+
+		-
+			message: '#^Relation ''reviews'' is not found in App\\Models\\Product model\.$#'
+			identifier: larastan.relationExistence
+			count: 2
+			path: app/Services/Skin/SkinAnalysisService.php
 
 		-
 			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$brand\.$#'
@@ -825,6 +4293,48 @@ parameters:
 		-
 			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$thumbnail\.$#'
 			identifier: property.notFound
+			count: 1
+			path: app/Services/Skin/SkincareService.php
+
+		-
+			message: '#^Method App\\Services\\Skin\\SkincareService\:\:createRoutine\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Skin/SkincareService.php
+
+		-
+			message: '#^Method App\\Services\\Skin\\SkincareService\:\:formatForFrontend\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Services/Skin/SkincareService.php
+
+		-
+			message: '#^Method App\\Services\\Skin\\SkincareService\:\:insertSingleRoutine\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Services/Skin/SkincareService.php
+
+		-
+			message: '#^Method App\\Services\\Skin\\SkincareService\:\:insertSingleRoutine\(\) has parameter \$data with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Services/Skin/SkincareService.php
+
+		-
+			message: '#^Method App\\Services\\Skin\\SkincareService\:\:insertSingleRoutine\(\) has parameter \$timeInput with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Services/Skin/SkincareService.php
+
+		-
+			message: '#^Method App\\Services\\Skin\\SkincareService\:\:insertSingleRoutine\(\) has parameter \$user with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Services/Skin/SkincareService.php
+
+		-
+			message: '#^Method App\\Services\\Skin\\SkincareService\:\:updateRoutineGroup\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
 			count: 1
 			path: app/Services/Skin/SkincareService.php
 
@@ -865,7 +4375,25 @@ parameters:
 			path: app/Services/WishlistService.php
 
 		-
+			message: '#^Method App\\Services\\WishlistService\:\:getWishlist\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/WishlistService.php
+
+		-
 			message: '#^Relation ''promoBanners'' is not found in App\\Models\\ProductVariant model\.$#'
 			identifier: larastan.relationExistence
 			count: 1
 			path: app/Services/WishlistService.php
+
+		-
+			message: '#^Method App\\Support\\PasswordRules\:\:optionalStaff\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Support/PasswordRules.php
+
+		-
+			message: '#^Method App\\Support\\PasswordRules\:\:staff\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Support/PasswordRules.php
