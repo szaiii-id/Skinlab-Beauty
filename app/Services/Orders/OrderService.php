@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Services\Orders;
 
 use App\Enums\OrderStatus;
@@ -342,7 +344,7 @@ class OrderService
 
             // Check Membership Upgrade
             // Assuming you have MembershipService injected
-            $this->membershipService->checkAndUpgradeLevel($order->user, $order->subtotal);
+            $this->membershipService->checkAndUpgradeLevel($order->user, (float) $order->subtotal);
 
         } catch (\Exception $e) {
             Log::error('Reward Granting Error: '.$e->getMessage());

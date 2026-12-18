@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 // app/Models/BanRequest.php
 
 namespace App\Models;
