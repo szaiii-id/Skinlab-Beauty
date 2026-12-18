@@ -44,8 +44,12 @@ class ProductResource extends JsonResource
                 });
             }),
 
-            'rating' => $this->reviews->avg('rating') ?? 0,
-            'review_count' => $this->reviews->count(),
+            // List queries supply reviews_count/reviews_avg_rating via
+            // withCount/withAvg; the detail query loads the reviews relation.
+            'rating' => (float) ($this->reviews_avg_rating
+                ?? ($this->relationLoaded('reviews') ? $this->reviews->avg('rating') : 0) ?? 0),
+            'review_count' => (int) ($this->reviews_count
+                ?? ($this->relationLoaded('reviews') ? $this->reviews->count() : 0)),
         ];
     }
 }

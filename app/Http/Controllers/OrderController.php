@@ -55,17 +55,17 @@ class OrderController extends Controller
             ->paginate(10);
 
         // 2. TRANSFORM DATA (Cek status review per item untuk tombol)
-        $orders->getCollection()->transform(function ($order) use ($userId) {
+        // Satu query untuk semua item di halaman ini, bukan per item.
+        $reviewedKeys = Review::where('user_id', $userId)
+            ->whereIn('order_id', $orders->getCollection()->pluck('id'))
+            ->get(['order_id', 'product_id'])
+            ->mapWithKeys(fn ($review) => [$review->order_id.'-'.$review->product_id => true]);
+
+        $orders->getCollection()->transform(function ($order) use ($reviewedKeys) {
             foreach ($order->items as $item) {
                 $productId = $item->productVariant->product_id ?? null;
-                if ($productId) {
-                    $item->is_reviewed = Review::where('order_id', $order->id)
-                        ->where('product_id', $productId)
-                        ->where('user_id', $userId)
-                        ->exists();
-                } else {
-                    $item->is_reviewed = false;
-                }
+                $item->is_reviewed = $productId !== null
+                    && $reviewedKeys->has($order->id.'-'.$productId);
             }
 
             return $order;

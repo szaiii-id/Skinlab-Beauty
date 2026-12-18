@@ -61,12 +61,26 @@ class Product extends Model
 
     public function getRatingAttribute()
     {
-        return round($this->reviews()->avg('rating'), 1) ?? 0;
+        if (isset($this->attributes['reviews_avg_rating'])) {
+            return round((float) $this->attributes['reviews_avg_rating'], 1);
+        }
+
+        $average = $this->relationLoaded('reviews')
+            ? $this->reviews->avg('rating')
+            : $this->reviews()->avg('rating');
+
+        return round((float) ($average ?? 0), 1);
     }
 
     public function getReviewCountAttribute()
     {
-        return $this->reviews()->count();
+        if (isset($this->attributes['reviews_count'])) {
+            return (int) $this->attributes['reviews_count'];
+        }
+
+        return $this->relationLoaded('reviews')
+            ? $this->reviews->count()
+            : $this->reviews()->count();
     }
 
     public function getThumbnailAttribute($value)

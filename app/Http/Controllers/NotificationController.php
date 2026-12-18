@@ -19,7 +19,7 @@ class NotificationController extends Controller
             // Ambil 10 notifikasi terakhir
             'notifications' => $user->notifications()->latest()->take(10)->get(),
             // Hitung berapa yang belum dibaca
-            'unread_count' => $user->unreadNotifications->count(),
+            'unread_count' => $user->unreadNotifications()->count(),
         ]);
     }
 
